@@ -6,6 +6,7 @@
 // Nombre completo de cada universidad. La clave es la sigla que muestra la tarjeta.
 export const UNIVERSIDADES = {
   UNI: 'Universidad Nacional de Ingeniería',
+  UNAP: 'Universidad Nacional del Altiplano',
   UNMSM: 'Universidad Nacional Mayor de San Marcos',
   PUCP: 'Pontificia Universidad Católica del Perú',
   UTEC: 'Universidad de Ingeniería y Tecnología',
@@ -23,6 +24,7 @@ export const UNIVERSIDADES = {
 // Mismo mapa en inglés, para cuando el sitio está en EN.
 export const UNIVERSIDADES_EN = {
   UNI: 'National University of Engineering',
+  UNAP: 'National University of the Altiplano',
   UNMSM: 'National University of San Marcos',
   PUCP: 'Pontifical Catholic University of Peru',
   UTEC: 'University of Engineering and Technology',
@@ -128,6 +130,21 @@ export const PEOPLE = {
     universidad: 'UAM',
     cv: { resumen: '', formacion: [], experiencia: [], habilidades: [], linkedin: '', github: '' },
   },
+  jarem: {
+    nombre: 'Jarem Villalobos',
+    universidad: 'UNI',
+    cv: { resumen: '', formacion: [], experiencia: [], habilidades: [], linkedin: 'https://www.linkedin.com/in/jarem-villalobos-palomino-658b0432b/', github: 'https://github.com/therake77' },
+  },
+  ariana: {
+    nombre: 'Ariana Ticona',
+    universidad: 'UNAP',
+    cv: { resumen: '', formacion: [], experiencia: [], habilidades: [], linkedin: 'https://www.linkedin.com/in/ariana-gabriela-ticona-esta%C3%B1a-901b09191/', github: '' },
+  },
+  dennis: {
+    nombre: 'Dennis Quiso',
+    universidad: 'PUCP',
+    cv: { resumen: '', formacion: [], experiencia: [], habilidades: [], linkedin: 'https://www.linkedin.com/in/dennis-alfonso-quiso-benavente-878453377/', github: '' },
+  },
 };
 
 // ── Jerarquía (de arriba hacia abajo) ──────────────────────────
@@ -153,8 +170,8 @@ export const AREAS = [
     lemaEn: 'Education · Training · Mentorship',
     lemaQu: 'Yachachiy · Yachakuy · Yanapay', // REVISAR
     color: '#c1a370',
-    director: 'kelvin',
-    subdirector: 'nicole',
+    director: 'nicole',
+    subdirector: 'dennis',
   },
   {
     id: 'investigacion',
@@ -193,7 +210,7 @@ export const AREAS = [
     lemaQu: 'Kamachiy · Yupaychay · Yachay rikuchiy', // REVISAR
     color: '#3876ff',
     director: 'adriana',
-    subdirector: null,
+    subdirector: 'ariana',
   },
   {
     id: 'marketing',
@@ -222,7 +239,7 @@ export const AREAS = [
     lemaQu: 'Llamkanakuy · Wasikuna · Apachiy', // REVISAR
     color: '#cda630',
     director: 'dire',
-    subdirector: null,
+    subdirector: 'jarem',
   },
 ];
 

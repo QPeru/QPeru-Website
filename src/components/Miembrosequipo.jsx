@@ -124,7 +124,8 @@ function Tarjeta({ id, rol, foto, L, en }) {
 
       <h3 className="tm-nombre">{nombre}</h3>
       {rol && <p className="tm-rol">{rol}</p>}
-      <p className="tm-uni">{universidad(p.universidad, en)}</p>
+      {/* Solo si hay universidad: evita una línea vacía en la tarjeta */}
+      {p.universidad && <p className="tm-uni">{universidad(p.universidad, en)}</p>}
 
       {(p.cv.linkedin || p.cv.github) && (
         <div className="tm-social-row">

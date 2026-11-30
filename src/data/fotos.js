@@ -18,6 +18,7 @@ import fotoMarino from '../assets/team/marino.png'
 import fotoJarem from '../assets/team/jarem.png'
 import fotoAriana from '../assets/team/ariana.png'
 import fotoDennis from '../assets/team/dennis.png'
+import fotoMeily from '../assets/team/meily.png'
 
 export const fotos = {
   maria: fotoMaria,
@@ -36,4 +37,5 @@ export const fotos = {
   jarem: fotoJarem,
   ariana: fotoAriana,
   dennis: fotoDennis,
+  meily: fotoMeily,
 }

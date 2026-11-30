@@ -145,6 +145,11 @@ export const PEOPLE = {
     universidad: 'PUCP',
     cv: { resumen: '', formacion: [], experiencia: [], habilidades: [], linkedin: 'https://www.linkedin.com/in/dennis-alfonso-quiso-benavente-878453377/', github: '' },
   },
+  meily: {
+    nombre: 'Meily Barzola',
+    universidad: 'PUCP',
+    cv: { resumen: '', formacion: [], experiencia: [], habilidades: [], linkedin: 'http://www.linkedin.com/in/meilybarzola', github: '' },
+  },
 };
 
 // ── Jerarquía (de arriba hacia abajo) ──────────────────────────
@@ -223,7 +228,7 @@ export const AREAS = [
     lemaQu: 'Chaninchay · Suti · Rimanchik', // REVISAR
     color: '#226646',
     director: 'fabian',
-    subdirector: null,
+    subdirector: 'meily',
   },
   {
     id: 'operaciones',

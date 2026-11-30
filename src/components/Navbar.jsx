@@ -29,11 +29,12 @@ const MENU = [
   },
   {
     key: 'eventos',
-    // Dos subíndices (antes eran 5 "Subíndice N"): los eventos pasados
-    // van a /actividades y los próximos a /eventos (Agenda).
+    // La sección de eventos vive en /eventos y se abre desde el
+    // subíndice "Eventos Anteriores" (y también al pulsar el padre).
+    href: '/eventos',
     children: [
-      { href: '/actividades', es: 'Eventos Anteriores', en: 'Past events', qu: 'Kanraq llamkanakuykuna' }, // REVISAR
-      { href: '/eventos', es: 'Próximos eventos', en: 'Upcoming events', qu: 'Qhipa llamkanakuykuna' }, // REVISAR
+      { href: '/eventos', es: 'Eventos Anteriores', en: 'Past events', qu: 'Kanraq llamkanakuykuna' }, // REVISAR
+      { href: '/proximos-eventos', es: 'Próximos Eventos', en: 'Upcoming events', qu: 'Qhipa llamkanakuykuna' }, // REVISAR
     ],
   },
   {

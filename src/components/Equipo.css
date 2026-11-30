@@ -303,3 +303,305 @@
   .area-card { transition: none; }
   .area-card:hover { transform: none; }
 }
+
+/* ═══ RELACIONES PÚBLICAS ═══════════════════════════
+   Estructura Y diseño del archivo de referencia
+   (qperu-relaciones-publicas.html): fondo, tipografía, tamaños,
+   colores y maquetación de las secciones. Todo va con prefijo .rp /
+   .rp-pagina para no tocar al resto del sitio. */
+
+/* ═══ Secciones "Qué hace el área" → "¿Qué te trae a QPerú?" ═══
+   CSS de la referencia (qperu-relaciones-publicas.html): fondo
+   #111016, tipografía DM Sans 17px/1.55, títulos #f6f2fa, párrafos
+   #d5cfdc, filetes #9a78ba y #403b46. Todo en variables --rp-* para
+   poder adaptarlo al tema claro. */
+
+/* Página de Relaciones Públicas: fondo + tipografía de la referencia.
+   Va en la sección contenedora (no solo en .rp) para que --bg —que usa
+   el fundido superior— salga del mismo sitio: así no hay costura. */
+.rp-pagina {
+  --rp-bg: #111016;      /* fondo general de la página */
+  --rp-lila: #d5b5ff;    /* texto de los títulos (lila claro) */
+  --rp-titulo: #f6f2fa;  /* títulos de tarjeta */
+  --rp-borde: #403b46;   /* filete inferior de cada bloque */
+  --rp-fila: #9a78ba;    /* filete superior de cada tarjeta */
+  --rp-texto: #d5cfdc;   /* párrafos */
+  --rp-tarjeta: #1d1a22; /* fondo de la tarjeta de persona */
+  --rp-rol: #d5b5ff;     /* cargo de la persona */
+  --rp-linea: #615768;   /* separador de los <details> */
+  --bg: var(--rp-bg);    /* los fundidos terminan en el mismo color */
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+/* El fondo va SOLO en la sección de contenido: la cabecera
+   (.hero-blend) debe seguir dejando ver el vídeo de fondo. */
+.section-humo.rp-pagina { background: var(--rp-bg); }
+
+:root[data-theme='light'] .rp-pagina {
+  --rp-bg: #f5f1e8;
+  --rp-lila: #7a3ff0;
+  --rp-titulo: #1c1b19;
+  --rp-borde: #e3ddd0;
+  --rp-fila: #8c52ff;
+  --rp-texto: #4a4640;
+  --rp-tarjeta: #ffffff;
+  --rp-rol: #7a3ff0;
+  --rp-linea: #d9d2c4;
+}
+
+/* El aire lo dan los propios bloques (como en la referencia), no el
+   contenedor: así el último filete queda pegado al pie. */
+.section.rp-pagina { padding-bottom: 0; }
+
+/* section.block: 56px + filete inferior entre bloques */
+.rp .area-seccion {
+  padding: 56px 0;
+  border-bottom: 1px solid var(--rp-borde);
+}
+
+.rp .area-seccion + .area-seccion { margin-top: 0; }
+
+/* h2 de la referencia: grande, apretado, sin número — en lila #d5b5ff */
+.rp .rp-h {
+  margin: 0 0 28px;
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+  color: var(--rp-lila);
+}
+
+/* ── 1. Qué hace el área: rejilla de 3 con filete superior ── */
+.rp .rp-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.rp .rp-grid article {
+  border-top: 2px solid var(--rp-fila);
+  padding-top: 14px;
+}
+
+.rp .rp-grid h4 {
+  margin: 4px 0 9px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+  color: var(--rp-titulo);
+}
+
+.rp .rp-grid p {
+  margin: 0 0 12px;
+  color: var(--rp-texto);
+}
+
+/* ── 2. Quiénes están al frente: tarjetas .person ── */
+.rp .rp-people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+.rp .person {
+  flex: 1 1 320px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 22px;
+  background: var(--rp-tarjeta);
+  border-radius: 16px;
+}
+
+.rp .person img {
+  flex: 0 0 auto;
+  width: 86px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.rp .person h4 {
+  margin: 4px 0 9px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.25;
+  color: var(--rp-titulo);
+}
+
+.rp .person p {
+  margin: 2px 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--rp-texto);
+}
+
+.rp .role { color: var(--rp-rol); }
+
+/* ── 3. ¿Qué te trae a QPerú?: dos columnas + acordeón ── */
+.rp .rp-query {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.rp .rp-query > div:first-child p {
+  max-width: 560px;
+  margin: 0 0 12px;
+  color: var(--rp-texto);
+}
+
+.rp .rp-consultas { display: block; }
+
+.rp .rp-consultas details {
+  padding: 15px 0;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--rp-linea);
+  border-radius: 0;
+}
+
+.rp .rp-consultas summary {
+  padding: 0;
+  font-weight: 700;
+  color: var(--rp-titulo);
+  cursor: pointer;
+}
+
+.rp .rp-consultas summary:focus-visible {
+  outline: 2px solid var(--rojo);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.rp .rp-consultas details p {
+  margin: 0;
+  padding: 10px 0 0;
+  color: var(--rp-texto);
+}
+
+/* ── Responsive del archivo de referencia (≤760px) ── */
+@media (max-width: 760px) {
+  .rp .rp-grid,
+  .rp .rp-query { grid-template-columns: 1fr; }
+
+  .rp .area-seccion { padding: 36px 0; }
+
+  .rp .person { padding: 16px; }
+}
+
+/* ═══ Hero de Relaciones Públicas: UN solo fondo continuo ═══
+   El fondo (vídeo morado con montañas y bokeh) ocupa todo el hero y un
+   ÚNICO degradado lineal lo cubre entero: de transparente arriba a
+   #111016 abajo (equivalente al #0f0f14 del enunciado) → degradado
+   continuo morado → casi negro, sin bandas ni cortes duros.
+   Para eso se apagan el ::before (desenfoque) y el ::after (degradado
+   que solo cubría los últimos 130px): eran los dos que dibujaban
+   fondos separados y cortaban la imagen. */
+
+.hero-blend.rp-pagina {
+  /* Altura suficiente para el título (igual en toda pantalla) pero sin
+     cola de más: el espacio hasta el título de abajo queda en ~48-80px */
+  min-height: clamp(260px, 34vh, 440px);
+  padding-bottom: clamp(0px, 2vh, 24px);
+  display: flex;
+  align-items: center;
+}
+
+/* SIN isolation en esta página: `isolation: isolate` (que trae #equipo)
+   crea una "backdrop root" y EXCLUÍA el vídeo del backdrop-filter, con
+   lo que la banda no desenfocaba nada. Sin él, la banda ve todo lo que
+   hay detrás (vídeo + wash + sección) y la unión sale borrosa. */
+#equipo.rp-pagina { isolation: auto; }
+
+/* El desenfoque viejo de la cabecera sigue fuera: traía su propio
+   fondo y era el que dibujaba la banda oscura. */
+.hero-blend.rp-pagina::before { display: none; }
+
+/* Banda que CRUZA la diferencia de secciones: desenfoque más fuerte +
+   negro/color de la página, para que la imagen se funda en negro
+   mientras se difumina. Sin ella, el corte se veía duro. */
+.hero-blend.rp-pagina::after {
+  display: block;
+  bottom: -40px;
+  height: clamp(160px, 30vh, 320px);
+  background: linear-gradient(
+    to bottom,
+    rgba(17, 16, 22, 0) 0%,
+    color-mix(in srgb, var(--rp-bg) 50%, transparent) 55%,
+    var(--rp-bg) 100%
+  );
+  -webkit-backdrop-filter: blur(32px);
+  backdrop-filter: blur(32px);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    #000 50%,
+    #000 85%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    #000 50%,
+    #000 85%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+/* Legibilidad del título SIN oscurecer la foto: sombra suave propia */
+.hero-blend.rp-pagina h2 {
+  text-shadow: 0 2px 24px rgba(15, 15, 20, 0.55), 0 1px 3px rgba(15, 15, 20, 0.4);
+}
+
+/* Overlay único que cubre TODO el hero:
+   · capa 1 (arriba): el fundido inferior que pide el enunciado —
+     transparente hasta el 55% y macizo en el color EXACTO de la
+     sección de abajo (#111016) en el 100%: sin línea ni banda.
+   · capa 2: el tinte morado de siempre, que se va apagando solo. */
+.section.hero-blend.rp-pagina .area-wash {
+  background:
+    /* fundido inferior: transparente hasta el 55% y macizo en el color
+       exacto de la sección de abajo en el 100% (sin línea) */
+    linear-gradient(to bottom, transparent 0%, transparent 55%, var(--rp-bg) 100%),
+    /* tinte morado: ahora INTENSO (92% → 75% → 35%), no lavado */
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--area-color) 92%, transparent) 0%,
+      color-mix(in srgb, var(--area-color) 75%, transparent) 55%,
+      color-mix(in srgb, var(--area-color) 35%, transparent) 80%,
+      transparent 100%
+    );
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 1;
+}
+
+:root[data-theme='light'] .section.hero-blend.rp-pagina .area-wash {
+  background:
+    linear-gradient(to bottom, transparent 0%, transparent 55%, var(--rp-bg) 100%),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--area-color) 60%, transparent) 0%,
+      color-mix(in srgb, var(--area-color) 45%, transparent) 55%,
+      color-mix(in srgb, var(--area-color) 20%, transparent) 80%,
+      transparent 100%
+    );
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 1;
+}
+
+/* La sección de abajo no añade una segunda rampa: el hero ya llega
+   macizo al color de la página en su borde. */
+.hero-blend.rp-pagina + .section-humo::before { display: none; }
+
+/* Primera sección más pegada al hero: hueco total ≈ 48-80px */
+.rp .area-seccion:first-child { padding-top: clamp(24px, 3vh, 36px); }

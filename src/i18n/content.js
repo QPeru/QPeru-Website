@@ -44,7 +44,7 @@ export const content = {
       cta: 'Conoce más',
       parrafos: [
         'Aquí va la historia de cómo nació QPerú: quiénes lo impulsaron, en qué año y con qué motivación.',
-        'Puedes agregar más párrafos a esta lista si lo necesitas.'
+        
       ]
     },
     contacto: {

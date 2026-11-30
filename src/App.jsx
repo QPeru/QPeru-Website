@@ -1,15 +1,15 @@
 import { useEffect } from 'react'
-import { Routes, Route, useLocation } from 'react-router-dom'
+import { Routes, Route, useLocation, Navigate } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Inicio from './pages/Inicio'
 import SobreNosotros from './pages/SobreNosotros'
 import Eventos from './pages/Eventos'
+import ProximosEventos from './pages/ProximosEventos'
 import Organizacion from './pages/Organizacion'
 import VideoBackground from './components/VideoBackground'
 import Reglamento from './pages/Reglamento'
 import MisionVisionValores from './pages/MisionVisionValores'
-import Actividades from './pages/Actividades'
 import Solicitud from './pages/Solicitud'
 import AcercaDe from './pages/AcercaDe'
 function ScrollManager() {
@@ -41,8 +41,10 @@ export default function App() {
           <Route path="/sobre-nosotros" element={<SobreNosotros />} />
           <Route path="/organizacion" element={<Organizacion />} />
           <Route path="/eventos" element={<Eventos />} />
+          <Route path="/proximos-eventos" element={<ProximosEventos />} />
+          {/* La URL antigua de la sección redirige a la nueva */}
+          <Route path="/actividades" element={<Navigate to="/eventos" replace />} />
           <Route path="/reglamento" element={<Reglamento />} />
-          <Route path="/actividades" element={<Actividades />} />
           <Route path="/mision" element={<MisionVisionValores />} />
           <Route path="/solicitud" element={<Solicitud />} />
           <Route path="/acerca-de" element={<AcercaDe />} />

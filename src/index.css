@@ -6,7 +6,7 @@
      1. Tokens, reset y base
      2. Tipografía y botones
      3. Layout general
-     4. Secciones (misión, actividades, agenda, comunidad, contacto…)
+     4. Secciones (misión, comunidad, contacto…)
      5. Portada, video, intro, reglamento y pie de página
      6. Utilidades y animaciones
      7. Movimiento reducido
@@ -19,6 +19,8 @@
 :root {
   /* Paleta base (negro neutro) */
   --bg: #0E0E0F;
+  /* Fondo general de la página (modo oscuro) */
+  --fondo: #0E0E0F;
   --surface: #18181A;
   --border: #2A2A2D;
   --text: #F2F2F3;
@@ -68,6 +70,8 @@
    predeterminado). Invierte solo los tokens base: el diseño no cambia. */
 :root[data-theme="light"] {
   --bg: #F5F1E8;
+  /* Modo claro intacto: --fondo sigue al fondo real de cada tema */
+  --fondo: #F5F1E8;
   --surface: #FBF9F4;
   --border: #E3DDD0;
   --text: #1C1B19;
@@ -89,7 +93,7 @@ body {
   font-weight: 500;
   line-height: 1.7;
   color: var(--fg);
-  background: var(--bg);
+  background: var(--fondo);
   overflow-x: clip; /* evita scroll horizontal con elementos de 100vw */
 }
 
@@ -179,13 +183,6 @@ p + p { margin-top: 1rem; }
   align-items: start;
 }
 
-/* Grilla de 3 columnas; gap y margen van en cada bloque */
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-
 /* ═══ 4. SECCIONES ══════════════════════════════════ */
 
 /* ── Misión: datos rápidos ── */
@@ -206,95 +203,6 @@ p + p { margin-top: 1rem; }
   min-width: 6.5em;
 }
 
-/* ── Actividades ── */
-.cards { gap: 24px; margin-top: 3rem; }
-
-.card {
-  background: var(--superficie);
-  border: 1px solid var(--linea);
-  border-radius: 10px;
-  padding: 28px;
-}
-
-.card h3 { margin-bottom: 0.5rem; }
-.card p { color: var(--gris); font-size: 0.98rem; }
-
-.activities-subtitulo {
-  font-family: var(--f-body);
-  font-weight: 700;
-  font-size: 1.1rem;
-  margin-top: 3rem;
-}
-
-.activities-subtitulo-futuras { margin-top: 4rem; }
-
-#actividades .cards { gap: 2rem; align-items: stretch; }
-
-.activity-image {
-  width: 100%;
-  height: 280px;
-  object-fit: cover;
-  border-radius: 10px;
-}
-
-.activity-image { margin-bottom: 20px; }
-
-.link-ext {
-  display: inline-block;
-  margin-top: 1.5rem;
-  font-weight: 600;
-  color: var(--rojo);
-  text-decoration: none;
-}
-
-.link-ext:hover { text-decoration: underline; }
-
-.activity-slideshow {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border-radius: 12px;
-  background: var(--bg);
-  margin-bottom: 20px;
-}
-
-.slideshow-image {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0;
-  transform: scale(1.02);
-  transition: opacity 0.8s ease, transform 3.5s ease;
-}
-
-.slideshow-image.active { opacity: 1; transform: scale(1); }
-
-.slideshow-dots {
-  position: absolute;
-  bottom: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 7px;
-  z-index: 2;
-}
-
-.slideshow-dots button {
-  width: 7px;
-  height: 7px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: rgba(242, 242, 243, 0.5);
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.slideshow-dots button.active { width: 20px; border-radius: 10px; background: var(--tinta); }
-
 /* ── Equipo: capa oscura sobre el video de fondo del sitio ── */
 #equipo {
   position: relative;
@@ -310,19 +218,6 @@ p + p { margin-top: 1rem; }
   background: rgba(14, 14, 15, 0.45);
   pointer-events: none;
 }
-
-/* ── Agenda ── */
-.agenda-card {
-  margin-top: 2.5rem;
-  border: 1px solid var(--linea);
-  border-left: 4px solid var(--rojo);
-  border-radius: 10px;
-  padding: 32px;
-  max-width: 640px;
-}
-
-.agenda-estado { font-family: var(--f-mono); font-size: 0.85rem; color: var(--rojo); margin-bottom: 0.8rem; }
-.agenda-card .btn { margin-top: 1.5rem; }
 
 /* Tarjetas de comunidad (WhatsApp + Discord) */
 .contacto-card {
@@ -347,15 +242,12 @@ p + p { margin-top: 1rem; }
 }
 
 /* ── Responsive de las secciones ──
-   Dos modos:
-   · Laptop (≥ 1101px): .split en 2 columnas, .cards en 3 columnas.
-   · Celular (≤ 1100px): columnas apiladas; .cards pasa a 2 y, por debajo
-     de 640px, a 1 sola columna. */
+   · Laptop (≥ 1101px): .split en 2 columnas.
+   · Celular (≤ 1100px): columnas apiladas. */
 @media (max-width: 1100px) {
   :root { --pad-x: 40px; }
   .split { grid-template-columns: 1fr; gap: 32px; }
   .section { padding: 72px 0; }
-  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 700px) {
@@ -364,10 +256,6 @@ p + p { margin-top: 1rem; }
   /* Las etiquetas de .facts dejan de competir horizontalmente con su valor */
   .facts li { flex-direction: column; gap: 2px; align-items: flex-start; }
   .fact-k { min-width: 0; }
-}
-
-@media (max-width: 640px) {
-  .cards { grid-template-columns: 1fr; }
 }
 
 
@@ -1005,6 +893,23 @@ a.colab-card:hover {
 /* Réplica del nivel "Participantes" de Miembros de Equipo (ver
    Miembrosequipo.css: tm-nivel__head, tema oscuro),
    en dos columnas: mascota a la izquierda, texto y botón a la derecha. */
+/* ── Página "Únete": foto de fondo (/public/unete_fondo.png) ──
+   SIN velos ni difuminados: la foto cubre la sección de borde a borde
+   y se ve tal cual. Solo en tema oscuro (en claro el texto es oscuro y
+   no se leería sobre la foto). El título se apoya con su propia sombra,
+   que no oscurece la imagen. */
+:root:not([data-theme='light']) #solicitud {
+  background-image: url('/unete_fondo.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Sombra propia del título: legible sobre cualquier zona de la foto */
+:root:not([data-theme='light']) #solicitud .sol-part h2 {
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.75);
+}
+
 /* .split en la página "Solicitud": solo centra en vertical.
    NO se repite grid-template-columns aquí: es idéntico al de .split y, al
    estar declarado más abajo que la media query de 1100px, ganaba por orden
@@ -1219,7 +1124,13 @@ a.colab-card:hover {
 }
 
 /* ── Pie de página ── */
-.qfoot { position: relative; overflow: hidden; background: var(--bg); color: var(--tinta); }
+.qfoot { position: relative; overflow: hidden; background: var(--fondo); color: var(--tinta); }
+
+/* La página "Relaciones Públicas" va en #111016: el pie sigue ese color
+   para que no se vea la costura con la sección (solo en esa ruta). */
+body:has(.rp-pagina) .qfoot { background: #111016; }
+
+:root[data-theme='light'] body:has(.rp-pagina) .qfoot { background: var(--fondo); }
 
 .qfoot-top {
   display: flex;
@@ -1343,19 +1254,6 @@ a.colab-card:hover {
   border: 0;
 }
 
-/* Punto pulsante (estado en vivo / próximamente) */
-.pulse-dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--rojo);
-  animation: pulso 1.8s ease-in-out infinite;
-}
-
-@keyframes pulso { 50% { opacity: 0.4; } }
-
-
 /* ═══ 7. MOVIMIENTO REDUCIDO ════════════════════════ */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1365,7 +1263,6 @@ a.colab-card:hover {
   .qhero-scroll i { animation: none; }
 
   .reveal-group > * { opacity: 1; transform: none; transition: none; }
-  .pulse-dot { animation: none; }
   .sol-burbuja, .sol-burbuja::after { animation: none; }
   .sol-mascota-img { transition: none; }
 }

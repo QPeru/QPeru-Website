@@ -47,53 +47,6 @@ export const content = {
         'Puedes agregar más párrafos a esta lista si lo necesitas.'
       ]
     },
-    activities: {
-      title: 'Actividades',
-      subtituloPasadas: 'Actividades pasadas',
-      subtituloFuturas: 'Actividades futuras',
-      verImagen: 'Ver imagen',
-      pasadas: [
-        {
-          id: 1,
-          title: 'Charla de computación cuántica en UCSM, Arequipa',
-          description: 'Primera charla presencial de QPerú, en la Universidad Católica de Santa María. Introducción a los principios de la computación cuántica y a la comunidad para estudiantes de Arequipa.'
-        },
-        {
-          id: 2,
-          title: 'Workshop: Q-Day - Are You Shor You’re Ready?',
-          description: 'Con Leonardo Cienfuegos. Una mirada a la amenaza cuántica para la criptografía actual y a cómo la industria se prepara mediante agilidad criptográfica, migración post-cuántica y casos reales.',
-          horario: '12:00 - 13:30',
-          cta: 'Ver evento →',
-          href: 'https://luma.com/azxbqx8m'
-        },
-        {
-          id: 3,
-          title: 'Workshop: Más allá del Hype - Realidades y Estrategias Híbridas para la Ventaja Cuántica',
-          description: 'Con María Julia Pareja. IA + HPC + algoritmos cuánticos como QAOA, VQE y Annealing aplicados a logística, finanzas, farmacéutica y ciencia de materiales, con demos en vivo y retos reales.',
-          horario: '16:30 - 18:00',
-          cta: 'Ver evento →',
-          href: 'https://luma.com/tbi68knv'
-        }
-      ],
-      futuras: [
-        {
-          id: 1,
-          title: 'Charla en la CSWeek - Leo',
-          description: 'Sábado 15, tema por confirmar.'
-        },
-        {
-          id: 2,
-          title: 'Charla en la CSWeek - Maju',
-          description: 'Sábado 15, tema por confirmar.'
-        },
-        {
-          id: 3,
-          title: 'Qiskit Fall Fest 2026',
-          description: 'Próximamente, en colaboración con IEEE Computer Society PUCP y la Sociedad de Físicos de la PUCP.'
-        }
-      ]
-    },
-
     contacto: {
       whatsappTitulo: 'WhatsApp',
       discordTitulo: 'Discord',
@@ -207,6 +160,57 @@ export const content = {
       contacto:
         'Escríbenos por el grupo de WhatsApp o por Discord y te conectamos con la coordinación del área. Respondemos dudas sobre actividades, alianzas y formas de participar; también atendemos propuestas de instituciones que quieran aliarse con QPeru.' // REVISAR: dato real
     },
+
+    // Página del área "Relaciones Públicas": estructura tomada del archivo
+    // de referencia (cabecera + qué hace el área + equipo + consultas).
+    areaRelaciones: {
+      // Tabla de contenido lateral (columna izquierda)
+      tocTitulo: 'Tabla de contenido',
+      // Cabecera: antetítulo, entradilla y acceso a las consultas
+      kicker: 'Sobre nosotros',
+      intro:
+        'Somos el punto de contacto entre QPerú y quienes quieren conversar, informar o colaborar con la comunidad de computación cuántica en el Perú.',
+      cta: 'Orientar mi consulta',
+      // 1. Qué hace el área
+      funcionesTitulo: 'Qué hace el área',
+      funciones: [
+        {
+          t: 'Relaciones institucionales',
+          d: 'Escuchamos propuestas de universidades, asociaciones y organizaciones. Identificamos intereses comunes y ponemos en contacto a las personas que pueden dar continuidad a cada conversación.'
+        },
+        {
+          t: 'Atención a medios',
+          d: 'Recibimos pedidos de entrevistas y consultas sobre QPerú. Según el tema y el plazo de publicación, coordinamos con la persona del equipo que pueda responder con precisión.'
+        },
+        {
+          t: 'Representación de QPerú',
+          d: 'Canalizamos invitaciones a paneles, encuentros y conversatorios. Acordamos con la organización anfitriona el propósito de la participación, el público y el formato.'
+        }
+      ],
+      // 2. Quiénes están al frente: van las tarjetas que ya existen
+      equipoTitulo: 'Quiénes están al frente',
+      rolDir: 'Directora de Relaciones Públicas',
+      rolSub: 'Subdirector de Relaciones Públicas',
+      // 3. Consultas
+      consultasTitulo: '¿Qué te trae a QPerú?',
+      consultasTexto:
+        'Elige el motivo de tu consulta para saber qué información incluir al escribir al área.',
+      consultas: [
+        {
+          q: 'Quiero proponer una colaboración',
+          d: 'Cuéntanos a qué organización representas, qué les gustaría hacer junto con QPerú y a quién beneficiaría. Incluye el nombre y correo de la persona con quien podemos conversar.'
+        },
+        {
+          q: 'Necesito una entrevista o declaración',
+          d: 'Indica el medio, el enfoque de la nota y tu fecha de cierre. Si buscas una entrevista, comparte las preguntas principales y el formato que necesitas.'
+        },
+        {
+          q: 'Quiero invitar a QPerú a un evento',
+          d: 'Comparte el nombre del encuentro, la fecha, la modalidad y el público previsto. Precisa qué participación esperas de QPerú y quién coordina el evento.'
+        }
+      ]
+    },
+
     sobreNosotros: {
       title: 'Organización',
       mvv: {
@@ -244,11 +248,51 @@ export const content = {
     equipo: {
       title: 'EQUIPO DE TRABAJO'
     },
-    eventos: {
-      title: 'Próximas actividades',
-      estado: 'Calendario 2026 en preparación',
-      texto: 'Los primeros talleres y charlas se anunciarán pronto. Únete a la comunidad y sé de las primeras personas en enterarte.',
-      cta: 'Avísame primero'
+    // Sección Eventos: cabecera, filtros con búsqueda, tarjetas sin foto
+    // y propuesta de evento. Ver src/components/EventosSeccion.jsx
+    eventosSeccion: {
+      hero: {
+        titulo: 'Eventos Anteriores',
+        subtitulo:
+          'Conferencias, talleres y actividades para seguir aprendiendo y construyendo juntos en la computación cuántica.'
+      },
+      filtros: {
+        etiqueta: 'Filtrar eventos',
+        todos: 'Todos',
+        talleres: 'Talleres',
+        charlas: 'Charlas',
+        hackathons: 'Hackathons',
+        otros: 'Otros',
+        buscar: 'Buscar eventos',
+        buscarPlaceholder: 'Buscar eventos...'
+      },
+      tarjeta: {
+        verDetalles: 'Ver detalles',
+        verMenos: 'Ver menos'
+      },
+      estados: {
+        vacioTitulo: 'No encontramos eventos',
+        vacioTexto: 'Prueba con otra búsqueda o cambia el filtro.'
+      },
+      categorias: {
+        charla: 'Charla',
+        taller: 'Taller',
+        concurso: 'Concurso',
+        internacional: 'Internacional'
+      },
+      propuesta: {
+        titulo: '¿Quieres proponer un evento?',
+        texto: 'Comparte tu idea y sé parte de nuestra comunidad.',
+        cta: 'Enviar propuesta'
+      }
+    },
+
+    // Página "Próximos Eventos" (subíndice del menú Eventos)
+    eventosProximos: {
+      titulo: 'Próximos Eventos',
+      subtitulo: 'Aquí aparecerán las próximas conferencias, talleres y actividades de QPerú.',
+      vacioTitulo: 'Aún no hay eventos programados',
+      vacioTexto: 'Estamos preparando el calendario; vuelve pronto para verlos aquí.'
     },
     solicitud: {
       title: 'Participantes de QPerú',
@@ -315,52 +359,6 @@ export const content = {
         'You can add more paragraphs to this list if needed.'
       ]
     },
-    activities: {
-      title: 'Activities',
-      subtituloPasadas: 'Past activities',
-      subtituloFuturas: 'Upcoming activities',
-      verImagen: 'View image',
-      pasadas: [
-        {
-          id: 1,
-          title: 'Quantum computing talk at UCSM, Arequipa',
-          description: "QPerú's first in-person talk, held at Universidad Católica de Santa María. An introduction to quantum computing principles and our community for students in Arequipa."
-        },
-        {
-          id: 2,
-          title: 'Workshop: Q-Day - Are You Shor You’re Ready?',
-          description: 'With Leonardo Cienfuegos. A look at the quantum threat to today’s cryptography and how the industry is getting ready through cryptographic agility, post-quantum migration and real-world cases.',
-          horario: '12:00 - 13:30',
-          cta: 'View event →',
-          href: 'https://luma.com/azxbqx8m'
-        },
-        {
-          id: 3,
-          title: 'Workshop: Beyond the Hype - Hybrid Realities and Strategies for Quantum Advantage',
-          description: 'With María Julia Pareja. AI + HPC + quantum algorithms such as QAOA, VQE and Annealing applied to logistics, finance, pharmaceuticals and materials science, with live demos and real challenges.',
-          horario: '16:30 - 18:00',
-          cta: 'View event →',
-          href: 'https://luma.com/tbi68knv'
-        }
-      ],
-      futuras: [
-        {
-          id: 1,
-          title: 'CSWeek talk - Leo',
-          description: 'Saturday 15, topic to be confirmed.'
-        },
-        {
-          id: 2,
-          title: 'CSWeek talk - Maju',
-          description: 'Saturday 15, topic to be confirmed.'
-        },
-        {
-          id: 3,
-          title: 'Qiskit Fall Fest 2026',
-          description: 'Coming soon, in collaboration with IEEE Computer Society PUCP and the PUCP Physics Society.'
-        }
-      ]
-    },
     contacto: {
       whatsappTitulo: 'WhatsApp',
       discordTitulo: 'Discord',
@@ -387,6 +385,52 @@ export const content = {
       nacionales: 'National collaborations',
       internacionales: 'International collaborations'
     },
+
+    // "Public Relations" area page: structure taken from the reference file
+    // (header + what the area does + team + enquiries).
+    areaRelaciones: {
+      tocTitulo: 'Table of contents',
+      kicker: 'About us',
+      intro:
+        'We are the point of contact between QPerú and those who want to talk, share news or collaborate with the quantum computing community in Peru.',
+      cta: 'Start your enquiry',
+      funcionesTitulo: 'What the area does',
+      funciones: [
+        {
+          t: 'Institutional relations',
+          d: 'We listen to proposals from universities, associations and organizations. We identify shared interests and connect the people who can carry each conversation forward.'
+        },
+        {
+          t: 'Media enquiries',
+          d: 'We receive interview requests and enquiries about QPerú. Depending on the topic and the publication deadline, we coordinate with the team member who can answer precisely.'
+        },
+        {
+          t: 'Representing QPerú',
+          d: 'We route invitations to panels, meetups and conversations. With the host organisation we agree on the purpose of the participation, the audience and the format.'
+        }
+      ],
+      equipoTitulo: 'Who leads the area',
+      rolDir: 'Director of Public Relations',
+      rolSub: 'Deputy Director of Public Relations',
+      consultasTitulo: 'What brings you to QPerú?',
+      consultasTexto:
+        'Choose the reason for your enquiry to know what information to include when writing to the area.',
+      consultas: [
+        {
+          q: 'I want to propose a collaboration',
+          d: 'Tell us which organization you represent, what you would like to do with QPerú and who would benefit. Include the name and email of the person we can talk to.'
+        },
+        {
+          q: 'I need an interview or a statement',
+          d: 'Indicate the outlet, the angle of the story and your deadline. If you are looking for an interview, share the main questions and the format you need.'
+        },
+        {
+          q: 'I want to invite QPerú to an event',
+          d: 'Share the name of the event, the date, the modality and the expected audience. Specify what participation you expect from QPerú and who coordinates the event.'
+        }
+      ]
+    },
+
     sobreNosotros: {
       title: 'Organization',
       mvv: {
@@ -424,11 +468,51 @@ export const content = {
     equipo: {
       title: 'Our team'
     },
-    eventos: {
-      title: 'Upcoming activities',
-      estado: '2026 calendar in the works',
-      texto: "Our first workshops and talks will be announced soon. Join the community to be among the first to know.",
-      cta: 'Notify me first'
+    // Events section: header, filters with search, cards without photo
+    // and proposal CTA. See src/components/EventosSeccion.jsx
+    eventosSeccion: {
+      hero: {
+        titulo: 'Past events',
+        subtitulo:
+          'Conferences, workshops and activities to keep learning and building together in quantum computing.'
+      },
+      filtros: {
+        etiqueta: 'Filter events',
+        todos: 'All',
+        talleres: 'Workshops',
+        charlas: 'Talks',
+        hackathons: 'Hackathons',
+        otros: 'Other',
+        buscar: 'Search events',
+        buscarPlaceholder: 'Search events...'
+      },
+      tarjeta: {
+        verDetalles: 'View details',
+        verMenos: 'Show less'
+      },
+      estados: {
+        vacioTitulo: 'No events found',
+        vacioTexto: 'Try another search or change the filter.'
+      },
+      categorias: {
+        charla: 'Talk',
+        taller: 'Workshop',
+        concurso: 'Contest',
+        internacional: 'International'
+      },
+      propuesta: {
+        titulo: 'Want to propose an event?',
+        texto: 'Share your idea and be part of our community.',
+        cta: 'Send proposal'
+      }
+    },
+
+    // "Upcoming events" page (Events submenu)
+    eventosProximos: {
+      titulo: 'Upcoming events',
+      subtitulo: 'Upcoming QPerú conferences, workshops and activities will appear here.',
+      vacioTitulo: 'No events scheduled yet',
+      vacioTexto: 'We are putting the calendar together; come back soon to see them here.'
     },
     solicitud: {
       title: 'QPeru Participants',
@@ -499,53 +583,6 @@ export const content = {
         'Kay listaman aswan yuyaykuna taqiyta munankichu, chayta kamachinankapas.' // REVISAR
       ]
     },
-    activities: {
-      title: 'Llamkanakuykuna', // REVISAR
-      subtituloPasadas: 'Kanraq llamkanakuykuna', // REVISAR
-      subtituloFuturas: 'Ñawpaq llamkanakuykuna',
-      verImagen: 'Imajen rikuy',
-      pasadas: [
-        {
-          id: 1,
-          title: 'Kuantika yupay rimanakuy UCSMpi, Arequipapi', // REVISAR
-          description: 'QPerúpaq ñawpaq rimanakuy, Universidad Católica de Santa Maríapi. Kuantika yupay qallariy kikin, Arequipa yachakuqkunapaq llaqtan rikuchiy.' // REVISAR
-        },
-        {
-          id: 2,
-          title: 'Workshop: Q-Day - Are You Shor You’re Ready?', // REVISAR: juego de palabras en inglés, se conserva tal cual
-          description: 'Leonardo Cienfuegoswan. Kuantika manchaykunata rikuy kunan qillqanakuypi, llamkaypi imayna utqaylla chaninchay: qillqanakuy utqaylla, kuantikamanta qhipa kutiy, kanraq ruraykunapi.', // REVISAR
-          horario: '12:00 - 13:30',
-          cta: 'Llamkanakuyta rikuy →',
-          href: 'https://luma.com/azxbqx8m'
-        },
-        {
-          id: 3,
-          title: 'Workshop: Kanraq yuyaykunamanta aswan - Hinas ruraykuna, kamachiykuna hukllakuy kuantika hukllaypaq', // REVISAR
-          description: 'María Julia Parejawan. IA + HPC + kuantika algoritmos — QAOA, VQE, Annealing — apaypi, qullqipi, mikhuykunapi, rumikuna yachaypi churanspa, kallpan rikuykunawan, kanraq ruraykunapi.', // REVISAR
-          horario: '16:30 - 18:00',
-          cta: 'Llamkanakuyta rikuy →',
-          href: 'https://luma.com/tbi68knv'
-        }
-      ],
-      futuras: [
-        {
-          id: 1,
-          title: 'CSWeekpi rimanakuy - Leo',
-          description: 'Sábado 15, yuyayta manaraq chaninchanqa.' // REVISAR
-        },
-        {
-          id: 2,
-          title: 'CSWeekpi rimanakuy - Maju',
-          description: 'Sábado 15, yuyayta manaraq chaninchanqa.' // REVISAR
-        },
-        {
-          id: 3,
-          title: 'Qiskit Fall Fest 2026',
-          description: 'Ñawpaqta, IEEE Computer Society PUCP hukllakuywan, PUCP Yachay Llaqtawan.' // REVISAR
-        }
-      ]
-    },
-
     contacto: {
       whatsappTitulo: 'WhatsApp',
       discordTitulo: 'Discord',
@@ -572,6 +609,51 @@ export const content = {
       nacionales: 'Piruw ayninkuykuna', // REVISAR
       internacionales: 'Huk suyu ayninkuykuna' // REVISAR
     },
+
+    // Rimanakuykuna sinampi (estructura hucraykuyta willarishka)
+    areaRelaciones: {
+      tocTitulo: 'Yupaychay rikchay', // REVISAR
+      kicker: 'Hucraykuy', // REVISAR
+      intro:
+        'QPerú ukhun rantikuykuyki: yachaqkuna, willakuykunata rimanakuykunaman hukkuna QPerúpaq kanraqchik.', // REVISAR
+      cta: 'Kanraykuy willaray', // REVISAR
+      funcionesTitulo: 'Kay sinampi kayta ruwan', // REVISAR
+      funciones: [
+        {
+          t: 'Rimanakuykuna institucionales', // REVISAR
+          d: 'Yachay wasikunapa, asosiasionkunapa y organizationkunapa yuyarikuykunata uywarikunchik. Hamuykunata hukkunaman rimanchik.', // REVISAR
+        },
+        {
+          t: 'Mediakunapaq yuyarikuy', // REVISAR
+          d: 'QPerúpa rimanakuykunata mañakuykunata churanchishanku. Yuyaykuna willarishkan llaqtapi chay willakuyta ruwaq hukllatan kaptachik.', // REVISAR
+        },
+        {
+          t: 'QPerú rikuchiy', // REVISAR
+          d: 'Panelekunaman, tarpuykunaman y rimanakuykunaman willakuykunata qhawarikunchik. Pampachaway rimanakuyta, rikchaynin y churanapaqta rimanchik.', // REVISAR
+        },
+      ],
+      equipoTitulo: 'Kanqakuykuna kaypaq', // REVISAR
+      rolDir: 'Rimanakuykuna Kamachiq', // REVISAR
+      rolSub: 'Rimanakuykuna Kamachiq huk', // REVISAR
+      consultasTitulo: 'Imayna QPerúman yuyarikuyki?', // REVISAR
+      consultasTexto:
+        'Kanraykuykuna yuyarikuyta mañakuyta willarishpa, imayta willarishpata yuyarikuy.', // REVISAR
+      consultas: [
+        {
+          q: 'Ayninkuyta yuyarikuyta mañani', // REVISAR
+          d: 'Hayk’an organizationman kamachikuyki, QPerúwan ruwayta munankichu y kayta hayk’anman yutachiy. Kay rimanakuyta ruwaq hukllatan willarishpa chayta qhaway.', // REVISAR
+        },
+        {
+          q: 'Rimanakuyta o willakuyta precanchis', // REVISAR
+          d: 'Media, willakuy llaqtapi yuyaynin y killapi chayta qhaway. Rimanakuyta munanchikpaq, takyuykunata y churanata qhaway.', // REVISAR
+        },
+        {
+          q: 'QPerúta tarpuymanri yuyarikuyta mañani', // REVISAR
+          d: 'Tarpuynapan, fechan, hukllawan rikchaynin y rikchayta munankichu. QPerú imayna ruwanmanri y imayna kamachiqninri.', // REVISAR
+        },
+      ],
+    },
+
     sobreNosotros: {
       title: 'Kamachiy',
       mvv: {
@@ -609,11 +691,51 @@ export const content = {
     equipo: {
       title: 'LLAMKAKUNA'
     },
-    eventos: {
-      title: 'Qhipa llamkanakuykuna', // REVISAR
-      estado: '2026 pachakuna churakusqan', // REVISAR
-      texto: 'Ñawpaq tallerkunata, rimanakuykunata utqaylla chaninchakunqa. Llaqtaman ayninkuy, chaypaq ñawpaq yachanqayki.', // REVISAR
-      cta: 'Ñawpaq chaninchay' // REVISAR
+    // Sección Llamkanakuykuna: cabecera, filtros maskhiwan, tarjetakuna
+    // (iman nisqa) y propuesta. Yaqay: src/components/EventosSeccion.jsx
+    eventosSeccion: {
+      hero: {
+        titulo: 'Kanraq llamkanakuykuna', // REVISAR
+        subtitulo:
+          'Rimanakuykuna, tallerekuna llapanta yachaykuna, kuantika yupayta ñawpaq tukuykichikwan yachachinakuypaq.', // REVISAR
+      },
+      filtros: {
+        etiqueta: 'Llamkanakuykuna suywa', // REVISAR
+        todos: 'Tukuy', // REVISAR
+        talleres: 'Talleres', // REVISAR
+        charlas: 'Rimanakuykuna', // REVISAR
+        hackathons: 'Hackathons', // REVISAR
+        otros: 'Hukkuna', // REVISAR
+        buscar: 'Llamkanakuy maskhay', // REVISAR
+        buscarPlaceholder: 'Llamkanakuy maskhay...', // REVISAR
+      },
+      tarjeta: {
+        verDetalles: 'Sichus rikuy', // REVISAR
+        verMenos: 'Aswan man rikuyta', // REVISAR
+      },
+      estados: {
+        vacioTitulo: 'Manam llamkanakuykuna tarukanchu', // REVISAR
+        vacioTexto: 'Huk maskhaywan llamkay, utaq suytachu suywa.', // REVISAR
+      },
+      categorias: {
+        charla: 'Rimanakuy', // REVISAR
+        taller: 'Taller',
+        concurso: 'Yupaychanakuy', // REVISAR
+        internacional: 'Huk suyu', // REVISAR
+      },
+      propuesta: {
+        titulo: 'Llamkanakuyta proposeqta munawankichu?', // REVISAR
+        texto: 'Yuyaykita rikuchiy, qamqa llaqtanchikmi.', // REVISAR
+        cta: 'Propuesta apachiy', // REVISAR
+      },
+    },
+
+    // Qhipa llamkanakuykuna (subíndice del menú Eventos)
+    eventosProximos: {
+      titulo: 'Qhipa llamkanakuykuna', // REVISAR
+      subtitulo: 'Kaypi QPerúpaq qhipa rimanakuykuna, tallerekuna llapanta willakuykuna rikunqa.', // REVISAR
+      vacioTitulo: 'Mana kanraqta programasqachu', // REVISAR
+      vacioTexto: 'Kunya calendartata churanchishanku; payta rikuyta munankichu.', // REVISAR
     },
     solicitud: {
       title: 'QPerú kikinkuna', // REVISAR

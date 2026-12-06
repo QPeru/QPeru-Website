@@ -13,6 +13,10 @@
   --ev-texto: #ffffff;
   --ev-suave: #a8a4a0;
   --ev-rojo: #e8112b;
+  --ev-boton-borde: #e74758;
+  --ev-boton-borde-activo: #ff8a93;
+  --ev-boton-resplandor: 0 0 13px #ff243c45, inset 0 0 9px #ff243c24;
+  --ev-boton-resplandor-activo: 0 0 20px #ff243c69, inset 0 0 12px #ff243c38;
   /* Fondo de la sección: el general (antes #000000) */
   background: var(--ev-fondo);
   font-family: var(--f-display); /* tipografía League Spartan de todo el sitio */
@@ -26,25 +30,117 @@
   background: #0E0E0F;
 }
 
-/* ── Cabecera ──
-   Fondo: /eventos_fondo.png. Solo se oscurece detrás del texto (izquierda)
-   y el borde inferior se funde con la sección: sin velos que empañen la
-   imagen. */
+/* ── Cabeceras de eventos ── */
 .ev-hero {
   position: relative;
-  /* Su ::after debe poder montarse sobre la sección siguiente */
   z-index: 1;
   padding: clamp(64px, 9vw, 120px) 0 clamp(40px, 5.5vw, 72px);
   background-color: var(--ev-fondo);
-  background-image:
-    /* Oscurecido localizado solo detrás del texto */
-    linear-gradient(90deg, rgba(10, 9, 8, 0.9) 0%, rgba(10, 9, 8, 0.62) 32%, rgba(10, 9, 8, 0) 62%),
-    /* Fundido inferior: llega a fondo sólido antes del borde (sin corte) */
-    linear-gradient(180deg, rgba(10, 9, 8, 0) 58%, var(--fondo) 96%, var(--fondo) 100%),
-    url('/eventos_fondo.png');
-  background-size: auto, auto, cover;
-  background-position: center;
-  background-repeat: no-repeat;
+}
+
+.ev-hero--archivo {
+  --ev-puntero-x: 0;
+  --ev-puntero-y: 0;
+  --ev-cobre: #ffae56;
+  display: grid;
+  align-items: center;
+  min-height: clamp(30rem, 43vw, 43rem);
+  padding-block: clamp(5rem, 8vw, 8rem);
+  isolation: isolate;
+  touch-action: pan-y pinch-zoom;
+}
+
+.ev-hero__escena {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.ev-hero__plano {
+  position: absolute;
+  inset: -44px;
+  transform: perspective(1100px)
+    translate3d(calc(var(--ev-puntero-x) * -24px), calc(var(--ev-puntero-y) * -17px), 0)
+    rotateX(calc(var(--ev-puntero-y) * -2.5deg)) rotateY(calc(var(--ev-puntero-x) * 3deg));
+  transition: transform 850ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ev-hero__plano img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 64% center;
+  animation: ev-enfoque 4.2s cubic-bezier(0.2, 0.65, 0.3, 1) both;
+}
+
+@keyframes ev-enfoque {
+  from { scale: 1.065; }
+  to { scale: 1; }
+}
+
+.ev-hero__reflejo {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse closest-side, #ffd79d 0%, #c76421 30%, transparent 100%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transform: translate3d(calc(var(--ev-puntero-x) * 50%), calc(var(--ev-puntero-y) * 50%), 0) scale(0.64);
+  transition: transform 760ms cubic-bezier(0.16, 1, 0.3, 1), opacity 650ms ease;
+}
+
+.ev-hero--archivo[data-interactivo] .ev-hero__plano {
+  transition-duration: 220ms;
+}
+
+.ev-hero--archivo[data-interactivo] .ev-hero__reflejo {
+  opacity: 0.24;
+  transition-duration: 290ms, 180ms;
+}
+
+.ev-hero__escena::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background:
+    linear-gradient(90deg, #0e0e0f 0%, #0e0e0fdf 14%, #0e0e0f9e 36%, #0e0e0f00 63%),
+    linear-gradient(0deg, var(--ev-fondo), #0e0e0f00 38%);
+}
+
+.ev-hero--archivo .ev-hero__barra {
+  width: 72px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--ev-cobre), #ffae5600);
+}
+
+.ev-hero--archivo .ev-hero__titulo {
+  max-width: 12ch;
+  text-wrap: initial;
+}
+
+.ev-hero--archivo .ev-hero__sub {
+  margin-bottom: 0;
+  max-width: 38ch;
+  color: #f0e5d8;
+}
+
+@media (max-width: 700px) {
+  .ev-hero--archivo {
+    align-items: end;
+    min-height: clamp(29rem, 115vw, 35rem);
+    padding-block: 3.5rem 2.5rem;
+  }
+
+  .ev-hero__plano { bottom: 12%; }
+  .ev-hero__plano img { object-position: 69% top; }
+
+  .ev-hero__escena::after {
+    background: linear-gradient(0deg, var(--ev-fondo) 0%, #0e0e0fee 24%, #0e0e0f20 67%, transparent 82%);
+  }
+
+  .ev-hero--archivo .ev-hero__barra { margin-bottom: 16px; }
 }
 
 /* ── Cabecera de "Próximos Eventos" ──
@@ -69,9 +165,6 @@
   background-repeat: no-repeat;
 }
 
-/* Esta página NO lleva desenfoque en la unión con la sección de abajo */
-.ev-hero--proximos::after { display: none; }
-
 /* Pingüino bajo la bajada (solo en Próximos Eventos).
    912×1146 → el alto sale solo (height: auto) */
 .ev-hero--proximos .ev-hero__pinguino {
@@ -84,36 +177,7 @@
   margin-top: clamp(-27px, calc(16px - 2.87vw), -6px);
 }
 
-/* Transición BORROSA en los DOS lados de la diferencia de secciones:
-   la banda cruza el borde (40px hacia abajo) y su máscara va de0 a1 a1,
-   de modo que el desenfoque entra por arriba y sale por abajo. */
-.ev-hero::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -40px;
-  height: clamp(160px, 30vh, 320px);
-  pointer-events: none;
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0) 0%,
-    #000 50%,
-    #000 88%,
-    rgba(0, 0, 0, 0) 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0) 0%,
-    #000 50%,
-    #000 88%,
-    rgba(0, 0, 0, 0) 100%
-  );
-}
-
-/* El texto siempre por encima del desenfoque */
+/* El texto se superpone a la escena */
 .ev-hero > .container {
   position: relative;
   z-index: 1;
@@ -154,8 +218,7 @@
 
 /* ── Cuerpo: filtros + rejilla + propuesta ── */
 .ev-cuerpo {
-  /* Un poco más de aire arriba: la banda borrosa del héroe entra40px */
-  padding: clamp(44px, 5vw, 72px) 0 clamp(56px, 8vw, 96px);
+  padding: clamp(16px, 3vw, 40px) 0 clamp(56px, 8vw, 96px);
   background: var(--ev-fondo);
 }
 
@@ -192,17 +255,16 @@
   font-size: 1rem;
   font-weight: 500;
   color: #e7e4e1;
-  background: #141312;
-  border: 1px solid var(--ev-borde);
+  background: #170e12;
+  border: 1px solid var(--ev-boton-borde);
   border-radius: 999px;
+  box-shadow: var(--ev-boton-resplandor);
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease,
     color 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Degradado diagonal del activo (mismo rojo de la esquina de la tarjeta:
-   granate abajo-izquierda → rojo vivo arriba-derecha). Está siempre en
-   el DOM y con opacidad 0 en los inactivos, para que transicione en .2s */
+/* Tinte del filtro activo bajo el texto y el borde iluminado. */
 .ev-chip::after {
   content: "";
   position: absolute;
@@ -210,30 +272,25 @@
   z-index: -2;
   border-radius: inherit;
   pointer-events: none;
-  background: linear-gradient(45deg, #7a0009 0%, #b0001a 32%, #e01024 70%, #ff3b3b 100%);
+  background: linear-gradient(120deg, #310b13, #701421 72%, #9b1d2c);
   opacity: 0;
   transition: opacity 0.2s ease;
 }
 
 .ev-chip svg { width: 18px; height: 18px; }
 
-/* Inactivos: hover un poco más claro, sin resplandor */
 .ev-chip:hover:not(.is-activo):not([aria-pressed='true']) {
-  background-color: #232321;
-  border-color: #4a4746;
+  background-color: #2c1118;
+  border-color: var(--ev-boton-borde-activo);
+  box-shadow: var(--ev-boton-resplandor-activo);
   color: #fff;
 }
 
-/* ── Estado ACTIVO (estilo "Todos" de la referencia) ──
-   Mismo grosor de borde que el inactivo (1px) para que NADA se mueva
-   al cambiar de botón. */
 .ev-chip.is-activo,
 .ev-chip[aria-pressed='true'] {
   color: #fff;
-  /* borde fino siguiendo el mismo degradado diagonal */
-  border-color: #ff7a7a #e01024 #5a0000 #8a0011;
-  /* resplandor rojo exterior + volumen interior inferior */
-  box-shadow: 0 0 18px rgba(255, 0, 0, 0.55), inset 0 -5px 10px rgba(0, 0, 0, 0.3);
+  border-color: var(--ev-boton-borde-activo);
+  box-shadow: var(--ev-boton-resplandor-activo);
 }
 
 .ev-chip.is-activo::after,
@@ -248,12 +305,15 @@
   z-index: -1;
   border-radius: 999px;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.3), transparent);
+  background: linear-gradient(180deg, #ffb2bc24, transparent);
 }
 
-/* El outline de foco debe verse también sobre el rojo */
-.ev-chip.is-activo:focus-visible,
-.ev-chip[aria-pressed='true']:focus-visible { outline-color: #fff; }
+.ev-chip:focus-visible,
+.ev-card__flecha:focus-visible,
+.ev-propuesta__btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
 
 /* Buscador */
 .ev-buscar {
@@ -420,12 +480,10 @@
   border-start-start-radius: inherit;
   border-start-end-radius: inherit;
   clip-path: polygon(0 0, 100% 0, 100% 80.3%, 91.5% 100%, 0 100%);
-  /* Mismo degradado que el marcador "Foto" de la referencia */
   background:
-    radial-gradient(ellipse at 50% 45%, rgba(70, 90, 255, 0.55), transparent 55%),
-    radial-gradient(ellipse at 6% 85%, rgba(150, 60, 255, 0.5), transparent 45%),
-    radial-gradient(ellipse at 95% 25%, rgba(40, 110, 255, 0.4), transparent 40%),
-    #070720;
+    linear-gradient(115deg, #110c13 4%, #110c13a8 34%, transparent 74%),
+    radial-gradient(ellipse at 82% 6%, color-mix(in srgb, var(--ev-cat) 40%, transparent), transparent 60%),
+    #141013 url('/eventos_fondo2.png') center 42% / cover;
 }
 
 /*1· Línea fina y clara en el borde inferior de la foto */
@@ -477,15 +535,6 @@
     rgba(214, 219, 228, 0) 100%
   );
   pointer-events: none;
-}
-
-/* Marcador de la referencia: aquí irá la foto real del evento */
-.ev-card__foto-txt {
-  position: relative;
-  z-index: 3;
-  font-size: clamp(0.95rem, 1.4vw, 1.3rem);
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.55);
 }
 
 /* Etiqueta de categoría: dentro de la zona de foto, alejada de la
@@ -630,15 +679,13 @@
   width: clamp(42px, 3vw, 62px);
   height: clamp(42px, 3vw, 62px);
   padding: 0;
-  border: 1.5px solid var(--ev-cat);
+  border: 1.5px solid var(--ev-boton-borde);
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #23232b, #09090d);
-  box-shadow:
-    inset 0 0 10px rgba(255, 255, 255, 0.06),
-    0 0 16px color-mix(in srgb, var(--ev-cat) 45%, transparent);
+  background: radial-gradient(circle at 35% 30%, #36151c, #13090d);
+  box-shadow: var(--ev-boton-resplandor);
   color: #fff;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .ev-card__flecha svg {
@@ -647,14 +694,13 @@
   transition: transform 0.2s ease;
 }
 
-.ev-card__flecha:hover {
-  transform: translateX(3px);
-  box-shadow:
-    inset 0 0 10px rgba(255, 255, 255, 0.06),
-    0 0 22px color-mix(in srgb, var(--ev-cat) 75%, transparent);
+.ev-card__flecha:hover,
+.ev-card__flecha[aria-expanded='true'] {
+  border-color: var(--ev-boton-borde-activo);
+  box-shadow: var(--ev-boton-resplandor-activo);
 }
 
-.ev-card__flecha:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.ev-card__flecha:hover { transform: translateX(3px); }
 
 /* Al abrir la descripción, la flecha apunta hacia abajo */
 .ev-card__flecha[aria-expanded='true'] svg { transform: rotate(90deg); }
@@ -727,17 +773,21 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #fff;
-  /* Recto y plano, como el filete rojo de la cabecera */
-  background: var(--ev-rojo);
-  border-radius: 0;
+  background: linear-gradient(120deg, #290c15, #3e101a);
+  border: 1px solid var(--ev-boton-borde);
+  border-radius: 10px;
+  box-shadow: var(--ev-boton-resplandor);
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color 0.18s ease;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .ev-propuesta__btn svg { width: 17px; height: 17px; transition: transform 0.18s ease; }
 
-.ev-propuesta__btn:hover { background: #c40e24; }
+.ev-propuesta__btn:hover {
+  border-color: var(--ev-boton-borde-activo);
+  box-shadow: var(--ev-boton-resplandor-activo);
+}
 
 .ev-propuesta__btn:hover svg { transform: translateX(4px); }
 
@@ -760,6 +810,10 @@
 
 /* ── Movimiento reducido ── */
 @media (prefers-reduced-motion: reduce) {
+  .ev-hero__plano { transform: none; transition: none; }
+  .ev-hero__plano img { animation: none; }
+  .ev-hero__reflejo { display: none; }
+
   .ev-chip,
   .ev-card,
   .ev-buscar__input,

@@ -815,114 +815,6 @@ a.colab-card:hover {
 
 /* ── Reglamento: título arriba + 2 columnas x 5 filas ── */
 
-/* Título: transparente, deja ver el video detrás */
-.reglamento-top {
-  position: relative;
-  padding: 140px 0 clamp(80px, 14vh, 160px);
-  background: transparent;
-}
-
-.reglamento-top h2 { font-size: clamp(2.4rem, 5vw, 4rem); margin-bottom: 0; }
-.reglamento-top .eyebrow { font-size: clamp(0.9rem, 1.2vw, 1.1rem); }
-
-/* Debajo del título: fondo sólido que tapa el video */
-.reglamento {
-  position: relative;
-  background: var(--bg);
-  padding-top: 2rem;
-}
-
-/* Unión suave entre el video y el fondo sólido */
-.reglamento::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 100%;
-  height: clamp(100px, 18vh, 200px);
-  pointer-events: none;
-  background: linear-gradient(to bottom, rgba(14, 14, 15, 0), var(--bg));
-}
-
-/* Contenedor más ancho para que las tarjetas crezcan */
-.reglamento .container {
-  max-width: 1900px;
-  padding: 0 clamp(24px, 4vw, 80px);
-}
-
-.reglas {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: repeat(5, auto);
-  grid-auto-flow: column; /* columna 1 (01-05), luego columna 2 (06-10) */
-  gap: 1rem 1.5rem;
-  align-items: start;     /* al abrir una tarjeta, la vecina no se estira */
-}
-
-.reglas li {
-  display: grid;
-  grid-template-columns: 3.5rem 1fr;
-  align-items: start;
-  gap: 1rem;
-  padding: 1.1rem 1.25rem;
-  border-radius: 14px;
-  border: 1px solid var(--linea);
-  background: rgba(24, 24, 26, 0.72);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-.regla-n {
-  font-size: clamp(2.2rem, 3.6vw, 3.2rem);
-  font-weight: 700;
-  line-height: 1;
-  color: var(--oro);
-}
-
-.reglas li:nth-child(even) .regla-n { color: var(--rojo-regla); }
-
-.reglas p {
-  margin: 0;
-  font-size: clamp(1.05rem, 1.5vw, 1.35rem);
-  line-height: 1.5;
-}
-
-/* Botón "Ver más" y texto desplegable */
-.regla-body { min-width: 0; }
-
-.regla-btn {
-  margin-top: 0.75rem;
-  padding: 0.35rem 0.9rem;
-  font: inherit;
-  font-size: clamp(0.8rem, 1vw, 0.95rem);
-  font-weight: 600;
-  color: var(--tinta);
-  background: transparent;
-  border: 1px solid rgba(242, 242, 243, 0.35);
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease;
-}
-
-.regla-btn:hover,
-.regla-btn:focus-visible {
-  background: rgba(242, 242, 243, 0.1);
-  border-color: var(--oro);
-  outline: none;
-}
-
-.regla-mas {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.3s ease;
-}
-
-.regla-mas.open { grid-template-rows: 1fr; }
-.regla-mas > div { overflow: hidden; }
-
 /* ═══ Solicitud (Participantes de QPerú) ═════════════ */
 /* Réplica del nivel "Participantes" de Miembros de Equipo (ver
    Miembrosequipo.css: tm-nivel__head, tema oscuro),
@@ -1143,18 +1035,6 @@ a.colab-card:hover {
     align-self: stretch;
     margin-bottom: 6px;
   }
-}
-
-.reglas .regla-mas-texto {
-  padding-top: 0.9rem;
-  font-size: clamp(0.95rem, 1.25vw, 1.15rem);
-  line-height: 1.6;
-  opacity: 0.9;
-}
-
-/* Celular y tablet: una sola columna */
-@media (max-width: 800px) {
-  .reglas { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; }
 }
 
 /* ── Pie de página ── */

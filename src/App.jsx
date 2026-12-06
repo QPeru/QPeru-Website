@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Routes, Route, useLocation, Navigate } from 'react-router-dom'
+import { Routes, Route, useLocation, Navigate, matchPath } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Inicio from './pages/Inicio'
@@ -35,7 +35,7 @@ export default function App() {
 
   return (
     <>
-      {pathname !== '/' && <VideoBackground />}
+      {pathname !== '/' && !matchPath('/reglamento', pathname) && <VideoBackground />}
       <ScrollManager />
       <Navbar />
       <main>

@@ -2,8 +2,7 @@
 // La página (src/pages/Reglamento.jsx) elige el idioma con `lang`.
 export const reglamento = {
   es: {
-    eyebrow: 'reglamento',
-    title: ['Reglamento', 'interno de áreas.'],
+    title: ['Reglamento ','interno de áreas.'],
     verMas: 'Ver más',
     verMenos: 'Ver menos',
     items: [
@@ -52,6 +51,8 @@ export const reglamento = {
   en: {
     eyebrow: 'regulations',
     title: ['Internal', 'area rules.'],
+    descripcion: 'Rules, responsibilities and guidelines for the structure, roles and coordination of QPerú’s teams.',
+    credito: 'Government Palace photograph (cropped and color adjusted) by',
     verMas: 'Show more',
     verMenos: 'Show less',
     items: [
@@ -100,6 +101,8 @@ export const reglamento = {
   qu: {
     eyebrow: 'kamachiykuna', // REVISAR (glosario: "reglamento")
     title: ['Kamachiykuna', 'sinamikunapa.'], // REVISAR ("área" = sinami, sin consenso)
+    descripcion: 'QPerúpa sinamikunapa kamachiykuna, ruwaykuna, rakinakuykuna ima.', // REVISAR
+    credito: 'Palacio de Gobierno nisqapa rikchayninta hurquq', // REVISAR
     verMas: 'Aswan rikuy',
     verMenos: 'Aswan pakay', // REVISAR (no hay par registrado en el glosario)
     items: [

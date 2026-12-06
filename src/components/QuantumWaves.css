@@ -1,0 +1,17 @@
+.quantum-waves {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 4% 65%, #400b06 0%, transparent 43%),
+    radial-gradient(ellipse at 100% 62%, #392005 0%, transparent 41%),
+    #050303;
+}
+
+.quantum-waves canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

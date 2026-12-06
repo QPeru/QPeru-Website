@@ -39,10 +39,13 @@ const MENU = [
   },
   {
     key: 'publicaciones',
-    // Dos subíndices (antes eran 3 "Subíndice N" / "Siku N"). Las páginas
-    // aún no existen: cambia los href '#' cuando las crees.
+    // Dos subíndices. "Noticias" lleva a /noticias (su contenido se
+    // modifica en src/data/noticias.js); "Artículos" aún no tiene página:
+    // cambia su href '#' cuando la crees.
     children: [
-      { href: '#', es: 'Noticias', en: 'News', qu: 'Chaninchikuna' }, // REVISAR
+      // Noticias ya existe: página /noticias (src/pages/Noticias.jsx),
+      // contenido editable en src/data/noticias.js.
+      { href: '/noticias', es: 'Noticias', en: 'News', qu: 'Chaninchikuna' }, // REVISAR
       { href: '#', es: 'Artículos', en: 'Articles', qu: 'Qillqakuna' }, // REVISAR
     ],
   },

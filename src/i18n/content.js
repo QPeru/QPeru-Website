@@ -287,6 +287,49 @@ export const content = {
       }
     },
 
+    // Página Noticias (subíndice del menú "Blog").
+    // Ver src/components/NoticiasSeccion.jsx; el contenido editable está
+    // en src/data/noticias.js.
+    noticiasSeccion: {
+      hero: {
+        ceja: 'ACTUALIDAD · QPERÚ',
+        titulo: 'Noticias',
+      },
+      todas: 'Todas las noticias',
+      destacada: 'Destacado',
+      acciones: { verTodas: 'Ver todas', volver: 'Volver a noticias', cerrar: 'Cerrar noticia' },
+      planeta: {
+        etiqueta: 'Planeta interactivo',
+        arrastrar: 'Arrastra para explorar',
+        teclado: 'Usa las teclas de flecha para girar el planeta.',
+        pausar: 'Pausar giro del planeta',
+        reanudar: 'Reanudar giro del planeta'
+      },
+      filtros: {
+        etiqueta: 'Filtrar noticias',
+        todos: 'Todos',
+        buscar: 'Buscar noticias',
+        buscarPlaceholder: 'Buscar noticias...'
+      },
+      categorias: {
+        evento: 'Eventos',
+        competencia: 'Competencias',
+        convocatoria: 'Convocatorias',
+        comunidad: 'Comunidad',
+        alianza: 'Alianzas',
+        general: 'Noticias'
+      },
+      tarjeta: {
+        leerMas: 'Leer más',
+        leerMenos: 'Leer menos',
+        ctaExterna: 'Ver más detalle'
+      },
+      estados: {
+        vacioTitulo: 'No encontramos noticias',
+        vacioTexto: 'Prueba con otra búsqueda.'
+      }
+    },
+
     // Página "Próximos Eventos" (subíndice del menú Eventos)
     eventosProximos: {
       titulo: 'Próximos Eventos',
@@ -504,6 +547,51 @@ export const content = {
         titulo: 'Want to propose an event?',
         texto: 'Share your idea and be part of our community.',
         cta: 'Send proposal'
+      }
+    },
+
+    // News page (Blog submenu).
+    // See src/components/NoticiasSeccion.jsx; editable content lives in
+    // src/data/noticias.js.
+    noticiasSeccion: {
+      hero: {
+        ceja: 'UPDATES · QPERÚ',
+        titulo: 'News',
+        subtitulo:
+          'Community updates: calls, partnerships, events and everything happening at QPerú.'
+      },
+      todas: 'All news',
+      destacada: 'Featured',
+      acciones: { verTodas: 'View all', volver: 'Back to news', cerrar: 'Close story' },
+      planeta: {
+        etiqueta: 'Interactive globe',
+        arrastrar: 'Drag to explore',
+        teclado: 'Use the arrow keys to rotate the globe.',
+        pausar: 'Pause globe rotation',
+        reanudar: 'Resume globe rotation'
+      },
+      filtros: {
+        etiqueta: 'Filter news',
+        todos: 'All',
+        buscar: 'Search news',
+        buscarPlaceholder: 'Search news...'
+      },
+      categorias: {
+        evento: 'Events',
+        competencia: 'Competitions',
+        convocatoria: 'Open calls',
+        comunidad: 'Community',
+        alianza: 'Partnerships',
+        general: 'News'
+      },
+      tarjeta: {
+        leerMas: 'Read more',
+        leerMenos: 'Read less',
+        ctaExterna: 'See full details'
+      },
+      estados: {
+        vacioTitulo: 'No news found',
+        vacioTexto: 'Try another search.'
       }
     },
 
@@ -727,6 +815,49 @@ export const content = {
         titulo: 'Llamkanakuyta proposeqta munawankichu?', // REVISAR
         texto: 'Yuyaykita rikuchiy, qamqa llaqtanchikmi.', // REVISAR
         cta: 'Propuesta apachiy', // REVISAR
+      },
+    },
+
+    // Chaninchikuna (subíndice del menú Blog)
+    noticiasSeccion: {
+      hero: {
+        ceja: 'MUSUQ WILLAKUYKUNA · QPERÚ', // REVISAR
+        titulo: 'Chaninchikuna', // REVISAR
+        subtitulo:
+          'Llaqtanchikpa willakuykuna: yuyaq chaninakuykuna, hukkunawan llapankuykuna, llamkanakuykuna QPerúpi kaq tukuyta.', // REVISAR
+      },
+      todas: 'Tukuy chaninchikuna', // REVISAR
+      destacada: 'Aqllasqa', // REVISAR
+      acciones: { verTodas: 'Tukuyta rikuy', volver: 'Chaninchikunaman kutiy', cerrar: 'Willakuyta wisqay' }, // REVISAR
+      planeta: { // REVISAR
+        etiqueta: 'Pachamama muyuq',
+        arrastrar: 'Aysay qawanaykipaq',
+        teclado: 'Flechakunawan pachata muyuchiy.',
+        pausar: 'Muyuyta samachiy',
+        reanudar: 'Muyuyta qatichiy'
+      },
+      filtros: {
+        etiqueta: 'Chaninchikuna suywa', // REVISAR
+        todos: 'Tukuy', // REVISAR
+        buscar: 'Chaninchikuna maskhay', // REVISAR
+        buscarPlaceholder: 'Chaninchikuna maskhay...', // REVISAR
+      },
+      categorias: {
+        evento: 'Llamkanakuykuna', // REVISAR
+        competencia: 'Atipanakuykuna', // REVISAR
+        convocatoria: 'Yuyay chaninakuykuna', // REVISAR
+        comunidad: 'Llaqtanchik', // REVISAR
+        alianza: 'Hukkunawan tikraykuy', // REVISAR
+        general: 'Chaninchikuna', // REVISAR
+      },
+      tarjeta: {
+        leerMas: 'Aswan qillqay', // REVISAR
+        leerMenos: 'Aswan man qillqayta', // REVISAR
+        ctaExterna: 'Aswan rikuyta', // REVISAR
+      },
+      estados: {
+        vacioTitulo: 'Manam chaninchikuna tarukanchu', // REVISAR
+        vacioTexto: 'Huk simiwan maskhay.', // REVISAR
       },
     },
 

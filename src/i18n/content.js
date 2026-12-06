@@ -353,7 +353,8 @@ export const content = {
       nombre: 'QPerú · Comunidad cuántica peruana',
       correo: 'Correo',
       privacidad: 'Política de privacidad',
-      derechos: 'Todos los derechos reservados.'
+      derechos: 'Todos los derechos reservados.',
+      creditoWeb: 'Diseñador y Desarrollador Web'
     }
   },
   en: {
@@ -620,7 +621,8 @@ export const content = {
       nombre: 'QPerú · Peruvian quantum community',
       correo: 'Email',
       privacidad: 'Privacy policy',
-      derechos: 'All rights reserved.'
+      derechos: 'All rights reserved.',
+      creditoWeb: 'Web Designer and Developer'
     }
   },
   qu: {

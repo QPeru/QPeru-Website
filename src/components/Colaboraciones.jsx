@@ -13,7 +13,7 @@ function Tarjeta({ item }) {
     <>
       <span className="colab-card__foto">
         {item.foto && !falla ? (
-          <img src={item.foto} alt={item.nombre} onError={() => setFalla(true)} />
+          <img src={item.foto} alt="" loading="lazy" onError={() => setFalla(true)} />
         ) : (
           <span aria-hidden="true">{item.nombre.slice(0, 1).toUpperCase()}</span>
         )}
@@ -65,15 +65,15 @@ export default function Colaboraciones() {
   const c = t.colaboraciones
 
   return (
-    <section className="section section-humo" id="colaboraciones">
-      <div className="container acerca-col reveal-group" ref={ref}>
-        <h2>{c.title}</h2>
-        {c.texto && <p className="lede">{c.texto}</p>}
+    <section className="acerca-colaboraciones acerca-ancho reveal-group" id="colaboraciones" aria-labelledby="acerca-colaboraciones-titulo" ref={ref}>
+      <div className="acerca-colaboraciones-cabecera">
+        <h2 id="acerca-colaboraciones-titulo">{c.title}</h2>
+        {c.texto && <p className="acerca-texto">{c.texto}</p>}
+      </div>
 
-        <div className="colab-bloques">
-          <Bloque titulo={c.nacionales} items={nacionales} />
-          <Bloque titulo={c.internacionales} items={internacionales} />
-        </div>
+      <div className="colab-bloques">
+        <Bloque titulo={c.nacionales} items={nacionales} />
+        <Bloque titulo={c.internacionales} items={internacionales} />
       </div>
     </section>
   )

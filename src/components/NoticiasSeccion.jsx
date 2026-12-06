@@ -2,6 +2,7 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
 import { NOTICIAS } from '../data/noticias'
+import CampoEstelar from './CampoEstelar'
 import NoticiasPlaneta from './NoticiasPlaneta'
 import './NoticiasSeccion.css'
 
@@ -135,6 +136,7 @@ export default function NoticiasSeccion() {
 
   return (
     <div className="nt" id="noticias" lang={lang}>
+      <CampoEstelar className="nt-estrellas" />
       <section className="nt-hero" aria-labelledby="nt-titulo">
         <div className="nt-ancho nt-hero__interior">
           <div className="nt-hero__texto">

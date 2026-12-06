@@ -42,6 +42,11 @@ export default function Footer() {
             <img src={logo} alt="QPerú" />
           </Link>
 
+          <p className="qfoot-credit">
+            <span lang={f.creditoWeb ? undefined : 'es'}>{f.creditoWeb || 'Diseñador y Desarrollador Web'}</span>
+            <strong>Dire Espinal Pecho</strong>
+          </p>
+
           <div className="qfoot-links">
             {INFO.privacidad && (
               <Link className="qfoot-privacy" to={INFO.privacidad}>

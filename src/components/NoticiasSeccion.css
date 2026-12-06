@@ -5,6 +5,8 @@
   --nt-rojo: #ff2932;
   --nt-borde: #747372;
   --nt-margen: clamp(20px, 3.65vw, 76px);
+  position: relative;
+  isolation: isolate;
   min-width: 0;
   background: var(--nt-fondo);
   color: var(--nt-texto);
@@ -14,6 +16,8 @@
   font-weight: 400;
   line-height: 1.4;
 }
+
+.nt > .nt-estrellas { opacity: 0.8; }
 
 .nt-ancho {
   width: min(calc(100% - 2 * var(--nt-margen)), 1640px);
@@ -54,10 +58,10 @@
 
 .nt-hero {
   position: relative;
+  z-index: 1;
   isolation: isolate;
   overflow: hidden;
   min-height: clamp(305px, 18.8vw, 375px);
-  background: var(--nt-fondo);
 }
 
 .nt-hero__interior {
@@ -241,6 +245,8 @@
 }
 
 .nt-cuerpo {
+  position: relative;
+  z-index: 1;
   padding: clamp(25px, 1.99vw, 39px) 0 clamp(50px, 4.6vw, 84px);
 }
 

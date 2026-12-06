@@ -4,9 +4,9 @@ import { drawBlochSphere, drawMachuPicchu } from './misionIlustraciones'
 import './MisionVision.css'
 
 const labels = {
-  es: ['Misión', 'Visión', 'Atributos'],
-  en: ['Mission', 'Vision', 'Attributes'],
-  qu: ['Kamachiy', 'Qhaway', 'Kaqninkuna'],
+  es: ['Misión', 'Visión'],
+  en: ['Mission', 'Vision'],
+  qu: ['Kamachiy', 'Qhaway'],
 }
 
 function useIllustration(draw, animated = false) {
@@ -74,25 +74,6 @@ function useIllustration(draw, animated = false) {
   return ref
 }
 
-function FeatureIcon({ index }) {
-  return (
-    <svg viewBox="0 0 72 72" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {index === 0 && <>
-        <circle cx="36" cy="22" r="9" />
-        <path d="M17 57v-5a19 19 0 0 1 38 0v5Z M13 53H4v-4a15 15 0 0 1 16-15 M59 53h9v-4a15 15 0 0 0-16-15 M25 25a7 7 0 1 1-5-6 M47 25a7 7 0 1 0 5-6" />
-      </>}
-      {index === 1 && <>
-        <path d="M36 53c-2-3-18-20-18-31a18 18 0 1 1 36 0c0 11-16 28-18 31Z M21 49c-9 2-14 5-14 8 0 5 13 9 29 9s29-4 29-9c0-3-5-6-14-8" />
-        <circle cx="36" cy="22" r="6" />
-      </>}
-      {index === 2 && <>
-        <path d="M36 9c16 0 29 10 29 23S52 55 36 55c-4 0-8 0-11-2L11 61l5-13C10 44 7 38 7 32 7 19 20 9 36 9Z" />
-        <circle cx="24" cy="32" r="2" /><circle cx="36" cy="32" r="2" /><circle cx="48" cy="32" r="2" />
-      </>}
-    </svg>
-  )
-}
-
 function NarrativePanel({ id, label, content, illustration }) {
   const ref = useReveal()
   const headline = `${id}-titulo`
@@ -118,8 +99,7 @@ function NarrativePanel({ id, label, content, illustration }) {
 export default function MisionVision({ mision, vision, lang }) {
   const sphere = useIllustration(drawBlochSphere, true)
   const mountain = useIllustration(drawMachuPicchu)
-  const features = useReveal()
-  const [missionLabel, visionLabel, featuresLabel] = labels[lang] || labels.es
+  const [missionLabel, visionLabel] = labels[lang] || labels.es
 
   return (
     <div className="qmv">
@@ -139,17 +119,6 @@ export default function MisionVision({ mision, vision, lang }) {
           </div>
         )}
       />
-      <section className="qmv-features" aria-label={featuresLabel} ref={features}>
-        <ul>
-          {mision.facts.map(({ k, v }, index) => (
-            <li className="qmv-feature" key={k}>
-              <FeatureIcon index={index} />
-              <span className="qmv-feature-title">{lang === 'es' && index === 0 ? 'Abierto' : k}</span>
-              <span className="qmv-feature-copy">{v}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
     </div>
   )
 }

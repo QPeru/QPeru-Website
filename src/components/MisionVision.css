@@ -15,7 +15,7 @@
   font-family: system-ui, sans-serif;
 }
 
-.qmv :is(.qmv-panel, .qmv-features) {
+.qmv .qmv-panel {
   --rim: var(--qmv-red);
   --rim-light: color-mix(in srgb, var(--rim) 65%, var(--qmv-white));
   position: relative;
@@ -32,7 +32,7 @@
   transition: box-shadow 260ms ease;
 }
 
-.qmv :is(.qmv-panel, .qmv-features)::after {
+.qmv .qmv-panel::after {
   content: '';
   position: absolute;
   z-index: -1;
@@ -46,7 +46,7 @@
     radial-gradient(ellipse 17% 3px at 23% 100%, var(--qmv-white), var(--rim) 35%, transparent 100%);
 }
 
-.qmv :is(.qmv-panel, .qmv-features):hover {
+.qmv .qmv-panel:hover {
   box-shadow: 0 0 7px var(--rim),
     0 0 clamp(13px, 1.68cqw, 30px) color-mix(in srgb, var(--rim) 66%, transparent),
     inset 0 0 clamp(13px, 1.5cqw, 30px) color-mix(in srgb, var(--rim) 42%, transparent);
@@ -177,77 +177,8 @@
   mask-image: linear-gradient(90deg, transparent, var(--qmv-black) 11%, var(--qmv-black) 95%, transparent);
 }
 
-.qmv .qmv-features {
-  margin: max(19px, 1.25cqw) 3% 0 3.35%;
-  border-radius: clamp(16px, 1.2cqw, 26px);
-}
-
-.qmv .qmv-features ul {
-  display: grid;
-  grid-template-columns: 1.135fr 1fr 1.185fr;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.qmv .qmv-feature {
-  display: grid;
-  grid-template-columns: auto auto minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(7px, 1.1cqw, 25px);
-  position: relative;
-  padding: clamp(10px, 0.86cqw, 21px) clamp(12px, 2.45cqw, 53px);
-}
-
-.qmv .qmv-feature + .qmv-feature::before {
-  content: '';
-  position: absolute;
-  inset: 17% auto 17% 0;
-  width: 1px;
-  background: linear-gradient(transparent, var(--qmv-gold) 17%, var(--qmv-white) 49%, var(--qmv-gold) 75%, transparent);
-  box-shadow: 0 0 7px var(--qmv-red);
-}
-
-.qmv .qmv-feature svg {
-  display: block;
-  width: clamp(32px, 3.45cqw, 84px);
-  color: var(--qmv-white);
-  filter: drop-shadow(0 0 3px var(--qmv-red)) drop-shadow(0 0 6px var(--qmv-red));
-  transition: filter 230ms ease;
-}
-
-.qmv .qmv-feature:hover svg {
-  filter: drop-shadow(0 0 4px var(--qmv-red)) drop-shadow(0 0 9px var(--qmv-red));
-}
-
-.qmv .qmv-feature-title {
-  color: var(--qmv-signal);
-  font-size: clamp(1rem, 1.52cqw, 2.15rem);
-  font-weight: 750;
-  letter-spacing: -0.035em;
-}
-
-.qmv .qmv-feature-copy {
-  position: relative;
-  margin: 0;
-  padding-left: clamp(9px, 1.45cqw, 32px);
-  font-size: clamp(0.79rem, 1.115cqw, 1.62rem);
-  font-weight: 660;
-  line-height: 1.22;
-  letter-spacing: -0.031em;
-}
-
-.qmv .qmv-feature-copy::before {
-  content: '';
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 1px;
-  background: linear-gradient(transparent, var(--qmv-red) 22%, var(--qmv-white) 51%, var(--qmv-red) 79%, transparent);
-  box-shadow: 0 0 6px var(--qmv-red);
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .qmv :is(.qmv-panel, .qmv-features).visto {
+  .qmv .qmv-panel.visto {
     animation: qmv-appear 620ms cubic-bezier(0.2, 0.6, 0.26, 1) both;
   }
   .qmv .qmv-vision.visto .qmv-landscape {
@@ -265,7 +196,6 @@
 
 @media (max-width: 1150px) {
   .qmv .qmv-heading h2 { max-width: none; scale: none; }
-  .qmv .qmv-feature { padding-inline: clamp(10px, 1.75cqw, 24px); }
 }
 
 @media (max-width: 850px) {
@@ -296,30 +226,8 @@
   }
   .qmv .qmv-sphere { width: min(100%, 450px); height: clamp(208px, 45cqw, 278px); }
   .qmv .qmv-landscape { width: min(100%, 520px); height: clamp(176px, 39cqw, 245px); }
-  .qmv .qmv-features { margin-inline: 4.5%; }
-  .qmv .qmv-features ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .qmv .qmv-feature {
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 8px;
-    row-gap: 5px;
-  }
-  .qmv .qmv-feature-copy { grid-column: 1 / -1; padding: 0; }
-  .qmv .qmv-feature-copy::before { content: none; }
-}
-
-@media (max-width: 540px) {
-  .qmv .qmv-features ul { grid-template-columns: minmax(0, 1fr); }
-  .qmv .qmv-feature {
-    grid-template-columns: 39px minmax(0, 1fr);
-    padding: 13px 20px;
-    column-gap: 13px;
-    row-gap: 1px;
-  }
-  .qmv .qmv-feature svg { grid-row: span 2; width: 36px; }
-  .qmv .qmv-feature-copy { grid-column: 2; font-size: 0.92rem; }
-  .qmv .qmv-feature + .qmv-feature::before { inset: 0 20px auto; width: auto; height: 1px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .qmv :is(.qmv-panel, .qmv-features, .qmv-feature svg) { transition: none; }
+  .qmv .qmv-panel { transition: none; }
 }

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import './CampoEstelar.css'
 
 const colores = ['#c91f32', '#e8ae58', '#ffcf83']
 const vuelta = Math.PI * 2
@@ -21,7 +22,48 @@ function crearEstrellas(cantidad) {
   })
 }
 
-export default function EstrellasMision() {
+function crearAtomos(ancho, alto) {
+  const columnas = ancho < 680 ? [0.11, 0.88] : [0.12, 0.49, 0.87]
+  const filas = Math.max(3, Math.ceil(alto / 290))
+
+  return Array.from({ length: filas }, (_, fila) =>
+    columnas.map((columna, i) => ({
+      x: columna + (Math.random() - 0.5) * 0.095,
+      y: (fila + 0.19 + Math.random() * 0.62) / filas,
+      radio: (25 + Math.random() * 25) * (ancho < 680 ? 0.68 : 1),
+      fase: Math.random() * vuelta,
+      color: colores[(fila + i) % colores.length],
+    }))
+  ).flat()
+}
+
+function dibujarAtomo(ctx, atomo, ancho, alto, tiempo) {
+  const { x, y, radio, fase, color } = atomo
+  ctx.save()
+  ctx.translate(x * ancho + Math.sin(tiempo * 0.34 + fase) * 9, y * alto + Math.cos(tiempo * 0.42 + fase) * 11)
+  ctx.rotate(fase + tiempo * 0.16)
+  ctx.strokeStyle = color
+  ctx.fillStyle = color
+  ctx.globalAlpha = 0.33 + Math.sin(tiempo * 0.9 + fase) * 0.09
+  ctx.lineWidth = 1
+
+  for (let i = 0; i < 3; i++) {
+    ctx.beginPath()
+    ctx.ellipse(0, 0, radio, radio * 0.36, i * vuelta / 6, 0, vuelta)
+    ctx.stroke()
+  }
+
+  const angulo = fase + tiempo * 1.1
+  ctx.globalAlpha = 0.65
+  ctx.beginPath()
+  ctx.arc(0, 0, radio * 0.075, 0, vuelta)
+  ctx.moveTo(Math.cos(angulo) * radio + 2, Math.sin(angulo) * radio * 0.36)
+  ctx.arc(Math.cos(angulo) * radio, Math.sin(angulo) * radio * 0.36, 2, 0, vuelta)
+  ctx.fill()
+  ctx.restore()
+}
+
+export default function CampoEstelar({ className, conAtomos = false }) {
   const ref = useRef(null)
 
   useEffect(() => {
@@ -32,6 +74,7 @@ export default function EstrellasMision() {
 
     const reducir = matchMedia('(prefers-reduced-motion: reduce)')
     let estrellas = []
+    let atomos = []
     let ancho = 0
     let alto = 0
     let visible = false
@@ -63,6 +106,7 @@ export default function EstrellasMision() {
         ctx.fillRect(x - tamano / 2, y - tamano / 2, tamano, tamano)
       }
       ctx.globalAlpha = 1
+      for (const atomo of atomos) dibujarAtomo(ctx, atomo, ancho, alto, tiempo)
     }
 
     function animar(ahora) {
@@ -99,6 +143,7 @@ export default function EstrellasMision() {
       ctx.setTransform(canvas.width / ancho, 0, 0, canvas.height / alto, 0, 0)
       const cantidad = Math.max(380, Math.min(2100, Math.round(ancho * alto / 1170)))
       if (cantidad !== estrellas.length) estrellas = crearEstrellas(cantidad)
+      if (conAtomos) atomos = crearAtomos(ancho, alto)
       dibujar()
       sincronizar()
     })
@@ -122,7 +167,7 @@ export default function EstrellasMision() {
       pagina.removeEventListener('pointermove', moverPuntero)
       pagina.removeEventListener('pointerleave', centrarPuntero)
     }
-  }, [])
+  }, [conAtomos])
 
-  return <canvas className="mvv-estrellas" aria-hidden="true" ref={ref} />
+  return <canvas className={`campo-estelar ${className}`} aria-hidden="true" ref={ref} />
 }

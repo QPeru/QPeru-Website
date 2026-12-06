@@ -601,77 +601,6 @@ p + p { margin-top: 1rem; }
 
 .equipo-lista .tm-wrap { padding-top: 24px; }
 
-/* ── "Acerca de": cabecera con el logo centrado ──
-   Misma estructura y sangría que el resto de páginas internas (.section +
-   .container), solo que el encabezado es el logo en el medio y no un título.
-   El padding superior va mucho más corto que el de .section (96px) para que
-   el logo y el párrafo suban hacia la barra de navegación. */
-.acerca-logo {
-  text-align: center;
-  padding-top: clamp(0px, 1vw, 16px);
-}
-
-.acerca-logo .container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.acerca-logo__img {
-  display: block;
-  width: auto;
-  height: clamp(96px, 16vw, 240px);
-}
-
-/* Párrafo de presentación debajo del logo: centrado y en cursiva.
-   max-width: 100% → sus bordes izquierdo/derecho coinciden exactamente
-   con los de los bloques de texto de las secciones (misma sangría). */
-.acerca-intro {
-  max-width: 100%;
-  margin-top: clamp(2rem, 4vw, 3.5rem);
-  font-size: clamp(1.15rem, 1.9vw, 1.75rem);
-  font-style: italic;
-  line-height: 1.7;
-  color: var(--gris);
-  text-wrap: pretty;
-}
-
-/* ── "Acerca de": cuerpo en una sola columna, títulos centrados ──
-   (sin .split: el título y el texto van apilados y a todo el ancho) */
-.acerca-col > h2 {
-  text-align: center;
-  margin-bottom: 1.4em;
-}
-
-/* Columna de texto más angosta y centrada: se le suma margen lateral
-   al ancho del contenedor para que el bloque quede como en la referencia.
-   En pantallas chicas vuelve al ancho completo (solo resta el padding). */
-.acerca-col {
-  max-width: min(1080px, 100%);
-  margin-inline: auto;
-}
-
-/* El lede de cada sección entra como primer párrafo del bloque de texto */
-.acerca-col > .lede { margin-bottom: 1rem; }
-
-/* ── "Acerca de": colaboraciones nacionales e internacionales ──
-   Dos bloques apilados, cada uno con su título y su rejilla de tarjetas.
-   Las tarjetas aparecen solas cuando se cargan en src/data/colaboraciones.js;
-   mientras el array esté vacío solo se ve el título. */
-.colab-bloques {
-  display: grid;
-  gap: clamp(2rem, 4vw, 3.5rem);
-  margin-top: clamp(1.5rem, 3vw, 2.5rem);
-}
-
-.colab-bloque > h3 {
-  text-align: center;
-  font-size: clamp(1.15rem, 1.7vw, 1.4rem);
-  font-weight: 600;
-  margin-bottom: 1.5rem;
-  color: var(--tinta);
-}
-
 /* Rejilla de logos: 2 columnas en celular, 3 en tablet, 4 en desktop */
 .colab-grid {
   display: grid;
@@ -1080,7 +1009,19 @@ body:has(.rp-pagina) .qfoot { background: #111016; }
 .qfoot-logo:hover { opacity: 0.85; }
 .qfoot-logo img { display: block; height: 52px; width: auto; }
 
+.qfoot-credit {
+  display: grid;
+  gap: 4px;
+  color: var(--gris);
+  font-size: 0.95rem;
+  line-height: 1.35;
+  text-align: end;
+}
+
+.qfoot-credit strong { color: var(--tinta); font-size: 1.08rem; font-weight: 650; }
+
 .qfoot-links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: flex-end; }
+.qfoot-links:empty { display: none; }
 
 .qfoot-privacy {
   color: var(--tinta);
@@ -1131,6 +1072,7 @@ body:has(.rp-pagina) .qfoot { background: #111016; }
 @media (max-width: 800px) {
   .qfoot-top { flex-direction: column; padding: 60px 20px 50px; }
   .qfoot-side { align-items: flex-start; }
+  .qfoot-credit { text-align: start; }
   .qfoot-links { justify-content: flex-start; }
 }
 

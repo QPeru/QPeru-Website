@@ -1,6 +1,6 @@
 import { useLanguage } from '../context/LanguageContext'
 import CabeceraEditorial from '../components/CabeceraEditorial'
-import EstrellasMision from '../components/EstrellasMision'
+import CampoEstelar from '../components/CampoEstelar'
 import MisionVision from '../components/MisionVision'
 import NuestrosValores from '../components/NuestrosValores'
 import './MisionVisionValores.css'
@@ -13,7 +13,7 @@ export default function MisionVisionValores() {
 
   return (
     <div className="mvv-pagina">
-      <EstrellasMision />
+      <CampoEstelar className="mvv-estrellas" />
       <CabeceraEditorial titulo={mvv.title} subtitulo={mvv.intro} fondoVideo />
 
       <MisionVision mision={mision} vision={vision} lang={lang} />

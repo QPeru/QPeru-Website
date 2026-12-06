@@ -31,7 +31,9 @@ export const content = {
     },
     hero: {
       scroll: 'Scroll down',
-      bajar: 'Bajar a la siguiente sección'
+      bajar: 'Bajar a la siguiente sección',
+      pausarFondo: 'Pausar la animación de fondo',
+      reproducirFondo: 'Reproducir la animación de fondo'
     },
     intro: {
       altMascota: 'Mascota de QPerú: un cóndor andino',
@@ -386,7 +388,9 @@ export const content = {
     },
     hero: {
       scroll: 'Scroll down',
-      bajar: 'Scroll to the next section'
+      bajar: 'Scroll to the next section',
+      pausarFondo: 'Pause background animation',
+      reproducirFondo: 'Play background animation'
     },
     intro: {
       altMascota: 'QPerú mascot: an Andean condor',
@@ -655,7 +659,9 @@ export const content = {
     },
     hero: {
       scroll: 'Urayman puriy', // REVISAR
-      bajar: 'Qhipa secciónman awiy' // REVISAR (glosario §3)
+      bajar: 'Qhipa secciónman awiy', // REVISAR (glosario §3)
+      pausarFondo: 'Qhipa kuyuyta samachiy', // REVISAR
+      reproducirFondo: 'Qhipa kuyuyta pukllachiy' // REVISAR
     },
     intro: {
       altMascota: 'QPerú ruwaycham: huk kuntur', // REVISAR

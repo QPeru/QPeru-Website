@@ -31,9 +31,11 @@ function ScrollManager() {
 }
 
 export default function App() {
+  const { pathname } = useLocation()
+
   return (
     <>
-      <VideoBackground />
+      {pathname !== '/' && <VideoBackground />}
       <ScrollManager />
       <Navbar />
       <main>

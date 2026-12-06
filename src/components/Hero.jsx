@@ -1,4 +1,5 @@
 import { useLanguage } from '../context/LanguageContext'
+import HeroVideo from './HeroVideo'
 
 export default function Hero() {
   const { t } = useLanguage()
@@ -25,6 +26,7 @@ export default function Hero() {
         <span>{h.scroll}</span>
         <i aria-hidden="true" />
       </button>
+      <HeroVideo pausar={h.pausarFondo} reproducir={h.reproducirFondo} />
     </section>
   )
 }

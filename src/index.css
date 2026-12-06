@@ -303,50 +303,83 @@ p + p { margin-top: 1rem; }
 
 /* ── Portada (hero) ── */
 .qhero {
+  --tinta: #f2f2f3;
   position: relative;
-  min-height: 100vh;
-  min-height: 100dvh;
+  isolation: isolate;
+  min-height: calc(100vh - var(--nav-height, 72px));
+  min-height: calc(100svh - var(--nav-height, 72px));
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   padding: 140px 24px 120px;
   color: var(--tinta);
-  background: transparent;
+  background: #050303;
   font-family: var(--f-orig);
 }
 
-/* viñeta oscura para que el texto se lea sobre el video */
+.qhero-media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.qhero-media__poster,
+.qhero-media__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 53%;
+}
+
+.qhero-media__video { opacity: 0; }
+.qhero-media__video.is-visible { opacity: 1; }
+
+.qhero-media-control {
+  position: absolute;
+  z-index: 2;
+  right: clamp(16px, 3vw, 48px);
+  bottom: 25px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid #f2f2f365;
+  border-radius: 50%;
+  background: #080605c9;
+  color: #f2f2f3;
+  cursor: pointer;
+}
+
+.qhero-media-control:hover { background: #251713; }
+.qhero-media-control:focus-visible { outline-color: #fff; }
+.qhero-media-control svg { width: 20px; height: 20px; }
+
+/* Sombra suave detrás del texto sobre las olas. */
 .qhero::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse at center, rgba(14, 14, 15, 0.55) 0%, rgba(14, 14, 15, 0.15) 60%, rgba(14, 14, 15, 0.5) 100%);
+  background: radial-gradient(ellipse at center, rgba(5, 3, 3, 0.43), transparent 72%);
 }
 
-/* unión difuminada entre el video y las secciones */
+/* Transición al fondo de la siguiente sección. */
 .qhero::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: clamp(180px, 30vh, 340px);
+  height: clamp(32px, 9vh, 100px);
   z-index: 0;
   pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    rgba(14, 14, 15, 0) 0%,
-    rgba(14, 14, 15, 0.35) 40%,
-    rgba(14, 14, 15, 0.8) 75%,
-    var(--bg) 100%
-  );
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 70%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 70%);
+  background: linear-gradient(to bottom, transparent, var(--bg));
 }
 
 .qhero-inner {
@@ -431,6 +464,7 @@ p + p { margin-top: 1rem; }
 
 @media (max-width: 600px) {
   .qhero { padding: 120px 20px 110px; }
+  .qhero-media__poster, .qhero-media__video { object-position: 52% 54%; }
 }
 
 /* ── Video a todo el ancho ── */

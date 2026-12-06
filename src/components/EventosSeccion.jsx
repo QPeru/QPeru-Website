@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useLanguage } from '../context/LanguageContext'
 import { EVENTOS } from '../data/eventos'
 import EventoPropuesta from './EventoPropuesta'
-import './EventosSeccion.css'
+import CabeceraEditorial from './CabeceraEditorial'
 
 // Iconos (SVG en línea, sin librerías)
 const Icono = ({ d, ...props }) => (
@@ -149,64 +149,6 @@ function TarjetaEvento({ evento, verDetalles, verMenos }) {
   )
 }
 
-function CabeceraEventos({ titulo, subtitulo }) {
-  const frame = useRef(0)
-
-  useEffect(() => () => cancelAnimationFrame(frame.current), [])
-
-  function moverFondo(evento) {
-    if (!evento.isPrimary || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-
-    const cabecera = evento.currentTarget
-    const { clientX, clientY } = evento
-    cancelAnimationFrame(frame.current)
-    frame.current = requestAnimationFrame(() => {
-      const { left, top, width, height } = cabecera.getBoundingClientRect()
-      const x = Math.min(1, Math.max(-1, ((clientX - left) / width) * 2 - 1))
-      const y = Math.min(1, Math.max(-1, ((clientY - top) / height) * 2 - 1))
-
-      cabecera.style.setProperty('--ev-puntero-x', x.toFixed(3))
-      cabecera.style.setProperty('--ev-puntero-y', y.toFixed(3))
-      cabecera.dataset.interactivo = 'true'
-    })
-  }
-
-  function centrarFondo({ currentTarget, isPrimary }) {
-    if (!isPrimary) return
-
-    cancelAnimationFrame(frame.current)
-    currentTarget.style.removeProperty('--ev-puntero-x')
-    currentTarget.style.removeProperty('--ev-puntero-y')
-    delete currentTarget.dataset.interactivo
-  }
-
-  return (
-    <div
-      className="ev-hero ev-hero--archivo"
-      onPointerMove={moverFondo}
-      onPointerDown={moverFondo}
-      onPointerLeave={centrarFondo}
-      onPointerCancel={centrarFondo}
-      onLostPointerCapture={centrarFondo}
-      onPointerUp={(evento) => {
-        if (evento.pointerType !== 'mouse') centrarFondo(evento)
-      }}
-    >
-      <div className="ev-hero__escena" aria-hidden="true">
-        <div className="ev-hero__plano">
-          <img src="/eventos_fondo.png" alt="" draggable={false} />
-        </div>
-        <div className="ev-hero__reflejo" />
-      </div>
-      <div className="container">
-        <span className="ev-hero__barra" aria-hidden="true" />
-        <h1 className="ev-hero__titulo">{titulo}</h1>
-        <p className="ev-hero__sub">{subtitulo}</p>
-      </div>
-    </div>
-  )
-}
-
 // ── Sección Eventos ─────────────────────────────────────────
 // Título + subtítulo, filtros de categoría y buscador que sí filtran
 // (sobre src/data/eventos.js), rejilla de tarjetas sin foto y
@@ -238,7 +180,7 @@ export default function EventosSeccion() {
 
   return (
     <section className="ev" id="eventos">
-      <CabeceraEventos titulo={s.hero.titulo} subtitulo={s.hero.subtitulo} />
+      <CabeceraEditorial titulo={s.hero.titulo} subtitulo={s.hero.subtitulo} imagen="/eventos_fondo.png" />
 
       {/* Filtros + rejilla */}
       <div className="ev-cuerpo">

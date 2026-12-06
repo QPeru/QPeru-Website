@@ -1,5 +1,5 @@
 ﻿.nt {
-  --nt-fondo: #070707;
+  --nt-fondo: #0e0e0f;
   --nt-texto: #f7f6f5;
   --nt-suave: #c0bdbc;
   --nt-rojo: #ff2932;
@@ -57,7 +57,7 @@
   isolation: isolate;
   overflow: hidden;
   min-height: clamp(305px, 18.8vw, 375px);
-  background: #070707;
+  background: var(--nt-fondo);
 }
 
 .nt-hero__interior {

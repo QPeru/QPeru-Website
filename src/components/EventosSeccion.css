@@ -39,6 +39,9 @@
 }
 
 .ev-hero--archivo {
+  --ev-fondo: #0e0e0f;
+  --ev-texto: #ffffff;
+  font-family: var(--f-display);
   --ev-puntero-x: 0;
   --ev-puntero-y: 0;
   --ev-cobre: #ffae56;
@@ -48,6 +51,23 @@
   padding-block: clamp(5rem, 8vw, 8rem);
   isolation: isolate;
   touch-action: pan-y pinch-zoom;
+}
+
+.ev-hero--video {
+  --bg: var(--ev-fondo);
+  min-height: clamp(19rem, 26vw, 26rem);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  background-color: transparent;
+}
+
+.ev-hero--video.hero-blend::before,
+.ev-hero--video.hero-blend::after {
+  height: clamp(150px, 60%, 240px);
+}
+
+.ev-hero--video.hero-blend::before {
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
 }
 
 .ev-hero__escena {
@@ -133,6 +153,11 @@
     padding-block: 3.5rem 2.5rem;
   }
 
+  .ev-hero--video {
+    min-height: clamp(15rem, 73vw, 21rem);
+    padding-block: 2.65rem 2.1rem;
+  }
+
   .ev-hero__plano { bottom: 12%; }
   .ev-hero__plano img { object-position: 69% top; }
 
@@ -181,6 +206,10 @@
 .ev-hero > .container {
   position: relative;
   z-index: 1;
+}
+
+.ev-hero--video > .container {
+  z-index: 3;
 }
 
 /* Filete rojo sobre el título */
@@ -810,6 +839,7 @@
 
 /* ── Movimiento reducido ── */
 @media (prefers-reduced-motion: reduce) {
+  .ev-hero--video { background-color: var(--ev-fondo); }
   .ev-hero__plano { transform: none; transition: none; }
   .ev-hero__plano img { animation: none; }
   .ev-hero__reflejo { display: none; }

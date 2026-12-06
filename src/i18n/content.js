@@ -217,7 +217,6 @@ export const content = {
       title: 'Organización',
       mvv: {
         title: 'Misión, visión y valores',
-        intro: 'Lo que nos mueve, hacia dónde vamos y los principios con los que construimos QPerú.'
       },
       mision: {
         title1: 'Divulgar y',
@@ -255,8 +254,6 @@ export const content = {
     eventosSeccion: {
       hero: {
         titulo: 'Eventos Anteriores',
-        subtitulo:
-          'Conferencias, talleres y actividades para seguir aprendiendo y construyendo juntos en la computación cuántica.'
       },
       filtros: {
         etiqueta: 'Filtrar eventos',

@@ -8,10 +8,10 @@
 //   titulo     titular de la tarjeta
 //   resumen    entradilla de la noticia
 //   cuerpo     array de párrafos para el detalle
-//   fecha      ISO con huso explícito; se ordena y formatea sola
+//   fecha      OPCIONAL: ISO con huso explícito; se ordena y formatea sola
 //   autor      firma de la noticia
 //   categoria  clave de CATEGORIAS (la etiqueta traducida vive en i18n)
-//   enlace     OPCIONAL: { href } para salir a la noticia original
+//   enlace     OPCIONAL: { href, etiqueta } para consultar una fuente o página relacionada
 //   imagen     OPCIONAL: URL de portada o 'fachada' para la ilustración de QPerú
 //
 // El orden en el array NO importa: la página ordena por fecha, de más
@@ -21,8 +21,9 @@
 // publicados en src/data/eventos.js. Sustituir por noticias reales
 // antes de dar la sección por buena.
 
-import charla from '../assets/charla-1/01.jpg'
-import campus from '../assets/charla-1/02.webp'
+import campusPUCP from '../assets/noticias/campus-pucp.jpg'
+import valleSagrado from '../assets/noticias/valle-sagrado-pisac.jpg'
+import { fotoQuantumCTF, fotosUTEC } from './galeria'
 
 export const CATEGORIAS = ['evento', 'competencia', 'convocatoria', 'comunidad', 'alianza']
 
@@ -30,7 +31,8 @@ export const NOTICIAS = [
   {
     id: 1,
     slug: 'quantum-ctf-2026',
-    imagen: '/noticias-criostato.webp',
+    imagen: fotoQuantumCTF?.src || '/noticias-criostato.webp',
+    foto: fotoQuantumCTF,
     titulo: 'QPerú abre inscripciones al Quantum CTF 2026',
     resumen:
       'El Capture the Flag de seguridad cuántica vuelve en marzo: retos de criptografía post-cuántica, equipos y puntaje en vivo.',
@@ -80,23 +82,46 @@ export const NOTICIAS = [
   {
     id: 4,
     slug: 'comunidad-en-tres-idiomas',
-    imagen: charla,
-    titulo: 'La comunidad, ahora en español, inglés y quechua',
+    imagen: valleSagrado,
+    foto: {
+      id: 'valle-sagrado-pisac',
+      src: valleSagrado,
+      width: 1280,
+      height: 960,
+      alt: { es: 'Montañas y campos del Valle Sagrado vistos desde el Templo del Sol de Písac.' },
+      titulo: { es: 'Valle Sagrado, Písac, Cusco. Foto de Bcasterline, Wikimedia Commons.' },
+    },
+    seleccionEditorial: true,
+    titulo: 'QPerú en quechua: por qué importa acercar la ciencia en nuestra lengua',
     resumen:
-      'Tradujimos la navegación y las páginas clave al quechua sureño unificado, con revisión de hablantes nativos en curso.',
+      'La versión en quechua sureño de QPerú facilita el acceso a la comunidad y abre más espacio para hablar de ciencia y tecnología en esta lengua.',
     cuerpo: [
-      'Creemos que el conocimiento cuántico no debería depender de un solo idioma. Por eso el sitio ya funciona en español, inglés y quechua sureño unificado, y seguimos ampliando los textos revisados por hablantes nativos.',
-      'El borrador en quechua está marcado en el código con la etiqueta REVISAR: cada línea pendiente de revisión queda visible para que la comunidad pueda corregirla.',
-      'Si hablas quechua y quieres revisar un bloque, únete al grupo y te asignamos la sección que prefieras.'
+      'El selector de idiomas de QPerú permite elegir Qhichwa para recorrer el menú y consultar la presentación de la comunidad en quechua sureño. Varios textos de esta primera versión todavía requieren revisión por hablantes de la lengua.',
+      'La Base de Datos de Pueblos Indígenas u Originarios del Ministerio de Cultura registra más de 3,8 millones de personas que aprendieron a hablar en quechua. En el Perú se hablan distintas variedades, entre ellas las del quechua sureño. Reconocer esa diversidad ayuda a elegir expresiones que resulten claras para quienes usan el sitio.',
+      'Para estudiantes y familias que usan el quechua, navegar en una lengua familiar puede facilitar el primer contacto con una comunidad científica y darles más confianza para explorar, preguntar y participar. También amplía los espacios donde el quechua se usa para conversar sobre temas contemporáneos, como los qubits y la computación cuántica.',
+      'Traducir términos técnicos requiere cuidar tanto la precisión científica como la naturalidad de la lengua. Si hablas quechua, puedes probar la versión Qhichwa y compartir con la comunidad qué expresiones se entienden bien y cuáles convendría aclarar.'
     ],
     fecha: '2025-10-02T11:00:00-05:00',
     autor: 'Equipo de contenidos',
-    categoria: 'comunidad'
+    categoria: 'comunidad',
+    enlace: {
+      href: 'https://bdpi.cultura.gob.pe/lenguas/quechua',
+      etiqueta: 'Fuente: ficha del quechua del Ministerio de Cultura',
+    }
   },
   {
     id: 5,
     slug: 'alianza-pucp',
-    imagen: campus,
+    imagen: campusPUCP,
+    foto: {
+      id: 'campus-pucp',
+      src: campusPUCP,
+      width: 1280,
+      height: 960,
+      posicion: 'center 76%',
+      alt: { es: 'Vista elevada de los edificios y áreas verdes del campus de la PUCP.' },
+      titulo: { es: 'Campus de la PUCP, Lima.' },
+    },
     titulo: 'Nueva alianza con la PUCP para ciclos de formación',
     resumen:
       'Firmamos un acuerdo para organizar ciclos de formación abierta en campus, con sedes y apoyo de sus grupos de investigación.',
@@ -108,5 +133,17 @@ export const NOTICIAS = [
     fecha: '2025-09-10T16:00:00-05:00',
     autor: 'Relaciones institucionales',
     categoria: 'alianza'
+  },
+  {
+    id: 6,
+    slug: 'computacion-cuantica-utec',
+    imagen: fotosUTEC[0].src,
+    fotos: fotosUTEC,
+    seleccionEditorial: true,
+    titulo: 'Computación cuántica en UTEC',
+    resumen: 'Fotos de la exposición y de los participantes reunidos en el auditorio de UTEC.',
+    autor: 'Equipo QPerú',
+    categoria: 'evento',
+    enlace: { href: '/eventos#computacion-cuantica-utec' },
   }
 ]

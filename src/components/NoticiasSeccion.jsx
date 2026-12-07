@@ -6,7 +6,12 @@ import CampoEstelar from './CampoEstelar'
 import NoticiasPlaneta from './NoticiasPlaneta'
 import './NoticiasSeccion.css'
 
-const NOTICIAS_ORDENADAS = [...NOTICIAS].sort((a, b) => Date.parse(b.fecha) - Date.parse(a.fecha))
+const ordenFecha = ({ fecha }) => fecha ? Date.parse(fecha) : Number.MIN_SAFE_INTEGER
+const NOTICIAS_ORDENADAS = [...NOTICIAS].sort((a, b) => ordenFecha(b) - ordenFecha(a))
+const [principal, ...secundarias] = NOTICIAS_ORDENADAS
+const NOTICIAS_EDITORIAL = [principal, ...secundarias.sort((a, b) => (
+  Number(Boolean(b.seleccionEditorial)) - Number(Boolean(a.seleccionEditorial))
+))].slice(0, 3)
 const normalizar = (texto) => texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim()
 const INDICE = NOTICIAS_ORDENADAS.map((noticia) => ({
   noticia,
@@ -43,12 +48,15 @@ function TarjetaNoticia({ noticia, destacada, destino, textos, formatoFecha }) {
     <article className={destacada ? 'nt-card nt-card--destacada' : 'nt-card'}>
       {noticia.imagen === 'fachada' && <div className="nt-card__foto nt-fachada" aria-hidden="true" />}
       {noticia.imagen && noticia.imagen !== 'fachada' && (
-        <img className="nt-card__foto" src={noticia.imagen} alt="" decoding="async" loading={destacada ? 'eager' : 'lazy'} />
+        <img className="nt-card__foto" src={noticia.imagen} alt="" decoding="async"
+          loading={destacada ? 'eager' : 'lazy'} style={{ objectPosition: noticia.foto?.posicion }} />
       )}
       <header className="nt-card__meta">
-        <time className="nt-card__fecha" dateTime={noticia.fecha}>
-          <Icono d={CALENDARIO} /> {fechaCorta(noticia.fecha, formatoFecha)}
-        </time>
+        {noticia.fecha && (
+          <time className="nt-card__fecha" dateTime={noticia.fecha}>
+            <Icono d={CALENDARIO} /> {fechaCorta(noticia.fecha, formatoFecha)}
+          </time>
+        )}
         <span className="nt-card__tipo">{tipo}</span>
       </header>
       <div className="nt-card__contenido">
@@ -76,9 +84,10 @@ function DetalleNoticia({ noticia, cerrar, textos, locale }) {
     if (!elemento.open) elemento.showModal()
   }, [])
 
-  const fecha = new Intl.DateTimeFormat(locale, {
+  const fecha = noticia.fecha && new Intl.DateTimeFormat(locale, {
     day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Lima',
   }).format(new Date(noticia.fecha))
+  const fotos = noticia.fotos ?? (noticia.foto ? [noticia.foto] : [])
 
   return (
     <dialog ref={dialogo} className="nt-dialogo" aria-labelledby="nt-detalle-titulo" onClose={cerrar}>
@@ -88,14 +97,23 @@ function DetalleNoticia({ noticia, cerrar, textos, locale }) {
         </button>
       </form>
       <div lang="es">
-        <p className="nt-dialogo__meta"><time dateTime={noticia.fecha}>{fecha}</time> · {noticia.autor}</p>
+        <p className="nt-dialogo__meta">
+          {fecha && <><time dateTime={noticia.fecha}>{fecha}</time> · </>}{noticia.autor}
+        </p>
         <h2 id="nt-detalle-titulo">{noticia.titulo}</h2>
         <p className="nt-dialogo__resumen">{noticia.resumen}</p>
+        {fotos.map((foto) => (
+          <figure className="nt-dialogo__foto" key={foto.id}>
+            <img src={foto.src} alt={foto.alt.es} width={foto.width}
+              height={foto.height} decoding="async" />
+            <figcaption>{foto.titulo.es}</figcaption>
+          </figure>
+        ))}
         {[noticia.cuerpo].flat().filter(Boolean).map((parrafo) => <p key={parrafo}>{parrafo}</p>)}
       </div>
       {noticia.enlace?.href && (
         <a className="nt-enlace" href={noticia.enlace.href}>
-          {textos.tarjeta.ctaExterna} <Icono d={FLECHA} />
+          {noticia.enlace.etiqueta || textos.tarjeta.ctaExterna} <Icono d={FLECHA} />
         </a>
       )}
     </dialog>
@@ -118,7 +136,7 @@ export default function NoticiasSeccion() {
   const consulta = normalizar(busqueda)
   const editorial = !todas && !consulta
   const visibles = editorial
-    ? NOTICIAS_ORDENADAS.slice(0, 3)
+    ? NOTICIAS_EDITORIAL
     : INDICE.filter(({ texto }) => consulta.split(/\s+/).every((palabra) => texto.includes(palabra)))
       .map(({ noticia }) => noticia)
 

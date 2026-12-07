@@ -1,6 +1,8 @@
 // Eventos reales de QPerú (charlas, talleres, concurso y evento en el
-// extranjero). Sin imágenes: las tarjetas del diseño no llevan foto.
+// extranjero). Las fotografías se incluyen cuando están disponibles.
 // "Fecha" es ISO con huso explícito; la hora se lee tal cual del string.
+
+import { fotoQuantumCTF, fotosUTEC } from './galeria'
 
 export const EVENTOS = [
   {
@@ -29,6 +31,7 @@ export const EVENTOS = [
     id: 3,
     titulo: 'Quantum CTF',
     slug: 'quantum-ctf',
+    foto: fotoQuantumCTF,
     descripcion:
       'Capture the Flag de seguridad cuántica: retos de criptografía post-cuántica y agilidad criptográfica, en equipos y con puntaje en vivo.',
     fecha_inicio: '2026-03-21T09:00:00-05:00',
@@ -46,5 +49,15 @@ export const EVENTOS = [
     fecha_fin: '2026-09-05T16:00:00-04:00',
     lugar: 'Santiago, Chile',
     categoria: 'internacional'
+  },
+  {
+    id: 5,
+    titulo: 'Computación cuántica en UTEC',
+    slug: 'computacion-cuantica-utec',
+    descripcion: 'Exposición de computación cuántica en el auditorio de UTEC, con una presentación de SpinQ.',
+    lugar: 'Universidad de Ingeniería y Tecnología (UTEC)',
+    categoria: 'charla',
+    foto: fotosUTEC[0],
+    fotosDetalle: fotosUTEC.slice(1),
   }
 ]

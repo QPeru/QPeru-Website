@@ -7,7 +7,7 @@
    ═══════════════════════════════════════════════════════════ */
 
 .ev {
-  --ev-fondo: var(--fondo); /* #0E0E0F en modo oscuro */
+  --ev-fondo: var(--fondo-oscuro);
   --ev-tarjeta: #141312;
   --ev-borde: #2a2827;
   --ev-texto: #ffffff;
@@ -23,13 +23,6 @@
   color: var(--ev-texto);
 }
 
-/* La sección Eventos es oscura SIEMPRE (sus textos son claros): en modo
-   claro no sigue a --fondo para no romper el contraste */
-:root[data-theme='light'] .ev {
-  --ev-fondo: #0E0E0F;
-  background: #0E0E0F;
-}
-
 /* ── Cabeceras de eventos ── */
 .ev-hero {
   position: relative;
@@ -39,18 +32,23 @@
 }
 
 .ev-hero--archivo {
-  --ev-fondo: #0e0e0f;
   --ev-texto: #ffffff;
   font-family: var(--f-display);
   --ev-puntero-x: 0;
   --ev-puntero-y: 0;
   --ev-cobre: #ffae56;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   min-height: clamp(30rem, 43vw, 43rem);
   padding-block: clamp(5rem, 8vw, 8rem);
   isolation: isolate;
   touch-action: pan-y pinch-zoom;
+}
+
+.ev > .ev-hero--archivo {
+  min-height: clamp(19rem, 27vw, 26rem);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
 }
 
 .ev-hero--video {
@@ -137,6 +135,7 @@
 
 .ev-hero--archivo .ev-hero__titulo {
   max-width: 12ch;
+  overflow-wrap: anywhere;
   text-wrap: initial;
 }
 
@@ -151,6 +150,11 @@
     align-items: end;
     min-height: clamp(29rem, 115vw, 35rem);
     padding-block: 3.5rem 2.5rem;
+  }
+
+  .ev > .ev-hero--archivo {
+    min-height: clamp(17rem, 72vw, 22rem);
+    padding-block: 2.25rem 1.75rem;
   }
 
   .ev-hero--video {
@@ -181,7 +185,7 @@
     /* Oscurecido localizado solo detrás del texto */
     linear-gradient(90deg, rgba(10, 9, 8, 0.9) 0%, rgba(10, 9, 8, 0.62) 32%, rgba(10, 9, 8, 0) 62%),
     /* Fundido inferior suave: la foto llega casi al borde del héroe */
-    linear-gradient(180deg, rgba(10, 9, 8, 0) 88%, var(--fondo) 100%),
+    linear-gradient(180deg, transparent 88%, var(--ev-fondo) 100%),
     url('/proximos_eventos.png');
   /* contain = la foto entera; las bandas que sobren las pinta el
      background-color de .ev-hero (#0E0E0F), igual que la sección */
@@ -530,6 +534,24 @@
     rgba(127, 140, 255, 0.35) 60%,
     rgba(255, 255, 255, 0.75) 100%
   );
+}
+
+.ev-card__foto-detalle {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 22rem;
+  margin-top: 1rem;
+  border-radius: .5rem;
+}
+
+.ev-card__foto-fondo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
 }
 
 /*1· Línea fina y clara que MARCA el corte diagonal (≈40.7° ≈45°),

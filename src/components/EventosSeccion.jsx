@@ -58,7 +58,7 @@ function TarjetaEvento({ evento, verDetalles, verMenos }) {
   const locale = lang === 'en' ? 'en-US' : 'es-PE'
 
   return (
-    <article className={`ev-card ev-card--${evento.categoria}`}>
+    <article id={evento.slug} className={`ev-card ev-card--${evento.categoria}`}>
       {/*4·5·6· Esquina inferior derecha: filo del chaflán, banda con
           degradado y rayas paralelas (SVG con unidades de la tarjeta) */}
       <svg className="ev-card__esquinas" viewBox="0 0 100 100" aria-hidden="true">
@@ -90,11 +90,12 @@ function TarjetaEvento({ evento, verDetalles, verMenos }) {
         </g>
       </svg>
 
-      {/* Zona superior (foto): pendiente de imagen real, por ahora el
-          degradado de la referencia con su corte diagonal */}
       <div className="ev-card__foto">
         {/*1· Fondo de la foto con la esquina inferior derecha cortada a45° */}
-        <span className="ev-card__foto-fondo" aria-hidden="true" />
+        <div className="ev-card__foto-fondo">
+          {evento.foto && <img src={evento.foto.src} alt={evento.foto.alt[lang] || evento.foto.alt.es}
+            width={evento.foto.width} height={evento.foto.height} loading="lazy" decoding="async" />}
+        </div>
         {/*2· Triángulo de cristal gris en el hueco del corte */}
         <span className="ev-card__cristal" aria-hidden="true" />
         {/*1· Línea fina y clara que marca el corte diagonal */}
@@ -130,15 +131,24 @@ function TarjetaEvento({ evento, verDetalles, verMenos }) {
           </button>
         </div>
 
+        {abierto && evento.fotosDetalle?.map((foto) => (
+          <img key={foto.id} className="ev-card__foto-detalle" src={foto.src} alt={foto.alt[lang] || foto.alt.es}
+            width={foto.width} height={foto.height} loading="lazy" decoding="async" />
+        ))}
+
         <ul className="ev-card__meta">
-          <li>
-            <Icono d={ICONO_CALENDARIO} />
-            {fechaCorta(evento.fecha_inicio, locale)}
-          </li>
-          <li>
-            <Icono d={ICONO_RELOJ} />
-            {horaDe(evento.fecha_inicio)} – {horaDe(evento.fecha_fin)}
-          </li>
+          {evento.fecha_inicio && (
+            <li>
+              <Icono d={ICONO_CALENDARIO} />
+              {fechaCorta(evento.fecha_inicio, locale)}
+            </li>
+          )}
+          {evento.fecha_inicio && evento.fecha_fin && (
+            <li>
+              <Icono d={ICONO_RELOJ} />
+              {horaDe(evento.fecha_inicio)} – {horaDe(evento.fecha_fin)}
+            </li>
+          )}
           <li>
             <Icono d={ICONO_UBICACION} />
             <span className="ev-card__meta-txt">{evento.lugar}</span>

@@ -91,8 +91,36 @@ export function drawBlochSphere(ctx, w, h, time) {
   ctx.restore()
 }
 
+// Orthographic projection with a fixed camera tilt and a shared azimuth.
+function projectBloch(x, y, radius, polar, azimuth, tilt) {
+  const horizontal = radius * Math.sin(polar)
+  const vertical = radius * Math.cos(polar)
+  const depth = horizontal * Math.sin(azimuth)
+  return [
+    x + horizontal * Math.cos(azimuth),
+    y - vertical * Math.cos(tilt) + depth * Math.sin(tilt),
+    vertical * Math.sin(tilt) + depth * Math.cos(tilt),
+  ]
+}
+
+function drawBlochMeridians(ctx, x, y, radius, yaw, tilt) {
+  for (let meridian = 0; meridian < 5; meridian++) {
+    const azimuth = yaw + meridian * TAU / 5
+    const segments = 24
+    ctx.lineWidth = meridian === 0 ? 0.95 : 0.65
+    ctx.strokeStyle = meridian === 0 ? AMBER + 'a5' : GOLD + '57'
+    ctx.beginPath()
+    for (let i = 0; i <= segments; i++) {
+      const [px, py] = projectBloch(x, y, radius, Math.PI * i / segments, azimuth, tilt)
+      if (i === 0) ctx.moveTo(px, py)
+      else ctx.lineTo(px, py)
+    }
+    ctx.stroke()
+  }
+}
+
 // The sphere and its notation can sit over different platforms.
-export function paintBlochSphere(ctx, centerX, centerY, radius, time) {
+export function paintBlochSphere(ctx, centerX, centerY, radius, time, { geometricRotation = false } = {}) {
   const x = 234
   const y = 145
   const r = 94
@@ -121,19 +149,24 @@ export function paintBlochSphere(ctx, centerX, centerY, radius, time) {
   halo(ctx, x + 59, y + 60, 52, 29, GOLD + '58')
 
   const yaw = time * 0.33
-  for (let i = 0; i < 5; i++) {
-    const phase = yaw + i * TAU / 5
-    ctx.lineWidth = i === 0 ? 0.95 : 0.65
-    ctx.strokeStyle = i === 0 ? AMBER + '96' : GOLD + '43'
-    ctx.beginPath()
-    ctx.ellipse(x, y, Math.max(1, Math.abs(r * Math.sin(phase))), r, 0,
-      Math.cos(phase) > 0 ? -Math.PI / 2 : Math.PI / 2,
-      Math.cos(phase) > 0 ? Math.PI / 2 : Math.PI * 1.5)
-    ctx.stroke()
+  const tilt = Math.asin(11.5 / r)
+  if (geometricRotation) {
+    drawBlochMeridians(ctx, x, y, r, yaw, tilt)
+  } else {
+    for (let i = 0; i < 5; i++) {
+      const phase = yaw + i * TAU / 5
+      ctx.lineWidth = i === 0 ? 0.95 : 0.65
+      ctx.strokeStyle = i === 0 ? AMBER + '96' : GOLD + '43'
+      ctx.beginPath()
+      ctx.ellipse(x, y, Math.max(1, Math.abs(r * Math.sin(phase))), r, 0,
+        Math.cos(phase) > 0 ? -Math.PI / 2 : Math.PI / 2,
+        Math.cos(phase) > 0 ? Math.PI / 2 : Math.PI * 1.5)
+      ctx.stroke()
+    }
   }
   ctx.strokeStyle = AMBER + 'a5'
   ctx.setLineDash([2, 2.2])
-  ellipse(ctx, x, y + 2, r, 11.5)
+  ellipse(ctx, x, geometricRotation ? y : y + 2, r, 11.5)
   ctx.stroke()
   ctx.restore()
 
@@ -154,28 +187,33 @@ export function paintBlochSphere(ctx, centerX, centerY, radius, time) {
     path(ctx, [[x, tip], [x - 4.2, baseY], [x + 4.2, baseY]], true)
     ctx.fill()
   }
-  const psiX = x + 81 + Math.sin(time * 0.45) * 11
-  const psiY = y - 45 + Math.sin(time * 0.45 + 1) * 9
+  const [psiX, psiY, depth] = geometricRotation
+    ? projectBloch(x, y, r, Math.PI * 0.32, yaw, tilt)
+    : [x + 81 + Math.sin(time * 0.45) * 11, y - 45 + Math.sin(time * 0.45 + 1) * 9, 0]
+  const front = depth >= 0
+  const center = geometricRotation ? y : y + 3
   ctx.shadowColor = AMBER
-  ctx.shadowBlur = 9 * pulse
-  ctx.strokeStyle = linear(ctx, x - 52, y + 73, psiX, psiY, [[0, RED], [0.45, GOLD], [1, WHITE]])
+  ctx.shadowBlur = (front ? 9 : 4) * pulse
+  ctx.strokeStyle = linear(ctx, geometricRotation ? x : x - 52, geometricRotation ? center : y + 73, psiX, psiY,
+    [[0, RED], [0.45, GOLD], [1, front ? WHITE : AMBER]])
   ctx.lineWidth = 2
-  path(ctx, [[x - 52, y + 72], [x, y + 3], [psiX, psiY]])
+  path(ctx, geometricRotation ? [[x, center], [psiX, psiY]] : [[x - 52, y + 72], [x, center], [psiX, psiY]])
   ctx.stroke()
   ctx.restore()
-  spark(ctx, psiX, psiY, 3.2, AMBER)
-  spark(ctx, x, y + 3, 2, AMBER)
-  const equator = time * 0.65 + 2.5
-  const dotX = x + r * Math.cos(equator)
-  const dotY = y + 2 + 11.5 * Math.sin(equator)
+  spark(ctx, psiX, psiY, front ? 3.2 : 2.3, AMBER)
+  spark(ctx, x, center, 2, AMBER)
+  const equator = (geometricRotation ? yaw : time * 0.65) + 2.5
+  const [dotX, dotY] = geometricRotation
+    ? projectBloch(x, y, r, Math.PI / 2, equator, tilt)
+    : [x + r * Math.cos(equator), y + 2 + 11.5 * Math.sin(equator)]
   spark(ctx, dotX, dotY, 1.65, GOLD)
   ctx.fillStyle = WHITE
   ctx.textAlign = 'center'
   ctx.font = '575 23px system-ui, sans-serif'
   ctx.fillText('|0⟩', x, 25)
   ctx.fillText('|1⟩', x, 284)
-  ctx.textAlign = 'left'
-  ctx.fillText('|ψ⟩', psiX + 16, psiY + 1)
+  ctx.textAlign = geometricRotation ? 'center' : 'left'
+  ctx.fillText('|ψ⟩', geometricRotation ? psiX : psiX + 16, geometricRotation ? psiY - 13 : psiY + 1)
   ctx.restore()
 }
 

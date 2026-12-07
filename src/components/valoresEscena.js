@@ -249,7 +249,7 @@ export function createValuesScene(canvas, sphere) {
     sphereSize = radius * 3.5
     platformRadius = w * (mobile ? 0.44 : 0.326)
     platformHeight = platformRadius * (mobile ? 0.127 : 0.134)
-    platformY = mobile ? coreY + radius * 0.98 : h * 0.841
+    platformY = coreY + radius * 0.98
     const ratio = Math.min(devicePixelRatio || 1, 1.7, 2350 / Math.max(w, h))
     for (const layer of [canvas, backdrop]) {
       layer.width = Math.round(w * ratio)
@@ -275,7 +275,7 @@ export function createValuesScene(canvas, sphere) {
     ctx.drawImage(backdrop, 0, 0, w, h)
     drawRingSparks(ctx, w / 2, platformY, platformRadius, platformHeight, time)
     sphereContext.clearRect(0, 0, sphereSize, sphereSize)
-    paintBlochSphere(sphereContext, sphereSize / 2, sphereSize / 2, radius, time)
+    paintBlochSphere(sphereContext, sphereSize / 2, sphereSize / 2, radius, time, { geometricRotation: true })
   }
 
   return { resize, draw }

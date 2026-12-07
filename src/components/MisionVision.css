@@ -1,5 +1,5 @@
 .qmv {
-  --qmv-fondo: #0e0e0f;
+  --qmv-fondo: var(--fondo-oscuro);
   --qmv-black: #080505;
   --qmv-red: #c91f32;
   --qmv-signal: #ed3442;

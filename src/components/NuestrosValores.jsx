@@ -51,7 +51,7 @@ export default function NuestrosValores({ title, items, lang }) {
       const height = root.clientHeight
       const small = compact.matches
       const radius = small ? Math.min(70, width * 0.139) : width * 0.046
-      const centerY = small ? anchor.offsetTop + anchor.offsetHeight * 0.43 : height * 0.744
+      const centerY = anchor.offsetTop + anchor.offsetHeight * 0.43
       scene.resize(width, height, small, centerY, radius)
       scene.draw(elapsed)
       sync()
@@ -95,9 +95,9 @@ export default function NuestrosValores({ title, items, lang }) {
     const scaleX = origin.width / target.width
     const scaleY = origin.height / target.height
     const animation = panel.animate([
-      { transform: `translate(${x}px, ${y}px) scale(${scaleX}, ${scaleY}) perspective(2400px) rotateY(0deg)` },
-      { transform: 'translate(0, 0) scale(1) perspective(2400px) rotateY(360deg)' },
-    ], { duration: 620, easing: 'cubic-bezier(0.32, 0.06, 0.24, 1)' })
+      { transform: `translate(${x}px, ${y}px) scale(${scaleX}, ${scaleY})`, opacity: 0.72 },
+      { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+    ], { duration: 320, easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)' })
 
     return () => animation.cancel()
   }, [selected])
@@ -110,18 +110,16 @@ export default function NuestrosValores({ title, items, lang }) {
       <h2 id="qv-title">{title}</h2>
       <div className="qv-track">
         {items.map((item) => (
-          <article key={item.id} className={`qv-panel qv-panel--${item.id}${item.id % 2 === 0 ? ' qv-metal' : ''}`}>
+          <article key={item.id} className={`qv-panel${item.id % 2 === 0 ? ' qv-metal' : ''}`}>
             <div className="qv-card">
               <ValueIcon id={item.id} />
               <h3 className="qv-name" id={`qv-value-${item.id}`}>{item.title}</h3>
-              <p className="qv-description" id={`qv-description-${item.id}`}>{item.description}</p>
             </div>
             <button
               className="qv-card-trigger"
               type="button"
               aria-haspopup="dialog"
               aria-labelledby={`qv-value-${item.id}`}
-              aria-describedby={`qv-description-${item.id}`}
               onClick={(event) => {
                 opener.current = event.currentTarget
                 setSelected(item.id)
@@ -129,14 +127,14 @@ export default function NuestrosValores({ title, items, lang }) {
             />
           </article>
         ))}
-        <div className="qv-core-space" ref={core} aria-hidden="true" />
       </div>
+      <div className="qv-core-space" ref={core} aria-hidden="true" />
       <canvas ref={sphere} className="qv-sphere" aria-hidden="true" />
-      <dialog className={`qv-dialog${detail && detail.id % 2 === 0 ? ' qv-metal' : ''}`} ref={dialog} aria-labelledby="qv-detail-title" onClose={() => {
+      <dialog className={`qv-dialog${detail && detail.id % 2 === 0 ? ' qv-metal' : ''}`} ref={dialog} aria-labelledby="qv-detail-title" aria-describedby="qv-detail-description" onClose={() => {
         setSelected(null)
         opener.current?.focus({ preventScroll: true })
       }}>
-        <div className="qv-dialog-spin">
+        <div className="qv-dialog-panel">
           <div className="qv-dialog-face">
             <form method="dialog">
               <button className="qv-close" type="submit" aria-label={closeLabels[lang] || closeLabels.es}>
@@ -147,11 +145,10 @@ export default function NuestrosValores({ title, items, lang }) {
               <div className="qv-dialog-content">
                 <ValueIcon id={detail.id} />
                 <h3 id="qv-detail-title" className="qv-name">{detail.title}</h3>
-                <p className="qv-description">{detail.description}</p>
+                <p id="qv-detail-description" className="qv-description">{detail.description}</p>
               </div>
             )}
           </div>
-          <div className="qv-card-back" aria-hidden="true" />
         </div>
       </dialog>
     </section>

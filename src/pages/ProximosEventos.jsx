@@ -1,4 +1,6 @@
+import { Link } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
+import { navegacion } from '../data/navegacion'
 import '../components/EventosSeccion.css'
 
 // Página del subíndice "Próximos Eventos" (menú Eventos).
@@ -6,8 +8,9 @@ import '../components/EventosSeccion.css'
 // (scoped en components/EventosSeccion.css). Por ahora no hay eventos
 // próximos cargados: se muestra el estado vacío, sin inventar datos.
 export default function ProximosEventos() {
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
   const p = t.eventosProximos
+  const pasados = navegacion.find((grupo) => grupo.key === 'eventos').children[0]
 
   return (
     <section className="ev" id="proximos-eventos">
@@ -25,6 +28,13 @@ export default function ProximosEventos() {
         </div>
       </div>
 
+      <div className="ev-cuerpo">
+        <section className="container interior-estado" aria-labelledby="proximos-estado">
+          <h2 id="proximos-estado">{p.vacioTitulo}</h2>
+          <p>{p.vacioTexto}</p>
+          <Link className="btn btn-linea" to={pasados.href}>{pasados[lang] || pasados.es}</Link>
+        </section>
+      </div>
     </section>
   )
 }

@@ -62,7 +62,7 @@ export default function Solicitud() {
 
             {/* WhatsApp + Discord (antes estaban en /contactanos) */}
             <div className="sol-cards">
-              <a className="contacto-card" href={whatsapp.href} target="_blank" rel="noopener noreferrer">
+              <a id="grupo-whatsapp" className="contacto-card" href={whatsapp.href} target="_blank" rel="noopener noreferrer">
                 <img className="contacto-qr" src={waQr} alt={co.whatsappTitulo} width="120" height="120" />
                 <div className="contacto-card-texto">
                   <h3>{co.whatsappTitulo}</h3>
@@ -70,7 +70,7 @@ export default function Solicitud() {
                 </div>
               </a>
 
-              <a className="contacto-card" href={discord.href} target="_blank" rel="noopener noreferrer">
+              <a id="servidor-discord" className="contacto-card" href={discord.href} target="_blank" rel="noopener noreferrer">
                 <span className="contacto-icon">
                   <svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path d={discord.path} fill="currentColor" /></svg>
                 </span>

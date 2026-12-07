@@ -1,5 +1,5 @@
 ﻿.reglamento-pagina {
-  --reglamento-fondo: #070606;
+  --reglamento-fondo: var(--fondo-oscuro);
   --reglamento-tinta: #f5f3f2;
   --reglamento-oro: #ffc777;
   --reglamento-rojo: #ff2926;
@@ -22,10 +22,7 @@
   align-items: start;
   min-height: clamp(350px, 23.35vw, 443px);
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 76% 52%, #4b24162e, transparent 37%),
-    radial-gradient(ellipse at 51% 104%, #610c0b36, transparent 50%),
-    #070606;
+  background: var(--reglamento-fondo);
 }
 
 .reglamento-hero__palacio {

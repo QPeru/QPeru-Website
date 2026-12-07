@@ -32,7 +32,7 @@ export default function AcercaDe() {
           <p>{a.intro}</p>
         </div>
         <div className="acerca-foto">
-          <img src="/noticias-comunidad.webp" width="900" height="450" alt="" fetchPriority="high" />
+          <img src="/noticias-comunidad.webp" width="900" height="450" alt="" />
         </div>
       </header>
 

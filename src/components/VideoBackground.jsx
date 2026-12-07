@@ -14,6 +14,8 @@ export default function VideoBackground() {
   useEffect(() => {
     const video = videoRef.current
     if (!video) return
+    const reducir = matchMedia('(prefers-reduced-motion: reduce)')
+    let montado = true
 
     // Firefox lanza NotSupportedError y Chrome/-Edge aceptan el valor pero
     // reproducen hacia adelante: solo confiamos en la marcha atrás si el
@@ -71,12 +73,19 @@ export default function VideoBackground() {
       }
     }
 
+    const retry = () => {
+      window.removeEventListener('pointerdown', retry)
+      window.removeEventListener('keydown', retry)
+      play()
+    }
+
     const play = () => {
+      if (document.hidden || reducir.matches) return
       video.muted = true
       const p = video.play()
       if (p !== undefined) {
-        p.catch(() => {
-          const retry = () => video.play().catch(() => {})
+        p.catch((error) => {
+          if (!montado || error.name === 'AbortError' || reducir.matches || document.hidden) return
           window.addEventListener('pointerdown', retry, { once: true })
           window.addEventListener('keydown', retry, { once: true })
         })
@@ -93,17 +102,22 @@ export default function VideoBackground() {
       play()
     }
 
-    const onVisibility = () => (document.hidden ? video.pause() : play())
+    const onVisibility = () => (document.hidden || reducir.matches ? video.pause() : play())
 
     video.addEventListener('timeupdate', onTimeUpdate)
     video.addEventListener('ended', onEnded)
     play()
     document.addEventListener('visibilitychange', onVisibility)
+    reducir.addEventListener('change', onVisibility)
     return () => {
+      montado = false
       clearTimeout(watchdog)
       video.removeEventListener('timeupdate', onTimeUpdate)
       video.removeEventListener('ended', onEnded)
       document.removeEventListener('visibilitychange', onVisibility)
+      reducir.removeEventListener('change', onVisibility)
+      window.removeEventListener('pointerdown', retry)
+      window.removeEventListener('keydown', retry)
     }
   }, [])
 
@@ -112,11 +126,11 @@ export default function VideoBackground() {
       ref={videoRef}
       className="video-bg"
       src="/quantum.mp4"
-      autoPlay
+      poster="/quantum-poster.webp"
       muted
       loop
       playsInline
-      preload="auto"
+      preload="metadata"
       aria-hidden="true"
     />
   )

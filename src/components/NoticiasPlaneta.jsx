@@ -1,12 +1,10 @@
 ﻿import { useEffect, useId, useRef, useState } from 'react'
 
-const ESTATICO = { disponible: false, reducido: false, pausado: false }
-
 export default function NoticiasPlaneta({ textos }) {
   const vista = useRef(null)
   const motor = useRef(null)
   const ayuda = useId()
-  const [estado, setEstado] = useState(ESTATICO)
+  const [disponible, setDisponible] = useState(false)
 
   useEffect(() => {
     const cancelar = new AbortController()
@@ -16,7 +14,7 @@ export default function NoticiasPlaneta({ textos }) {
       import('./noticiasGlobo')
         .then(({ iniciarGlobo }) => {
           if (!cancelar.signal.aborted) {
-            return iniciarGlobo(zona, cancelar.signal, setEstado)
+            return iniciarGlobo(zona, cancelar.signal, setDisponible)
           }
         })
         .then((globo) => {
@@ -24,7 +22,7 @@ export default function NoticiasPlaneta({ textos }) {
           else motor.current = globo
         })
         .catch(() => {
-          if (!cancelar.signal.aborted) setEstado(ESTATICO)
+          if (!cancelar.signal.aborted) setDisponible(false)
         })
     }
 
@@ -40,30 +38,19 @@ export default function NoticiasPlaneta({ textos }) {
       <div
         ref={vista}
         className="nt-planeta__vista"
-        role={estado.disponible ? 'group' : undefined}
-        aria-label={estado.disponible ? textos.etiqueta : undefined}
-        aria-describedby={estado.disponible ? ayuda : undefined}
-        aria-hidden={estado.disponible ? undefined : true}
-        tabIndex={estado.disponible ? 0 : undefined}
+        role={disponible ? 'group' : undefined}
+        aria-label={disponible ? textos.etiqueta : undefined}
+        aria-describedby={disponible ? ayuda : undefined}
+        aria-keyshortcuts={disponible ? 'ArrowLeft ArrowRight ArrowUp ArrowDown Space' : undefined}
+        aria-hidden={disponible ? undefined : true}
+        tabIndex={disponible ? 0 : undefined}
       >
-        {!estado.disponible && <div className="nt-planeta__estatico" />}
+        {!disponible && <div className="nt-planeta__estatico" />}
       </div>
-      {estado.disponible && (
+      {disponible && (
         <div className="nt-planeta__controles">
           <span>{textos.arrastrar}</span>
           <span className="nt-lector" id={ayuda}>{textos.teclado}</span>
-          {!estado.reducido && (
-            <button
-              type="button"
-              className="nt-planeta__control"
-              aria-label={estado.pausado ? textos.reanudar : textos.pausar}
-              onClick={() => motor.current?.alternarPausa()}
-            >
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d={estado.pausado ? 'M7 4v16l13-8z' : 'M6 4h4v16H6zM14 4h4v16h-4z'} />
-              </svg>
-            </button>
-          )}
         </div>
       )}
     </div>

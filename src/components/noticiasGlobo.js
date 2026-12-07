@@ -163,7 +163,7 @@ export async function iniciarGlobo(zona, signal, notificar) {
   let puntero = null
 
   function comunicar() {
-    notificar({ disponible: !perdido, reducido: preferencia.matches, pausado })
+    notificar(!perdido)
   }
 
   function pintar() {
@@ -226,6 +226,11 @@ export async function iniciarGlobo(zona, signal, notificar) {
     sincronizar()
   }
 
+  function girarHorizontalmente(pixeles) {
+    const sensibilidad = VUELTA / Math.max(320, zona.clientWidth * 1.12)
+    planeta.rotation.y = (planeta.rotation.y + pixeles * sensibilidad) % VUELTA
+  }
+
   function girar(evento) {
     if (puntero?.id !== evento.pointerId) return
     const dx = evento.clientX - puntero.x
@@ -236,8 +241,7 @@ export async function iniciarGlobo(zona, signal, notificar) {
       zona.setPointerCapture(evento.pointerId)
       zona.dataset.arrastrando = 'true'
     }
-    const sensibilidad = VUELTA / Math.max(320, zona.clientWidth * 1.12)
-    planeta.rotation.y = (planeta.rotation.y + dx * sensibilidad) % VUELTA
+    girarHorizontalmente(dx)
     if (puntero.raton) {
       planeta.rotation.x = THREE.MathUtils.clamp(planeta.rotation.x + dy * 0.004, -LIMITE_INCLINACION, LIMITE_INCLINACION)
     }
@@ -259,12 +263,36 @@ export async function iniciarGlobo(zona, signal, notificar) {
   }
 
   function girarConTeclas(evento) {
+    if (perdido) return
+    if (evento.key === ' ' && !preferencia.matches) {
+      evento.preventDefault()
+      if (!evento.repeat) {
+        pausado = !pausado
+        sincronizar()
+      }
+      return
+    }
     const incrementos = { ArrowLeft: [-0.16, 0], ArrowRight: [0.16, 0], ArrowUp: [0, -0.10], ArrowDown: [0, 0.10] }
     const incremento = incrementos[evento.key]
-    if (!incremento || perdido) return
+    if (!incremento) return
     evento.preventDefault()
     planeta.rotation.y = (planeta.rotation.y + incremento[0]) % VUELTA
     planeta.rotation.x = THREE.MathUtils.clamp(planeta.rotation.x + incremento[1], -LIMITE_INCLINACION, LIMITE_INCLINACION)
+    reanudarDesde = performance.now() + PAUSA_MANUAL
+    sincronizar()
+    pintar()
+  }
+
+  function girarConPanelTactil(evento) {
+    if (perdido || puntero || evento.ctrlKey || evento.metaKey) return
+    const { deltaMode, deltaX, deltaY, shiftKey } = evento
+    const horizontal = shiftKey && deltaX === 0 ? deltaY : deltaX
+    if (!horizontal || (!shiftKey && Math.abs(horizontal) <= Math.abs(deltaY))) return
+
+    evento.preventDefault()
+    const unidad = deltaMode === WheelEvent.DOM_DELTA_LINE ? 16
+      : deltaMode === WheelEvent.DOM_DELTA_PAGE ? zona.clientWidth : 1
+    girarHorizontalmente(horizontal * unidad)
     reanudarDesde = performance.now() + PAUSA_MANUAL
     sincronizar()
     pintar()
@@ -281,7 +309,8 @@ export async function iniciarGlobo(zona, signal, notificar) {
     if (!puntero?.activo) soltar(evento)
   }, pasivo)
   zona.addEventListener('keydown', girarConTeclas, eventos)
-  preferencia.addEventListener('change', () => { comunicar(); sincronizar() }, pasivo)
+  zona.addEventListener('wheel', girarConPanelTactil, { signal, passive: false })
+  preferencia.addEventListener('change', sincronizar, pasivo)
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) terminarArrastre()
     pintar()
@@ -315,11 +344,6 @@ export async function iniciarGlobo(zona, signal, notificar) {
   comunicar()
 
   return {
-    alternarPausa() {
-      pausado = !pausado
-      comunicar()
-      sincronizar()
-    },
     desmontar() {
       detener()
       dimensiones.disconnect()

@@ -24,6 +24,7 @@ export const content = {
         temaClaro: 'Cambiar a tema claro',
         temaOscuro: 'Cambiar a tema oscuro',
         abrirMenu: 'Abrir menú',
+        cerrarMenu: 'Cerrar menú',
         navegacion: 'Navegación principal',
         inicio: 'QPerú - inicio',
         redes: 'Redes sociales de QPerú'
@@ -299,10 +300,8 @@ export const content = {
       acciones: { verTodas: 'Ver todas', volver: 'Volver a noticias', cerrar: 'Cerrar noticia' },
       planeta: {
         etiqueta: 'Planeta interactivo',
-        arrastrar: 'Arrastra para explorar',
-        teclado: 'Usa las teclas de flecha para girar el planeta.',
-        pausar: 'Pausar giro del planeta',
-        reanudar: 'Reanudar giro del planeta'
+        arrastrar: 'Arrastra o desliza para girar',
+        teclado: 'Usa las flechas para girar y la barra espaciadora para pausar o reanudar el giro automático.'
       },
       filtros: {
         etiqueta: 'Filtrar noticias',
@@ -379,6 +378,7 @@ export const content = {
         temaClaro: 'Switch to light theme',
         temaOscuro: 'Switch to dark theme',
         abrirMenu: 'Open menu',
+        cerrarMenu: 'Close menu',
         navegacion: 'Main navigation',
         inicio: 'QPerú - home',
         redes: 'QPerú social media'
@@ -567,10 +567,8 @@ export const content = {
       acciones: { verTodas: 'View all', volver: 'Back to news', cerrar: 'Close story' },
       planeta: {
         etiqueta: 'Interactive globe',
-        arrastrar: 'Drag to explore',
-        teclado: 'Use the arrow keys to rotate the globe.',
-        pausar: 'Pause globe rotation',
-        reanudar: 'Resume globe rotation'
+        arrastrar: 'Drag or swipe to rotate',
+        teclado: 'Use the arrow keys to rotate the globe and Space to pause or resume automatic rotation.'
       },
       filtros: {
         etiqueta: 'Filter news',
@@ -651,6 +649,7 @@ export const content = {
         temaClaro: 'Wachkay', // REVISAR
         temaOscuro: 'Yana tikray', // REVISAR
         abrirMenu: 'Menuta kichay',
+        cerrarMenu: 'Menuta wichqay', // REVISAR
         navegacion: 'Ñawpaq puriy', // REVISAR
         inicio: 'QPerú - qallapi', // REVISAR
         redes: 'QPerú rimanakuykuna' // REVISAR
@@ -837,9 +836,7 @@ export const content = {
       planeta: { // REVISAR
         etiqueta: 'Pachamama muyuq',
         arrastrar: 'Aysay qawanaykipaq',
-        teclado: 'Flechakunawan pachata muyuchiy.',
-        pausar: 'Muyuyta samachiy',
-        reanudar: 'Muyuyta qatichiy'
+        teclado: 'Flechakunawan pachata muyuchiy.'
       },
       filtros: {
         etiqueta: 'Chaninchikuna suywa', // REVISAR

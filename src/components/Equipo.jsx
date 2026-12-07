@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useMemo, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { useReveal } from '../hooks/useReveal'
 import { useLanguage } from '../context/LanguageContext'
 import { content } from '../i18n/content'
@@ -8,19 +8,9 @@ import { AREAS, PEOPLE, UNIVERSIDADES, UNIVERSIDADES_EN } from '../data/team'
 import MiembrosEquipo from './Miembrosequipo'
 import './Equipo.css'
 
-// Área activa según el hash (#area-academica, #area-investigacion…).
-// Se escucha "hashchange" porque los enlaces del navbar son <a> nativos y no
-// pasan por react-router: sin esto, cambiar de área no re-renderizaría.
-// OJO: los enlaces de la tabla de contenido NO cambian el hash (usan
-// scrollIntoView), para no borrar el área activa.
+// El hash identifica la vista de área incluso al navegar sin recargar.
 function useAreaPorHash() {
-  const [hash, setHash] = useState(() => window.location.hash)
-
-  useEffect(() => {
-    const onChange = () => setHash(window.location.hash)
-    window.addEventListener('hashchange', onChange)
-    return () => window.removeEventListener('hashchange', onChange)
-  }, [])
+  const { hash } = useLocation()
 
   if (!hash.startsWith('#area-')) return null
   const id = hash.slice('#area-'.length)
@@ -62,13 +52,6 @@ export default function Equipo() {
   const area = useAreaPorHash()
   const areaId = area ? area.id : null
   const [activa, setActiva] = useState('rol') // sección marcada en la tabla
-
-  // Al entrar a un área, el encabezado (con su título y su fondeado) queda
-  // arriba del todo y a la vista. Los <a> del área no tienen ancla destino,
-  // así que nada más compite con este desplazamiento.
-  useEffect(() => {
-    if (areaId) window.scrollTo({ top: 0, behavior: 'smooth' })
-  }, [areaId])
 
   // Título del encabezado: el del área si vino de un subíndice, si no el
   // "Equipo de trabajo" de siempre. Cada departamento lleva su símbolo a
@@ -114,7 +97,7 @@ export default function Equipo() {
   // Secciones de la tabla de contenido: el MISMO orden que el cuerpo.
   // Relaciones Públicas NO lleva tabla de contenido → se queda vacía y
   // el observer de resaltado no hace nada.
-  const secciones = detalle
+  const secciones = useMemo(() => detalle
     ? [
         { id: 'rol', label: detalle.rolTitulo },
         { id: 'areas', label: detalle.areasTitulo },
@@ -125,7 +108,7 @@ export default function Equipo() {
         { id: 'unete', label: detalle.uneteTitulo },
         { id: 'contacto', label: detalle.contactoTitulo }
       ]
-    : []
+    : [], [detalle])
 
   // Resalta la sección que se está leyendo (mismo efecto que la referencia).
   useEffect(() => {
@@ -145,15 +128,13 @@ export default function Equipo() {
     )
     els.forEach((el) => obs.observe(el))
     return () => obs.disconnect()
-    // secciones es un array nuevo en cada render: se depende de su tamaño
-    // y del área activa, que es cuando cambia de verdad.
-  }, [secciones.length, areaId])
+  }, [secciones])
 
   // Salto a la sección SIN tocar el hash (si no, se perdería el área).
   const irA = (e, id) => {
     e.preventDefault()
     const el = document.getElementById(id)
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    if (el) el.scrollIntoView({ block: 'start' })
     setActiva(id)
   }
 
@@ -202,7 +183,8 @@ export default function Equipo() {
                     <li key={s.id}>
                       <a
                         href={`#${s.id}`}
-                        className={activa === s.id ? 'is-active' : ''}
+                          className={activa === s.id ? 'is-active' : ''}
+                          aria-current={activa === s.id ? 'location' : undefined}
                         onClick={(e) => irA(e, s.id)}
                       >
                         <span className="area-toc__num" aria-hidden="true">
@@ -243,7 +225,7 @@ export default function Equipo() {
                   <div className="rp-people">
                     {equipoRP.map((p) => (
                       <article className="person" key={p.id}>
-                        {p.foto && <img src={p.foto} alt="" />}
+                        {p.foto && <img src={p.foto} alt="" loading="lazy" decoding="async" />}
                         <div>
                           <p className="role">{p.rol}</p>
                           <h4>{p.nombre}</h4>

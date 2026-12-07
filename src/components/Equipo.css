@@ -172,10 +172,10 @@
   position: relative;
   padding-left: clamp(14px, 1.6vw, 22px);
   border-left: 4px solid var(--c, #cda630);
-  transition: transform 0.25s ease;
+  transition: border-color 0.2s ease;
 }
 
-.area-card:hover { transform: translateX(4px); }
+.area-card:hover { border-left-color: var(--interior-dorado, var(--oro)); }
 
 .area-card h4 {
   margin: 0 0 6px;
@@ -301,7 +301,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .area-card { transition: none; }
-  .area-card:hover { transform: none; }
 }
 
 /* ═══ RELACIONES PÚBLICAS ═══════════════════════════
@@ -320,7 +319,7 @@
    Va en la sección contenedora (no solo en .rp) para que --bg —que usa
    el fundido superior— salga del mismo sitio: así no hay costura. */
 .rp-pagina {
-  --rp-bg: #111016;      /* fondo general de la página */
+  --rp-bg: var(--fondo); /* fondo general de la página */
   --rp-lila: #d5b5ff;    /* texto de los títulos (lila claro) */
   --rp-titulo: #f6f2fa;  /* títulos de tarjeta */
   --rp-borde: #403b46;   /* filete inferior de cada bloque */
@@ -340,7 +339,6 @@
 .section-humo.rp-pagina { background: var(--rp-bg); }
 
 :root[data-theme='light'] .rp-pagina {
-  --rp-bg: #f5f1e8;
   --rp-lila: #7a3ff0;
   --rp-titulo: #1c1b19;
   --rp-borde: #e3ddd0;

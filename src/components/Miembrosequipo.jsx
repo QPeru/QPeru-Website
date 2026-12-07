@@ -116,7 +116,7 @@ function Tarjeta({ id, rol, foto, L, en }) {
     <article className="tm-card">
       <div className="tm-foto">
         {foto && !falla ? (
-          <img src={foto} alt={p.nombre} onError={() => setFalla(true)} />
+          <img src={foto} alt={p.nombre} loading="lazy" decoding="async" onError={() => setFalla(true)} />
         ) : (
           <span aria-hidden="true">{iniciales(nombre)}</span>
         )}

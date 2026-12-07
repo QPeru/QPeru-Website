@@ -222,7 +222,7 @@ export const AREAS = [
     nombre: 'Marketing',
     nombreEn: 'Marketing',
     nombreQu: 'Riqsichiy', // "Marketing" — término acordado por QPerú
-    simbolo: '∝',
+    simbolo: 'α',
     lema: 'Comunicaciones · Marca · Difusión',
     lemaEn: 'Communications · Branding · Public Outreach',
     lemaQu: 'Chaninchay · Suti · Rimanchik', // REVISAR

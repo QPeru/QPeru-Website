@@ -18,9 +18,10 @@
 
 :root {
   /* Paleta base (negro neutro) */
-  --bg: #0E0E0F;
+  --fondo-oscuro: #0E0E0F;
+  --bg: var(--fondo-oscuro);
   /* Fondo general de la página (modo oscuro) */
-  --fondo: #0E0E0F;
+  --fondo: var(--bg);
   --surface: #18181A;
   --border: #2A2A2D;
   --text: #F2F2F3;
@@ -70,8 +71,6 @@
    predeterminado). Invierte solo los tokens base: el diseño no cambia. */
 :root[data-theme="light"] {
   --bg: #F5F1E8;
-  /* Modo claro intacto: --fondo sigue al fondo real de cada tema */
-  --fondo: #F5F1E8;
   --surface: #FBF9F4;
   --border: #E3DDD0;
   --text: #1C1B19;
@@ -314,7 +313,7 @@ p + p { margin-top: 1rem; }
   text-align: center;
   padding: 140px 24px 120px;
   color: var(--tinta);
-  background: #050303;
+  background: var(--fondo-oscuro);
   font-family: var(--f-orig);
 }
 
@@ -681,67 +680,6 @@ a.colab-card:hover {
   color: var(--gris);
 }
 
-/* ── Introducción (también la usa la sección "Origen de QPeru") ── */
-.intro { background: var(--bg); padding: 120px 0; }
-
-.intro-inner {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  align-items: center;
-  gap: 60px;
-  max-width: 1680px;
-  margin: 0 auto;
-  padding: 0 40px;
-}
-
-.intro-left { display: flex; align-items: center; gap: 32px; }
-
-.intro-mascota {
-  height: clamp(260px, 30vw, 480px);
-  width: auto;
-  flex-shrink: 0;
-  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.45));
-}
-
-.intro-title {
-  font-family: var(--f-display);
-  font-weight: 700;
-  font-size: clamp(3.2rem, 5.5vw, 6.5rem);
-  line-height: 1.05;
-  color: var(--tinta);
-  margin: 0;
-}
-
-.intro-text p {
-  font-family: var(--f-body);
-  font-weight: 500;
-  font-size: clamp(1.2rem, 1.7vw, 2rem);
-  line-height: 1.7;
-  color: var(--tinta);
-}
-
-.intro-btn {
-  font-family: var(--f-body);
-  display: inline-block;
-  margin-top: 32px;
-  padding: 14px 32px;
-  border: 1px solid rgba(242, 242, 243, 0.3);
-  border-radius: 999px;
-  color: var(--tinta);
-  text-decoration: none;
-  font-weight: 500;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
-}
-
-.intro-btn:hover { background: var(--tinta); color: var(--bg); border-color: var(--tinta); }
-
-@media (max-width: 900px) {
-  .intro { padding: 80px 0; }
-  .intro-inner { grid-template-columns: 1fr; gap: 32px; padding: 0 20px; }
-  .intro-left { flex-direction: column; align-items: flex-start; gap: 20px; }
-  .intro-mascota { height: 200px; }
-}
-
 /* ── Reglamento: título arriba + 2 columnas x 5 filas ── */
 
 /* ═══ Solicitud (Participantes de QPerú) ═════════════ */
@@ -968,12 +906,6 @@ a.colab-card:hover {
 
 /* ── Pie de página ── */
 .qfoot { position: relative; overflow: hidden; background: var(--fondo); color: var(--tinta); }
-
-/* La página "Relaciones Públicas" va en #111016: el pie sigue ese color
-   para que no se vea la costura con la sección (solo en esa ruta). */
-body:has(.rp-pagina) .qfoot { background: #111016; }
-
-:root[data-theme='light'] body:has(.rp-pagina) .qfoot { background: var(--fondo); }
 
 .qfoot-top {
   display: flex;

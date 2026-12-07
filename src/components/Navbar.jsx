@@ -1,162 +1,174 @@
-import { useState, useRef, useEffect } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
 import { useTheme } from '../hooks/useTheme'
-import { AREAS } from '../data/team'
+import { navegacion } from '../data/navegacion'
 import logo from '../assets/LOGO2 FINAL nav.svg'
+import logoClaro from '../assets/LOGO2 FINAL.svg'
 import './Navbar.css'
 
-// Estructura del menú: cada ítem puede tener "children" (submenú desplegable).
-// Los href "#" son páginas que aún no existen: cámbialos cuando las crees.
-// Para secciones de la portada usa "/#id" (funciona desde cualquier página).
-// Las etiquetas visibles vienen de t.nav.menu (ver src/i18n/content.js).
-// Los submenús se nombran automáticamente "Subíndice 1..n" (ver más abajo).
-const MENU = [
-  // "Acerca de": botón que lleva a la página interna con la estructura
-  // completa (Descripción de QPerú, Visión y Misión → src/pages/AcercaDe.jsx).
-  // Subíndices con nombre propio (es/en): cada uno lleva a su página.
-  // El 4.º todavía no tiene nombre: sin "es/en" se numera solo como
-  // "Subíndice 4" (ver textoSub) hasta que se le ponga etiqueta.
-  {
-    key: 'acercaDe',
-    href: '/acerca-de',
-    children: [
-      // `qu` = traducción al quechua sureño unificado (docs/quechua/glosario.md §4)
-      { href: '/mision', es: 'Misión y Visión', en: 'Mission and Vision', qu: 'Kamachiy ñawpaq' }, // REVISAR
-      { href: '/organizacion', es: 'Organización', en: 'Organization', qu: 'Kamachiy' }, // REVISAR
-      { href: '/reglamento', es: 'Reglamentos y Políticas', en: 'Regulations and Policies', qu: 'Kamachiykuna política' }, // REVISAR
-      { href: '/acerca-de#colaboraciones' },
-    ],
-  },
-  {
-    key: 'eventos',
-    // La sección de eventos vive en /eventos y se abre desde el
-    // subíndice "Eventos Anteriores" (y también al pulsar el padre).
-    href: '/eventos',
-    children: [
-      { href: '/eventos', es: 'Eventos Anteriores', en: 'Past events', qu: 'Kanraq llamkanakuykuna' }, // REVISAR
-      { href: '/proximos-eventos', es: 'Próximos Eventos', en: 'Upcoming events', qu: 'Qhipa llamkanakuykuna' }, // REVISAR
-    ],
-  },
-  {
-    key: 'publicaciones',
-    // Dos subíndices. "Noticias" lleva a /noticias (su contenido se
-    // modifica en src/data/noticias.js); "Artículos" aún no tiene página:
-    // cambia su href '#' cuando la crees.
-    children: [
-      // Noticias ya existe: página /noticias (src/pages/Noticias.jsx),
-      // contenido editable en src/data/noticias.js.
-      { href: '/noticias', es: 'Noticias', en: 'News', qu: 'Chaninchikuna' }, // REVISAR
-      { href: '#', es: 'Artículos', en: 'Articles', qu: 'Qillqakuna' }, // REVISAR
-    ],
-  },
-  {
-    key: 'equipo',
-    // href: pulsar "Equipo" lleva al equipo completo.
-    // Subíndices: cada área de coordinación de "Miembros del Equipo"
-    // (nombres tomados de AREAS en src/data/team.js, una sola fuente).
-    href: '/sobre-nosotros#equipo',
-    children: AREAS.map((a) => ({
-      href: `/sobre-nosotros#area-${a.id}`,
-      es: a.nombre,
-      en: a.nombreEn,
-      qu: a.nombreQu,
-      simbolo: a.simbolo,
-    })),
-  },
-  { key: 'solicitud', href: '/solicitud' },
-]
+const IDIOMAS = [{ id: 'es', corto: 'ES' }, { id: 'en', corto: 'EN' }, { id: 'qu', corto: 'QU' }]
+const ESCRITORIO = '(min-width: 1181px) and (hover: hover)'
 
-// Opciones del selector de idioma (esquina superior derecha).
-// El nombre visible se traduce con t.nav.idiomas[id].
-const IDIOMAS = [
-  { id: 'es', corto: 'ES' },
-  { id: 'en', corto: 'EN' },
-  { id: 'qu', corto: 'QU' },
-]
+function grupoActivo(item, pathname) {
+  return item.href?.split('#')[0] === pathname || item.children?.some((sub) => grupoActivo(sub, pathname))
+}
 
 export default function Navbar() {
-  const [openIndex, setOpenIndex] = useState(null) // submenú abierto
-  const [mobileOpen, setMobileOpen] = useState(false) // menú hamburguesa
-  const [langOpen, setLangOpen] = useState(false) // selector de idioma abierto
+  const [openKey, setOpenKey] = useState(null)
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const [langOpen, setLangOpen] = useState(false)
   const navRef = useRef(null)
+  const cierre = useRef(null)
+  const enfocarMenu = useRef(null)
+  const { pathname, hash, key: locationKey } = useLocation()
   const { lang, setLang, t } = useLanguage()
   const { theme, toggleTheme } = useTheme()
-
   const nav = t.nav
   const idiomaActual = IDIOMAS.find((i) => i.id === lang) || IDIOMAS[0]
   const nombreIdioma = nav.idiomas[idiomaActual.id] || idiomaActual.corto
   const temaOscuro = theme !== 'light'
 
-  // Texto de cada subíndice: si trae es/en se muestra traducido; si no,
-  // se numera como "Subíndice 1..n" (menús antiguos: eventos, blog…).
-  // Si el ítem trae símbolo, va a la derecha del nombre ("λ Asuntos
-  // Académicos" → "Asuntos Académicos λ").
-  const textoSub = (sub, j) => {
-    const base =
-      lang === 'qu' && sub.qu
-        ? sub.qu
-        : sub.es || sub.en
-          ? lang === 'en' && sub.en
-            ? sub.en
-            : sub.es
-          : `${nav.menu.subindice} ${j + 1}`
-    return sub.simbolo ? (
-      <>
-        {base} <span className="nav__simbolo">{sub.simbolo}</span>
-      </>
-    ) : (
-      base
-    )
-  }
-
-  // Cerrar submenú al hacer clic fuera o presionar Escape
-  useEffect(() => {
-    const onClickOutside = (e) => {
-      if (navRef.current && !navRef.current.contains(e.target)) {
-        setOpenIndex(null)
-        setLangOpen(false)
-      }
-    }
-    const onKey = (e) => {
-      if (e.key === 'Escape') {
-        setOpenIndex(null)
-        setLangOpen(false)
-      }
-    }
-    document.addEventListener('mousedown', onClickOutside)
-    document.addEventListener('keydown', onKey)
-    return () => {
-      document.removeEventListener('mousedown', onClickOutside)
-      document.removeEventListener('keydown', onKey)
-    }
+  const closeAll = useCallback(() => {
+    clearTimeout(cierre.current)
+    setOpenKey(null)
+    setLangOpen(false)
+    setMobileOpen(false)
   }, [])
 
-  const closeAll = () => {
-    setOpenIndex(null)
-    setMobileOpen(false)
+  useEffect(() => { closeAll() }, [locationKey, closeAll])
+
+  useEffect(() => {
+    const cerrarFuera = (event) => {
+      if (!navRef.current.contains(event.target)) closeAll()
+    }
+    const escritorio = matchMedia('(min-width: 1181px)')
+    document.addEventListener('pointerdown', cerrarFuera)
+    escritorio.addEventListener('change', closeAll)
+    return () => {
+      clearTimeout(cierre.current)
+      document.removeEventListener('pointerdown', cerrarFuera)
+      escritorio.removeEventListener('change', closeAll)
+    }
+  }, [closeAll])
+
+  function enfocar(id, ultimo = false) {
+    const opciones = document.getElementById(id)?.querySelectorAll('a, button')
+    if (opciones?.length) opciones[ultimo ? opciones.length - 1 : 0].focus()
   }
 
-  const elegirIdioma = (id) => {
+  useLayoutEffect(() => {
+    const pendiente = enfocarMenu.current
+    if (!pendiente) return
+    enfocarMenu.current = null
+    enfocar(pendiente.id, pendiente.ultimo)
+  }, [openKey, langOpen])
+
+  function abrirConFlecha(event, key) {
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return
+    event.preventDefault()
+    const id = key ? `nav-grupo-${key}` : 'nav-idiomas'
+    const ultimo = event.key === 'ArrowUp'
+    if (key ? openKey === key : langOpen) {
+      enfocar(id, ultimo)
+      return
+    }
+    clearTimeout(cierre.current)
+    enfocarMenu.current = { id, ultimo }
+    setOpenKey(key)
+    setLangOpen(!key)
+  }
+
+  function alTeclear(event) {
+    if (event.key === 'Escape') {
+      let selector
+      if (langOpen) {
+        setLangOpen(false)
+        selector = '.nav__lang-btn'
+      } else if (openKey) {
+        clearTimeout(cierre.current)
+        selector = `[aria-controls="nav-grupo-${openKey}"]`
+        setOpenKey(null)
+      } else if (mobileOpen) {
+        closeAll()
+        selector = '.nav__toggle'
+      }
+      if (selector) {
+        event.preventDefault()
+        navRef.current.querySelector(selector)?.focus()
+      }
+      return
+    }
+
+    const menu = event.target.closest('.nav__dropdown, .nav__lang-menu')
+    if (!menu || !['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return
+    const opciones = [...menu.querySelectorAll('a, button')]
+    const actual = opciones.indexOf(event.target)
+    if (actual < 0) return
+    event.preventDefault()
+    let siguiente = (actual + (event.key === 'ArrowUp' ? -1 : 1) + opciones.length) % opciones.length
+    if (event.key === 'Home') siguiente = 0
+    if (event.key === 'End') siguiente = opciones.length - 1
+    opciones[siguiente]?.focus()
+  }
+
+  function activarHover(event, item) {
+    if (event.pointerType !== 'mouse' || !matchMedia(ESCRITORIO).matches) return
+    clearTimeout(cierre.current)
+    if (!langOpen && !event.currentTarget.parentElement.querySelector('.nav__dropdown:focus-within')) {
+      setOpenKey(item.children ? item.key : null)
+    }
+  }
+
+  function salirHover(event, key) {
+    if (event.pointerType !== 'mouse' || !matchMedia(ESCRITORIO).matches) return
+    const li = event.currentTarget
+    clearTimeout(cierre.current)
+    cierre.current = setTimeout(() => {
+      if (!li.contains(document.activeElement)) setOpenKey((actual) => actual === key ? null : actual)
+    }, 160)
+  }
+
+  function elegirIdioma(id) {
     setLang(id)
     setLangOpen(false)
+    navRef.current.querySelector('.nav__lang-btn').focus()
+  }
+
+  function actual(href) {
+    const [ruta, ancla] = href.split('#')
+    return pathname === ruta && (ancla ? hash === `#${ancla}` : !hash) ? (ancla ? 'location' : 'page') : undefined
+  }
+
+  function links(items) {
+    return items.map((sub, i) => (
+      <li key={sub.href}>
+        <Link to={sub.href} aria-current={actual(sub.href)} onClick={closeAll}>
+          {sub[lang] || sub.es || `${nav.menu.subindice} ${i + 1}`}
+          {sub.simbolo && <span className="nav__simbolo"> {sub.simbolo}</span>}
+        </Link>
+      </li>
+    ))
   }
 
   return (
-    <header className="nav" ref={navRef}>
-      <a href="/" className="nav__logo" aria-label={nav.aria.inicio} onClick={closeAll}>
-        <img src={logo} alt="QPerú" />
-      </a>
+    <header className="nav" ref={navRef} onKeyDown={alTeclear} onBlur={(event) => {
+      if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) closeAll()
+    }}>
+      <Link to="/" className="nav__logo" aria-label={nav.aria.inicio} onClick={closeAll}>
+        <img src={temaOscuro ? logo : logoClaro} alt="QPerú" />
+      </Link>
 
-      {/* Selector de idioma: botón redondeado con menú desplegable */}
       <div className="nav__actions">
         <div className={`nav__lang ${langOpen ? 'is-open' : ''}`}>
           <button
             type="button"
             className="nav__lang-btn"
-            aria-haspopup="listbox"
+            aria-controls="nav-idiomas"
             aria-expanded={langOpen}
             aria-label={`${nav.aria.idioma}: ${nombreIdioma}`}
-            onClick={() => setLangOpen((v) => !v)}
+            onClick={() => { setOpenKey(null); setLangOpen((v) => !v) }}
+            onKeyDown={(event) => abrirConFlecha(event, null)}
           >
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.7">
               <circle cx="12" cy="12" r="9" />
@@ -166,15 +178,14 @@ export default function Navbar() {
             <span className="nav__lang-caret" aria-hidden="true" />
           </button>
 
-          <ul className="nav__lang-menu" role="listbox" aria-label={nav.aria.elegirIdioma}>
+          <ul id="nav-idiomas" className="nav__lang-menu" aria-label={nav.aria.elegirIdioma} inert={langOpen ? undefined : ''}>
             {IDIOMAS.map((idioma) => {
               const activo = idioma.id === lang
               return (
-                <li key={idioma.id} role="presentation">
+                <li key={idioma.id}>
                   <button
                     type="button"
-                    role="option"
-                    aria-selected={activo}
+                    aria-pressed={activo}
                     onClick={() => elegirIdioma(idioma.id)}
                   >
                     <span>{nav.idiomas[idioma.id] || idioma.corto}</span>
@@ -220,79 +231,47 @@ export default function Navbar() {
         </button>
       </div>
 
-      <button
-        className="nav__toggle"
-        aria-label={nav.aria.abrirMenu}
-        aria-expanded={mobileOpen}
-        onClick={() => setMobileOpen((v) => !v)}
-      >
-        <span />
-        <span />
-        <span />
+      <button type="button" className="nav__toggle" aria-label={mobileOpen ? nav.aria.cerrarMenu : nav.aria.abrirMenu} aria-controls="nav-principal"
+        aria-expanded={mobileOpen} onClick={() => {
+          clearTimeout(cierre.current)
+          setOpenKey(null)
+          setLangOpen(false)
+          setMobileOpen((abierto) => !abierto)
+        }}>
+        <span /><span /><span />
       </button>
 
-      <nav
-        className={`nav__menu ${mobileOpen ? 'is-open' : ''}`}
-        aria-label={nav.aria.navegacion}
-      >
+      <nav id="nav-principal" className={`nav__menu${mobileOpen ? ' is-open' : ''}`} aria-label={nav.aria.navegacion}>
         <ul className="nav__list">
-          {MENU.map((item, i) => {
-            const isOpen = openIndex === i
+          {navegacion.map((item) => {
+            const isOpen = openKey === item.key
+            const control = `nav-grupo-${item.key}`
+            const label = nav.menu[item.key]
             return (
-              <li
-                key={item.key}
-                className={`nav__item ${isOpen ? 'is-open' : ''}`}
-                onMouseEnter={() => item.children && setOpenIndex(i)}
-                onMouseLeave={() => item.children && setOpenIndex(null)}
-              >
-                {item.children ? (
-                  <>
-                    {item.href ? (
-                      /* Enlace con submenú: en escritorio el clic navega a la
-                         página (el submenú ya abre al pasar el cursor); en el
-                         menú hamburguesa no hay hover, así que el primer
-                         toque abre el submenú y el segundo navega. */
-                      <a
-                        href={item.href}
-                        className="nav__link"
-                        aria-haspopup="true"
-                        aria-expanded={isOpen}
-                        onClick={(e) => {
-                          if (mobileOpen && !isOpen) {
-                            e.preventDefault()
-                            setOpenIndex(i)
-                          } else {
-                            closeAll()
-                          }
-                        }}
-                      >
-                        {nav.menu[item.key]}
-                      </a>
-                    ) : (
-                      <button
-                        className="nav__link"
-                        aria-haspopup="true"
-                        aria-expanded={isOpen}
-                        onClick={() => setOpenIndex(isOpen ? null : i)}
-                      >
-                        {nav.menu[item.key]}
-                      </button>
-                    )}
-                    <ul className="nav__dropdown">
-                      {item.children.map((sub, j) => (
-                        <li key={j}>
-                          <a href={sub.href} onClick={closeAll}>
-                            {textoSub(sub, j)}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </>
-                ) : (
-                  <a href={item.href} className="nav__link" onClick={closeAll}>
-                    {nav.menu[item.key]}
-                  </a>
-                )}
+              <li key={item.key} className={`nav__item${isOpen ? ' is-open' : ''}${grupoActivo(item, pathname) ? ' is-active' : ''}`}
+                onPointerEnter={(event) => activarHover(event, item)}
+                onPointerLeave={(event) => salirHover(event, item.key)}
+                onBlur={(event) => {
+                  if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
+                    setOpenKey((actual) => actual === item.key ? null : actual)
+                  }
+                }}>
+                <div className="nav__fila">
+                  {item.href && <Link to={item.href} className="nav__link" aria-current={actual(item.href)}
+                    onClick={closeAll} onKeyDown={item.children ? (event) => abrirConFlecha(event, item.key) : undefined}>{label}</Link>}
+                  {item.children && <button type="button" className={item.href ? 'nav__disclosure' : 'nav__link nav__disclosure'}
+                    aria-label={item.href ? `${isOpen ? nav.aria.cerrarMenu : nav.aria.abrirMenu} · ${label}` : undefined}
+                    aria-expanded={isOpen} aria-controls={control}
+                    onKeyDown={(event) => abrirConFlecha(event, item.key)}
+                    onClick={() => {
+                      clearTimeout(cierre.current)
+                      setLangOpen(false)
+                      setOpenKey(isOpen ? null : item.key)
+                    }}>
+                    {!item.href && label}
+                  </button>}
+                </div>
+                {item.children && <ul className="nav__dropdown" id={control} inert={isOpen ? undefined : ''}>{links(item.children)}</ul>}
               </li>
             )
           })}

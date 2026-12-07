@@ -1,7 +1,8 @@
-import { useEffect } from 'react'
-import { Routes, Route, useLocation, Navigate, matchPath } from 'react-router-dom'
+import { useEffect, useRef } from 'react'
+import { Routes, Route, useLocation, Navigate } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import FooterInstitucional from './components/FooterInstitucional'
 import Inicio from './pages/Inicio'
 import SobreNosotros from './pages/SobreNosotros'
 import Eventos from './pages/Eventos'
@@ -13,14 +14,20 @@ import MisionVisionValores from './pages/MisionVisionValores'
 import Solicitud from './pages/Solicitud'
 import AcercaDe from './pages/AcercaDe'
 import Noticias from './pages/Noticias'
+import Articulos from './pages/Articulos'
+import './paginasInternas.css'
+
+const rutasConVideo = new Set(['/mision', '/organizacion', '/sobre-nosotros'])
+
 function ScrollManager() {
   const { pathname, hash } = useLocation()
 
   useEffect(() => {
     if (hash) {
-      const el = document.querySelector(hash)
+      const el = pathname === '/' ? document.querySelector(hash) : document.getElementById(hash.slice(1))
       if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        const reduce = pathname !== '/' && matchMedia('(prefers-reduced-motion: reduce)').matches
+        el.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth', block: 'start' })
         return
       }
     }
@@ -32,13 +39,20 @@ function ScrollManager() {
 
 export default function App() {
   const { pathname } = useLocation()
+  const main = useRef(null)
+
+  useEffect(() => {
+    if (pathname === '/' || matchMedia('(prefers-reduced-motion: reduce)').matches || !main.current.animate) return
+    const entrada = main.current.animate([{ opacity: 0.94 }, { opacity: 1 }], { duration: 210, easing: 'ease-out' })
+    return () => entrada.cancel()
+  }, [pathname])
 
   return (
     <>
-      {pathname !== '/' && !matchPath('/reglamento', pathname) && <VideoBackground />}
+      {rutasConVideo.has(pathname.toLowerCase().replace(/\/$/, '')) && <VideoBackground />}
       <ScrollManager />
       <Navbar />
-      <main>
+      <main ref={main} data-interior={pathname === '/' ? undefined : ''}>
         <Routes>
           <Route path="/" element={<Inicio />} />
           <Route path="/sobre-nosotros" element={<SobreNosotros />} />
@@ -53,9 +67,10 @@ export default function App() {
           <Route path="/acerca-de" element={<AcercaDe />} />
           {/* Blog → Noticias (subíndice en Navbar, se edita en src/data/noticias.js) */}
           <Route path="/noticias" element={<Noticias />} />
+          <Route path="/articulos" element={<Articulos />} />
         </Routes>
       </main>
-      <Footer />
+      {pathname === '/' ? <FooterInstitucional /> : <Footer />}
     </>
   )
 }

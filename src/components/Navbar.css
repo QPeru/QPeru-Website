@@ -73,6 +73,8 @@ html {
 
 /* ── Selector de idioma (esquina superior derecha) ── */
 .nav__actions {
+  position: relative;
+  z-index: 3;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -183,7 +185,7 @@ html {
 }
 
 /* Idioma activo: dorado (detalle puntual) */
-.nav__lang-menu button[aria-selected="true"] {
+.nav__lang-menu button[aria-pressed="true"] {
   color: var(--nav-gold);
   font-weight: 600;
 }
@@ -257,6 +259,27 @@ html[data-theme="light"] header.nav {
   position: relative;
 }
 
+.nav__fila {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.nav__fila::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--nav-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms ease;
+  pointer-events: none;
+}
+
+.nav__fila:is(:hover, :focus-within)::after,
+.nav__item:is(.is-open, .is-active) > .nav__fila::after { transform: scaleX(1); }
+
 .nav__link {
   display: flex;
   align-items: center;
@@ -276,7 +299,22 @@ html[data-theme="light"] header.nav {
 }
 
 /* Flechita en los enlaces que tienen submenú */
-.nav__link[aria-haspopup]::after {
+.nav__disclosure {
+  color: var(--nav-text-muted);
+  cursor: pointer;
+}
+
+.nav__disclosure:not(.nav__link) {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.nav__disclosure::after {
   content: "";
   width: 7px;
   height: 7px;
@@ -286,19 +324,18 @@ html[data-theme="light"] header.nav {
   transition: transform 0.2s ease;
 }
 
-.nav__link[aria-expanded="true"]::after {
+.nav__disclosure[aria-expanded="true"]::after {
   transform: translateY(1px) rotate(225deg);
 }
 
 .nav__link:hover,
-.nav__item.is-open > .nav__link,
-.nav__link[aria-current="page"],
-.nav__link.active {
+.nav__disclosure:hover,
+.nav__item:is(.is-open, .is-active) > .nav__fila :is(.nav__link, .nav__disclosure) {
   color: var(--nav-text);
-  border-bottom-color: var(--nav-accent);
 }
 
 .nav__link:focus-visible,
+.nav__disclosure:focus-visible,
 .nav__dropdown a:focus-visible,
 .nav__logo:focus-visible,
 .nav__toggle:focus-visible,
@@ -314,8 +351,14 @@ html[data-theme="light"] header.nav {
   position: absolute;
   top: 100%;
   left: 50%;
-  min-width: 260px;
-  max-width: 400px; /* holgura para que "Operaciones y Logística ⊗" no parta de línea */
+  width: max-content;
+  min-width: min(260px, calc(100vw - 32px));
+  max-width: min(380px, calc(100vw - 32px));
+  max-height: calc(100dvh - var(--nav-height) - 16px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  z-index: 2;
   margin: 0;
   padding: 8px 0;
   list-style: none;
@@ -347,13 +390,12 @@ html[data-theme="light"] header.nav {
   line-height: 1.35;
   text-decoration: none;
   border-left: 3px solid transparent;
-  /* el nombre y su símbolo (λ ∇ ∪ § ∝ ⊗) van siempre en una sola línea:
-     el desplegable se ensancha solo si hace falta */
-  white-space: nowrap;
+  overflow-wrap: anywhere;
   transition: background 0.15s ease, border-color 0.15s ease;
 }
 
-.nav__dropdown a:hover {
+.nav__dropdown a:hover,
+.nav__dropdown a[aria-current] {
   background: var(--drop-hover-bg);
   border-left-color: var(--nav-accent);
 }
@@ -448,14 +490,22 @@ html[data-theme="light"] header.nav {
     font-size: 1.15rem;
     text-align: left;
     border-bottom: 1px solid var(--nav-border);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    min-width: 0;
   }
+
+  .nav__disclosure:not(.nav__link) { width: 44px; flex: 0 0 44px; }
 
   /* En móvil el submenú se despliega dentro del flujo */
   .nav__dropdown {
     position: static;
     display: none;
+    width: auto;
     min-width: 0;
     max-width: none;
+    max-height: none;
+    overflow: visible;
     margin: 8px 0 12px;
     border-top: 1px solid var(--nav-border);
     opacity: 1;
@@ -472,7 +522,13 @@ html[data-theme="light"] header.nav {
   .nav__item.is-open > .nav__dropdown {
     display: block;
     transform: none;
+    animation: nav-desplegar 160ms ease-out;
   }
+}
+
+@keyframes nav-desplegar {
+  from { opacity: 0; translate: 0 -4px; }
+  to { opacity: 1; translate: 0 0; }
 }
 
 /* Modo celular: la barra se compacta para que logo + idioma + tema +
@@ -494,8 +550,9 @@ html[data-theme="light"] header.nav {
 
 @media (prefers-reduced-motion: reduce) {
   .nav__dropdown,
+  .nav__fila::after,
   .nav__link,
-  .nav__link::after,
+  .nav__disclosure::after,
   .nav__toggle span,
   .nav__dropdown a,
   .nav__lang-btn,
@@ -504,4 +561,5 @@ html[data-theme="light"] header.nav {
   .nav__lang-menu button {
     transition: none;
   }
+  .nav__item.is-open > .nav__dropdown { animation: none; }
 }

@@ -1,0 +1,80 @@
+/* Tokens compartidos por las superficies internas. La portada conserva sus estilos. */
+main[data-interior] {
+  --interior-espacio: clamp(1rem, 2.6vw, 2.5rem);
+  --interior-radio: 12px;
+  --interior-borde: var(--linea);
+  --interior-acento: var(--rojo);
+  --interior-dorado: var(--oro);
+}
+
+.interior-articulos {
+  min-height: 48vh;
+  background: var(--fondo);
+}
+
+.interior-articulos h1 {
+  margin-bottom: var(--interior-espacio);
+}
+
+.interior-articulos h1::after {
+  content: '';
+  display: block;
+  width: 68px;
+  height: 2px;
+  margin-top: 0.32em;
+  background: linear-gradient(90deg, var(--interior-acento), var(--interior-dorado));
+}
+
+.interior-articulos .btn,
+.interior-estado .btn {
+  display: inline-block;
+  margin-top: 1.25rem;
+  border-radius: var(--interior-radio);
+}
+
+.interior-estado {
+  text-wrap: pretty;
+}
+
+.interior-estado .btn {
+  color: inherit;
+}
+
+.interior-organizacion ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: var(--interior-espacio);
+  list-style: none;
+}
+
+.interior-organizacion li > a {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  height: 100%;
+  padding: 1rem;
+  border: 1px solid var(--interior-borde);
+  border-radius: var(--interior-radio);
+  background: var(--superficie);
+  color: var(--tinta);
+  text-decoration: none;
+  transition: border-color 180ms ease;
+}
+
+.interior-organizacion li > a:hover { border-color: var(--interior-acento); }
+.interior-organizacion li span { color: var(--interior-dorado); font-weight: 700; font-size: 1.3em; }
+
+@media (max-width: 530px) {
+  #solicitud .sol-cards .contacto-card {
+    justify-content: flex-start;
+    gap: 0.85rem;
+    padding: 14px;
+  }
+
+  #solicitud :is(.contacto-qr, .contacto-icon) { width: 66px; height: 66px; }
+  #solicitud .contacto-card-texto { min-width: 0; overflow-wrap: anywhere; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interior-organizacion li > a { transition: none; }
+}

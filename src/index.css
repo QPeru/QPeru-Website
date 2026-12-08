@@ -124,7 +124,7 @@ h1, h2 {
 
 /* Título de página: el h1 y "Equipo de trabajo" comparten tamaño */
 h1,
-#equipo h2 {
+#equipo h1 {
   font-size: var(--fs-titulo-pagina);
   line-height: 0.98;
   letter-spacing: -0.035em;
@@ -692,14 +692,14 @@ a.colab-card:hover {
    no se leería sobre la foto). El título se apoya con su propia sombra,
    que no oscurece la imagen. */
 :root:not([data-theme='light']) #solicitud {
-  background-image: url('/unete_fondo.png');
+  background-image: url('/unete_fondo.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 }
 
 /* Sombra propia del título: legible sobre cualquier zona de la foto */
-:root:not([data-theme='light']) #solicitud .sol-part h2 {
+:root:not([data-theme='light']) #solicitud .sol-part h1 {
   text-shadow: 0 2px 24px rgba(0, 0, 0, 0.75);
 }
 
@@ -720,7 +720,7 @@ a.colab-card:hover {
 }
 
 /* Título (como .tm-nivel__head) */
-.sol-part h2 {
+.sol-part h1 {
   margin: 0;
   font-weight: 700;
   font-size: clamp(1.9rem, 3.1vw, 2.6rem);
@@ -776,7 +776,7 @@ a.colab-card:hover {
   color: var(--tinta);
 }
 
-.contacto-card-texto h3 {
+.contacto-card-texto h2 {
   margin: 0 0 4px;
   font-size: 1.3rem;
   font-weight: 700;
@@ -989,7 +989,8 @@ a.colab-card:hover {
   user-select: none;
 }
 
-.qfoot-mark {
+.qfoot-bottom::after {
+  content: 'QPeru 2026' / '';
   display: block;
   font-family: var(--f-display);
   font-weight: 800;
@@ -1016,7 +1017,6 @@ a.colab-card:hover {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 0.9s cubic-bezier(.16, 1, .3, 1), transform 0.9s cubic-bezier(.16, 1, .3, 1);
-  will-change: opacity, transform;
 }
 
 .reveal-group.visto > * { opacity: 1; transform: none; }
@@ -1029,6 +1029,19 @@ a.colab-card:hover {
 .reveal-group.visto > *:nth-child(6) { transition-delay: 0.5s; }
 
 /* Texto solo para lectores de pantalla (títulos invisibles) */
+.skip-link {
+  position: fixed;
+  z-index: 10000;
+  inset: .75rem auto auto .75rem;
+  padding: .65rem 1rem;
+  border-radius: .4rem;
+  background: var(--bg);
+  color: var(--text);
+  transform: translateY(calc(-100% - 1rem));
+}
+.skip-link:focus { transform: none; }
+.route-loading { min-height: 100svh; }
+
 .solo-lectores {
   position: absolute;
   width: 1px;

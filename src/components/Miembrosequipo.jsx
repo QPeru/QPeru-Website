@@ -214,7 +214,7 @@ export default function MiembrosEquipo({ fotos = {}, tema = 'claro', area = null
 
   // En español el rol sale de PEOPLE ("Fundadora" -> "Co-fundadora")
   const rolFundador = (id) =>
-    !en && PEOPLE[id].fundador ? `Co-${PEOPLE[id].fundador.toLowerCase()}` : L.rolFund
+    lang === 'es' && PEOPLE[id].fundador ? `Co-${PEOPLE[id].fundador.toLowerCase()}` : L.rolFund
 
   const fila = (items) => (
     <div className="tm-fila">

@@ -177,7 +177,7 @@
 
 .area-card:hover { border-left-color: var(--interior-dorado, var(--oro)); }
 
-.area-card h4 {
+.area-card h3 {
   margin: 0 0 6px;
   font-size: clamp(1rem, 1.3vw, 1.15rem);
   font-weight: 700;
@@ -224,7 +224,7 @@
   border-left: 4px solid var(--c, #cda630); /* mismo estilo de barra */
 }
 
-.area-lista h4 {
+.area-lista h3 {
   margin: 0 0 4px;
   font-size: 1rem;
   font-weight: 700;
@@ -383,7 +383,7 @@
   padding-top: 14px;
 }
 
-.rp .rp-grid h4 {
+.rp .rp-grid h3 {
   margin: 4px 0 9px;
   font-size: 22px;
   font-weight: 700;
@@ -422,7 +422,7 @@
   border-radius: 12px;
 }
 
-.rp .person h4 {
+.rp .person h3 {
   margin: 4px 0 9px;
   font-size: 22px;
   font-weight: 700;
@@ -553,7 +553,7 @@
 }
 
 /* Legibilidad del título SIN oscurecer la foto: sombra suave propia */
-.hero-blend.rp-pagina h2 {
+.hero-blend.rp-pagina h1 {
   text-shadow: 0 2px 24px rgba(15, 15, 20, 0.55), 0 1px 3px rgba(15, 15, 20, 0.4);
 }
 

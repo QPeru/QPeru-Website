@@ -20,13 +20,13 @@ function useAreaPorHash() {
 // Título de sección formal: número dorado + título + filete (formato informe)
 function Titulo({ n, children }) {
   return (
-    <h3 className="area-h">
+    <h2 className="area-h">
       <span className="area-h__num" aria-hidden="true">
         {String(n).padStart(2, '0')}
       </span>
       <span>{children}</span>
       <span className="area-h__linea" aria-hidden="true" />
-    </h3>
+    </h2>
   )
 }
 
@@ -65,8 +65,7 @@ export default function Equipo() {
   // Contenido de la página del área.
   // · "Relaciones Públicas" tiene estructura propia: cabecera con entradilla,
   //   qué hace el área, equipo y consultas → t.areaRelaciones.
-  // · "Operaciones y Logística" usa el modelo de 8 secciones; está traducido
-  //   SOLO al español (EN/QU pendientes) → respaldo con content.es.
+  // · "Operaciones y Logística" usa el modelo de 8 secciones.
   const esRP = areaId === 'relaciones'
   const detalleRP = esRP ? t.areaRelaciones || content.es.areaRelaciones : null
   const detalle =
@@ -150,14 +149,14 @@ export default function Equipo() {
       >
         {area && <span className="area-wash" aria-hidden="true" />}
         <div className="container">
-          <h2>
+          <h1>
             {titulo}
             {area && (
               <span className="tm-simbolo" aria-hidden="true">
                 {area.simbolo}
               </span>
             )}
-          </h2>
+          </h1>
         </div>
       </section>
 
@@ -207,11 +206,11 @@ export default function Equipo() {
               <>
                 {/* Rejilla de 3 con filete superior en cada bloque */}
                 <section className="area-seccion" id="funciones">
-                  <h3 className="rp-h">{detalleRP.funcionesTitulo}</h3>
+                  <h2 className="rp-h">{detalleRP.funcionesTitulo}</h2>
                   <div className="rp-grid">
                     {detalleRP.funciones.map((f) => (
                       <article key={f.t}>
-                        <h4>{f.t}</h4>
+                        <h3>{f.t}</h3>
                         <p>{f.d}</p>
                       </article>
                     ))}
@@ -221,14 +220,14 @@ export default function Equipo() {
                 {/* Tarjetas .person (foto · cargo · nombre · universidad)
                     con los datos de team.js y fotos.js */}
                 <section className="area-seccion" id="equipo-area">
-                  <h3 className="rp-h">{detalleRP.equipoTitulo}</h3>
+                  <h2 className="rp-h">{detalleRP.equipoTitulo}</h2>
                   <div className="rp-people">
                     {equipoRP.map((p) => (
                       <article className="person" key={p.id}>
                         {p.foto && <img src={p.foto} alt="" loading="lazy" decoding="async" />}
                         <div>
                           <p className="role">{p.rol}</p>
-                          <h4>{p.nombre}</h4>
+                          <h3>{p.nombre}</h3>
                           <p>{p.universidad}</p>
                         </div>
                       </article>
@@ -239,7 +238,7 @@ export default function Equipo() {
                 {/* Dos columnas: título + entradilla | acordeón de consultas */}
                 <section className="area-seccion rp-query" id="consultas">
                   <div>
-                    <h3 className="rp-h">{detalleRP.consultasTitulo}</h3>
+                    <h2 className="rp-h">{detalleRP.consultasTitulo}</h2>
                     <p>{detalleRP.consultasTexto}</p>
                   </div>
                   <div className="rp-consultas">
@@ -273,7 +272,7 @@ export default function Equipo() {
                 <div className="area-detalle__grid">
                   {detalle.areas.map((a) => (
                     <article className="area-card" key={a.titulo}>
-                      <h4>{a.titulo}</h4>
+                      <h3>{a.titulo}</h3>
                       <p>{a.desc}</p>
                       {/* dato de impacto: si sigue en null, no se muestra */}
                       {a.dato && <span className="area-card__dato">{a.dato}</span>}
@@ -298,7 +297,7 @@ export default function Equipo() {
                 <ul className="area-lista">
                   {detalle.logros.map((l) => (
                     <li key={l.t}>
-                      <h4>{l.t}</h4>
+                      <h3>{l.t}</h3>
                       <p>{l.d}</p>
                     </li>
                   ))}
@@ -325,7 +324,7 @@ export default function Equipo() {
                 <ul className="area-lista">
                   {detalle.aliados.map((al) => (
                     <li key={al.t}>
-                      <h4>{al.t}</h4>
+                      <h3>{al.t}</h3>
                       <p>{al.d}</p>
                     </li>
                   ))}

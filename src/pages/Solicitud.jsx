@@ -36,7 +36,9 @@ export default function Solicitud() {
           <div className="sol-mascota">
             <img
               className="sol-mascota-img"
-              src="/oso.png"
+              src="/oso.webp"
+              width="533"
+              height="802"
               alt={s.altMascota}
               role="button"
               tabIndex={0}
@@ -57,7 +59,7 @@ export default function Solicitud() {
 
           {/* Derecha: título, barra, tarjetas de la comunidad y botón al form */}
           <div className="sol-part" style={{ '--nivel': COLOR_PART }}>
-            <h2>{s.title}</h2>
+            <h1>{s.title}</h1>
             <span className="sol-bar" aria-hidden="true" />
 
             {/* WhatsApp + Discord (antes estaban en /contactanos) */}
@@ -65,7 +67,7 @@ export default function Solicitud() {
               <a id="grupo-whatsapp" className="contacto-card" href={whatsapp.href} target="_blank" rel="noopener noreferrer">
                 <img className="contacto-qr" src={waQr} alt={co.whatsappTitulo} width="120" height="120" />
                 <div className="contacto-card-texto">
-                  <h3>{co.whatsappTitulo}</h3>
+                  <h2>{co.whatsappTitulo}</h2>
                   <p>{t.unete.qrSub}</p>
                 </div>
               </a>
@@ -75,7 +77,7 @@ export default function Solicitud() {
                   <svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path d={discord.path} fill="currentColor" /></svg>
                 </span>
                 <div className="contacto-card-texto">
-                  <h3>{co.discordTitulo}</h3>
+                  <h2>{co.discordTitulo}</h2>
                   <p>{co.discordSub}</p>
                 </div>
               </a>

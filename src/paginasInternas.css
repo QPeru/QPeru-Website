@@ -40,6 +40,8 @@ main[data-interior] {
   color: inherit;
 }
 
+:root:not([data-theme='light']) .interior-articulos .btn-linea { color: var(--tinta); }
+
 .interior-organizacion ul {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));

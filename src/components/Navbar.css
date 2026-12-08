@@ -307,7 +307,7 @@ html[data-theme="light"] header.nav {
 .nav__disclosure:not(.nav__link) {
   display: grid;
   place-items: center;
-  width: 20px;
+  width: 24px;
   min-height: 44px;
   padding: 0;
   border: 0;

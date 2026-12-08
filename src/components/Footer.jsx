@@ -43,7 +43,7 @@ export default function Footer() {
           </Link>
 
           <p className="qfoot-credit">
-            <span lang={f.creditoWeb ? undefined : 'es'}>{f.creditoWeb || 'Diseñador y Desarrollador Web'}</span>
+            <span>{f.creditoWeb}</span>
             <strong>Dire Espinal Pecho</strong>
           </p>
 
@@ -76,9 +76,7 @@ export default function Footer() {
       </div>
 
       {/* Nombre gigante tenue */}
-      <div className="qfoot-bottom" aria-hidden="true">
-        <span className="qfoot-mark">QPeru 2026</span>
-      </div>
+      <div className="qfoot-bottom" aria-hidden="true" />
     </footer>
   )
 }

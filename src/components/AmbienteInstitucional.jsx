@@ -2,27 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import CampoEstelar from './CampoEstelar'
 import { drawMachuPicchu } from './misionIlustraciones'
 
-const nodosAndinos = [[.52, .31], [.64, .21], [.73, .36], [.84, .18], [.91, .33], [.98, .23]]
-
-function dibujarConexiones(context, width, height) {
-  context.save()
-  context.lineWidth = .75
-  context.strokeStyle = '#e0b04a55'
-  context.fillStyle = '#ffc56db0'
-  context.beginPath()
-  for (const [index, [x, y]] of nodosAndinos.entries()) {
-    if (index === 0) context.moveTo(x * width, y * height)
-    else context.lineTo(x * width, y * height)
-  }
-  context.stroke()
-  for (const [x, y] of nodosAndinos) {
-    context.beginPath()
-    context.arc(x * width, y * height, 1.6, 0, Math.PI * 2)
-    context.fill()
-  }
-  context.restore()
-}
-
 export function useVisibilidad(margen = '0px') {
   const ref = useRef(null)
 
@@ -80,7 +59,6 @@ export function PaisajeCuantico() {
       context.save()
       drawMachuPicchu(context, width, height)
       context.restore()
-      dibujarConexiones(context, width, height)
       marcarDibujado(true)
     }
     const tamano = new ResizeObserver(([entrada]) => {
@@ -90,7 +68,7 @@ export function PaisajeCuantico() {
     const presencia = new IntersectionObserver(([entrada]) => {
       cerca = entrada.isIntersecting
       dibujar()
-    }, { rootMargin: '240px' })
+    })
     tamano.observe(canvas)
     presencia.observe(canvas)
     return () => {

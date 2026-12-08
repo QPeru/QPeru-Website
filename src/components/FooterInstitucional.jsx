@@ -8,15 +8,14 @@ import SocialDock from './SocialDock'
 
 const contacto = socialLinks.find(({ href }) => href.startsWith('mailto:'))
 const enlaces = [
-  ['/acerca-de', 'Acerca de', 'About us'],
-  ['/eventos', 'Eventos Anteriores', 'Past events'],
-  ['/noticias', 'Noticias', 'News'],
-  ['/solicitud', 'Únete', 'Join us'],
+  ['/acerca-de', { es: 'Acerca de', en: 'About us', qu: 'Ñuqanchikmanta' }],
+  ['/eventos', { es: 'Eventos Anteriores', en: 'Past events', qu: 'Kanraq llamkanakuykuna' }],
+  ['/noticias', { es: 'Noticias', en: 'News', qu: 'Chaninchikuna' }],
+  ['/solicitud', { es: 'Únete', en: 'Join us', qu: 'Ayninkuy' }],
 ]
 
 export default function FooterInstitucional() {
-  const { lang, t } = useLanguage()
-  const idioma = lang === 'en' ? 'en' : 'es'
+  const { lang: idioma, t } = useLanguage()
   const { pie } = presentacion[idioma]
   return (
     <footer className="qi-footer" lang={idioma}>
@@ -31,7 +30,7 @@ export default function FooterInstitucional() {
         <nav aria-label={pie.navegacion}>
           <h2>{pie.navegacion}</h2>
           <ul>
-            {enlaces.map(([ruta, es, en]) => <li key={ruta}><Link to={ruta}>{idioma === 'en' ? en : es}</Link></li>)}
+            {enlaces.map(([ruta, titulo]) => <li key={ruta}><Link to={ruta}>{titulo[idioma]}</Link></li>)}
             <li><Link to="/reglamento">{pie.reglamento}</Link></li>
           </ul>
         </nav>
@@ -41,8 +40,8 @@ export default function FooterInstitucional() {
           <SocialDock />
         </div>
         <div className="qi-footer-cierre">
-          <p lang={lang}>© {new Date().getFullYear()} QPerú. {t.footer.derechos}</p>
-          <p>{t.footer.creditoWeb || 'Diseñador y Desarrollador Web'} <strong>Dire Espinal Pecho</strong></p>
+          <p>© {new Date().getFullYear()} QPerú. {t.footer.derechos}</p>
+          <p>{t.footer.creditoWeb} <strong>Dire Espinal Pecho</strong></p>
         </div>
       </div>
     </footer>

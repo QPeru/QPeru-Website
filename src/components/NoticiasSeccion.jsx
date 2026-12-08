@@ -1,9 +1,11 @@
 ﻿import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
-import { NOTICIAS } from '../data/noticias'
+import { localizarNoticia, NOTICIAS } from '../data/noticias'
+import { crearFormatoFecha } from '../i18n/formatoFecha'
 import CampoEstelar from './CampoEstelar'
 import NoticiasPlaneta from './NoticiasPlaneta'
+import FotoCercana from './FotoCercana'
 import './NoticiasSeccion.css'
 
 const ordenFecha = ({ fecha }) => fecha ? Date.parse(fecha) : Number.MIN_SAFE_INTEGER
@@ -13,10 +15,6 @@ const NOTICIAS_EDITORIAL = [principal, ...secundarias.sort((a, b) => (
   Number(Boolean(b.seleccionEditorial)) - Number(Boolean(a.seleccionEditorial))
 ))].slice(0, 3)
 const normalizar = (texto) => texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim()
-const INDICE = NOTICIAS_ORDENADAS.map((noticia) => ({
-  noticia,
-  texto: normalizar([noticia.titulo, noticia.resumen, noticia.autor, noticia.cuerpo].flat().join(' ')),
-}))
 
 const FLECHA = 'M6 18 18 6M8 6h10v10'
 const DERECHA = 'M4 12h15m-6-6 6 6-6 6'
@@ -39,7 +37,8 @@ function fechaCorta(fecha, formato) {
   return `${dia} ${mes.charAt(0).toUpperCase()}${mes.slice(1).replace(/\.$/, '')}. ${anio}`
 }
 
-function TarjetaNoticia({ noticia, destacada, destino, textos, formatoFecha }) {
+function TarjetaNoticia({ noticia, destacada, destino, textos, formatoFecha, Heading }) {
+  const foto = noticia.foto || noticia.fotos?.[0]
   const tipo = Object.hasOwn(textos.categorias, noticia.categoria)
     ? textos.categorias[noticia.categoria]
     : textos.categorias.general
@@ -48,21 +47,21 @@ function TarjetaNoticia({ noticia, destacada, destino, textos, formatoFecha }) {
     <article className={destacada ? 'nt-card nt-card--destacada' : 'nt-card'}>
       {noticia.imagen === 'fachada' && <div className="nt-card__foto nt-fachada" aria-hidden="true" />}
       {noticia.imagen && noticia.imagen !== 'fachada' && (
-        <img className="nt-card__foto" src={noticia.imagen} alt="" decoding="async"
-          loading={destacada ? 'eager' : 'lazy'} style={{ objectPosition: noticia.foto?.posicion }} />
+        <FotoCercana className="nt-card__foto" src={foto?.miniatura || noticia.imagen} alt=""
+          style={{ objectPosition: foto?.posicion }} />
       )}
       <header className="nt-card__meta">
         {noticia.fecha && (
           <time className="nt-card__fecha" dateTime={noticia.fecha}>
-            <Icono d={CALENDARIO} /> {fechaCorta(noticia.fecha, formatoFecha)}
+            <Icono d={CALENDARIO} /> {formatoFecha(noticia.fecha)}
           </time>
         )}
         <span className="nt-card__tipo">{tipo}</span>
       </header>
       <div className="nt-card__contenido">
         {destacada && <p className="nt-card__etiqueta">{textos.destacada}</p>}
-        <h3 lang="es">{noticia.titulo}</h3>
-        <p className="nt-card__resumen" lang="es">{noticia.resumen}</p>
+        <Heading className="nt-card__titulo" lang={noticia.idioma}>{noticia.titulo}</Heading>
+        <p className="nt-card__resumen" lang={noticia.idioma}>{noticia.resumen}</p>
         <Link
           className="nt-card__abrir nt-enlace"
           to={destino}
@@ -77,14 +76,14 @@ function TarjetaNoticia({ noticia, destacada, destino, textos, formatoFecha }) {
   )
 }
 
-function DetalleNoticia({ noticia, cerrar, textos, locale }) {
+function DetalleNoticia({ noticia, cerrar, textos, idioma }) {
   const dialogo = useRef(null)
   useEffect(() => {
     const elemento = dialogo.current
     if (!elemento.open) elemento.showModal()
   }, [])
 
-  const fecha = noticia.fecha && new Intl.DateTimeFormat(locale, {
+  const fecha = noticia.fecha && crearFormatoFecha(idioma, {
     day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Lima',
   }).format(new Date(noticia.fecha))
   const fotos = noticia.fotos ?? (noticia.foto ? [noticia.foto] : [])
@@ -96,7 +95,7 @@ function DetalleNoticia({ noticia, cerrar, textos, locale }) {
           <Icono d={CERRAR} />
         </button>
       </form>
-      <div lang="es">
+      <div lang={noticia.idioma}>
         <p className="nt-dialogo__meta">
           {fecha && <><time dateTime={noticia.fecha}>{fecha}</time> · </>}{noticia.autor}
         </p>
@@ -104,16 +103,16 @@ function DetalleNoticia({ noticia, cerrar, textos, locale }) {
         <p className="nt-dialogo__resumen">{noticia.resumen}</p>
         {fotos.map((foto) => (
           <figure className="nt-dialogo__foto" key={foto.id}>
-            <img src={foto.src} alt={foto.alt.es} width={foto.width}
+            <img src={foto.src} alt={foto.alt[noticia.idioma] || foto.alt.es} width={foto.width}
               height={foto.height} decoding="async" />
-            <figcaption>{foto.titulo.es}</figcaption>
+            <figcaption>{foto.titulo[noticia.idioma] || foto.titulo.es}</figcaption>
           </figure>
         ))}
         {[noticia.cuerpo].flat().filter(Boolean).map((parrafo) => <p key={parrafo}>{parrafo}</p>)}
       </div>
       {noticia.enlace?.href && (
         <a className="nt-enlace" href={noticia.enlace.href}>
-          {noticia.enlace.etiqueta || textos.tarjeta.ctaExterna} <Icono d={FLECHA} />
+          {noticia.enlaceEtiqueta || (noticia.idioma === 'es' && noticia.enlace.etiqueta) || textos.tarjeta.ctaExterna} <Icono d={FLECHA} />
         </a>
       )}
     </dialog>
@@ -128,17 +127,21 @@ export default function NoticiasSeccion() {
   const params = new URLSearchParams(ubicacion.search)
   const [busqueda, setBusqueda] = useState('')
   const detalle = NOTICIAS.find(({ slug }) => slug === params.get('noticia'))
-  const locale = lang === 'en' ? 'en-US' : 'es-PE'
-  const formatoFecha = new Intl.DateTimeFormat(locale, {
+  const fechaTarjeta = crearFormatoFecha(lang, {
     day: 'numeric', month: 'short', year: 'numeric', timeZone: 'America/Lima',
   })
+  const formatoFecha = (fecha) => lang === 'qu' ? fechaTarjeta.format(new Date(fecha)) : fechaCorta(fecha, fechaTarjeta)
   const todas = params.get('vista') === 'todas'
   const consulta = normalizar(busqueda)
   const editorial = !todas && !consulta
-  const visibles = editorial
-    ? NOTICIAS_EDITORIAL
-    : INDICE.filter(({ texto }) => consulta.split(/\s+/).every((palabra) => texto.includes(palabra)))
-      .map(({ noticia }) => noticia)
+  const palabras = consulta.split(/\s+/)
+  const visibles = (editorial ? NOTICIAS_EDITORIAL : NOTICIAS_ORDENADAS)
+    .map((noticia) => localizarNoticia(noticia, lang))
+    .filter((noticia) => {
+      if (!consulta) return true
+      const texto = normalizar([noticia.titulo, noticia.resumen, noticia.autor, noticia.cuerpo].flat().join(' '))
+      return palabras.every((palabra) => texto.includes(palabra))
+    })
 
   function destinoDetalle(slug) {
     const consulta = new URLSearchParams(params)
@@ -201,6 +204,7 @@ export default function NoticiasSeccion() {
               destino={destinoDetalle(noticia.slug)}
               textos={textos}
               formatoFecha={formatoFecha}
+              Heading={todas ? 'h3' : 'h2'}
             />
           ))}
         </div>
@@ -215,10 +219,10 @@ export default function NoticiasSeccion() {
       {detalle && (
         <DetalleNoticia
           key={detalle.slug}
-          noticia={detalle}
+          noticia={localizarNoticia(detalle, lang)}
           cerrar={cerrarDetalle}
           textos={textos}
-          locale={locale}
+          idioma={lang}
         />
       )}
     </div>

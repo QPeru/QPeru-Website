@@ -94,23 +94,14 @@
   color: #f8f6f5;
   background: var(--fondo-oscuro);
 }
-.qi-futuro::before, .qi-futuro::after {
+.qi-futuro::before {
   content: '';
   position: absolute;
   inset: 0;
   pointer-events: none;
-}
-.qi-futuro::before {
   z-index: 1;
   background: linear-gradient(90deg, #0e0e0ff0, #0e0e0f9c 43%, transparent 72%),
     linear-gradient(#0e0e0fa3, transparent 22% 68%, #0e0e0fc7);
-}
-.qi-futuro::after {
-  z-index: 1;
-  opacity: .32;
-  background: repeating-linear-gradient(90deg, transparent 0 69px, #fac1682a 70px 71px),
-    repeating-linear-gradient(transparent 0 69px, #fac1682a 70px 71px);
-  mask-image: radial-gradient(ellipse at 82% 47%, #000, transparent 64%);
 }
 .qi-futuro .qi-ancho { position: relative; z-index: 2; }
 .qi-futuro .qi-texto { max-width: min(100%, 38rem); }
@@ -128,45 +119,45 @@
 
 .qi-origen-rejilla { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(1.6rem, 5vw, 5rem); }
 .qi-origen h2 { max-width: none; font-size: clamp(2.55rem, 5.3vw, 5.1rem); }
-.qi-fundadores h3, .qi-historia h3 { margin-block-end: 1rem; }
+.qi-fundadores h3, .qi-encuentros h3 { margin-block-end: 1rem; }
 .qi-retratos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.5rem, 1.3vw, 1.1rem); margin-block-end: .75rem; list-style: none; }
 .qi-retrato { aspect-ratio: 4 / 5; overflow: hidden; border-radius: .4rem; background: var(--surface); }
 .qi-retrato img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+.qi-retrato img:not([src]) { visibility: hidden; }
 .qi-retratos li { border-block-end: 1px solid var(--qi-borde); }
 .qi-retratos span { display: block; margin: .55rem 0 .7rem; font-size: clamp(.94rem, 1.24vw, 1.15rem); font-weight: 650; line-height: 1.15; }
-.qi-historia { grid-column: 1 / -1; }
-.qi-linea-tiempo {
+.qi-encuentros { grid-column: 1 / -1; }
+.qi-encuentros ul {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.15rem;
-  padding-block-start: .82rem;
-  border-block-start: 1px solid transparent;
-  border-image: linear-gradient(90deg, var(--rojo), var(--oro)) 1;
+  gap: clamp(.7rem, 2vw, 1.25rem);
   list-style: none;
 }
-.qi-linea-tiempo li { position: relative; }
-.qi-linea-tiempo li::before, .qi-linea-tiempo li::after {
-  content: '';
-  position: absolute;
-  top: -1.12rem;
-  width: .53rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--qi-acento);
+.qi-encuentros li:nth-child(even) { --qi-acento-encuentro: var(--qi-oro); }
+.qi-encuentro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr auto;
+  align-items: start;
+  gap: .45rem 1rem;
+  height: 100%;
+  padding: clamp(1.1rem, 3vw, 2rem);
+  border: 1px solid var(--qi-borde);
+  border-radius: var(--qi-radio);
+  background: radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--qi-acento-encuentro, var(--qi-acento)) 12%, transparent), transparent 65%), var(--surface);
+  color: inherit;
+  text-decoration: none;
 }
-.qi-linea-tiempo li:nth-child(even)::before { background: var(--qi-oro); }
-.qi-linea-tiempo li::after {
-  background: transparent;
-  box-shadow: 0 0 0 .26rem color-mix(in srgb, var(--qi-oro) 30%, transparent);
-  opacity: 0;
-  transform: scale(.95);
-  transition: opacity 240ms var(--qi-ease-out), transform 240ms var(--qi-ease-out);
+.qi-encuentro h4 { font-size: clamp(1.5rem, 2.8vw, 2.35rem); line-height: 1.06; }
+.qi-encuentro > span { color: var(--qi-acento-encuentro, var(--qi-acento)); font-size: 1.4rem; line-height: 1; }
+.qi-encuentro p, .qi-encuentro time { grid-column: 1 / -1; color: var(--qi-texto-sec); }
+.qi-encuentro time { margin-block-start: .9rem; }
+@media (hover: hover) and (pointer: fine) {
+  .qi-encuentro:hover { border-color: var(--qi-acento-encuentro, var(--qi-acento)); }
+  .qi-encuentro:hover h4 { text-decoration: underline; text-underline-offset: .18em; }
 }
-.qi-linea-tiempo li:is([data-visible], :focus-within)::after { opacity: 1; transform: scale(1); }
-.qi-linea-tiempo time, .qi-publicacion time { color: var(--qi-texto-sec); font-size: .9rem; font-variant-numeric: tabular-nums; }
-.qi-linea-tiempo h4 { margin-block: .35rem; font-size: 1.26rem; }
-.qi-linea-tiempo a, .qi-red-confirmada a { color: inherit; text-decoration-color: var(--qi-acento); text-underline-offset: .2em; }
-.qi-linea-tiempo p { color: var(--qi-texto-sec); }
+.qi-encuentro time, .qi-publicacion time { color: var(--qi-texto-sec); font-size: .9rem; font-variant-numeric: tabular-nums; }
+.qi-red-confirmada a { color: inherit; text-decoration-color: var(--qi-acento); text-underline-offset: .2em; }
 
 .qi-actividades { padding-block-start: 0; }
 .qi-bento {
@@ -367,8 +358,7 @@
   .qi-futuro { min-height: 0; align-items: start; padding-block-end: min(72vw, 22rem); }
   .qi-andes { inset: auto 0 0; width: 100%; height: min(80vw, 25rem); }
   .qi-futuro::before { background: linear-gradient(var(--fondo-oscuro) 13%, #0e0e0fc9 47%, transparent 73%, #0e0e0f5e); }
-  .qi-linea-tiempo { grid-template-columns: 1fr; margin-inline-start: .22rem; padding: .05rem 0 .05rem .95rem; border-width: 0 0 0 1px; border-style: solid; }
-  .qi-linea-tiempo li::before, .qi-linea-tiempo li::after { top: .23rem; left: -1.24rem; }
+  .qi-encuentros ul { grid-template-columns: 1fr; }
   .qi-bento { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .qi-bento :is(.qi-bento-qubit, .qi-bento-red, .qi-bento-pulso, .qi-bento-enlace) { grid-column: span 2; min-height: 11rem; }
   .qi-bento .qi-bento-qubit { min-height: 14.5rem; }
@@ -380,5 +370,4 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .qi-mapa[data-visible] svg { animation: none; }
-  .qi-linea-tiempo li::after { transition: opacity 160ms var(--qi-ease-out); transform: none; }
 }

@@ -23,14 +23,27 @@
 
 import campusPUCP from '../assets/noticias/campus-pucp.jpg'
 import valleSagrado from '../assets/noticias/valle-sagrado-pisac.jpg'
+import campusMiniatura from '../assets/noticias/campus-pucp-thumb.webp'
+import valleMiniatura from '../assets/noticias/valle-sagrado-pisac-thumb.webp'
 import { fotoQuantumCTF, fotosUTEC } from './galeria'
 
 export const CATEGORIAS = ['evento', 'competencia', 'convocatoria', 'comunidad', 'alianza']
 
+// REVISAR: traducciones en quechua sureño unificado.
 export const NOTICIAS = [
   {
     id: 1,
     slug: 'quantum-ctf-2026',
+    qu: {
+      titulo: 'QPerú Quantum CTF 2026-man qillqachikunata kicharin',
+      resumen: 'Kuantika amachaymanta Capture the Flag nisqa Marzupi kutimun. Huñukunapi criptografía poscuántica nisqamanta sasachakuykunata paskanku, chaskisqa yupaykunatapas chay pachallapi rikunku.',
+      cuerpo: [
+        'Quantum CTF nisqawan kuantika amachayta ñawpaq yachayniyuq runakunaman asuykachinchik. Huñukunapi criptografía poscuántica, agilidad criptográfica nisqakunamanta sasachakuykunata paskanku.',
+        'Limapim kuska pukllanqaku. Pukllaypa tukukuyninkama chaskisqa yupaykunata chay pachallapi rikunqaku. Kaypi, WhatsApp huñunchikpipas qillqachikunqaku.',
+        '¿Pukllayta utaq pusarispayki yanapayta munankichu? Qillqamuyku, huñuykita imayna wakichinaykipaq willasqaykiku.',
+      ],
+      autor: 'QPerúpa llamkakuna',
+    },
     imagen: fotoQuantumCTF?.src || '/noticias-criostato.webp',
     foto: fotoQuantumCTF,
     titulo: 'QPerú abre inscripciones al Quantum CTF 2026',
@@ -48,6 +61,16 @@ export const NOTICIAS = [
   {
     id: 2,
     slug: 'convocatoria-voluntariado',
+    qu: {
+      titulo: '2026 watapa tallerkunanpaq yanapaqkunata maskayku',
+      resumen: 'Tallerkunata pusayta, llamkanakunata wakichiyta utaq qillqakunata huk simiman tikrayta munaq runakunata maskayku. Yachaysapapas mana kanaykichu kan.',
+      cuerpo: [
+        'Yanapaspa QPerú llaqtaman yaykuyta atinki. Taller pusawan llamkay, chay punchawpa llamkanakunanta wakichiy, ruwanakunata qaway utaq qillqakunata Inglis simiman, Qhichwamanpas tikray.',
+        'Manam ñawpaqta kuantika yupayta yachanaykichu. Yachakusqaykita qunakuyta munanaykillam. Sapa mit’a qallarinanpaq kuska wakichikuyku.',
+        'Ayninkuy nisqapi sutiykita, munasqayki sinamita ima qillqay. Qipa huñu qallariptin qillqamusqaykiku.',
+      ],
+      autor: 'Llaqtapa kamachiqkuna',
+    },
     imagen: 'fachada',
     titulo: 'Convocatoria: voluntariado para talleres 2026',
     resumen:
@@ -65,6 +88,16 @@ export const NOTICIAS = [
   {
     id: 3,
     slug: 'qiskit-fall-fest-tres-stages',
+    qu: {
+      titulo: 'Imayna karqan Qiskit Fall Festpa kimsa rakinkuna',
+      resumen: 'IEEE Computer Society PUCP, Sociedad de Físicos de la PUCP ima yanapaptinku, huk pachallapi rimanakuykuna, tallerpi ruraykuna, rikuchiykuna ima karqan.',
+      cuerpo: [
+        'Fall Fest nisqa PUCP-pi pachakmanta aswan achka runakunata huk punchaw huntata huñurqan. Kimsa rakipim huk pachallapi rimanakuykuna, Qiskitwan tallerpi ruraykuna, huk kitipitaq rikuchiykuna karqan.',
+        'Kay kutipi IEEE Computer Society PUCP, Sociedad de Físicos de la PUCP ima kuska llamkarqanku. Sapa huñum kikin rakinta wakichirqan. Huk pachallapi imaymana ruwanakuy karqan, sapankapaq imapas kananpaq.',
+        'Tallerpa qillqankuna waqaychana llikanchikpi kachkan. Munaspaqa yachay wasiykipi yapamanta llamkachiy.',
+      ],
+      autor: 'Llamkanakuykunapa llamkakuna',
+    },
     imagen: '/noticias-comunidad.webp',
     titulo: 'Así estuvo el Qiskit Fall Fest con sus 3 stages',
     resumen:
@@ -82,14 +115,27 @@ export const NOTICIAS = [
   {
     id: 4,
     slug: 'comunidad-en-tres-idiomas',
+    qu: {
+      titulo: 'QPerú Qhichwapi. Imarayku siminchikpi yachayta asuykachinchik',
+      resumen: 'QPerúpa urin Qhichwapi qillqaynin llaqtaman yaykuyta yanapan. Kay simipi yachaymanta, tecnologíamanta ima rimayta mirachin.',
+      cuerpo: [
+        'QPerúpi Qhichwata akllayta atinki, ñankunata purinaykipaq, llaqtanchikmanta urin Qhichwapi ñawinchaykipaq. Kay ñawpaq qillqakunata Qhichwa rimaqkuna qawarinankuraq.',
+        'Ministerio de Culturapa Base de Datos de Pueblos Indígenas u Originarios nisqanpi 3,8 millón runakunamanta aswan achka runakuna Qhichwata rimayta yachakusqanku qillqasqa kachkan. Piruwpim imaymana Qhichwa rimaykunata rimanku, chaykunamanta huknin urin Qhichwam. Chay rakikunata riqsiyqa runakuna hamutananpaq sut’i rimaykunata akllayta yanapan.',
+        'Qhichwa rimaq yachakuqkunapas ayllukunapas riqsisqanku simipi aswan allinta yachay llaqtata riqsiyta atinku. Mana manchakuspa maskayta, tapuyta, yanapaytapas atinku. Chaywanmi Qhichwapi qubits nisqakunamanta, kuantika yupaymantapas rimana kiti miran.',
+        'Yachay simikunata huk simiman tikraspanchik, yachaypa chiqap kayninta, siminchikpa allin rimaynintapas waqaychananchik. Qhichwata rimaspaqa kay Qhichwa qillqata qaway. Ima simita allinta hamutasqaykita, imakunata sut’inchananchikta ima llaqtaman willay.',
+      ],
+      autor: 'Qillqaq llamkakuna',
+      enlaceEtiqueta: 'Maymanta: Ministerio de Culturapa Qhichwamanta rapin',
+    },
     imagen: valleSagrado,
     foto: {
       id: 'valle-sagrado-pisac',
       src: valleSagrado,
+      miniatura: valleMiniatura,
       width: 1280,
       height: 960,
-      alt: { es: 'Montañas y campos del Valle Sagrado vistos desde el Templo del Sol de Písac.' },
-      titulo: { es: 'Valle Sagrado, Písac, Cusco. Foto de Bcasterline, Wikimedia Commons.' },
+      alt: { es: 'Montañas y campos del Valle Sagrado vistos desde el Templo del Sol de Písac.', qu: 'Valle Sagradopa urqunkuna chakraqninkunawan, Písacpa Inti Wasinmanta qawasqa.' },
+      titulo: { es: 'Valle Sagrado, Písac, Cusco. Foto de Bcasterline, Wikimedia Commons.', qu: 'Valle Sagrado, Písac, Cusco. Bcasterlinepa foton, Wikimedia Commons.' },
     },
     seleccionEditorial: true,
     titulo: 'QPerú en quechua: por qué importa acercar la ciencia en nuestra lengua',
@@ -112,15 +158,26 @@ export const NOTICIAS = [
   {
     id: 5,
     slug: 'alianza-pucp',
+    qu: {
+      titulo: 'PUCPwan musuq ayninkuy, yachachiy mit’akunapaq',
+      resumen: 'Yachay wasipi kichasqa yachachiy mit’akunata wakichinapaq rimanakuyta qillqarqayku. Yachay wasi kitikunata qunqa, yachay maskaq huñunkunapas yanapanqaku.',
+      cuerpo: [
+        'Kay rimanakuywan yachay wasipa kitinkunata kichasqa yachachiy mit’akunapaq llamkachiyta atiyku. Yachay maskaq huñunkunapas yachachina qillqakunawan yanapanqaku.',
+        'Ñawpaq mit’a física, informática nisqakunata yachakuqkunapaqmi kanqa. Sapa iskay simanapi huñunakuy kanqa, yachakuna qillqakunapas kichasqa kanqa.',
+        'Kitikunata, punchawkunatapas allinta yachaspa Qhipa llamkanakuykunapi willasqayku.',
+      ],
+      autor: 'Yachay wasikunawan rimanakuy',
+    },
     imagen: campusPUCP,
     foto: {
       id: 'campus-pucp',
       src: campusPUCP,
+      miniatura: campusMiniatura,
       width: 1280,
       height: 960,
       posicion: 'center 76%',
-      alt: { es: 'Vista elevada de los edificios y áreas verdes del campus de la PUCP.' },
-      titulo: { es: 'Campus de la PUCP, Lima.' },
+      alt: { es: 'Vista elevada de los edificios y áreas verdes del campus de la PUCP.', qu: 'PUCP yachay wasipa wasinkuna, qumir kitinkunapas hanaqmanta qawasqa.' },
+      titulo: { es: 'Campus de la PUCP, Lima.', qu: 'PUCP yachay wasipa kiti, Lima.' },
     },
     titulo: 'Nueva alianza con la PUCP para ciclos de formación',
     resumen:
@@ -137,6 +194,11 @@ export const NOTICIAS = [
   {
     id: 6,
     slug: 'computacion-cuantica-utec',
+    qu: {
+      titulo: 'UTECpi kuantika yupay',
+      resumen: 'Rikuchiymanta fotokuna, UTECpa hatun huñunakuynin wasipi huñusqa runakunamantapas.',
+      autor: 'QPerúpa llamkakuna',
+    },
     imagen: fotosUTEC[0].src,
     fotos: fotosUTEC,
     seleccionEditorial: true,
@@ -147,3 +209,8 @@ export const NOTICIAS = [
     enlace: { href: '/eventos#computacion-cuantica-utec' },
   }
 ]
+
+export function localizarNoticia(noticia, idioma) {
+  const traduccion = noticia[idioma]
+  return { ...noticia, ...traduccion, idioma: traduccion ? idioma : 'es' }
+}

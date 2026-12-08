@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom'
-import { useVisibilidad } from './AmbienteInstitucional'
 import { fotos } from '../data/fotos'
 import { FUNDADORES, PEOPLE } from '../data/team'
-import { hitos } from '../data/presentacion'
+import { encuentros } from '../data/presentacion'
+import { crearFormatoFecha } from '../i18n/formatoFecha'
+import FotoCercana from './FotoCercana'
 
 export default function Origen({ copy, idioma }) {
-  const fechas = new Intl.DateTimeFormat(idioma === 'en' ? 'en-US' : 'es-PE', { dateStyle: 'medium', timeZone: 'America/Lima' })
+  const fechas = crearFormatoFecha(idioma, { dateStyle: 'medium', timeZone: 'America/Lima' })
 
   return (
     <section className="qi-origen qi-capitulo" id="origen" aria-labelledby="inicio-origen-titulo">
@@ -21,7 +22,7 @@ export default function Origen({ copy, idioma }) {
             {FUNDADORES.map((id) => (
               <li key={id}>
                 <div className="qi-retrato">
-                  {fotos[id] && <img src={fotos[id]} alt="" loading="lazy" decoding="async" />}
+                  {fotos[id] && <FotoCercana src={fotos[id]} alt="" />}
                 </div>
                 <span>{PEOPLE[id].nombre}</span>
               </li>
@@ -31,29 +32,26 @@ export default function Origen({ copy, idioma }) {
             {copy.verFundadores}<span aria-hidden="true">↗</span>
           </Link>
         </div>
-        <div className="qi-historia">
-          <h3>{copy.hitos}</h3>
-          <ol className="qi-linea-tiempo">
-            {hitos.map((hito) => (
-              <Hito key={hito.fecha} hito={hito} fecha={fechas.format(Date.parse(hito.fecha))} idioma={idioma} />
-            ))}
-          </ol>
-        </div>
+        <section className="qi-encuentros" aria-labelledby="qi-encuentros-titulo">
+          <h3 id="qi-encuentros-titulo">{copy.encuentros}</h3>
+          <ul>
+            {encuentros.map(({ href, titulo, detalle, fecha }) => {
+              const interno = href.startsWith('/')
+              const Enlace = interno ? Link : 'a'
+              return (
+                <li key={href}>
+                  <Enlace className="qi-encuentro" {...(interno ? { to: href } : { href })}>
+                    <h4>{titulo[idioma]}</h4>
+                    <span aria-hidden="true">↗</span>
+                    <p>{detalle[idioma]}</p>
+                    <time dateTime={fecha}>{fechas.format(Date.parse(fecha))}</time>
+                  </Enlace>
+                </li>
+              )
+            })}
+          </ul>
+        </section>
       </div>
     </section>
-  )
-}
-
-function Hito({ hito, fecha, idioma }) {
-  const nodo = useVisibilidad('0px 0px -15%')
-  return (
-    <li ref={nodo}>
-      <time dateTime={hito.fecha}>{fecha}</time>
-      <h4>{hito.href.startsWith('/') ?
-        <Link to={hito.href}>{hito.titulo[idioma]}</Link> :
-        <a href={hito.href}>{hito.titulo[idioma]}</a>}
-      </h4>
-      <p>{hito.detalle[idioma]}</p>
-    </li>
   )
 }

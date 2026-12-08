@@ -60,7 +60,7 @@ const LINKS = [
 ]
 
 export default function SocialDock() {
-  const { t } = useLanguage()
+  const { lang, t } = useLanguage()
   const active = LINKS.filter((s) => s.href)
 
   if (active.length === 0) return null
@@ -69,14 +69,15 @@ export default function SocialDock() {
     <div className="social-row" aria-label={t.nav.aria.redes}>
       {active.map((s) => {
         const externo = !s.href.startsWith('mailto:')
+        const etiqueta = s.id === 'email' && lang === 'qu' ? t.footer.correo : s.label
         return (
           <a
             key={s.id}
             className="social-row-btn"
             href={s.href}
             {...(externo ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-            aria-label={s.label}
-            title={s.label}
+            aria-label={etiqueta}
+            title={etiqueta}
           >
             {s.icon}
           </a>

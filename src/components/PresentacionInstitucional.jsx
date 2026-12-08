@@ -6,6 +6,8 @@ import { AmbienteInstitucional, PaisajeCuantico, useVisibilidad } from './Ambien
 import Origen from './Origen'
 import QuantumCurvedCarousel from './QuantumCurvedCarousel'
 import { galeria } from '../data/galeria'
+import { localizarNoticia } from '../data/noticias'
+import { crearFormatoFecha } from '../i18n/formatoFecha'
 
 function Futuro({ copy }) {
   return (
@@ -153,8 +155,7 @@ function Ecosistema({ titulo }) {
 
 function Actualidad({ copy, idioma }) {
   const [evento, ...ediciones] = obtenerActualidad()
-  const locale = idioma === 'en' ? 'en-US' : 'es-PE'
-  const formato = (fecha) => new Intl.DateTimeFormat(locale, {
+  const formato = (fecha) => crearFormatoFecha(idioma, {
     dateStyle: 'medium', timeZone: fecha.length === 10 ? 'UTC' : 'America/Lima',
   }).format(Date.parse(fecha))
   return (
@@ -182,6 +183,7 @@ function Actualidad({ copy, idioma }) {
             const [categoria, titulo, resumen, enlace] = copy[tipo]
             const accion = <>{enlace}<span aria-hidden="true">↗</span></>
             const foto = typeof registro?.imagen === 'string' && registro.imagen.includes('/') ? registro.imagen : imagen
+            const contenido = registro && tipo === 'noticia' ? localizarNoticia(registro, idioma) : registro
             return (
               <article className="qi-publicacion" key={tipo}>
                 <div className="qi-publicacion-foto">
@@ -190,8 +192,8 @@ function Actualidad({ copy, idioma }) {
                 <div>
                   {categoria && <p className="qi-etiqueta">{categoria}</p>}
                   {fecha && Number.isFinite(Date.parse(fecha)) && <time dateTime={fecha}>{formato(fecha)}</time>}
-                  <h3>{registro?.titulo || titulo}</h3>
-                  <p>{registro?.resumen || registro?.descripcion || resumen}</p>
+                  <h3 lang={contenido?.idioma}>{contenido?.titulo || titulo}</h3>
+                  <p lang={contenido?.idioma}>{contenido?.resumen || contenido?.descripcion || resumen}</p>
                   {ruta.startsWith('/') ? <Link to={ruta} className="qi-enlace">{accion}</Link> : <a href={ruta} className="qi-enlace">{accion}</a>}
                 </div>
               </article>
@@ -204,8 +206,7 @@ function Actualidad({ copy, idioma }) {
 }
 
 export default function PresentacionInstitucional() {
-  const { lang } = useLanguage()
-  const idioma = lang === 'en' ? 'en' : 'es'
+  const { lang: idioma } = useLanguage()
   const copy = presentacion[idioma]
   return (
     <section id="presentacion" className="qi-presentacion" aria-labelledby="inicio-futuro-titulo" lang={idioma}>

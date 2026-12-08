@@ -11,6 +11,11 @@ const labels = {
     help: 'Press Enter to enlarge the photo. Use the arrow keys to browse and Space to pause or resume.',
     helpSingle: 'Press Enter to enlarge the photo.',
     pause: 'Carousel paused', play: 'Carousel resumed', close: 'Close enlarged photo' },
+  // REVISAR: terminología de los controles y préstamos para el teclado.
+  qu: { gallery: 'QPerúpa fotokuna', carousel: 'Muyuq fotokuna', card: 'foto', of: '/',
+    help: 'Fotota hatunyachinaykipaq Intro ñitiy. Rikunapaq flechakunata ñitiy. Samachinaykipaq, utaq yapamanta muyuchinaykipaq Espacio ñitiy.',
+    helpSingle: 'Fotota hatunyachinaykipaq Intro ñitiy.',
+    pause: 'Muyuy samachisqa', play: 'Muyuy yapamanta qallarisqa', close: 'Hatunyachisqa fotota wichqay' },
 }
 
 function FotoAmpliada({ foto, idioma, titulo, cerrar, etiquetaCerrar }) {
@@ -125,7 +130,7 @@ export default function QuantumCurvedCarousel({ slides, idioma = 'es', cycleSeco
             aria-label={describe(index)} aria-describedby={helpId} tabIndex={-1} data-indice={index}
             onClick={(event) => { if (event.detail === 0) ampliar(event.currentTarget) }}
             data-portrait={slide.vertical || undefined} data-horizontal={slide.horizontal || undefined}>
-            <img data-src={slide.src} alt={slide.alt?.[idioma] || ''} decoding="async" draggable={false}
+            <img data-src={slide.miniatura || slide.src} alt={slide.alt?.[idioma] || ''} decoding="async" draggable={false}
               style={{ objectPosition: slide.posicion }}
               onError={(event) => { event.currentTarget.hidden = true }} />
             <figcaption aria-hidden="true"><span>{name(slide)}</span></figcaption>

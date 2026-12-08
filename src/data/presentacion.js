@@ -7,17 +7,18 @@ const charlaArequipa = EVENTOS.find((evento) => evento.slug === 'evento-arequipa
 const fallFest = EVENTOS.find((evento) => evento.slug === 'qiskit-fall-fest-3-stages')
 const fotoFallFest = galeria.find((foto) => foto.id === 'qiskit-fases-grupal')
 
-export const hitos = [
+export const encuentros = [
   ...(charlaArequipa ? [{
     fecha: charlaArequipa.fecha_inicio,
-    titulo: { es: 'Charlas en Arequipa', en: 'Talks in Arequipa' },
-    detalle: { es: charlaArequipa.lugar, en: 'Universidad Católica de Santa María, Arequipa' },
-    href: '/eventos',
+    titulo: { es: 'Charlas en Arequipa', en: 'Talks in Arequipa', qu: 'Arequipapi rimanakuykuna' },
+    detalle: { es: charlaArequipa.lugar, en: charlaArequipa.lugar, qu: charlaArequipa.lugar },
+    href: '/eventos#evento-arequipa',
   }] : []),
   {
     fecha: '2026-10-20T16:00:00-05:00',
-    titulo: { es: 'Qiskit Fall Fest en Puno', en: 'Qiskit Fall Fest in Puno' },
-    detalle: { es: 'Jornada organizada por QPerú en la Universidad Nacional del Altiplano.', en: 'A programme organized by QPerú at Universidad Nacional del Altiplano.' },
+    titulo: { es: 'Qiskit Fall Fest en Puno', en: 'Qiskit Fall Fest in Puno', qu: 'Punupi Qiskit Fall Fest' },
+    detalle: { es: 'Jornada organizada por QPerú en la Universidad Nacional del Altiplano.', en: 'A programme organized by QPerú at Universidad Nacional del Altiplano.',
+      qu: 'QPerúmi kay llamkanakuyta Universidad Nacional del Altiplano nisqapi kamachirqan.' },
     href: 'https://events.vtools.ieee.org/m/592979',
   },
 ]
@@ -37,7 +38,7 @@ export function obtenerActualidad(ahora = Date.now()) {
   const articulo = articulosDestacados.find((item) => item.verificado === true && item.href)
 
   return [
-    { fecha: fallFest?.fecha_inicio, lugar: fallFest?.lugar, ruta: '/eventos#qiskit-fall-fest-3-stages', imagen: fotoFallFest.src, alt: fotoFallFest.alt },
+    { fecha: fallFest?.fecha_inicio, lugar: fallFest?.lugar, ruta: '/eventos#qiskit-fall-fest-3-stages', imagen: fotoFallFest.miniatura, alt: fotoFallFest.alt },
     { tipo: 'noticia', registro: noticia, fecha: noticia?.fecha, ruta: noticia ? `/noticias?noticia=${encodeURIComponent(noticia.slug)}` : '/noticias', imagen: '/noticias-comunidad.webp' },
     { tipo: 'articulo', registro: articulo, fecha: articulo?.fecha, ruta: articulo?.href || '/articulos', imagen: '/noticias-criostato.webp' },
   ]
@@ -56,7 +57,7 @@ export const presentacion = {
       texto: 'QPerú nació de una motivación compartida: acercar la computación cuántica al Perú y reunir a quienes querían aprender, investigar y enseñar en comunidad. Las Líneas de Nazca inspiran nuestra identidad.',
       fundadores: 'Cofundadores',
       verFundadores: 'Conoce a los cofundadores',
-      hitos: 'Hitos documentados',
+      encuentros: 'Encuentros en universidades',
     },
     actividades: {
       titulo: 'Transformamos el conocimiento en acción',
@@ -94,7 +95,7 @@ export const presentacion = {
       texto: 'QPerú grew from a shared motivation: bring quantum computing closer to Peru and connect people who want to learn, research and teach together. The Nazca Lines inspire our identity.',
       fundadores: 'Co-founders',
       verFundadores: 'Meet the co-founders',
-      hitos: 'Documented milestones',
+      encuentros: 'University events',
     },
     actividades: {
       titulo: 'Turning knowledge into action',
@@ -118,6 +119,45 @@ export const presentacion = {
       navegacion: 'Explore QPerú',
       contacto: 'Contact and social media',
       reglamento: 'Regulations and policies',
+    },
+  },
+  // REVISAR: versión en quechua sureño unificado según docs/quechua/glosario.md.
+  qu: {
+    futuro: {
+      etiqueta: 'Yachay · Tecnología · Ñawpaq pacha',
+      titulo: 'Piruwpa kuantika ñawpaq pachanta rurachkanchik',
+      texto: 'Kuantika yachayta hamutayqa aswan tapuyta, maskayta, ruraytapas atichiwanchik. Piruwpi aswan achka runakuna kay llamkaypi yanapanankuta, yachakusqankuta qunakunankuta, yuyayninkutapas wiñachinankuta munanchik.',
+    },
+    origen: {
+      etiqueta: 'Ñuqanchikpa willakuyninchik',
+      titulo: 'Hatun tikraykuna huk yuyaymanta qallarin',
+      texto: 'Huk munaymantam QPerú qallariq: kuantika yupayta Piruwman asuykachiy, kuska yachakuyta, maskayta, yachachiyta munaq runakunatapas huñuy. Líneas de Nazca nisqakunaqa imayna kasqanchikta rikuchiwanchik.',
+      fundadores: 'Qallariqkuna',
+      verFundadores: 'Qallariqkunata riqsiy',
+      encuentros: 'Hatun yachay wasikunapi huñunakuykuna',
+    },
+    actividades: {
+      titulo: 'Yachasqanchikta llamkayman tikrachinchik',
+      bloques: [
+        ['Kuantika yachachiy', 'Tallerkuna, yachakuna kitikuna ima. Chaykunapi kuantika yupaypa qallariyninta yachakunchik, llamkanakunantapas llamkachinchik.'],
+        ['Yachay maskay', 'Kuantika yachaymanta, qayllan yachaykunamantapas tapuykunata, ruray ñankunata, yachasqakunata ima qunakunapaq kiti.'],
+        ['Yachay chaninchay', 'Rimanakuykunawan, huñunakuyninchikkunawanpas kuantika yachayta imaymana yachayniyuq runakunaman asuykachinchik.'],
+        ['Llaqta, ayninkuy', 'Yachakuqkunata, llamkaqkunata, yachay maskaqkunatapas huñunchik, kuska yachakunankupaq, ruwasqankuta qunakunankupaq.'],
+      ],
+    },
+    impacto: 'Piruwta kuantika pachawan tinkichinchik',
+    ecosistema: 'Yachayta, yachaq runakunata tinkichinchik',
+    actualidad: {
+      titulo: 'Qipa llamkanakuy',
+      evento: { titulo: 'Qiskit Fall Fest 2025', resumen: 'PUCP-pi kuantika yupaymanta rimanakuykuna, tallerpi ruraykuna, rikuchiykuna ima.', enlace: 'Llamkanakuyta rikuy' },
+      noticia: ['Chaninchikuna', 'QPerúpa chaninchikuna', 'QPerúpa llika qillqananpi qillqakunata ñawinchay.', 'Chaninchikunata rikuy'],
+      articulo: ['Qillqakuna', 'Qillqakuna', 'QPerúpa llika qillqananpi qillqakunapa kitin.', 'Qillqakunata rikuy'],
+    },
+    pie: {
+      texto: 'Piruw llaqta, yachasqanta qunakuq, kuantika yupayta yachakunapaq kitikunata kichariq.',
+      navegacion: 'QPerúta riqsiy',
+      contacto: 'Rimanakuy, llika rimanakuykuna',
+      reglamento: 'Kamachiykuna política',
     },
   },
 }

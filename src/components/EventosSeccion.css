@@ -186,12 +186,16 @@
     linear-gradient(90deg, rgba(10, 9, 8, 0.9) 0%, rgba(10, 9, 8, 0.62) 32%, rgba(10, 9, 8, 0) 62%),
     /* Fundido inferior suave: la foto llega casi al borde del héroe */
     linear-gradient(180deg, transparent 88%, var(--ev-fondo) 100%),
-    url('/proximos_eventos.png');
+    var(--ev-fondo-proximos, url('/proximos_eventos.webp'));
   /* contain = la foto entera; las bandas que sobren las pinta el
      background-color de .ev-hero (#0E0E0F), igual que la sección */
   background-size: auto, auto, contain;
   background-position: center;
   background-repeat: no-repeat;
+}
+
+@media (max-width: 700px) {
+  .ev-hero--proximos { --ev-fondo-proximos: url('/proximos-eventos-mobile.webp'); }
 }
 
 /* Pingüino bajo la bajada (solo en Próximos Eventos).
@@ -448,7 +452,7 @@
     /*7· leve tinte del color de la temática hacia la esquina inferior derecha */
     radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--ev-cat) 22%, transparent), transparent 42%),
     linear-gradient(180deg, rgba(10, 9, 8, 0.78) 0%, rgba(10, 9, 8, 0.9) 45%, rgba(10, 9, 8, 0.96) 100%),
-    url('/eventos_fondo2.png');
+    url('/eventos_fondo2.webp');
   background-size: auto, cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -516,7 +520,7 @@
   background:
     linear-gradient(115deg, #110c13 4%, #110c13a8 34%, transparent 74%),
     radial-gradient(ellipse at 82% 6%, color-mix(in srgb, var(--ev-cat) 40%, transparent), transparent 60%),
-    #141013 url('/eventos_fondo2.png') center 42% / cover;
+    #141013 url('/eventos_fondo2.webp') center 42% / cover;
 }
 
 /*1· Línea fina y clara en el borde inferior de la foto */
@@ -553,6 +557,7 @@
   object-fit: cover;
   object-position: center 58%;
 }
+.ev-card__foto-fondo img:not([src]) { visibility: hidden; }
 
 /*1· Línea fina y clara que MARCA el corte diagonal (≈40.7° ≈45°),
       de la derecha hacia abajo-izquierda; su longitud es la diagonal */
@@ -702,6 +707,12 @@
 /* Solo el último (lugar) puede encoger y cortarse con puntos */
 .ev-card__meta li:last-child { flex: 0 1 auto; min-width: 0; }
 
+.ev-card__meta .ev-card__fecha-completa {
+  flex: 0 1 auto;
+  min-width: 0;
+  white-space: normal;
+}
+
 /* Solo el lugar se corta con puntos suspensivos si no cabe */
 .ev-card__meta-txt {
   overflow: hidden;
@@ -781,7 +792,7 @@
      del texto para que siga legible */
   background-image:
     linear-gradient(90deg, rgba(10, 9, 8, 0.88) 0%, rgba(10, 9, 8, 0.72) 38%, rgba(10, 9, 8, 0.45) 100%),
-    url('/eventos_fondo2.png');
+    url('/eventos_fondo2.webp');
   background-size: auto, cover;
   background-position: center;
   background-repeat: no-repeat;

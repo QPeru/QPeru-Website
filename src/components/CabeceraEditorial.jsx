@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import './EventosSeccion.css'
 
-export default function CabeceraEditorial({ titulo, subtitulo, imagen, fondoVideo = false }) {
+export default function CabeceraEditorial({ titulo, subtitulo, imagen, imagenMovil, fondoVideo = false }) {
   const frame = useRef(0)
 
   useEffect(() => () => cancelAnimationFrame(frame.current), [])
@@ -47,7 +47,10 @@ export default function CabeceraEditorial({ titulo, subtitulo, imagen, fondoVide
       {imagen && (
         <div className="ev-hero__escena" aria-hidden="true">
           <div className="ev-hero__plano">
-            <img src={imagen} alt="" draggable={false} />
+            <picture>
+              {imagenMovil && <source media="(max-width: 600px)" srcSet={imagenMovil} />}
+              <img src={imagen} width="2048" height="768" fetchpriority="high" alt="" draggable={false} />
+            </picture>
           </div>
           <div className="ev-hero__reflejo" />
         </div>

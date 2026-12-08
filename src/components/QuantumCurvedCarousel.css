@@ -55,11 +55,12 @@
 .qcc-card[data-visible] { visibility: visible; }
 
 .qcc-stage:has(.qcc-card[data-horizontal]) {
-  height: clamp(19rem, 30vw, 28rem);
+  --qcc-horizontal-width: clamp(26rem, 36vw, 34rem);
+  height: calc(var(--qcc-horizontal-width) * .75 + clamp(3rem, 6vw, 7rem));
 }
 
 .qcc-card[data-horizontal] {
-  width: clamp(215px, 24vw, 400px);
+  width: var(--qcc-horizontal-width);
   height: auto;
   aspect-ratio: 4 / 3;
 }
@@ -196,6 +197,5 @@
   .qcc { padding-block: .4rem 1rem; }
   .qcc-stage { height: clamp(19rem, 84vw, 27rem); perspective: 1020px; }
   .qcc-card { width: min(65vw, 285px); height: clamp(15rem, 74vw, 22rem); }
-  .qcc-stage:has(.qcc-card[data-horizontal]) { height: clamp(13rem, 66vw, 19rem); }
-  .qcc-card[data-horizontal] { width: min(74vw, 350px); }
+  .qcc-stage:has(.qcc-card[data-horizontal]) { --qcc-horizontal-width: min(84vw, 26rem); }
 }

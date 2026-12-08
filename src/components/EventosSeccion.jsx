@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react'
 import { useLanguage } from '../context/LanguageContext'
 import { EVENTOS } from '../data/eventos'
+import { crearFormatoFecha } from '../i18n/formatoFecha'
 import EventoPropuesta from './EventoPropuesta'
 import CabeceraEditorial from './CabeceraEditorial'
+import FotoCercana from './FotoCercana'
 
 // Iconos (SVG en línea, sin librerías)
 const Icono = ({ d, ...props }) => (
@@ -47,15 +49,16 @@ const FILTROS = [
 ]
 
 // Fecha "18 may 2024" · hora literal del ISO ("10:00")
-const fechaCorta = (iso, locale) =>
-  new Date(iso).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' })
-
 const horaDe = (iso) => (typeof iso === 'string' && iso.length >= 16 ? iso.slice(11, 16) : '')
 
 function TarjetaEvento({ evento, verDetalles, verMenos }) {
   const [abierto, setAbierto] = useState(false)
   const { lang } = useLanguage()
-  const locale = lang === 'en' ? 'en-US' : 'es-PE'
+  const soloFecha = evento.fecha_inicio?.length === 10
+  const fechas = crearFormatoFecha(lang, soloFecha
+    ? { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }
+    : { day: 'numeric', month: 'short', year: 'numeric' })
+  const categoriaIcono = evento.categoria === 'hackathon' ? 'concurso' : evento.categoria
 
   return (
     <article id={evento.slug} className={`ev-card ev-card--${evento.categoria}`}>
@@ -93,8 +96,9 @@ function TarjetaEvento({ evento, verDetalles, verMenos }) {
       <div className="ev-card__foto">
         {/*1· Fondo de la foto con la esquina inferior derecha cortada a45° */}
         <div className="ev-card__foto-fondo">
-          {evento.foto && <img src={evento.foto.src} alt={evento.foto.alt[lang] || evento.foto.alt.es}
-            width={evento.foto.width} height={evento.foto.height} loading="lazy" decoding="async" />}
+          {evento.foto && <FotoCercana src={evento.foto.miniatura || evento.foto.src} alt={evento.foto.alt[lang] || evento.foto.alt.es}
+            width={evento.foto.width} height={evento.foto.height}
+            style={{ objectPosition: evento.foto.posicion }} />}
         </div>
         {/*2· Triángulo de cristal gris en el hueco del corte */}
         <span className="ev-card__cristal" aria-hidden="true" />
@@ -102,7 +106,7 @@ function TarjetaEvento({ evento, verDetalles, verMenos }) {
         <span className="ev-card__linea-corte" aria-hidden="true" />
 
         <span className="ev-badge">
-          <Icono d={ICONO_CATEGORIA[evento.categoria] || ICONO_CATEGORIA.internacional} />
+          <Icono d={ICONO_CATEGORIA[categoriaIcono] || ICONO_CATEGORIA.internacional} />
           {evento.categoriaLabel}
         </span>
       </div>
@@ -110,8 +114,8 @@ function TarjetaEvento({ evento, verDetalles, verMenos }) {
       <div className="ev-card__cuerpo">
         <div className="ev-card__fila">
           <div className="ev-card__textos">
-            <h3 className="ev-card__titulo">{evento.titulo}</h3>
-            <p className={`ev-card__desc ${abierto ? 'is-abierto' : ''}`}>
+            <h2 className="ev-card__titulo" lang={evento.idioma}>{evento.titulo}</h2>
+            <p className={`ev-card__desc ${abierto ? 'is-abierto' : ''}`} lang={evento.idioma}>
               {evento.descripcion}
             </p>
           </div>
@@ -138,9 +142,9 @@ function TarjetaEvento({ evento, verDetalles, verMenos }) {
 
         <ul className="ev-card__meta">
           {evento.fecha_inicio && (
-            <li>
+            <li className={soloFecha ? 'ev-card__fecha-completa' : undefined}>
               <Icono d={ICONO_CALENDARIO} />
-              {fechaCorta(evento.fecha_inicio, locale)}
+              <time dateTime={evento.fecha_inicio}>{fechas.format(new Date(evento.fecha_inicio))}</time>
             </li>
           )}
           {evento.fecha_inicio && evento.fecha_fin && (
@@ -149,10 +153,12 @@ function TarjetaEvento({ evento, verDetalles, verMenos }) {
               {horaDe(evento.fecha_inicio)} – {horaDe(evento.fecha_fin)}
             </li>
           )}
-          <li>
-            <Icono d={ICONO_UBICACION} />
-            <span className="ev-card__meta-txt">{evento.lugar}</span>
-          </li>
+          {evento.lugar && (
+            <li>
+              <Icono d={ICONO_UBICACION} />
+              <span className="ev-card__meta-txt">{evento.lugar}</span>
+            </li>
+          )}
         </ul>
       </div>
     </article>
@@ -164,7 +170,7 @@ function TarjetaEvento({ evento, verDetalles, verMenos }) {
 // (sobre src/data/eventos.js), rejilla de tarjetas sin foto y
 // llamada a la acción para proponer un evento.
 export default function EventosSeccion() {
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
   const s = t.eventosSeccion
 
   const [filtro, setFiltro] = useState('todos')
@@ -174,7 +180,7 @@ export default function EventosSeccion() {
     const regla = FILTROS.find((f) => f.id === filtro) || FILTROS[0]
     const q = busqueda.trim().toLowerCase()
 
-    return EVENTOS.filter((ev) => {
+    return EVENTOS.map((ev) => ({ ...ev, ...ev[lang], idioma: ev[lang] ? lang : 'es' })).filter((ev) => {
       const okCat = regla.categorias
         ? regla.categorias.includes(ev.categoria)
         : regla.excluir
@@ -186,11 +192,12 @@ export default function EventosSeccion() {
 
       return okCat && okQ
     }).map((ev) => ({ ...ev, categoriaLabel: s.categorias[ev.categoria] || ev.categoria }))
-  }, [filtro, busqueda, s.categorias])
+  }, [filtro, busqueda, lang, s.categorias])
 
   return (
     <section className="ev" id="eventos">
-      <CabeceraEditorial titulo={s.hero.titulo} subtitulo={s.hero.subtitulo} imagen="/eventos_fondo.png" />
+      <CabeceraEditorial titulo={s.hero.titulo} subtitulo={s.hero.subtitulo}
+        imagen="/eventos_fondo.webp" imagenMovil="/eventos-fondo-mobile.webp" />
 
       {/* Filtros + rejilla */}
       <div className="ev-cuerpo">

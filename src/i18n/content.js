@@ -83,8 +83,7 @@ export const content = {
     //   Únete al área → Contacto del área
     // Los textos marcados CONTENIDO POR DEFINIR son de relleno: sustituir por
     // datos reales del área antes de publicar.
-    // SOLO en español: las claves en EN y QU quedan pendientes; el componente
-    // hace fallback a content.es hasta que se traduzcan.
+    // La versión en inglés usa este texto hasta que tenga traducción propia.
     areaOperaciones: {
       // Tabla de contenido lateral (columna izquierda)
       tocTitulo: 'Tabla de contenido',
@@ -278,6 +277,7 @@ export const content = {
         charla: 'Charla',
         taller: 'Taller',
         concurso: 'Concurso',
+        hackathon: 'Hackathon',
         internacional: 'Internacional'
       },
       propuesta: {
@@ -300,8 +300,6 @@ export const content = {
       acciones: { verTodas: 'Ver todas', volver: 'Volver a noticias', cerrar: 'Cerrar noticia' },
       planeta: {
         etiqueta: 'Planeta interactivo',
-        arrastrar: 'Arrastra o desliza para girar',
-        teclado: 'Usa las flechas para girar y la barra espaciadora para pausar o reanudar el giro automático.'
       },
       filtros: {
         etiqueta: 'Filtrar noticias',
@@ -543,6 +541,7 @@ export const content = {
         charla: 'Talk',
         taller: 'Workshop',
         concurso: 'Contest',
+        hackathon: 'Hackathon',
         internacional: 'International'
       },
       propuesta: {
@@ -567,8 +566,6 @@ export const content = {
       acciones: { verTodas: 'View all', volver: 'Back to news', cerrar: 'Close story' },
       planeta: {
         etiqueta: 'Interactive globe',
-        arrastrar: 'Drag or swipe to rotate',
-        teclado: 'Use the arrow keys to rotate the globe and Space to pause or resume automatic rotation.'
       },
       filtros: {
         etiqueta: 'Filter news',
@@ -703,45 +700,80 @@ export const content = {
     },
 
     // Rimanakuykuna sinampi (estructura hucraykuyta willarishka)
+    // REVISAR: traducción de Operaciones y Logística y sus términos técnicos.
+    areaOperaciones: {
+      tocTitulo: 'Kaq qillqakunapa sinrin',
+      rolTitulo: 'Ñuqaykupa llamkayninku',
+      rol: 'Tukuy Piruwpi QPerúpa kuantika yachachiy llamkayninkunata wakichiyku, kamachiyku, allinta ruwananpaq yanapayku.',
+      rolTexto: 'Sapa taller, rimanakuy, hatun llamkay ima allin lluqsinanpaq yanapayku. Ima ñawpaqta ruwanata akllayku, QPerúpa huk sinaminkunawan llamkayku, sapa llamkanakuy punchawninpaq tukuy llamkanakuna wakisqa kananpaq. Sapa llamkaypaq huk kamachiqta churayku. Chaymi pipas piman tapunanta, ima qipanta hamunanta yachan.',
+      areasTitulo: 'Llamkay sinamikuna',
+      areas: [
+        { titulo: 'Wakichisqa llamkaykuna', desc: 'Punchawkunata, kitikunata, llika kitikunata ima wakichiyku. Sapa llamkaypaq kamachiqkunata akllayku, kitikunata allichayku, llika kitikunata wakichiyku. Llamkanakuy tukukunankama qatiykuchik.', dato: null },
+        { titulo: 'Ayninkuykuna', desc: 'Hatun yachay wasikunawan, yachay maskaq huñukunawan rimanakuyku. Llamkanakuykunapaq kitikunata, rimaqkunata, chaninchayta, yanapayta ima quq yachay wasikunawan kuska llamkayku.', dato: null },
+        { titulo: 'Llamkanakuna, yanapay', desc: 'Sapa llamkaypaq llamkanakunata, qullqita, yanapayta ima wakichiyku. Llamkanakunata rantiy qallariymanta llamkanakuy punchawpi yanapaykama kamachiqkunawan kuska llamkayku.', dato: null },
+      ],
+      comoTrabajamosTitulo: 'Imayna llamkayku',
+      comoTrabajamos: 'Mit’akunapi llamkayku. Ñawpaqta imaman chayanaykuta, punchawkunata, kamachiqta ima akllayku. Chaymanta QPerúpa huk sinaminkunawan llamkaykunata rakiyku. Tukuypitaq sapa ruwanakuyta tukukunankama qatiykuchik. Sapa llamkanakuy huk tapuna runayuq qallarin, chaymi huñunakuqkuna piman tapunankuta, ima ruwanankuta ima yachanku.',
+      logrosTitulo: 'Imakunata ruwarqayku',
+      logros: [
+        { t: 'Wakichisqa llamkanakuykuna', d: 'Sapa llamkanakuyta qallarispa, punchawkunata, kitikunata, llika kitikunata, kamachiqkunata ima wakichisqa kapuyku.' },
+        { t: 'Huk sinamikunawan kuska llamkay', d: 'Sapa llamkaypi huk tapuna runa kan, QPerúpa huk sinaminkunawan kuska llamkanaykupaq, llamkayta mana kutipakunapaq, mana qipanapaq ima.' },
+        { t: 'Pachanpi yanapay', d: 'Sapa llamkanakuyta wakichiymanta tukukuyninkama llamkanakuna, qullqi, yanapay ima kan.' },
+      ],
+      equipoTitulo: 'Ñuqaykupa llamkakuna',
+      aliadosTitulo: 'Ayninkuqkuna, yanapaqkuna',
+      aliados: [
+        { t: 'Hatun yachay wasikuna', d: 'Kitikunata, uyariqkunata, yachay yanapayta, rimaqkunata ima qunku. Tallerkunapaq llamkana kitikunatapas qunku.' },
+        { t: 'Yachay maskaq huñukuna', d: 'Kuantika yupayta yachaq runakuna yanapanku, rimanakuykunata, tallerkunata ima allinchanku.' },
+        { t: 'Llaqtakuna', d: 'QPerúpa tallerkunanta, rimanakuyninkunata chaninchanku, chaykunapipas llamkanku. Chaywanmi yachayqa yachakuy munaqkunaman chayan.' },
+      ],
+      uneteTitulo: 'Kay sinamiman ayninkuy',
+      unete: {
+        texto: 'Yanapaq hina ayninkuy, utaq yachay wasiykiwan yanapay. Llamkanakuykunata wakichiyta, kamachiyta munaqkunata maskayku. Kitikunata, qillqakunata, llamkanakunata quqkunatapas maskayku.',
+        voluntariado: 'Yanapay',
+        colaboracion: 'Ayninkuy',
+      },
+      contactoTitulo: 'Kay sinamiwan rimanakuy',
+      contacto: 'WhatsApp huñunchikpi utaq Discordpi qillqamuwayku. Kay sinamipa kamachiqninwan tinkichisqaykiku. Llamkanakuykunamanta, ayninkuykunamanta, imayna yanapanamantapas tapuykunata kutichiyku. QPerúwan ayninkuyta munaq yachay wasikunapa yuyayninkunatapas chaskiyku.',
+    },
+    // REVISAR: redacción y términos de Relaciones Públicas.
     areaRelaciones: {
-      tocTitulo: 'Yupaychay rikchay', // REVISAR
-      kicker: 'Hucraykuy', // REVISAR
-      intro:
-        'QPerú ukhun rantikuykuyki: yachaqkuna, willakuykunata rimanakuykunaman hukkuna QPerúpaq kanraqchik.', // REVISAR
-      cta: 'Kanraykuy willaray', // REVISAR
-      funcionesTitulo: 'Kay sinampi kayta ruwan', // REVISAR
+      tocTitulo: 'Kaq qillqakunapa sinrin',
+      kicker: 'Ñuqanchikmanta',
+      intro: 'QPerúwan, Piruwpa kuantika yupay llaqtanwan rimayta, willayta, ayninkuyta munaqkunata tinkichiyku.',
+      cta: 'Tapuyniyta wakichiy',
+      funcionesTitulo: 'Imata kay sinami ruwan',
       funciones: [
         {
-          t: 'Rimanakuykuna institucionales', // REVISAR
-          d: 'Yachay wasikunapa, asosiasionkunapa y organizationkunapa yuyarikuykunata uywarikunchik. Hamuykunata hukkunaman rimanchik.', // REVISAR
+          t: 'Kamachiykunawan rimanakuy',
+          d: 'Hatun yachay wasikunapa, huñukunapa, kamachiykunapa yuyayninkunata uyariyku. Ima munaypi tupasqaykuta maskayku, rimanakuyta qatiq runakunatapas tinkichiyku.',
         },
         {
-          t: 'Mediakunapaq yuyarikuy', // REVISAR
-          d: 'QPerúpa rimanakuykunata mañakuykunata churanchishanku. Yuyaykuna willarishkan llaqtapi chay willakuyta ruwaq hukllatan kaptachik.', // REVISAR
+          t: 'Willakuqkunata yanapay',
+          d: 'QPerúmanta tapuykunata, rimanakuy mañaykunata ima chaskiyku. Ima rimay kasqanta, hayk’aq lluqsinanta qawaspa, chiqapta kutichiq runawan rimanakuyku.',
         },
         {
-          t: 'QPerú rikuchiy', // REVISAR
-          d: 'Panelekunaman, tarpuykunaman y rimanakuykunaman willakuykunata qhawarikunchik. Pampachaway rimanakuyta, rikchaynin y churanapaqta rimanchik.', // REVISAR
+          t: 'QPerúpa rantinpi llamkay',
+          d: 'Huñunakuykunaman, rimanakuykunaman QPerúta waqyaptinku, chayta kamachiyku. Waqyaqkunawan imapaq rimanata, pikuna uyarinanta, imayna rimanata ima rimanakuyku.',
         },
       ],
-      equipoTitulo: 'Kanqakuykuna kaypaq', // REVISAR
-      rolDir: 'Rimanakuykuna Kamachiq', // REVISAR
-      rolSub: 'Rimanakuykuna Kamachiq huk', // REVISAR
-      consultasTitulo: 'Imayna QPerúman yuyarikuyki?', // REVISAR
-      consultasTexto:
-        'Kanraykuykuna yuyarikuyta mañakuyta willarishpa, imayta willarishpata yuyarikuy.', // REVISAR
+      equipoTitulo: 'Pikunataq kamachinku',
+      rolDir: 'Rimanakuykunapa kamachiqnin',
+      rolSub: 'Rimanakuykunapa huk kamachiqnin',
+      consultasTitulo: '¿Imaraykutaq QPerúman hamunki?',
+      consultasTexto: 'Tapuyniykipa imaraykunta akllay. Chaywanmi kay sinamiman ima willakuyta qillqanaykita yachanki.',
       consultas: [
         {
-          q: 'Ayninkuyta yuyarikuyta mañani', // REVISAR
-          d: 'Hayk’an organizationman kamachikuyki, QPerúwan ruwayta munankichu y kayta hayk’anman yutachiy. Kay rimanakuyta ruwaq hukllatan willarishpa chayta qhaway.', // REVISAR
+          q: 'Ayninkuyta yuyaychayta munani',
+          d: 'Ima kamachiypa rantinpi kasqaykita, QPerúwan imata rurayta munasqaykita, pikunata yanapananta ima willamuwayku. Piwan rimanaykupaq runapa sutinta, qillqananta ima churay.',
         },
         {
-          q: 'Rimanakuyta o willakuyta precanchis', // REVISAR
-          d: 'Media, willakuy llaqtapi yuyaynin y killapi chayta qhaway. Rimanakuyta munanchikpaq, takyuykunata y churanata qhaway.', // REVISAR
+          q: 'Tapunakuyta utaq willakuyta munani',
+          d: 'Maypi willanaykita, imamantataq qillqanaykita, hayk’aq tukuyninta ima willay. Tapunakuyta munaspaqa, aswan hatun tapuykunata, imayna rimanaykitapas apachimuy.',
         },
         {
-          q: 'QPerúta tarpuymanri yuyarikuyta mañani', // REVISAR
-          d: 'Tarpuynapan, fechan, hukllawan rikchaynin y rikchayta munankichu. QPerú imayna ruwanmanri y imayna kamachiqninri.', // REVISAR
+          q: 'QPerúta llamkanakuyman waqyayta munani',
+          d: 'Huñunakuypa sutinta, punchawninta, imayna kananta, pikuna hamunanta ima willay. QPerú ima rurananta munasqaykita, pi llamkanakuyta kamachinanta ima willay.',
         },
       ],
     },
@@ -760,7 +792,7 @@ export const content = {
         facts: [
           { k: 'Kichasqa', v: 'Tukuy llaqtakunaman kichasqa llamkanakuykuna' }, // REVISAR
           { k: 'Llaqta', v: 'Piruw llaqtakunan kawsaypi kanan' }, // REVISAR
-          { k: 'Kimsa simiyuq', v: 'Hispana simi · English · Qhichwa' } // REVISAR
+          { k: 'Kimsa simiyuq', v: 'Kastilla simi · Inglis simi · Qhichwa' } // REVISAR
         ]
       },
       vision: {
@@ -794,7 +826,7 @@ export const content = {
       filtros: {
         etiqueta: 'Llamkanakuykuna suywa', // REVISAR
         todos: 'Tukuy', // REVISAR
-        talleres: 'Talleres', // REVISAR
+        talleres: 'Tallerkuna', // REVISAR
         charlas: 'Rimanakuykuna', // REVISAR
         hackathons: 'Hackathons', // REVISAR
         otros: 'Hukkuna', // REVISAR
@@ -813,12 +845,13 @@ export const content = {
         charla: 'Rimanakuy', // REVISAR
         taller: 'Taller',
         concurso: 'Yupaychanakuy', // REVISAR
+        hackathon: 'Hackathon', // Préstamo técnico según docs/quechua/03-palabra.md.
         internacional: 'Huk suyu', // REVISAR
       },
       propuesta: {
-        titulo: 'Llamkanakuyta proposeqta munawankichu?', // REVISAR
+        titulo: '¿Huk llamkanakuyta yuyaychayta munankichu?', // REVISAR
         texto: 'Yuyaykita rikuchiy, qamqa llaqtanchikmi.', // REVISAR
-        cta: 'Propuesta apachiy', // REVISAR
+        cta: 'Yuyaykita apachimuy', // REVISAR
       },
     },
 
@@ -835,8 +868,6 @@ export const content = {
       acciones: { verTodas: 'Tukuyta rikuy', volver: 'Chaninchikunaman kutiy', cerrar: 'Willakuyta wisqay' }, // REVISAR
       planeta: { // REVISAR
         etiqueta: 'Pachamama muyuq',
-        arrastrar: 'Aysay qawanaykipaq',
-        teclado: 'Flechakunawan pachata muyuchiy.'
       },
       filtros: {
         etiqueta: 'Chaninchikuna suywa', // REVISAR
@@ -867,8 +898,8 @@ export const content = {
     eventosProximos: {
       titulo: 'Qhipa llamkanakuykuna', // REVISAR
       subtitulo: 'Kaypi QPerúpaq qhipa rimanakuykuna, tallerekuna llapanta willakuykuna rikunqa.', // REVISAR
-      vacioTitulo: 'Mana kanraqta programasqachu', // REVISAR
-      vacioTexto: 'Kunya calendartata churanchishanku; payta rikuyta munankichu.', // REVISAR
+      vacioTitulo: 'Manaraq qhipa llamkanakuykuna wakichisqachu', // REVISAR
+      vacioTexto: 'Qhipa punchawkunata wakichichkayku. Chaykama ñawpaq llamkanakuykunata rikuy.', // REVISAR
     },
     solicitud: {
       title: 'QPerú kikinkuna', // REVISAR
@@ -887,7 +918,8 @@ export const content = {
       nombre: 'QPerú · Piruw kuantika llaqta',
       correo: 'Qillqanakuy', // REVISAR
       privacidad: 'Mana rikukuy política', // REVISAR
-      derechos: 'Tukuy hakuchiykuna churakusqan.' // REVISAR
+      derechos: 'Tukuy hayñikuna waqaychasqa.', // REVISAR
+      creditoWeb: 'Llika ruraq, allichaq', // REVISAR
     }
   }
 }

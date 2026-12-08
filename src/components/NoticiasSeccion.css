@@ -74,7 +74,7 @@
 }
 
 .nt-fachada {
-  background-image: url('/noticias.png');
+  background-image: url('/noticias.webp');
   background-size: auto 292%;
   background-position: right center;
   background-repeat: no-repeat;
@@ -155,8 +155,6 @@
 }
 
 .nt-planeta {
-  display: grid;
-  grid-template-rows: auto minmax(44px, auto);
   isolation: isolate;
 }
 
@@ -183,8 +181,9 @@
 }
 
 .nt-planeta__estatico {
-  background: center / contain no-repeat url('/noticias-planeta.webp');
+  object-fit: contain;
 }
+.nt-planeta__vista[data-disponible] .nt-planeta__estatico { opacity: 0; }
 
 .nt-planeta__vista::before {
   content: "";
@@ -201,27 +200,6 @@
   inset: 0;
   background: radial-gradient(ellipse 9% 13% at 29% 23%, #ffb75651, transparent 100%);
   pointer-events: none;
-}
-
-.nt-planeta__controles {
-  justify-self: end;
-  padding: 3px 5px 5px;
-  color: #f5f0e9;
-  font-size: .71rem;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  text-shadow: 0 1px 8px #000;
-}
-
-.nt-lector {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
 .nt-cuerpo {
@@ -335,6 +313,7 @@
 }
 
 .nt-card__foto.nt-fachada { background-position: 96% center; background-size: auto 345%; }
+.nt-card__foto:not([src]):not(.nt-fachada) { visibility: hidden; }
 
 .nt-card__meta {
   display: flex;
@@ -373,7 +352,7 @@
 
 .nt-card__contenido { width: min(70%, 400px); min-width: 0; }
 
-.nt-card h3 {
+.nt-card .nt-card__titulo {
   font-size: clamp(1.25rem, 1.53vw, 1.75rem);
   font-weight: 700;
   line-height: .99;
@@ -418,7 +397,7 @@
 .nt-card--destacada .nt-card__foto { width: 100%; object-position: center 50%; }
 .nt-card--destacada .nt-card__contenido { width: min(69%, 500px); margin-top: auto; }
 
-.nt-card--destacada h3 {
+.nt-card--destacada .nt-card__titulo {
   font-size: clamp(2rem, 2.62vw, 3.05rem);
   line-height: .96;
   letter-spacing: -.027em;

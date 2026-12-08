@@ -1,3 +1,27 @@
-  {
-    "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
-  }
+{
+  "redirects": [{ "source": "/actividades", "destination": "/eventos", "permanent": true }],
+  "rewrites": [{
+    "source": "/:page(acerca-de|mision|organizacion|sobre-nosotros|eventos|proximos-eventos|noticias|articulos|reglamento|solicitud)",
+    "destination": "/:page/index.html"
+  }],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests" }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+    }
+  ]
+}

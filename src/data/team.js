@@ -148,7 +148,7 @@ export const PEOPLE = {
   meily: {
     nombre: 'Meily Barzola',
     universidad: 'PUCP',
-    cv: { resumen: '', formacion: [], experiencia: [], habilidades: [], linkedin: 'http://www.linkedin.com/in/meilybarzola', github: '' },
+    cv: { resumen: '', formacion: [], experiencia: [], habilidades: [], linkedin: 'https://www.linkedin.com/in/meilybarzola', github: '' },
   },
 };
 

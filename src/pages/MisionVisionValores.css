@@ -2,6 +2,20 @@
   position: relative;
 }
 
+.mvv-pagina > .ev-hero--video {
+  --ev-fondo: var(--fondo-oscuro);
+}
+
+.mvv-pagina > .ev-hero--video.hero-blend::before,
+.mvv-pagina > .ev-hero--video.hero-blend::after {
+  height: clamp(10rem, 72%, 18rem);
+}
+
+.mvv-pagina > .ev-hero--video.hero-blend::before {
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+
 .mvv-pagina > .mvv-estrellas {
   z-index: 2;
   mix-blend-mode: screen;

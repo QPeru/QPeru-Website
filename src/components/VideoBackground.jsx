@@ -1,4 +1,6 @@
 import { useEffect, useRef } from 'react'
+import { afterPageLoad } from '../hooks/afterPageLoad'
+import { mobilePortrait } from '../data/media'
 
 // Fondo de video en bucle: quantum.mp4 (5.088s, 1728x992), mudo y sin
 // controles. Donde el navegador admite `playbackRate` negativo (Safari) se
@@ -15,7 +17,10 @@ export default function VideoBackground() {
     const video = videoRef.current
     if (!video) return
     const reducir = matchMedia('(prefers-reduced-motion: reduce)')
+    const compacto = matchMedia(mobilePortrait)
     let montado = true
+    let listo = false
+    let cerca = window.scrollY < window.innerHeight
 
     // Firefox lanza NotSupportedError y Chrome/-Edge aceptan el valor pero
     // reproducen hacia adelante: solo confiamos en la marcha atrás si el
@@ -80,7 +85,10 @@ export default function VideoBackground() {
     }
 
     const play = () => {
-      if (document.hidden || reducir.matches) return
+      if (!listo || document.hidden || reducir.matches || !cerca) return
+      const fuente = compacto.matches ? '/quantum-mobile.mp4' : '/quantum.mp4'
+      if (video.getAttribute('src') !== fuente) video.src = fuente
+      if (!video.paused) return
       video.muted = true
       const p = video.play()
       if (p !== undefined) {
@@ -102,15 +110,35 @@ export default function VideoBackground() {
       play()
     }
 
-    const onVisibility = () => (document.hidden || reducir.matches ? video.pause() : play())
+    const onVisibility = () => (document.hidden || reducir.matches || !cerca ? video.pause() : play())
+    const onScroll = () => {
+      const siguiente = window.scrollY < window.innerHeight
+      if (cerca !== siguiente) {
+        cerca = siguiente
+        onVisibility()
+      }
+    }
 
     video.addEventListener('timeupdate', onTimeUpdate)
     video.addEventListener('ended', onEnded)
-    play()
+    const cancelarInicio = afterPageLoad(() => {
+      listo = true
+      onVisibility()
+    })
+    window.addEventListener('scroll', onScroll, { passive: true })
+    compacto.addEventListener('change', onVisibility)
     document.addEventListener('visibilitychange', onVisibility)
     reducir.addEventListener('change', onVisibility)
     return () => {
       montado = false
+      cancelarInicio()
+      window.removeEventListener('scroll', onScroll)
+      compacto.removeEventListener('change', onVisibility)
+      video.pause()
+      if (video.hasAttribute('src')) {
+        video.removeAttribute('src')
+        video.load()
+      }
       clearTimeout(watchdog)
       video.removeEventListener('timeupdate', onTimeUpdate)
       video.removeEventListener('ended', onEnded)
@@ -125,12 +153,11 @@ export default function VideoBackground() {
     <video
       ref={videoRef}
       className="video-bg"
-      src="/quantum.mp4"
       poster="/quantum-poster.webp"
       muted
       loop
       playsInline
-      preload="metadata"
+      preload="none"
       aria-hidden="true"
     />
   )

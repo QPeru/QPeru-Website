@@ -119,7 +119,7 @@ export async function iniciarGlobo(zona, signal, notificar) {
 
   renderer.setClearColor(0x000000, 0)
   lienzo.setAttribute('aria-hidden', 'true')
-  zona.appendChild(lienzo)
+  const compacto = matchMedia('(max-width: 600px)').matches
 
   const camara = new THREE.OrthographicCamera(-2, 2, ENCUADRE, -ENCUADRE, 0.1, 12)
   camara.position.z = 5
@@ -128,7 +128,7 @@ export async function iniciarGlobo(zona, signal, notificar) {
   eje.rotation.z = 0.27
   escena.add(eje)
   const planeta = new THREE.Mesh(
-    new THREE.SphereGeometry(RADIO, 80, 56),
+    new THREE.SphereGeometry(RADIO, compacto ? 56 : 80, compacto ? 40 : 56),
     new THREE.ShaderMaterial({
       uniforms: { uMapa: { value: mapa } }, vertexShader: esferaVertex, fragmentShader: esferaFragment,
     }),
@@ -143,7 +143,7 @@ export async function iniciarGlobo(zona, signal, notificar) {
   escena.add(orbita)
   for (const [grosor, opacidad] of [[0.019, 0.13], [0.006, 0.96]]) {
     orbita.add(new THREE.Mesh(
-      new THREE.TorusGeometry(1.59, grosor, 8, 208),
+      new THREE.TorusGeometry(1.59, grosor, 8, compacto ? 144 : 208),
       new THREE.ShaderMaterial({
         uniforms: { uOpacidad: { value: opacidad } }, vertexShader: orbitaVertex, fragmentShader: orbitaFragment,
         blending: THREE.AdditiveBlending, transparent: true, depthWrite: false,
@@ -151,11 +151,35 @@ export async function iniciarGlobo(zona, signal, notificar) {
     ))
   }
 
+  function liberarRecursos() {
+    escena.traverse((objeto) => {
+      objeto.geometry?.dispose()
+      objeto.material?.dispose()
+    })
+    mapa.dispose()
+    renderer.dispose()
+    renderer.forceContextLoss()
+    lienzo.remove()
+  }
+
+  try {
+    await renderer.compileAsync(escena, camara)
+  } catch {
+    liberarRecursos()
+    return
+  }
+  if (signal.aborted) {
+    liberarRecursos()
+    return
+  }
+  zona.appendChild(lienzo)
+
   const preferencia = window.matchMedia('(prefers-reduced-motion: reduce)')
   let pausado = false
   let visible = false
   let perdido = false
   let cuadro = 0
+  let cuadroManual = 0
   let temporizador = 0
   let reanudarDesde = 0
   let tiempoAnterior = 0
@@ -168,6 +192,13 @@ export async function iniciarGlobo(zona, signal, notificar) {
 
   function pintar() {
     if (visible && !document.hidden && !perdido) renderer.render(escena, camara)
+  }
+
+  function pedirPintura() {
+    if (!cuadroManual) cuadroManual = requestAnimationFrame(() => {
+      cuadroManual = 0
+      pintar()
+    })
   }
 
   function detener() {
@@ -247,7 +278,7 @@ export async function iniciarGlobo(zona, signal, notificar) {
     }
     puntero.x = evento.clientX
     puntero.y = evento.clientY
-    pintar()
+    pedirPintura()
   }
 
   function terminarArrastre() {
@@ -280,7 +311,7 @@ export async function iniciarGlobo(zona, signal, notificar) {
     planeta.rotation.x = THREE.MathUtils.clamp(planeta.rotation.x + incremento[1], -LIMITE_INCLINACION, LIMITE_INCLINACION)
     reanudarDesde = performance.now() + PAUSA_MANUAL
     sincronizar()
-    pintar()
+    pedirPintura()
   }
 
   function girarConPanelTactil(evento) {
@@ -295,7 +326,7 @@ export async function iniciarGlobo(zona, signal, notificar) {
     girarHorizontalmente(horizontal * unidad)
     reanudarDesde = performance.now() + PAUSA_MANUAL
     sincronizar()
-    pintar()
+    pedirPintura()
   }
 
   const eventos = { signal }
@@ -346,16 +377,10 @@ export async function iniciarGlobo(zona, signal, notificar) {
   return {
     desmontar() {
       detener()
+      cancelAnimationFrame(cuadroManual)
       dimensiones.disconnect()
       presencia.disconnect()
-      escena.traverse((objeto) => {
-        objeto.geometry?.dispose()
-        objeto.material?.dispose()
-      })
-      mapa.dispose()
-      renderer.dispose()
-      renderer.forceContextLoss()
-      lienzo.remove()
+      liberarRecursos()
       delete zona.dataset.arrastrando
     },
   }

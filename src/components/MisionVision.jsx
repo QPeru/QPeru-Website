@@ -36,7 +36,7 @@ function useIllustration(draw, animated = false) {
     function sync() {
       cancelAnimationFrame(frame)
       last = null
-      render(performance.now())
+      if (visible && !document.hidden) render(performance.now())
     }
 
     const dimensions = new ResizeObserver(([entry]) => {
@@ -51,21 +51,18 @@ function useIllustration(draw, animated = false) {
     })
     dimensions.observe(canvas)
 
-    let intersection
-    if (animated) {
-      intersection = new IntersectionObserver(([entry]) => {
-        visible = entry.isIntersecting
-        sync()
-      })
-      intersection.observe(canvas)
-      motion.addEventListener('change', sync)
-      document.addEventListener('visibilitychange', sync)
-    }
+    const intersection = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      sync()
+    })
+    intersection.observe(canvas)
+    if (animated) motion.addEventListener('change', sync)
+    document.addEventListener('visibilitychange', sync)
 
     return () => {
       cancelAnimationFrame(frame)
       dimensions.disconnect()
-      intersection?.disconnect()
+      intersection.disconnect()
       motion.removeEventListener('change', sync)
       document.removeEventListener('visibilitychange', sync)
     }

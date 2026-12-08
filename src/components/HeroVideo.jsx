@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
+import { afterPageLoad } from '../hooks/afterPageLoad'
+import { mobilePortrait } from '../data/media'
 
 const videoUrl = `${import.meta.env.BASE_URL}quantum-loop.mp4`
+const mobileVideoUrl = `${import.meta.env.BASE_URL}quantum-loop-mobile.mp4`
 const posterUrl = `${import.meta.env.BASE_URL}quantum-poster.webp`
 
 export default function HeroVideo({ pausar, reproducir }) {
@@ -13,10 +16,12 @@ export default function HeroVideo({ pausar, reproducir }) {
     const video = videoRef.current
     const hero = video.closest('.qhero')
     const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const compacto = window.matchMedia(mobilePortrait)
     const eventos = new AbortController()
     const opciones = { signal: eventos.signal }
     let eleccion
     let visible = false
+    let ready = false
     let bloqueado = false
     let solicitud = 0
 
@@ -24,7 +29,7 @@ export default function HeroVideo({ pausar, reproducir }) {
     video.muted = true
 
     const quiereReproducir = () => eleccion ?? !movimientoReducido.matches
-    const puedeReproducir = () => quiereReproducir() && !bloqueado && visible && !document.hidden
+    const puedeReproducir = () => (ready || eleccion === true) && quiereReproducir() && !bloqueado && visible && !document.hidden
     const actualizarControl = () => setPausado(!quiereReproducir() || bloqueado)
 
     function sincronizar() {
@@ -33,7 +38,8 @@ export default function HeroVideo({ pausar, reproducir }) {
         video.pause()
         return
       }
-      if (!video.hasAttribute('src')) video.src = videoUrl
+      const fuente = compacto.matches ? mobileVideoUrl : videoUrl
+      if (video.getAttribute('src') !== fuente) video.src = fuente
       if (!video.paused) return
 
       const intento = ++solicitud
@@ -62,6 +68,7 @@ export default function HeroVideo({ pausar, reproducir }) {
       actualizarControl()
     }, opciones)
     document.addEventListener('visibilitychange', sincronizar, opciones)
+    compacto.addEventListener('change', sincronizar, opciones)
     movimientoReducido.addEventListener('change', ({ matches }) => {
       if (matches) {
         if (eleccion === true) eleccion = undefined
@@ -76,10 +83,15 @@ export default function HeroVideo({ pausar, reproducir }) {
       sincronizar()
     })
     observador.observe(hero)
+    const cancelarInicio = afterPageLoad(() => {
+      ready = true
+      sincronizar()
+    })
     actualizarControl()
 
     return () => {
       eventos.abort()
+      cancelarInicio()
       observador.disconnect()
       alternarRef.current = null
       video.pause()
@@ -95,11 +107,13 @@ export default function HeroVideo({ pausar, reproducir }) {
   return (
     <>
       <div className="qhero-media" aria-hidden="true">
-        <img className="qhero-media__poster" src={posterUrl} alt="" />
+        <picture>
+          <source media={mobilePortrait} srcSet="/quantum-poster-mobile.webp" />
+          <img className="qhero-media__poster" src={posterUrl} width="1440" height="826" fetchpriority="high" alt="" />
+        </picture>
         <video
           ref={videoRef}
           className={`qhero-media__video${mostrarVideo ? ' is-visible' : ''}`}
-          poster={posterUrl}
           muted
           loop
           playsInline

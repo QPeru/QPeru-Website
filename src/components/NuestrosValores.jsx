@@ -6,7 +6,16 @@ const closeLabels = { es: 'Cerrar', en: 'Close', qu: 'Wichqay' }
 
 function ValueIcon({ id }) {
   const icon = useRef(null)
-  useEffect(() => { drawValueIcon(icon.current, id) }, [id])
+  useEffect(() => {
+    const canvas = icon.current
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      drawValueIcon(canvas, id)
+      observer.disconnect()
+    }, { rootMargin: '100px' })
+    observer.observe(canvas)
+    return () => observer.disconnect()
+  }, [id])
   return <canvas className="qv-icon" width="144" height="128" ref={icon} aria-hidden="true" />
 }
 
@@ -22,10 +31,9 @@ export default function NuestrosValores({ title, items, lang }) {
   useEffect(() => {
     const root = section.current
     const anchor = core.current
-    const scene = createValuesScene(canvas.current, sphere.current)
-    if (!scene) return
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
     const compact = matchMedia('(max-width: 960px)')
+    let scene
     let frame = 0
     let visible = false
     let last = null
@@ -36,17 +44,18 @@ export default function NuestrosValores({ title, items, lang }) {
       if (last !== null && !motion.matches) elapsed += Math.min(time - last, 64) / 1000
       last = time
       scene.draw(elapsed)
-      if (visible && !document.hidden && !motion.matches) frame = requestAnimationFrame(render)
+      if (scene && visible && !document.hidden && !motion.matches) frame = requestAnimationFrame(render)
     }
 
     function sync() {
       cancelAnimationFrame(frame)
       frame = 0
       last = null
-      if (visible && !document.hidden && !motion.matches) frame = requestAnimationFrame(render)
+      if (scene && visible && !document.hidden && !motion.matches) frame = requestAnimationFrame(render)
     }
 
     function resize() {
+      if (!scene) return
       const width = root.clientWidth
       const height = root.clientHeight
       const small = compact.matches
@@ -62,9 +71,16 @@ export default function NuestrosValores({ title, items, lang }) {
       sync()
     })
     const dimensions = new ResizeObserver(resize)
-    resize()
-    dimensions.observe(root)
-    dimensions.observe(anchor)
+    const proximity = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      proximity.disconnect()
+      scene = createValuesScene(canvas.current, sphere.current)
+      if (scene) {
+        dimensions.observe(root)
+        dimensions.observe(anchor)
+      }
+    }, { rootMargin: '140px' })
+    proximity.observe(root)
     intersection.observe(root)
     motion.addEventListener('change', sync)
     compact.addEventListener('change', resize)
@@ -73,6 +89,7 @@ export default function NuestrosValores({ title, items, lang }) {
       cancelAnimationFrame(frame)
       dimensions.disconnect()
       intersection.disconnect()
+      proximity.disconnect()
       motion.removeEventListener('change', sync)
       compact.removeEventListener('change', resize)
       document.removeEventListener('visibilitychange', sync)

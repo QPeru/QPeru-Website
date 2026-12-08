@@ -232,7 +232,6 @@ export default function ReglamentoEnergia() {
     const opciones = { signal: eventos.signal }
     preferencia.addEventListener('change', sincronizar, opciones)
     document.addEventListener('visibilitychange', sincronizar, opciones)
-    redimensionar()
     tamano.observe(hero)
     presencia.observe(hero)
 

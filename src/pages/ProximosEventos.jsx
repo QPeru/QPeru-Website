@@ -21,7 +21,9 @@ export default function ProximosEventos() {
           {/* Mascota bajo el título (decorativa) */}
           <img
             className="ev-hero__pinguino"
-            src="/pinguino.png"
+            src="/pinguino.webp"
+            width="912"
+            height="1146"
             alt=""
             aria-hidden="true"
           />

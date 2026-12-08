@@ -8,8 +8,9 @@ export default function Hero() {
   const bajar = () => {
     // La portada no tiene ancla fija: baja a la segunda sección del main
     const siguiente = document.querySelector('main > section:nth-of-type(2)')
-    if (siguiente) siguiente.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    else window.scrollTo({ top: window.innerHeight, behavior: 'smooth' })
+    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    if (siguiente) siguiente.scrollIntoView({ behavior, block: 'start' })
+    else window.scrollTo({ top: window.innerHeight, behavior })
   }
 
   return (

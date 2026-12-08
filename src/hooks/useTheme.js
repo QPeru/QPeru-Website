@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 const STORAGE_KEY = 'qperu-theme'
 
 function getInitialTheme() {
-  const saved = localStorage.getItem(STORAGE_KEY)
+  const saved = typeof window === 'undefined' ? 'dark' : localStorage.getItem(STORAGE_KEY)
   if (saved === 'light' || saved === 'dark') return saved
   // El diseño por defecto de la web es oscuro: solo cambia si el usuario ya eligió
   return 'dark'

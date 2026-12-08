@@ -12,5 +12,7 @@ module.exports = {
   settings: { react: { version: '18.3' } },
   rules: {
     'react/prop-types': 'off',
+    // React 18 forwards the lowercase HTML attribute without a dev warning.
+    'react/no-unknown-property': ['error', { ignore: ['fetchpriority'] }],
   },
 }

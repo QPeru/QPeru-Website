@@ -1,0 +1,83 @@
+.qi-footer {
+  --qi-acento: color-mix(in srgb, var(--rojo) 68%, var(--text));
+  --qi-texto-sec: color-mix(in srgb, var(--text) 76%, var(--fondo));
+  --qi-borde: color-mix(in srgb, var(--rojo) 16%, var(--border));
+  margin-block-start: auto;
+  overflow-wrap: anywhere;
+  color: var(--text);
+  background: var(--fondo);
+}
+
+.qi-footer .social-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.qi-footer .social-row-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(242, 242, 243, 0.22);
+  color: var(--tinta);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.qi-footer :where(.social-row-btn):hover {
+  background: rgba(242, 242, 243, 0.12);
+  border-color: var(--tinta);
+  transform: translateY(-2px);
+}
+
+.qi-footer ::selection { color: #fff; background: #a51c2a; }
+.qi-footer :focus-visible { outline: 2px solid var(--qi-acento); outline-offset: 4px; }
+
+.qi-footer-rejilla {
+  display: grid;
+  width: min(1240px, calc(100% - 2 * clamp(20px, 6vw, 80px)));
+  margin-inline: auto;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, .8fr) minmax(0, 1fr);
+  gap: 2rem clamp(1rem, 5vw, 4rem);
+  padding-block: clamp(1.75rem, 4vw, 3.5rem) 1.5rem;
+  border-block-start: 1px solid var(--qi-borde);
+}
+.qi-footer h2 { margin-block-end: .6rem; font-family: var(--f-display); font-size: 1.2rem; }
+.qi-footer ul { display: grid; gap: .45rem; list-style: none; }
+.qi-footer a { color: inherit; text-decoration: none; }
+.qi-footer a:hover { color: var(--qi-acento); text-decoration: underline; }
+.qi-footer a:focus-visible { text-decoration: underline; }
+.qi-footer p { max-width: 36ch; color: var(--qi-texto-sec); line-height: 1.3; }
+.qi-footer-logo { display: inline-block; margin-block-end: .65rem; }
+.qi-footer-logo img { display: block; width: 9rem; height: 3.1rem; object-fit: contain; object-position: left center; }
+.qi-footer .qi-logo-oscuro { display: none; }
+.qi-footer .social-row { margin-block-start: .8rem; flex-wrap: wrap; }
+.qi-footer .social-row-btn { min-width: 44px; min-height: 44px; }
+.qi-footer-cierre {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .75rem 1.5rem;
+  grid-column: 1 / -1;
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--qi-borde);
+  font-size: .95rem;
+}
+.qi-footer-cierre p { max-width: none; }
+:root[data-theme='light'] .qi-footer {
+  --qi-acento: #9d1d2d;
+}
+:root[data-theme='light'] .qi-footer .qi-logo-claro { display: none; }
+:root[data-theme='light'] .qi-footer .qi-logo-oscuro { display: block; }
+
+@media (max-width: 800px) {
+  .qi-footer-rejilla { grid-template-columns: 1fr 1fr; }
+  .qi-footer-rejilla > :nth-child(3) { grid-column: 1 / -1; }
+}
+
+@media (max-width: 590px) {
+  .qi-footer-rejilla { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
+}

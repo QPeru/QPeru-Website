@@ -20,7 +20,6 @@ const routes = {
   '/noticias': lazy(() => import('./pages/Noticias')),
   '/articulos': lazy(() => import('./pages/Articulos')),
 }
-const FooterInstitucional = lazy(() => import('./components/FooterInstitucional'))
 const rutasConVideo = new Set(['/mision', '/organizacion', '/sobre-nosotros'])
 
 const interfaceCopy = {
@@ -101,7 +100,7 @@ export default function App() {
           <ScrollManager />
         </Suspense>
       </main>
-      {path === '/' ? <Suspense><FooterInstitucional /></Suspense> : <Footer />}
+      <Footer />
     </>
   )
 }

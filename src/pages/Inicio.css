@@ -1,5 +1,4 @@
-.qi-presentacion,
-.qi-footer {
+.qi-presentacion {
   --qi-acento: color-mix(in srgb, var(--rojo) 68%, var(--text));
   --qi-oro: color-mix(in srgb, var(--oro) 75%, var(--text));
   --qi-texto-sec: color-mix(in srgb, var(--text) 76%, var(--fondo));
@@ -14,9 +13,9 @@
 .qi-presentacion { overflow: clip; }
 .qi-ancho { width: min(1240px, calc(100% - 2 * clamp(20px, 6vw, 80px))); margin-inline: auto; }
 .qi-capitulo { position: relative; padding-block: var(--qi-capitulo-espacio); }
-.qi-presentacion, .qi-footer { overflow-wrap: anywhere; }
-.qi-presentacion ::selection, .qi-footer ::selection { color: #fff; background: #a51c2a; }
-.qi-presentacion :is(h2, h3, h4), .qi-footer h2 { font-family: var(--f-display); }
+.qi-presentacion { overflow-wrap: anywhere; }
+.qi-presentacion ::selection { color: #fff; background: #a51c2a; }
+.qi-presentacion :is(h2, h3, h4) { font-family: var(--f-display); }
 .qi-presentacion h2 {
   max-width: 17ch;
   margin-block-end: 0;
@@ -70,7 +69,7 @@
 }
 .qi-enlace:focus-visible { color: var(--qi-acento); border-color: currentColor; }
 .qi-enlace span { font-size: 1.1em; }
-.qi-presentacion :focus-visible, .qi-footer :focus-visible { outline: 2px solid var(--qi-acento); outline-offset: 4px; }
+.qi-presentacion :focus-visible { outline: 2px solid var(--qi-acento); outline-offset: 4px; }
 @media (hover: hover) and (pointer: fine) {
   .qi-enlace:hover { color: var(--qi-acento); border-color: currentColor; }
 }
@@ -277,41 +276,10 @@
   }
 }
 
-.qi-footer-rejilla {
-  display: grid;
-  grid-template-columns: minmax(0, 1.18fr) minmax(0, .8fr) minmax(0, 1fr);
-  gap: 2rem clamp(1rem, 5vw, 4rem);
-  padding-block: clamp(1.75rem, 4vw, 3.5rem) 1.5rem;
-  border-block-start: 1px solid var(--qi-borde);
-}
-.qi-footer h2 { margin-block-end: .6rem; font-size: 1.2rem; }
-.qi-footer ul { display: grid; gap: .45rem; list-style: none; }
-.qi-footer a { color: inherit; text-decoration: none; }
-.qi-footer a:hover { color: var(--qi-acento); text-decoration: underline; }
-.qi-footer a:focus-visible { text-decoration: underline; }
-.qi-footer p { max-width: 36ch; color: var(--qi-texto-sec); line-height: 1.3; }
-.qi-footer-logo { display: inline-block; margin-block-end: .65rem; }
-.qi-footer-logo img { display: block; width: 9rem; height: 3.1rem; object-fit: contain; object-position: left center; }
-.qi-footer .qi-logo-oscuro { display: none; }
-.qi-footer .social-row { margin-block-start: .8rem; flex-wrap: wrap; }
-.qi-footer .social-row-btn { min-width: 44px; min-height: 44px; }
-.qi-footer-cierre {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: .75rem 1.5rem;
-  grid-column: 1 / -1;
-  padding-block-start: 1rem;
-  border-block-start: 1px solid var(--qi-borde);
-  font-size: .95rem;
-}
-.qi-footer-cierre p { max-width: none; }
-:root[data-theme='light'] :is(.qi-presentacion, .qi-footer) {
+:root[data-theme='light'] .qi-presentacion {
   --qi-acento: #9d1d2d;
   --qi-oro: #805b0d;
 }
-:root[data-theme='light'] .qi-footer .qi-logo-claro { display: none; }
-:root[data-theme='light'] .qi-footer .qi-logo-oscuro { display: block; }
 
 @media (max-width: 800px) {
   .qi-origen-rejilla { grid-template-columns: 1fr; }
@@ -320,8 +288,6 @@
   .qi-publicacion:first-child { grid-column: 1 / -1; grid-row: auto; }
   .qi-publicacion { grid-template-columns: minmax(0, 1fr); }
   .qi-publicacion-foto { aspect-ratio: 16 / 9; }
-  .qi-footer-rejilla { grid-template-columns: 1fr 1fr; }
-  .qi-footer-rejilla > :nth-child(3) { grid-column: 1 / -1; }
 }
 @media (max-width: 590px) {
   .qi-capitulo { padding-block: 3.25rem; }
@@ -335,7 +301,6 @@
   .qi-editorial { grid-template-columns: minmax(0, 1fr); }
   .qi-publicacion:first-child { grid-column: auto; }
   .qi-actividades, .qi-actualidad { padding-block-start: .7rem; }
-  .qi-footer-rejilla { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .qi-mapa[data-visible] svg { animation: none; }

@@ -58,12 +58,6 @@ export const presentacion = {
       noticia: ['Noticias', 'Noticias de QPerú', 'Consulta las publicaciones del blog de QPerú.', 'Ver noticias'],
       articulo: ['Artículos', 'Artículos', 'El espacio de artículos del blog de QPerú.', 'Ver artículos'],
     },
-    pie: {
-      texto: 'Comunidad peruana que comparte conocimiento y abre espacios para aprender computación cuántica.',
-      navegacion: 'Explora QPerú',
-      contacto: 'Contacto y redes',
-      reglamento: 'Reglamentos y Políticas',
-    },
   },
   en: {
     futuro: {
@@ -94,12 +88,6 @@ export const presentacion = {
       evento: { titulo: 'Qiskit Fall Fest 2025', resumen: 'Quantum computing talks, hands-on workshops and demonstrations at PUCP.', enlace: 'View event' },
       noticia: ['News', 'QPerú news', 'Read the posts on the QPerú blog.', 'See the news'],
       articulo: ['Articles', 'Articles', 'The article section of the QPerú blog.', 'See articles'],
-    },
-    pie: {
-      texto: 'A Peruvian community that shares knowledge and creates opportunities to learn quantum computing.',
-      navegacion: 'Explore QPerú',
-      contacto: 'Contact and social media',
-      reglamento: 'Regulations and policies',
     },
   },
   // REVISAR: versión en quechua sureño unificado según docs/quechua/glosario.md.
@@ -132,12 +120,6 @@ export const presentacion = {
       evento: { titulo: 'Qiskit Fall Fest 2025', resumen: 'PUCP-pi kuantika yupaymanta rimanakuykuna, tallerpi ruraykuna, rikuchiykuna ima.', enlace: 'Llamkanakuyta rikuy' },
       noticia: ['Chaninchikuna', 'QPerúpa chaninchikuna', 'QPerúpa llika qillqananpi qillqakunata ñawinchay.', 'Chaninchikunata rikuy'],
       articulo: ['Qillqakuna', 'Qillqakuna', 'QPerúpa llika qillqananpi qillqakunapa kitin.', 'Qillqakunata rikuy'],
-    },
-    pie: {
-      texto: 'Piruw llaqta, yachasqanta qunakuq, kuantika yupayta yachakunapaq kitikunata kichariq.',
-      navegacion: 'QPerúta riqsiy',
-      contacto: 'Rimanakuy, llika rimanakuykuna',
-      reglamento: 'Kamachiykuna política',
     },
   },
 }

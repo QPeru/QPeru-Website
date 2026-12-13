@@ -32,7 +32,6 @@ function routeAssets(path) {
     if (!template.includes(`"/${entry.file}"`)) assets.add(`<link rel="modulepreload" href="/${entry.file}">`)
   }
   if (routeFiles[path]) collect(`src/pages/${routeFiles[path]}.jsx`)
-  if (path === '/') collect('src/components/FooterInstitucional.jsx')
   return [...assets]
 }
 

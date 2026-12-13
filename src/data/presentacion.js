@@ -3,25 +3,8 @@ import { NOTICIAS } from './noticias'
 import { galeria } from './galeria'
 import { nacionales, internacionales } from './colaboraciones'
 
-const charlaArequipa = EVENTOS.find((evento) => evento.slug === 'evento-arequipa')
 const fallFest = EVENTOS.find((evento) => evento.slug === 'qiskit-fall-fest-3-stages')
 const fotoFallFest = galeria.find((foto) => foto.id === 'qiskit-fases-grupal')
-
-export const encuentros = [
-  ...(charlaArequipa ? [{
-    fecha: charlaArequipa.fecha_inicio,
-    titulo: { es: 'Charlas en Arequipa', en: 'Talks in Arequipa', qu: 'Arequipapi rimanakuykuna' },
-    detalle: { es: charlaArequipa.lugar, en: charlaArequipa.lugar, qu: charlaArequipa.lugar },
-    href: '/eventos#evento-arequipa',
-  }] : []),
-  {
-    fecha: '2026-10-20T16:00:00-05:00',
-    titulo: { es: 'Qiskit Fall Fest en Puno', en: 'Qiskit Fall Fest in Puno', qu: 'Punupi Qiskit Fall Fest' },
-    detalle: { es: 'Jornada organizada por QPerú en la Universidad Nacional del Altiplano.', en: 'A programme organized by QPerú at Universidad Nacional del Altiplano.',
-      qu: 'QPerúmi kay llamkanakuyta Universidad Nacional del Altiplano nisqapi kamachirqan.' },
-    href: 'https://events.vtools.ieee.org/m/592979',
-  },
-]
 
 // Publicar impacto solo con un mapa validado, coordenadas comprobadas e indicadores con fuente.
 // Forma esperada: { mapa, nodos: [{ id, x, y }], conexiones: [[id, id]], indicadores: [{ titulo, valor, fuente }] }
@@ -57,7 +40,6 @@ export const presentacion = {
       texto: 'QPerú nació de una motivación compartida: acercar la computación cuántica al Perú y reunir a quienes querían aprender, investigar y enseñar en comunidad. Las Líneas de Nazca inspiran nuestra identidad.',
       fundadores: 'Cofundadores',
       verFundadores: 'Conoce a los cofundadores',
-      encuentros: 'Encuentros en universidades',
     },
     actividades: {
       titulo: 'Transformamos el conocimiento en acción',
@@ -95,7 +77,6 @@ export const presentacion = {
       texto: 'QPerú grew from a shared motivation: bring quantum computing closer to Peru and connect people who want to learn, research and teach together. The Nazca Lines inspire our identity.',
       fundadores: 'Co-founders',
       verFundadores: 'Meet the co-founders',
-      encuentros: 'University events',
     },
     actividades: {
       titulo: 'Turning knowledge into action',
@@ -134,7 +115,6 @@ export const presentacion = {
       texto: 'Huk munaymantam QPerú qallariq: kuantika yupayta Piruwman asuykachiy, kuska yachakuyta, maskayta, yachachiyta munaq runakunatapas huñuy. Líneas de Nazca nisqakunaqa imayna kasqanchikta rikuchiwanchik.',
       fundadores: 'Qallariqkuna',
       verFundadores: 'Qallariqkunata riqsiy',
-      encuentros: 'Hatun yachay wasikunapi huñunakuykuna',
     },
     actividades: {
       titulo: 'Yachasqanchikta llamkayman tikrachinchik',

@@ -1,13 +1,9 @@
 import { Link } from 'react-router-dom'
 import { fotos } from '../data/fotos'
 import { FUNDADORES, PEOPLE } from '../data/team'
-import { encuentros } from '../data/presentacion'
-import { crearFormatoFecha } from '../i18n/formatoFecha'
 import FotoCercana from './FotoCercana'
 
-export default function Origen({ copy, idioma }) {
-  const fechas = crearFormatoFecha(idioma, { dateStyle: 'medium', timeZone: 'America/Lima' })
-
+export default function Origen({ copy }) {
   return (
     <section className="qi-origen qi-capitulo" id="origen" aria-labelledby="inicio-origen-titulo">
       <div className="qi-ancho qi-origen-rejilla">
@@ -32,25 +28,6 @@ export default function Origen({ copy, idioma }) {
             {copy.verFundadores}<span aria-hidden="true">↗</span>
           </Link>
         </div>
-        <section className="qi-encuentros" aria-labelledby="qi-encuentros-titulo">
-          <h3 id="qi-encuentros-titulo">{copy.encuentros}</h3>
-          <ul>
-            {encuentros.map(({ href, titulo, detalle, fecha }) => {
-              const interno = href.startsWith('/')
-              const Enlace = interno ? Link : 'a'
-              return (
-                <li key={href}>
-                  <Enlace className="qi-encuentro" {...(interno ? { to: href } : { href })}>
-                    <h4>{titulo[idioma]}</h4>
-                    <span aria-hidden="true">↗</span>
-                    <p>{detalle[idioma]}</p>
-                    <time dateTime={fecha}>{fechas.format(Date.parse(fecha))}</time>
-                  </Enlace>
-                </li>
-              )
-            })}
-          </ul>
-        </section>
       </div>
     </section>
   )

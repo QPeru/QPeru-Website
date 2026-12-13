@@ -211,7 +211,7 @@ export default function PresentacionInstitucional() {
   return (
     <section id="presentacion" className="qi-presentacion" aria-labelledby="inicio-futuro-titulo" lang={idioma}>
       <Futuro copy={copy.futuro} />
-      <Origen copy={copy.origen} idioma={idioma} />
+      <Origen copy={copy.origen} />
       <Actividades copy={copy.actividades} />
       <Impacto titulo={copy.impacto} datos={impactoConfirmado} idioma={idioma} />
       <Ecosistema titulo={copy.ecosistema} />

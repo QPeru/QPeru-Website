@@ -670,6 +670,14 @@
   color: var(--ev-texto);
 }
 
+.ev-card__mascota {
+  width: clamp(3.75rem, 6vw, 5.5rem);
+  height: clamp(3.75rem, 6vw, 5.5rem);
+  margin-block-end: .5rem;
+  object-fit: contain;
+  object-position: left center;
+}
+
 .ev-card__desc {
   display: -webkit-box;
   -webkit-box-orient: vertical;

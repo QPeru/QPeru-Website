@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useLanguage } from '../context/LanguageContext'
 import { EVENTOS } from '../data/eventos'
+import { mascotaDeEvento, mascotas } from '../data/mascotas'
 import { crearFormatoFecha } from '../i18n/formatoFecha'
 import EventoPropuesta from './EventoPropuesta'
 import CabeceraEditorial from './CabeceraEditorial'
@@ -59,6 +60,7 @@ function TarjetaEvento({ evento, verDetalles, verMenos }) {
     ? { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }
     : { day: 'numeric', month: 'short', year: 'numeric' })
   const categoriaIcono = evento.categoria === 'hackathon' ? 'concurso' : evento.categoria
+  const mascota = mascotas.find(({ id }) => id === mascotaDeEvento(evento)) || mascotas[0]
 
   return (
     <article id={evento.slug} className={`ev-card ev-card--${evento.categoria}`}>
@@ -115,6 +117,8 @@ function TarjetaEvento({ evento, verDetalles, verMenos }) {
         <div className="ev-card__fila">
           <div className="ev-card__textos">
             <h2 className="ev-card__titulo" lang={evento.idioma}>{evento.titulo}</h2>
+            <img className="ev-card__mascota" src={mascota.src} width={mascota.width} height={mascota.height}
+              alt="" loading="lazy" decoding="async" />
             <p className={`ev-card__desc ${abierto ? 'is-abierto' : ''}`} lang={evento.idioma}>
               {evento.descripcion}
             </p>

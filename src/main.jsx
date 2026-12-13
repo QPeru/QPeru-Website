@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom'
 import App from './App'
 import { LanguageProvider } from './context/LanguageContext'
 import { normalizePath } from './data/seo'
+import { esHashInvestigacion } from './data/navegacionInvestigacion'
 import './fonts.css'
 import './index.css'
 
@@ -23,7 +24,7 @@ const matchingPage = root.dataset.prerendered === currentPath
 const savedLanguage = localStorage.getItem('qperu-lang')
 const savedTheme = localStorage.getItem('qperu-theme')
 const routeVariant = (currentPath === '/noticias' && location.search)
-  || (currentPath === '/sobre-nosotros' && location.hash.startsWith('#area-'))
+  || (currentPath === '/sobre-nosotros' && (location.hash.startsWith('#area-') || esHashInvestigacion(location.hash)))
 
 // The build renders the default language and theme. Saved preferences and
 // URL-driven dialogs can render different tree structures on the client.

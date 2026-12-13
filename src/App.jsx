@@ -5,6 +5,7 @@ import Footer from './components/Footer'
 import VideoBackground from './components/VideoBackground'
 import { useLanguage } from './context/LanguageContext'
 import { normalizePath, pageMetadata } from './data/seo'
+import { esHashInvestigacion } from './data/navegacionInvestigacion'
 import './paginasInternas.css'
 
 const routes = {
@@ -47,7 +48,7 @@ function ScrollManager() {
 }
 
 export default function App() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   const path = normalizePath(pathname)
   const { t, lang } = useLanguage()
   const [skipLink, missing, back] = interfaceCopy[lang]
@@ -83,7 +84,7 @@ export default function App() {
 
   return (
     <>
-      {rutasConVideo.has(path) && <VideoBackground />}
+      {rutasConVideo.has(path) && !(path === '/sobre-nosotros' && esHashInvestigacion(hash)) && <VideoBackground />}
       <a className="skip-link" href="#contenido-principal" onClick={(event) => {
         event.preventDefault()
         main.current.focus()

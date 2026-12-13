@@ -1,6 +1,9 @@
+import { useLocation } from 'react-router-dom'
 import Equipo from '../components/Equipo'
+import Investigacion from './Investigacion'
+import { esHashInvestigacion } from '../data/navegacionInvestigacion'
 
 export default function SobreNosotros() {
-  // Solo la sección "Equipo de trabajo" (el navbar enlaza aquí con #equipo)
-  return <Equipo />
+  const { hash } = useLocation()
+  return esHashInvestigacion(hash) ? <Investigacion /> : <Equipo />
 }

@@ -213,6 +213,82 @@ export const content = {
       ]
     },
 
+    // Página del área "Marketing": mismo diseño de una columna que
+    // Relaciones Públicas, con seis secciones:
+    //   Portada → Introducción → Objetivos → Integrantes → Invitación →
+    //   Preguntas frecuentes
+    // REVISAR: confirmar con el área los datos concretos (plazos, kit de
+    // marca, perfiles que buscan) antes de publicar.
+    areaMarketing: {
+      // Portada (va sobre el vídeo, junto al título y el lema del área)
+      kicker: 'Área de QPerú',
+      intro:
+        'Contamos lo que pasa en QPerú y por qué la computación cuántica también se aprende en el Perú. Cuidamos la marca, las redes y cada anuncio que sale de la comunidad.',
+      ctaUnete: 'Quiero sumarme',
+      ctaPreguntas: 'Preguntas frecuentes',
+      // Introducción
+      introTitulo: 'Introducción',
+      introFrase:
+        'Lo que la comunidad ve, lee y comparte de QPerú pasa primero por el área de Marketing.',
+      introTexto:
+        'Trabajamos con todas las áreas para convertir talleres, charlas, investigaciones y alianzas en publicaciones claras. Diseñamos las piezas gráficas, escribimos los textos, programamos las redes y revisamos qué funciona y qué no. La idea es sencilla: que un estudiante de Puno, Trujillo o Lima encuentre en QPerú información confiable y una invitación concreta para empezar.',
+      // Objetivos
+      objetivosTitulo: 'Objetivos',
+      objetivos: [
+        {
+          t: 'Llegar a más estudiantes',
+          d: 'Llevar QPerú a más universidades y regiones del país con presencia constante en Instagram, Facebook, X y YouTube, y en los grupos de WhatsApp y Discord.'
+        },
+        {
+          t: 'Cuidar una marca reconocible',
+          d: 'Mantener el mismo tono, los mismos colores y la misma tipografía en cada pieza, desde una historia de Instagram hasta el certificado de un taller.'
+        },
+        {
+          t: 'Explicar sin complicar',
+          d: 'Llevar la computación cuántica a formatos breves y fáciles de compartir, en español y en quechua, sin sacrificar el rigor del contenido.'
+        }
+      ],
+      // Integrantes: tarjetas con foto (team.js + fotos.js)
+      equipoTitulo: 'Integrantes',
+      rolDir: 'Dirección de Marketing',
+      rolSub: 'Subdirección de Marketing',
+      // Invitación
+      invitacionTitulo: 'Únete al equipo de Marketing',
+      invitacionTexto:
+        'Buscamos personas a las que les guste diseñar, escribir, grabar o leer datos. No hace falta saber de computación cuántica: aquí se aprende sobre la marcha. Trabajarás en campañas reales con estudiantes e investigadores de todo el país y terminarás con piezas publicadas para tu portafolio.',
+      perfilesTitulo: 'Perfiles que buscamos',
+      perfiles: ['Diseño gráfico', 'Redacción', 'Fotografía y vídeo', 'Redes sociales', 'Análisis de métricas'],
+      postular: 'Postular al área',
+      whatsapp: 'Comunidad en WhatsApp',
+      discord: 'Servidor de Discord',
+      // Preguntas frecuentes (acordeón)
+      preguntasTitulo: 'Preguntas frecuentes',
+      preguntasTexto:
+        '¿Tu duda no está aquí? Escríbenos por WhatsApp o Discord y te respondemos.',
+      preguntas: [
+        {
+          q: '¿Necesito saber de computación cuántica para unirme?',
+          d: 'No. Buscamos ganas de comunicar. Los contenidos técnicos se preparan junto a las áreas de Asuntos Académicos e Investigación.'
+        },
+        {
+          q: '¿Puedo participar si no vivo en Lima?',
+          d: 'Sí. El área trabaja a distancia y se coordina por videollamada y mensajería, así que puedes sumarte desde cualquier región del Perú o desde el extranjero.'
+        },
+        {
+          q: '¿Cuánto tiempo tendría que dedicarle?',
+          d: 'Depende del proyecto. Acordamos la carga con cada persona según su horario de estudios o de trabajo.'
+        },
+        {
+          q: '¿Cómo pido que difundan mi evento?',
+          d: 'Escríbenos con el nombre de la actividad, la fecha, el público y el enlace de inscripción, con al menos dos semanas de anticipación. Compartimos actividades relacionadas con la computación cuántica o la divulgación científica.'
+        },
+        {
+          q: '¿Puedo usar el logo de QPerú?',
+          d: 'Solo en actividades organizadas con QPerú o con su autorización. Si eres aliado, pídenos el kit de marca y te enviamos el logo con sus indicaciones de uso.'
+        }
+      ]
+    },
+
     sobreNosotros: {
       title: 'Organización',
       mvv: {
@@ -470,6 +546,71 @@ export const content = {
         {
           q: 'I want to invite QPerú to an event',
           d: 'Share the name of the event, the date, the modality and the expected audience. Specify what participation you expect from QPerú and who coordinates the event.'
+        }
+      ]
+    },
+
+    // "Marketing" area page: same one-column layout as Public Relations.
+    areaMarketing: {
+      kicker: 'A QPerú area',
+      intro:
+        'We tell the story of QPerú and show that quantum computing can be learned in Peru too. We look after the brand, the social channels and every announcement the community puts out.',
+      ctaUnete: 'I want to join',
+      ctaPreguntas: 'FAQ',
+      introTitulo: 'Introduction',
+      introFrase:
+        'Everything the community sees, reads and shares from QPerú goes through the Marketing area first.',
+      introTexto:
+        'We work with every area to turn workshops, talks, research and partnerships into clear posts. We design the graphics, write the copy, schedule the social channels and check what works and what does not. The goal is simple: a student in Puno, Trujillo or Lima should find reliable information at QPerú and a concrete invitation to get started.',
+      objetivosTitulo: 'Goals',
+      objetivos: [
+        {
+          t: 'Reach more students',
+          d: 'Bring QPerú to more universities and regions with a steady presence on Instagram, Facebook, X and YouTube, and in our WhatsApp and Discord groups.'
+        },
+        {
+          t: 'Keep the brand recognisable',
+          d: 'Use the same tone, colours and typography in every piece, from an Instagram story to a workshop certificate.'
+        },
+        {
+          t: 'Explain without overcomplicating',
+          d: 'Turn quantum computing into short, shareable formats in Spanish and Quechua without giving up accuracy.'
+        }
+      ],
+      equipoTitulo: 'Members',
+      rolDir: 'Director of Marketing',
+      rolSub: 'Deputy Director of Marketing',
+      invitacionTitulo: 'Join the Marketing team',
+      invitacionTexto:
+        'We are looking for people who enjoy designing, writing, filming or reading data. You do not need to know quantum computing: you will pick it up along the way. You will work on real campaigns with students and researchers from across the country and end up with published work for your portfolio.',
+      perfilesTitulo: 'Profiles we are looking for',
+      perfiles: ['Graphic design', 'Copywriting', 'Photo and video', 'Social media', 'Metrics analysis'],
+      postular: 'Apply to the area',
+      whatsapp: 'WhatsApp community',
+      discord: 'Discord server',
+      preguntasTitulo: 'Frequently asked questions',
+      preguntasTexto:
+        'Can’t find your question? Message us on WhatsApp or Discord and we will get back to you.',
+      preguntas: [
+        {
+          q: 'Do I need to know quantum computing to join?',
+          d: 'No. What we look for is a wish to communicate. Technical content is prepared together with the Academic Affairs and Research areas.'
+        },
+        {
+          q: 'Can I take part if I don’t live in Lima?',
+          d: 'Yes. The area works remotely and coordinates through video calls and messaging, so you can join from any region of Peru or from abroad.'
+        },
+        {
+          q: 'How much time would I need to commit?',
+          d: 'It depends on the project. We agree on the workload with each person based on their study or work schedule.'
+        },
+        {
+          q: 'How do I ask you to promote my event?',
+          d: 'Send us the name of the activity, the date, the audience and the sign-up link at least two weeks in advance. We share activities related to quantum computing or science outreach.'
+        },
+        {
+          q: 'Can I use the QPerú logo?',
+          d: 'Only for activities organised with QPerú or with its permission. If you are a partner, ask us for the brand kit and we will send you the logo and its usage guidelines.'
         }
       ]
     },
@@ -775,6 +916,42 @@ export const content = {
           q: 'QPerúta llamkanakuyman waqyayta munani',
           d: 'Huñunakuypa sutinta, punchawninta, imayna kananta, pikuna hamunanta ima willay. QPerú ima rurananta munasqaykita, pi llamkanakuyta kamachinanta ima willay.',
         },
+      ],
+    },
+    // REVISAR: redacción y términos de Marketing (Riqsichiy). Borrador que
+    // reutiliza el vocabulario de las otras áreas; requiere revisión nativa.
+    areaMarketing: {
+      kicker: 'QPerúpa sinamin',
+      intro: 'QPerúpi ima kasqanta willayku, Piruwpipas kuantika yupay yachakusqanta rikuchiyku. QPerúpa sutinta, llika kitikunata, llaqtanchikpa sapa willakuyninta ima qawayku.',
+      ctaUnete: 'Ayninkuyta munani',
+      ctaPreguntas: 'Tapuykuna',
+      introTitulo: 'Qallariy',
+      introFrase: 'QPerúmanta llaqtanchik rikusqan, ñawinchasqan, rakisqan ima ñawpaqta Riqsichiy sinamipi wakichikun.',
+      introTexto: 'Tukuy sinamikunawan kuska llamkayku: tallerkunata, rimanakuykunata, yachay maskaykunata, ayninkuykunata ima sut’i willakuykunaman tukuchiyku. Siq’ikunata ruwayku, qillqakunata qillqayku, llika kitikunapi churayku, ima allin lluqsisqantapas qawayku. Punupi, Trujillopi utaq Limapi yachakuqpas QPerúpi chiqap willakuyta, qallarinanpaq waqyaytapas tarinan.',
+      objetivosTitulo: 'Imaman chayayta munayku',
+      objetivos: [
+        { t: 'Aswan yachakuqkunaman chayay', d: 'Aswan hatun yachay wasikunaman, suyukunaman QPerúta apay: Instagrampi, Facebookpi, Xpi, YouTubepi, WhatsApp, Discord huñukunapipas sapa kuti kaspa.' },
+        { t: 'Riqsisqa suti', d: 'Sapa ruwasqapi kikin rimayta, kikin llimp’ikunata, kikin qillqa sinrita ima churay: Instagrampa willakuyninmanta tallerpa qillqanmankama.' },
+        { t: 'Mana sasachaspa willay', d: 'Kuantika yupayta pisi, rakinalla ruwasqakunaman tukuchiy, runasimipi kastillanu simipi ima, chiqap kayninta mana chinkachispa.' },
+      ],
+      equipoTitulo: 'Llamkaqkuna',
+      rolDir: 'Riqsichiypa kamachiqnin',
+      rolSub: 'Riqsichiypa huk kamachiqnin',
+      invitacionTitulo: 'Riqsichiy sinamiman ayninkuy',
+      invitacionTexto: 'Siq’iyta, qillqayta, rikch’akunata hap’iyta utaq yupaykunata qawayta munaq runakunata maskayku. Kuantika yupayta yachanaykiqa manam wakisqachu: kaypi llamkaspa yachakunki. Tukuy Piruwmanta yachakuqkunawan, yachay maskaqkunawan kuska chiqap llamkaykunapi llamkanki.',
+      perfilesTitulo: 'Pikunata maskayku',
+      perfiles: ['Siq’iy', 'Qillqay', 'Rikch’akuna', 'Llika kitikuna', 'Yupaykunata qawariy'],
+      postular: 'Sinamiman mañakuy',
+      whatsapp: 'WhatsApp huñu',
+      discord: 'Discord huñu',
+      preguntasTitulo: 'Sapa kuti tapukuqkuna',
+      preguntasTexto: '¿Manachu tapuyniyki kaypi kan? WhatsApppi utaq Discordpi qillqamuwayku, kutichisqaykiku.',
+      preguntas: [
+        { q: '¿Kuantika yupayta yachanaychu ayninkunaypaq?', d: 'Manam. Willayta munaqkunata maskayku. Yachay qillqakunataqa Yachachiy, Yachay sinamikunawan kuska wakichiyku.' },
+        { q: '¿Limapi mana tiyaspa yanapayta atinichu?', d: 'Arí. Kay sinamiqa karumanta llamkan, rikch’ay rimanakuykunawan, willakuykunawan ima. Piruwpa mayqin suyunmantapas, hawa llaqtakunamantapas ayninkuyta atinki.' },
+        { q: '¿Hayk’a pachatataq quyta atini?', d: 'Llamkaymanta kanqa. Sapa runawan, yachakuyninman utaq llamkayninman hina, rimanakuyku.' },
+        { q: '¿Imaynatam llamkanakuyniyta willachiyta mañakuyta atini?', d: 'Llamkanakuypa sutinta, punchawninta, pikunapaq kasqanta, qillqakuna llikantapas iskay simana ñawpaqta apachimuwayku. Kuantika yupaywan utaq yachay willaywan tupaq llamkanakuykunata rakiyku.' },
+        { q: '¿QPerúpa unanchanta llamk’achiyta atinichu?', d: 'QPerúwan wakichisqa llamkanakuykunapi utaq QPerú saqiptinlla. Ayninkuq kaspaqa, unanchata, imayna llamk’achinanta ima mañakamuwayku.' },
       ],
     },
 

@@ -376,9 +376,12 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 25px;
+  list-style: none; /* también sirve como <ol> (Objetivos de Marketing) */
+  margin: 0;
+  padding: 0;
 }
 
-.rp .rp-grid article {
+.rp .rp-grid > * {
   border-top: 2px solid var(--rp-fila);
   padding-top: 14px;
 }
@@ -603,3 +606,195 @@
 
 /* Primera sección más pegada al hero: hueco total ≈ 48-80px */
 .rp .area-seccion:first-child { padding-top: clamp(24px, 3vh, 36px); }
+
+/* ═══ MARKETING ═════════════════════════════════════
+   Mismo diseño de una columna que Relaciones Públicas (.rp-pagina, .rp):
+   aquí solo se cambia la paleta al verde del área (#226646, --c) y se
+   añaden las piezas propias: portada sobre el vídeo, introducción a dos
+   columnas, objetivos numerados, recuadro de invitación y perfiles.
+   Secciones: Portada → Introducción → Objetivos → Integrantes →
+   Invitación → Preguntas frecuentes (AreaMarketing.jsx). */
+
+.rp-pagina.mk-pagina {
+  --rp-lila: #8ee0b2;    /* títulos (verde menta) */
+  --rp-titulo: #f2f7f3;
+  --rp-borde: #36403a;
+  --rp-fila: #3f9a6c;
+  --rp-texto: #d0dad4;
+  --rp-tarjeta: #161c19;
+  --rp-rol: #8ee0b2;
+  --rp-linea: #4f5f56;
+}
+
+:root[data-theme='light'] .rp-pagina.mk-pagina {
+  --rp-lila: #1b6b45;
+  --rp-titulo: #1c1b19;
+  --rp-borde: #e3ddd0;
+  --rp-fila: #226646;
+  --rp-texto: #4a4640;
+  --rp-tarjeta: #ffffff;
+  --rp-rol: #1b6b45;
+  --rp-linea: #d9d2c4;
+}
+
+/* ── Portada: antetítulo · título · lema · entradilla · accesos ── */
+.hero-blend.mk-pagina {
+  min-height: clamp(460px, 64vh, 700px);
+  padding-top: clamp(110px, 16vh, 160px);
+}
+
+.mk-kicker,
+.mk-lema {
+  margin: 0;
+  font-family: var(--f-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rp-lila);
+}
+
+.mk-kicker { margin-bottom: 14px; }
+
+.mk-portada {
+  display: grid;
+  justify-items: start;
+  gap: 18px;
+  margin-top: clamp(16px, 2vw, 24px);
+}
+
+.mk-lema { color: var(--tinta); opacity: 0.85; }
+
+.mk-intro {
+  max-width: 58ch;
+  margin: 0;
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  line-height: 1.5;
+  color: var(--tinta);
+  text-wrap: pretty;
+  text-shadow: 0 1px 14px rgba(15, 15, 20, 0.5);
+}
+
+:root[data-theme='light'] .mk-intro { text-shadow: none; }
+
+.mk-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Botones del área: el texto oscuro de .area-btn--solido no se lee sobre
+   el verde, así que en Marketing el relleno lleva texto blanco. */
+.mk-pagina .area-btn { border-color: var(--rp-lila); }
+
+.mk-pagina .area-btn:hover,
+.mk-pagina .area-btn--solido {
+  background: var(--c);
+  border-color: var(--c);
+  color: #fff;
+}
+
+.mk-pagina .area-btn--solido:hover {
+  background: transparent;
+  border-color: var(--rp-lila);
+  color: var(--tinta);
+}
+
+/* Tinte del encabezado más suave en claro: el título va en tinta oscura */
+:root[data-theme='light'] .section.hero-blend.mk-pagina .area-wash {
+  background:
+    linear-gradient(to bottom, transparent 0%, transparent 55%, var(--rp-bg) 100%),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--area-color) 38%, transparent) 0%,
+      color-mix(in srgb, var(--area-color) 26%, transparent) 55%,
+      color-mix(in srgb, var(--area-color) 10%, transparent) 80%,
+      transparent 100%
+    );
+}
+
+/* ── Introducción: frase destacada | texto de apoyo ── */
+.mk-intro-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.mk-intro-frase {
+  margin: 0;
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+  color: var(--rp-titulo);
+  text-wrap: pretty;
+}
+
+.mk-texto {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--rp-texto);
+}
+
+/* ── Objetivos: número del área sobre cada bloque ── */
+.mk-num {
+  display: block;
+  font-family: var(--f-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--rp-lila);
+}
+
+/* ── Invitación: recuadro con un velo verde desde la esquina ── */
+.mk-invitacion {
+  padding: clamp(26px, 4vw, 48px);
+  border-radius: 16px;
+  border-top: 2px solid var(--rp-fila);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--c) 24%, var(--rp-tarjeta)) 0%,
+    var(--rp-tarjeta) 65%
+  );
+}
+
+:root[data-theme='light'] .mk-invitacion {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--c) 10%, var(--rp-tarjeta)) 0%,
+    var(--rp-tarjeta) 65%
+  );
+}
+
+.mk-perfiles__titulo {
+  margin: 26px 0 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rp-lila);
+}
+
+.mk-perfiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.mk-perfiles li {
+  padding: 6px 14px;
+  border: 1px solid var(--rp-linea);
+  border-radius: 999px;
+  font-size: 15px;
+  color: var(--rp-titulo);
+}
+
+@media (max-width: 760px) {
+  .mk-intro-cols { grid-template-columns: 1fr; }
+
+  .hero-blend.mk-pagina { min-height: 0; }
+}

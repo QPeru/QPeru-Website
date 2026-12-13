@@ -6,6 +6,7 @@ import { content } from '../i18n/content'
 import { fotos } from '../data/fotos'
 import { AREAS, PEOPLE, UNIVERSIDADES, UNIVERSIDADES_EN } from '../data/team'
 import MiembrosEquipo from './Miembrosequipo'
+import AreaMarketing, { PortadaMarketing } from './AreaMarketing'
 import './Equipo.css'
 
 // El hash identifica la vista de área incluso al navegar sin recargar.
@@ -65,23 +66,34 @@ export default function Equipo() {
   // Contenido de la página del área.
   // · "Relaciones Públicas" tiene estructura propia: cabecera con entradilla,
   //   qué hace el área, equipo y consultas → t.areaRelaciones.
+  // · "Marketing" usa el mismo diseño de una columna con sus seis
+  //   secciones (portada, introducción, objetivos, integrantes, invitación
+  //   y preguntas frecuentes) → t.areaMarketing, AreaMarketing.jsx.
   // · "Operaciones y Logística" usa el modelo de 8 secciones.
   const esRP = areaId === 'relaciones'
+  const esMK = areaId === 'marketing'
+  const unaColumna = esRP || esMK
   const detalleRP = esRP ? t.areaRelaciones || content.es.areaRelaciones : null
+  const detalleMK = esMK ? t.areaMarketing || content.es.areaMarketing : null
   const detalle =
     areaId === 'operaciones' ? t.areaOperaciones || content.es.areaOperaciones : null
   // ¿Hay página de área con contenido? (manda el padding y el color)
-  const conDetalle = Boolean(detalleRP || detalle)
+  const conDetalle = Boolean(detalleRP || detalleMK || detalle)
+  // Clases de las páginas de una columna: .rp-pagina trae el diseño y
+  // .mk-pagina cambia la paleta al verde de Marketing.
+  const claseColumna = `${unaColumna ? ' rp-pagina' : ''}${esMK ? ' mk-pagina' : ''}`
+  const lema = area && ((lang === 'qu' && area.lemaQu) || (lang === 'en' ? area.lemaEn : area.lema))
 
-  // Personas de Relaciones Públicas para las tarjetas .person del archivo
-  // de referencia: directora y subdirector del área, con su foto (fotos.js)
-  // y el nombre completo de la universidad.
+  // Personas para las tarjetas .person (Relaciones Públicas y Marketing):
+  // dirección y subdirección del área, con su foto (fotos.js) y el nombre
+  // completo de la universidad.
   const unis = lang === 'en' ? UNIVERSIDADES_EN : UNIVERSIDADES
-  const equipoRP =
-    esRP && area
+  const roles = detalleRP || detalleMK
+  const equipoAlFrente =
+    roles && area
       ? [
-          { id: area.director, rol: detalleRP.rolDir },
-          { id: area.subdirector, rol: detalleRP.rolSub }
+          { id: area.director, rol: roles.rolDir },
+          { id: area.subdirector, rol: roles.rolSub }
         ]
           .filter((p) => p.id && PEOPLE[p.id])
           .map((p) => ({
@@ -143,12 +155,13 @@ export default function Equipo() {
           y el degradado hacia el fondo sólido. Al elegir un área se le monta
           encima un fondeado con su color (--area-color). */}
       <section
-        className={`section hero-blend${esRP ? ' rp-pagina' : ''}`}
+        className={`section hero-blend${claseColumna}`}
         id="equipo"
-        style={area ? { '--area-color': area.color } : undefined}
+        style={area ? { '--area-color': area.color, '--c': area.color } : undefined}
       >
         {area && <span className="area-wash" aria-hidden="true" />}
         <div className="container">
+          {detalleMK && <p className="mk-kicker">{detalleMK.kicker}</p>}
           <h1>
             {titulo}
             {area && (
@@ -157,6 +170,7 @@ export default function Equipo() {
               </span>
             )}
           </h1>
+          {detalleMK && <PortadaMarketing d={detalleMK} lema={lema} irA={irA} />}
         </div>
       </section>
 
@@ -164,9 +178,7 @@ export default function Equipo() {
           Relaciones Públicas, solo las secciones (una columna); sin área,
           la lista oficial completa de la jerarquía. */}
       <section
-        className={`section section-humo ${conDetalle ? 'area-pagina' : 'equipo-lista'}${
-          esRP ? ' rp-pagina' : ''
-        }`}
+        className={`section section-humo ${conDetalle ? 'area-pagina' : 'equipo-lista'}${claseColumna}`}
         style={conDetalle ? { '--c': area.color } : undefined}
       >
         <div className={detalle ? 'container area-layout' : 'container'}>
@@ -198,7 +210,11 @@ export default function Equipo() {
             </aside>
           )}
 
-          <div className={esRP ? 'area-main rp' : 'area-main'}>
+          <div className={unaColumna ? 'area-main rp' : 'area-main'}>
+            {/* ── Marketing: introducción · objetivos · integrantes ·
+                invitación · preguntas frecuentes (la portada va arriba) ── */}
+            {detalleMK && <AreaMarketing d={detalleMK} equipo={equipoAlFrente} />}
+
             {/* ── Relaciones Públicas: estructura Y diseño del archivo de
                 referencia — 1. Qué hace el área · 2. Quiénes están al
                 frente · 3. Consultas ── */}
@@ -222,7 +238,7 @@ export default function Equipo() {
                 <section className="area-seccion" id="equipo-area">
                   <h2 className="rp-h">{detalleRP.equipoTitulo}</h2>
                   <div className="rp-people">
-                    {equipoRP.map((p) => (
+                    {equipoAlFrente.map((p) => (
                       <article className="person" key={p.id}>
                         {p.foto && <img src={p.foto} alt="" loading="lazy" decoding="async" />}
                         <div>
@@ -308,7 +324,7 @@ export default function Equipo() {
             {/* 5. Nuestro equipo: las tarjetas que ya existen.
                 En Relaciones Públicas esta sección va numerada como 02 y
                 vive en la rama de arriba. */}
-            {!esRP && (
+            {!unaColumna && (
               <EquipoArea
                 key={areaId || 'lista'}
                 n={5}

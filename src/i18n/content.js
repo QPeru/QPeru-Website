@@ -334,7 +334,6 @@ export const content = {
       vacioTexto: 'Estamos preparando el calendario; vuelve pronto para verlos aquí.'
     },
     solicitud: {
-      title: 'Participantes de QPerú',
       // Mensajes que van apareciendo en la burbuja al tocar al oso
       burbujas: [
         '¡Únete a la comunidad y participa con nosotros!',

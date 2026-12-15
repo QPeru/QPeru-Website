@@ -27,9 +27,9 @@ const mensajes = {
   },
 }
 const controles = {
-  es: { agenda: 'Agenda de QPerú', escena: 'Escena', ver: 'Ver evento', pausa: 'Pausar animación', reproducir: 'Reproducir animación', anterior: 'Diapositiva anterior', siguiente: 'Diapositiva siguiente' },
-  en: { agenda: 'QPerú schedule', escena: 'Scene', ver: 'View event', pausa: 'Pause animation', reproducir: 'Play animation', anterior: 'Previous slide', siguiente: 'Next slide' },
-  qu: { agenda: 'QPerúpa llamkanakuyninkuna', escena: 'Rikuchiy', ver: 'Llamkanakuyta rikuy', pausa: 'Samachiy', reproducir: 'Qallariy', anterior: 'Ñawpaq rikuchiy', siguiente: 'Qatiq rikuchiy' },
+  es: { agenda: 'Agenda de QPerú', escena: 'Escena', ver: 'Ver evento', pausa: 'Pausar animación', reproducir: 'Reproducir animación' },
+  en: { agenda: 'QPerú schedule', escena: 'Scene', ver: 'View event', pausa: 'Pause animation', reproducir: 'Play animation' },
+  qu: { agenda: 'QPerúpa llamkanakuyninkuna', escena: 'Rikuchiy', ver: 'Llamkanakuyta rikuy', pausa: 'Samachiy', reproducir: 'Qallariy' },
 }
 
 function fechaLocal(iso, fin = false) {
@@ -67,10 +67,10 @@ function crearEscenas(eventos) {
   return escenas
 }
 
-function Flecha({ anterior = false }) {
+function Flecha() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d={anterior ? 'M19 12H5m6-6-6 6 6 6' : 'M5 12h14m-6-6 6 6-6 6'} />
+      <path d="M5 12h14m-6-6 6 6-6 6" />
     </svg>
   )
 }
@@ -226,8 +226,6 @@ export default function ProximosEventos() {
             ))}
           </div>
         </div>
-        <button type="button" className="agenda-flecha agenda-flecha--anterior" aria-label={texto.anterior} onClick={() => navegar(-1)}><Flecha anterior /></button>
-        <button type="button" className="agenda-flecha agenda-flecha--siguiente" aria-label={texto.siguiente} onClick={() => navegar(1)}><Flecha /></button>
         <div className="agenda-controles">
           <div className="agenda-indicadores">
             {vistas.map(({ evento, mascota }, i) => {

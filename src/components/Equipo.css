@@ -323,7 +323,7 @@
   --rp-lila: #d5b5ff;    /* texto de los títulos (lila claro) */
   --rp-titulo: #f6f2fa;  /* títulos de tarjeta */
   --rp-borde: #403b46;   /* filete inferior de cada bloque */
-  --rp-fila: #9a78ba;    /* filete superior de cada tarjeta */
+  --rp-fila: var(--c);   /* filete superior de cada tarjeta */
   --rp-texto: #d5cfdc;   /* párrafos */
   --rp-tarjeta: #1d1a22; /* fondo de la tarjeta de persona */
   --rp-rol: #d5b5ff;     /* cargo de la persona */
@@ -342,7 +342,6 @@
   --rp-lila: #7a3ff0;
   --rp-titulo: #1c1b19;
   --rp-borde: #e3ddd0;
-  --rp-fila: #8c52ff;
   --rp-texto: #4a4640;
   --rp-tarjeta: #ffffff;
   --rp-rol: #7a3ff0;

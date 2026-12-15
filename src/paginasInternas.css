@@ -64,7 +64,10 @@ main[data-interior] {
 }
 
 .interior-organizacion li > a:hover { border-color: var(--interior-acento); }
-.interior-organizacion li span { color: var(--interior-dorado); font-weight: 700; font-size: 1.3em; }
+.interior-organizacion li span { color: var(--area-color); font-weight: 700; font-size: 1.3em; }
+:root[data-theme='light'] .interior-organizacion li span {
+  color: color-mix(in srgb, var(--area-color) 70%, #0E0E10);
+}
 
 @media (max-width: 530px) {
   #solicitud .sol-cards .contacto-card {

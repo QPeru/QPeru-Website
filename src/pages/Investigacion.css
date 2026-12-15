@@ -2,7 +2,7 @@
   --inv-fondo: #0e0e10;
   --inv-superficie: #151517;
   --inv-borde: #39393d;
-  --inv-rojo: #c91f32;
+  --inv-rojo: var(--area-color);
   --inv-granate: #510e18;
   --inv-rojo-luz: #e21b36;
   --inv-oro: #e8ae58;
@@ -89,8 +89,7 @@
 .investigacion .investigacion-cta {
   display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: .8rem;
+  justify-content: center;
   width: min(100%, 19.75rem);
   min-height: 3.5rem;
   margin-top: 1.45rem;
@@ -105,7 +104,6 @@
   transition: transform 230ms var(--inv-ease), background-color 230ms ease, border-color 230ms ease;
 }
 
-.investigacion-cta svg { flex: none; transition: transform 230ms var(--inv-ease); }
 .investigacion-cta:active { transform: translateY(1px); }
 
 .investigacion-figura { position: relative; min-width: 0; margin: 0; }
@@ -338,7 +336,6 @@
 
 @media (hover: hover) and (pointer: fine) {
   .investigacion-cta:hover { transform: translateY(-2px); background: linear-gradient(#d62238, #bd192e); }
-  .investigacion-cta:hover svg { transform: translateX(5px); }
   .investigacion-indice a:hover { transform: translateY(-4px); border-color: #aa804c; }
   .investigacion-indice a:hover svg { color: var(--inv-ambar); }
   .investigacion-indice a:hover::after { transform: scaleX(1.3); }
@@ -401,5 +398,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .investigacion :is(a, a::after, a svg, button, details, img, summary svg) { transition: none; }
-  .investigacion :is(.investigacion-cta, .investigacion-cta svg, .investigacion-indice a, .investigacion-indice a::after, .investigacion-foto img) { transform: none; }
+  .investigacion :is(.investigacion-cta, .investigacion-indice a, .investigacion-indice a::after, .investigacion-foto img) { transform: none; }
 }

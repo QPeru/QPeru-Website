@@ -174,7 +174,7 @@ export const AREAS = [
     lema: 'Educación · Formación · Mentoría',
     lemaEn: 'Education · Training · Mentorship',
     lemaQu: 'Yachachiy · Yachakuy · Yanapay', // REVISAR
-    color: '#c1a370',
+    color: '#D4A017',
     director: 'nicole',
     subdirector: 'dennis',
   },
@@ -187,7 +187,7 @@ export const AREAS = [
     lema: 'Investigación científica · Innovación · Colaboración',
     lemaEn: 'Scientific Research · Innovation · Collaboration',
     lemaQu: 'Yachay · Musuqchay · Ayninkuy', // REVISAR
-    color: '#810000',
+    color: '#DC3545',
     director: 'marco',
     subdirector: 'marino',
   },
@@ -200,7 +200,7 @@ export const AREAS = [
     lema: 'Alianzas · Networking · Relaciones institucionales',
     lemaEn: 'Partnerships · Networking · Institutional Relations',
     lemaQu: 'Ayni · Rimanakuy · Kamachiy', // REVISAR
-    color: '#8c52ff',
+    color: '#8B5CF6',
     director: 'jimena',
     subdirector: 'aaron',
   },
@@ -213,7 +213,7 @@ export const AREAS = [
     lema: 'Cumplimiento · Ética · Protección de datos',
     lemaEn: 'Compliance · Ethics · Data Protection',
     lemaQu: 'Kamachiy · Yupaychay · Yachay rikuchiy', // REVISAR
-    color: '#3876ff',
+    color: '#2563EB',
     director: 'adriana',
     subdirector: 'ariana',
   },
@@ -226,7 +226,7 @@ export const AREAS = [
     lema: 'Comunicaciones · Marca · Difusión',
     lemaEn: 'Communications · Branding · Public Outreach',
     lemaQu: 'Chaninchay · Suti · Rimanchik', // REVISAR
-    color: '#226646',
+    color: '#F59A23',
     director: 'fabian',
     subdirector: 'meily',
   },
@@ -242,7 +242,7 @@ export const AREAS = [
     lema: 'Eventos · Infraestructura · Recursos',
     lemaEn: 'Event Management · Infrastructure · Resource Coordination',
     lemaQu: 'Llamkanakuy · Wasikuna · Apachiy', // REVISAR
-    color: '#cda630',
+    color: '#16A085',
     director: 'dire',
     subdirector: 'jarem',
   },

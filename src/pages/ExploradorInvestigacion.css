@@ -7,7 +7,7 @@
   --rex-blanco: #f8f6f5;
   --rex-gris: #c6c0be;
   --rex-vino: #510e18;
-  --rex-rojo: #c91f32;
+  --rex-rojo: var(--area-color);
   --rex-ease: cubic-bezier(.23, 1, .32, 1);
   position: relative;
   isolation: isolate;

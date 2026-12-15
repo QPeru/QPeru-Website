@@ -225,7 +225,7 @@ export default function Investigacion() {
   }
 
   return (
-    <div className="investigacion" id="area-investigacion" lang={idioma}>
+    <div className="investigacion" id="area-investigacion" lang={idioma} style={{ '--area-color': area.color }}>
       <header className="investigacion-portada investigacion-ancho">
         <div className="investigacion-intro">
           <p className="investigacion-marca">QPerú Investigación <span aria-hidden="true">{area.simbolo}</span></p>
@@ -233,7 +233,7 @@ export default function Investigacion() {
           <div className="investigacion-presentacion">
             {texto.presentacion.map((parrafo) => <p key={parrafo}>{parrafo}</p>)}
           </div>
-          <Ancla className="investigacion-cta" id="contacto">{texto.botonContacto}<Flecha /></Ancla>
+          <Ancla className="investigacion-cta" id="contacto">{texto.botonContacto}</Ancla>
         </div>
         <Composicion texto={texto} />
       </header>

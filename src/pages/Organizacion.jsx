@@ -21,7 +21,7 @@ export default function Organizacion() {
           <h2 id="organizacion-equipo"><Link to="/sobre-nosotros#equipo">{t.equipo.title}</Link></h2>
           <ul>
             {AREAS.map((area) => (
-              <li key={area.id}>
+              <li key={area.id} style={{ '--area-color': area.color }}>
                 <Link to={`/sobre-nosotros#area-${area.id}`}>
                   <span aria-hidden="true">{area.simbolo}</span>
                   {(lang === 'en' && area.nombreEn) || (lang === 'qu' && area.nombreQu) || area.nombre}

@@ -236,8 +236,7 @@
   transition-delay: 0ms;
 }
 
-.agenda-enlace::before,
-.agenda-flecha::before {
+.agenda-enlace::before {
   content: '';
   position: absolute;
   z-index: -1;
@@ -344,7 +343,7 @@
   padding: 0 var(--pad-x) 8px;
 }
 
-.agenda :is(.agenda-controles button, .agenda-flecha) {
+.agenda .agenda-controles button {
   display: grid;
   place-items: center;
   width: 44px;
@@ -353,20 +352,6 @@
   background: transparent;
   color: var(--agenda-blanco);
   cursor: pointer;
-}
-
-.agenda-flecha {
-  position: absolute;
-  isolation: isolate;
-  inset-block-start: 50%;
-  transform: translateY(-50%);
-}
-
-.agenda-flecha--anterior { inset-inline-start: clamp(.25rem, 1.6vw, 1.5rem); }
-.agenda-flecha--siguiente { inset-inline-end: clamp(.25rem, 1.6vw, 1.5rem); }
-
-.agenda-flecha::before {
-  background: #510e18b3;
 }
 
 .agenda svg {
@@ -436,8 +421,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .agenda-enlace:hover::before,
-  .agenda-flecha:hover::before {
+  .agenda-enlace:hover::before {
     background-color: var(--agenda-rojo-oscuro);
   }
 
@@ -445,7 +429,6 @@
     background-color: var(--agenda-ambar);
   }
 
-  .agenda-flecha:hover,
   .agenda-pausa:hover {
     color: var(--agenda-ambar);
   }
@@ -489,14 +472,6 @@
     height: 69%;
   }
 
-  .agenda-flecha {
-    inset-block-start: auto;
-    inset-block-end: clamp(9rem, 33vw, 13.5rem);
-    transform: none;
-  }
-
-  .agenda-flecha--anterior { inset-inline-start: var(--pad-x); }
-  .agenda-flecha--siguiente { inset-inline-end: var(--pad-x); }
 }
 
 @media (prefers-reduced-motion: reduce) {

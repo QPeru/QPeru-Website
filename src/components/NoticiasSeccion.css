@@ -1,4 +1,4 @@
-﻿.nt {
+.nt {
   --nt-fondo: var(--fondo-oscuro);
   --nt-texto: #f7f6f5;
   --nt-suave: #c0bdbc;
@@ -397,6 +397,25 @@
 .nt-card--destacada .nt-card__foto { width: 100%; object-position: center 50%; }
 .nt-card--destacada .nt-card__contenido { width: min(69%, 500px); margin-top: auto; }
 
+.nt-card--con-portada .nt-card__foto { width: 51%; object-fit: contain; }
+.nt-card--con-portada::before {
+  background: linear-gradient(90deg, #060606 48%, transparent 60%);
+}
+.nt-card--con-portada .nt-card__contenido { width: 48%; }
+
+@media (max-width: 47rem) {
+  .nt-card--con-portada .nt-card__foto {
+    position: static;
+    z-index: auto;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1200 / 630;
+    border-radius: .35rem;
+  }
+  .nt-card--con-portada .nt-card__contenido { width: 100%; }
+}
+
 .nt-card--destacada .nt-card__titulo {
   font-size: clamp(2rem, 2.62vw, 3.05rem);
   line-height: .96;
@@ -457,6 +476,7 @@
 .nt-dialogo__foto { margin: 0 0 1rem; }
 .nt-dialogo__foto img { display: block; max-width: 100%; height: auto; border-radius: .5rem; }
 .nt-dialogo__foto figcaption { margin-block-start: .4rem; color: var(--nt-suave); font-size: .9rem; }
+.nt-dialogo__fuentes { display: flex; flex-wrap: wrap; gap: .55rem 1.15rem; margin-top: 1rem; }
 .nt-dialogo__cerrar {
   position: absolute;
   top: 9px;

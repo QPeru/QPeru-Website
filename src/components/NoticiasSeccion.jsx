@@ -44,10 +44,10 @@ function TarjetaNoticia({ noticia, destacada, destino, textos, formatoFecha, Hea
     : textos.categorias.general
 
   return (
-    <article className={destacada ? 'nt-card nt-card--destacada' : 'nt-card'}>
+    <article className={`nt-card${destacada ? ' nt-card--destacada' : ''}${noticia.portada ? ' nt-card--con-portada' : ''}`}>
       {noticia.imagen === 'fachada' && <div className="nt-card__foto nt-fachada" aria-hidden="true" />}
       {noticia.imagen && noticia.imagen !== 'fachada' && (
-        <FotoCercana className="nt-card__foto" src={foto?.miniatura || noticia.imagen} alt=""
+        <FotoCercana className="nt-card__foto" src={noticia.portada || foto?.miniatura || noticia.imagen} alt=""
           style={{ objectPosition: foto?.posicion }} />
       )}
       <header className="nt-card__meta">
@@ -114,6 +114,13 @@ function DetalleNoticia({ noticia, cerrar, textos, idioma }) {
         <a className="nt-enlace" href={noticia.enlace.href}>
           {noticia.enlaceEtiqueta || (noticia.idioma === 'es' && noticia.enlace.etiqueta) || textos.tarjeta.ctaExterna} <Icono d={FLECHA} />
         </a>
+      )}
+      {noticia.fuentes?.length > 0 && (
+        <div className="nt-dialogo__fuentes" lang={noticia.idioma}>
+          {noticia.fuentes.map(({ href, etiqueta }) => (
+            <a className="nt-enlace" href={href} key={href}>{etiqueta[noticia.idioma] || etiqueta.es} <Icono d={FLECHA} /></a>
+          ))}
+        </div>
       )}
     </dialog>
   )

@@ -12,7 +12,9 @@
 //   autor      firma de la noticia
 //   categoria  clave de CATEGORIAS (la etiqueta traducida vive en i18n)
 //   enlace     OPCIONAL: { href, etiqueta } para consultar una fuente o página relacionada
+//   fuentes    OPCIONAL: [{ href, etiqueta }] con etiquetas por idioma
 //   imagen     OPCIONAL: URL de portada o 'fachada' para la ilustración de QPerú
+//   portada    OPCIONAL: imagen específica para la tarjeta del listado
 //
 // El orden en el array NO importa: la página ordena por fecha, de más
 // nueva a más vieja.
@@ -31,6 +33,50 @@ export const CATEGORIAS = ['evento', 'competencia', 'convocatoria', 'comunidad',
 
 // REVISAR: traducciones en quechua sureño unificado.
 export const NOTICIAS = [
+  {
+    id: 7,
+    slug: 'qoders-qhack-2026',
+    titulo: 'Qoders, entre los 70 mejores equipos del QHack 2026',
+    resumen: 'Un logro para QPerú en el campeonato mundial de programación cuántica organizado por Xanadu.',
+    cuerpo: [
+      'Qoders, el equipo de Renzo Cienfuegos, Kelvin Andrei Cahuana Condori y María Pareja, figuró en el tramo del puesto 61 al 70 de la clasificación oficial del QHack 2026.',
+      'Durante ocho días, el campeonato reunió a 1.700 equipos y 3.580 personas inscritas de 113 países. El equipo fortaleció sus habilidades en programación cuántica, razonamiento matemático y resolución colaborativa de problemas.',
+      'La experiencia también invita a seguir aprendiendo la ciencia que hay detrás del código en un momento en que la inteligencia artificial está cambiando el desarrollo de software cuántico.',
+      'Felicitamos a Qoders y agradecemos a Xanadu, PennyLane y al equipo organizador del QHack por impulsar esta experiencia.',
+    ],
+    en: {
+      titulo: 'Qoders places in the global top 70 at QHack 2026',
+      resumen: 'A milestone for QPerú at Xanadu’s global quantum coding championship.',
+      cuerpo: [
+        'Qoders, a team made up of Renzo Cienfuegos, Kelvin Andrei Cahuana Condori, and María Pareja, appeared in the 61–70 band of the official QHack 2026 standings.',
+        'Over eight days, the championship brought together 1,700 teams and 3,580 registrants from 113 countries. The team strengthened its skills in quantum programming, mathematical reasoning, and collaborative problem-solving.',
+        'The experience also encouraged the team to keep learning the science behind the code as artificial intelligence reshapes quantum software development.',
+        'Congratulations to Qoders, and thank you to Xanadu, PennyLane, and the QHack organizers for making this experience possible.',
+      ],
+      autor: 'QPerú team',
+    },
+    fecha: '2026-12-11T14:04:12-05:00',
+    autor: 'Equipo QPerú',
+    categoria: 'competencia',
+    verificada: true,
+    destacadaEnInicio: true,
+    imagen: '/imagenes/noticias/qhack-2026/qoders.webp',
+    portada: '/imagenes/noticias/qhack-2026/qhack_logo.png',
+    foto: {
+      id: 'qoders-qhack-2026-certificado',
+      src: '/imagenes/noticias/qhack-2026/qoders.webp',
+      miniatura: '/imagenes/noticias/qhack-2026/qoders-miniatura.webp',
+      width: 800,
+      height: 618,
+      alt: { es: 'Certificado de QHack 2026 otorgado a Renzo Cienfuegos.', en: 'QHack 2026 certificate awarded to Renzo Cienfuegos.' },
+      titulo: { es: 'Certificado de QHack 2026 compartido por Renzo Cienfuegos en LinkedIn.', en: 'QHack 2026 certificate shared by Renzo Cienfuegos on LinkedIn.' },
+    },
+    fuentes: [
+      { href: 'https://www.pennylane.ai/blog/2026/12/qhack-2026-highlights', etiqueta: { es: 'Resultados oficiales', en: 'Official results' } },
+      { href: 'https://cloud.pennylane.ai/profiles/ob/certificates/permalink/5cfbbd9d-621a-42ff-8095-85a9822288b9', etiqueta: { es: 'Ver certificado', en: 'View certificate' } },
+      { href: 'https://www.linkedin.com/feed/update/urn:li:activity:7537230777521049600/', etiqueta: { es: 'Publicación original en LinkedIn', en: 'Original LinkedIn post' } },
+    ],
+  },
   {
     id: 1,
     slug: 'quantum-ctf-2026',

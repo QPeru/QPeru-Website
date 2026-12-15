@@ -77,7 +77,7 @@ function Orbita({ frontal = false }) {
     <svg className={`unete-orbita unete-orbita--${frontal ? 'frontal' : 'posterior'}`} viewBox="0 0 430 150" aria-hidden="true">
       <ellipse cx="215" cy="75" rx="203" ry="67" fill="none" stroke="currentColor" strokeWidth="1.5" />
       <g transform="translate(215 75) scale(1 .33) translate(-215 -75)">
-        <g className="unete-orbita-giro" fill="currentColor">
+        <g fill="currentColor">
           <circle cx="418" cy="75" r="4" transform="translate(0 75) scale(1 3) translate(0 -75)" />
           <circle cx="12" cy="75" r="2.5" transform="translate(0 75) scale(1 3) translate(0 -75)" />
           <circle cx="215" cy="278" r="3.5" />
@@ -95,16 +95,14 @@ function MascotaRegional({ paisaje, lang }) {
     : mascotas.find(({ id }) => id === paisaje.mascota)
 
   return (
-    <div className="unete-panel-figura">
-      <div className={`unete-personaje unete-personaje--${paisaje.id}`}>
-        <Orbita />
-        <picture>
-          {esCondor && <source srcSet="/imagenes/mascotas/condor_capucha.webp" type="image/webp" />}
-          <img src={imagen.src} width={imagen.width} height={imagen.height}
-            alt={lang === 'en' ? paisaje.nombreEn : paisaje.nombre} fetchPriority={esCondor ? 'high' : 'auto'} />
-        </picture>
-        <Orbita frontal />
-      </div>
+    <div className={`unete-personaje unete-personaje--${paisaje.id}`}>
+      <Orbita />
+      <picture>
+        {esCondor && <source srcSet="/imagenes/mascotas/condor_capucha.webp" type="image/webp" />}
+        <img src={imagen.src} width={imagen.width} height={imagen.height}
+          alt={lang === 'en' ? paisaje.nombreEn : paisaje.nombre} fetchPriority={esCondor ? 'high' : 'auto'} />
+      </picture>
+      <Orbita frontal />
     </div>
   )
 }
@@ -114,17 +112,19 @@ function Paisajes({ regiones, lang }) {
     <div className="unete-paisajes">
       <div className="unete-paneles">
         {cultura.map((paisaje, i) => (
-          <figure className={`unete-panel unete-panel--${paisaje.id}`} key={paisaje.id} style={{ '--unete-orden': i }}>
+          <div className={`unete-panel unete-panel--${paisaje.id}`} key={paisaje.id} style={{ '--unete-orden': i }}>
             <div className="unete-panel-imagen" aria-hidden="true">
               <img src={paisaje.origen} alt="" decoding="async" fetchPriority={paisaje.id === 'sierra' ? 'high' : 'auto'} />
             </div>
-            <figcaption>
-              <Icono nombre={paisaje.id} />
-              <strong>{regiones[i]}</strong>
-              <span>{paisaje.pueblos}</span>
-            </figcaption>
-            <MascotaRegional paisaje={paisaje} lang={lang} />
-          </figure>
+            <figure className="unete-panel-figura">
+              <figcaption>
+                <Icono nombre={paisaje.id} />
+                <strong>{regiones[i]}</strong>
+                <span>{paisaje.pueblos}</span>
+              </figcaption>
+              <MascotaRegional paisaje={paisaje} lang={lang} />
+            </figure>
+          </div>
         ))}
       </div>
       <a className="unete-credito" href="https://commons.wikimedia.org/wiki/File:80_-_Machu_Picchu_-_Juin_2009_-_edit.2.jpg" target="_blank" rel="noopener noreferrer" title="WebP · Wikimedia Commons">
@@ -262,48 +262,11 @@ function PatronAndino() {
 export default function Solicitud() {
   const { lang, t } = useLanguage()
   const copy = mensajes[lang]
-  const escena = useRef(null)
-  const frame = useRef(0)
-
-  useEffect(() => {
-    const principal = escena.current
-    let visible = false
-    const actualizar = () => principal.toggleAttribute('data-en-vista', visible && !document.hidden)
-    const observer = new IntersectionObserver(([entrada]) => {
-      visible = entrada.isIntersecting
-      actualizar()
-    })
-    observer.observe(principal)
-    document.addEventListener('visibilitychange', actualizar)
-    return () => {
-      observer.disconnect()
-      document.removeEventListener('visibilitychange', actualizar)
-      cancelAnimationFrame(frame.current)
-    }
-  }, [])
-
-  function mover(event) {
-    if (event.pointerType !== 'mouse' || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const { left, top, width, height } = event.currentTarget.getBoundingClientRect()
-    const x = ((event.clientX - left) / width - .5) * 18
-    const y = ((event.clientY - top) / height - .5) * 12
-    cancelAnimationFrame(frame.current)
-    frame.current = requestAnimationFrame(() => {
-      escena.current.style.setProperty('--unete-parallax-x', `${x}px`)
-      escena.current.style.setProperty('--unete-parallax-y', `${y}px`)
-    })
-  }
-
-  function centrar() {
-    cancelAnimationFrame(frame.current)
-    escena.current.style.removeProperty('--unete-parallax-x')
-    escena.current.style.removeProperty('--unete-parallax-y')
-  }
 
   return (
     <section className="unete-pagina" id="solicitud" aria-labelledby="unete-titulo" lang={lang}>
       <CampoEstelar className="unete-estrellas" />
-      <div className="unete-principal" ref={escena} onPointerMove={mover} onPointerLeave={centrar}>
+      <div className="unete-principal">
         <div className="unete-invitacion">
           <p className="unete-etiqueta">{copy.etiqueta}</p>
           <h1 id="unete-titulo">

@@ -122,11 +122,13 @@
 .unete-paisajes {
   --unete-inclinacion: 14deg;
   --unete-pendiente: .25;
+  --unete-alto-panel: clamp(33rem, 44vw, 44rem);
+  --unete-desfase: calc(var(--unete-alto-panel) * var(--unete-pendiente) / 2);
   --unete-alto-personaje: clamp(17rem, 27vw, 25rem);
   position: relative;
   isolation: isolate;
   min-width: 0;
-  min-height: clamp(33rem, 44vw, 44rem);
+  min-height: var(--unete-alto-panel);
 }
 
 .unete-paneles {
@@ -150,7 +152,6 @@
 }
 
 .unete-panel {
-  --unete-entrada-panel: calc(80ms + var(--unete-orden) * 500ms);
   position: relative;
   min-width: 0;
   margin: 0;
@@ -164,11 +165,6 @@
   border-inline-end: 1px solid #ffcf83a3;
   box-shadow: 2px 0 8px #e8ae586a;
   mask-image: linear-gradient(0deg, transparent 3%, #000 38%, #000 87%, transparent);
-}
-
-.unete-panel-imagen,
-.unete-panel-figura {
-  animation: unete-revelar-diagonal 520ms var(--unete-ease) var(--unete-entrada-panel) both;
 }
 
 .unete-panel:last-child .unete-panel-imagen {
@@ -190,8 +186,7 @@
   height: 114%;
   max-width: none;
   object-fit: cover;
-  transform: skewX(var(--unete-inclinacion)) translate3d(var(--unete-parallax-x, 0), var(--unete-parallax-y, 0), 0);
-  transition: transform 650ms var(--unete-ease);
+  transform: skewX(var(--unete-inclinacion));
 }
 
 .unete-panel--sierra img {
@@ -201,14 +196,11 @@
 }
 
 .unete-panel figcaption {
-  position: relative;
-  z-index: 3;
   display: grid;
   justify-items: center;
   gap: .22rem;
-  padding: .55rem .19rem;
+  width: calc(100% - var(--unete-desfase) - .35rem);
   text-align: center;
-  animation: unete-entrada 360ms var(--unete-ease) calc(var(--unete-entrada-panel) + 130ms) both;
 }
 
 .unete-panel figcaption svg {
@@ -239,24 +231,27 @@
   position: absolute;
   z-index: 2;
   inset: 0;
-  overflow: hidden;
-  transform: skewX(calc(-1 * var(--unete-inclinacion)));
-  pointer-events: none;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(.55rem, 1vw, .95rem);
+  margin: 0;
+  clip-path: polygon(
+    var(--unete-desfase) 0,
+    calc(100% + var(--unete-desfase)) 0,
+    calc(100% - var(--unete-desfase)) 100%,
+    calc(-1 * var(--unete-desfase)) 100%
+  );
 }
 
 .unete-personaje {
-  position: absolute;
-  inset-inline: 0;
-  inset-block-end: 8%;
-  margin-inline: auto;
-  min-width: 0;
-  width: calc(100% - var(--unete-alto-personaje) * var(--unete-pendiente) - 10px);
-  height: calc(var(--unete-alto-personaje) * .88);
-  transform: skewX(var(--unete-inclinacion));
+  position: relative;
+  width: calc(100% - var(--unete-desfase) - .65rem);
+  --unete-limite-personaje: calc(var(--unete-alto-personaje) * .88);
 }
 
 .unete-personaje--sierra {
-  height: var(--unete-alto-personaje);
+  --unete-limite-personaje: var(--unete-alto-personaje);
 }
 
 .unete-personaje picture {
@@ -264,21 +259,17 @@
   z-index: 1;
   display: block;
   width: 100%;
-  height: 100%;
-  transform: translate3d(calc(var(--unete-parallax-x, 0px) * -.6), calc(var(--unete-parallax-y, 0px) * -.65), 0);
-  transition: transform 520ms var(--unete-ease);
 }
 
 .unete-personaje img {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  max-height: var(--unete-limite-personaje);
   object-fit: contain;
   object-position: center bottom;
   filter: drop-shadow(0 8px 24px #e8ae5840) drop-shadow(8px 12px 17px #0b080aa8);
   mask-image: linear-gradient(0deg, transparent, #000 12%);
-  transform-origin: center bottom;
-  animation: unete-respiracion 7s ease-in-out infinite alternate paused;
 }
 
 .unete-orbita {
@@ -289,29 +280,10 @@
   color: var(--unete-ambar);
   transform: rotate(-15deg);
   filter: drop-shadow(0 0 4px #e8ae58ba);
-  animation: unete-fondo 800ms ease 680ms both;
 }
 
 .unete-orbita--posterior { clip-path: inset(0 0 49% 0); }
 .unete-orbita--frontal { z-index: 2; clip-path: inset(49% 0 0 0); }
-
-.unete-orbita-giro {
-  transform-origin: 215px 75px;
-  animation: unete-giro 16s linear infinite paused;
-  animation-delay: calc(-2s * var(--unete-orden));
-}
-
-.unete-orbita-giro circle {
-  animation: unete-destello 4s ease-in-out infinite alternate paused;
-}
-
-.unete-orbita-giro circle:nth-child(even) {
-  animation-delay: -2s;
-}
-
-.unete-principal[data-en-vista] :is(.unete-personaje img, .unete-orbita-giro, .unete-orbita-giro circle) {
-  animation-play-state: running;
-}
 
 .unete-credito,
 .unete-licencia {
@@ -537,6 +509,12 @@
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .unete-panel-imagen {
+    animation: unete-revelar-diagonal 650ms var(--unete-ease) calc(var(--unete-orden) * 300ms) both;
+  }
+}
+
 @media (max-width: 70rem) {
   .unete-principal {
     grid-template-columns: minmax(0, 39fr) minmax(0, 61fr);
@@ -545,7 +523,7 @@
 
   .unete-paisajes {
     --unete-alto-personaje: clamp(13.5rem, 30vw, 19rem);
-    min-height: clamp(29rem, 59vw, 38rem);
+    --unete-alto-panel: clamp(29rem, 59vw, 38rem);
   }
   .unete-beneficios { padding-block-start: 2rem; }
 }
@@ -559,13 +537,10 @@
     --unete-inclinacion: 9deg;
     --unete-pendiente: .16;
     --unete-alto-personaje: clamp(8.75rem, 44vw, 13rem);
-    min-height: clamp(28rem, 121vw, 33rem);
+    --unete-alto-panel: clamp(28rem, 121vw, 33rem);
     margin-inline: calc(6px - var(--unete-margen));
   }
   .unete-panel-imagen img { transform: skewX(var(--unete-inclinacion)); inset-inline: -55%; width: 210%; }
-  .unete-panel figcaption { padding-inline: .45rem; }
-  .unete-panel--costa figcaption { padding-inline-start: .75rem; }
-  .unete-panel--selva figcaption { padding-inline-end: .75rem; }
   .unete-participantes { width: min(100%, 30rem); }
   .unete-accesos { grid-template-columns: minmax(0, 1fr); }
   .unete-acceso { padding: .95rem; min-height: 126px; }
@@ -582,7 +557,6 @@
     transition: none !important;
   }
 
-  .unete-personaje picture { transform: none; }
   .unete-pagina :is(.unete-acceso:hover, .unete-beneficios li:hover svg) {
     transform: none;
   }
@@ -601,20 +575,6 @@
 @keyframes unete-entrada {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes unete-respiracion {
-  from { transform: translateY(0) scale(1); }
-  to { transform: translateY(-5px) scale(1.012); }
-}
-
-@keyframes unete-giro {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes unete-destello {
-  from { opacity: .6; }
-  to { opacity: 1; }
 }
 
 @keyframes unete-luz-chacana {

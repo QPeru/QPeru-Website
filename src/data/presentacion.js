@@ -13,10 +13,11 @@ export const colaboraciones = [...nacionales, ...internacionales]
 
 // Artículos todavía no tiene entradas en la fuente de publicaciones del proyecto.
 const articulosDestacados = []
+export const noticiaDestacada = NOTICIAS.find((noticia) => noticia.destacadaEnInicio)
 
 export function obtenerActualidad(ahora = Date.now()) {
   // El catálogo actual de Noticias está marcado como contenido de ejemplo.
-  const noticia = NOTICIAS.filter((item) => item.verificada === true && Date.parse(item.fecha) <= ahora)
+  const noticia = NOTICIAS.filter((item) => item !== noticiaDestacada && item.verificada === true && Date.parse(item.fecha) <= ahora)
     .sort((a, b) => Date.parse(b.fecha) - Date.parse(a.fecha))[0]
   const articulo = articulosDestacados.find((item) => item.verificado === true && item.href)
 

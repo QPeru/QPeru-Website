@@ -1,3 +1,16 @@
+main:has(> .qi-presentacion) {
+  --inicio-estrellas:
+    radial-gradient(circle, #ffcf83b5 0 .8px, transparent 1.45px) 19px 34px / 113px 91px,
+    radial-gradient(circle, #ffc56d8f 0 .7px, transparent 1.35px) 47px 16px / 83px 113px,
+    radial-gradient(circle, #e842527a 0 1px, transparent 1.55px) 74px 54px / 151px 109px,
+    radial-gradient(circle, #ffe8c357 0 .65px, transparent 1.2px) 9px 66px / 139px 79px,
+    radial-gradient(circle, #e8ae5864 0 .75px, transparent 1.25px) 92px 12px / 167px 137px;
+}
+
+main:has(> .qi-presentacion) > .qhero::before {
+  background: var(--inicio-estrellas), radial-gradient(ellipse at center, #0503036e, transparent 72%);
+}
+
 .qi-presentacion {
   --qi-acento: color-mix(in srgb, var(--rojo) 68%, var(--text));
   --qi-oro: color-mix(in srgb, var(--oro) 75%, var(--text));
@@ -7,7 +20,185 @@
   --qi-capitulo-espacio: clamp(3.5rem, 7.5vw, 7rem);
   --qi-ease-out: var(--ease-out, cubic-bezier(.23, 1, .32, 1));
   color: var(--text);
-  background: var(--fondo);
+  background: var(--inicio-estrellas), var(--fondo);
+}
+
+.qi-presentacion .qcc {
+  background: var(--inicio-estrellas), var(--fondo-oscuro);
+}
+
+.inicio-festejo {
+  position: fixed;
+  inset: 0;
+  width: min(48rem, calc(100% - 2rem));
+  max-width: none;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  background: transparent;
+  color: #f8f6f5;
+}
+
+.inicio-festejo::backdrop { background: #0b080ac9; }
+
+.inicio-festejo__contenido {
+  position: relative;
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  padding: clamp(2.75rem, 6vw, 4.7rem) clamp(1.15rem, 5vw, 4.25rem);
+  border: 1px solid #c2874a;
+  border-radius: 1rem;
+  background: radial-gradient(ellipse at 50% 5%, #510e18, #141012 77%);
+  box-shadow: 0 16px 45px #0007;
+  text-align: center;
+}
+
+.inicio-festejo__contenido::before,
+.inicio-festejo__contenido::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  height: .9rem;
+  pointer-events: none;
+  border-block: 1px solid #a66a3d;
+  background: repeating-conic-gradient(from 45deg, #591821 0% 25%, #ca894d 0% 50%) center / 18px 18px;
+}
+
+.inicio-festejo__contenido::before { inset-block-start: 0; }
+.inicio-festejo__contenido::after { inset-block-end: 0; }
+
+.inicio-festejo__cerrar {
+  position: absolute;
+  inset: 1.05rem .55rem auto auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: .45rem;
+  background: transparent;
+  color: #f8f6f5;
+  font-size: 1.6rem;
+  cursor: pointer;
+}
+
+.inicio-festejo__etiqueta {
+  margin-bottom: .85rem;
+  color: #ffcf83;
+  font-size: .86rem;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.inicio-festejo__etiqueta::before {
+  display: block;
+  width: 2rem;
+  height: 2rem;
+  margin: 0 auto .8rem;
+  clip-path: polygon(34% 0, 66% 0, 66% 17%, 83% 17%, 83% 34%, 100% 34%, 100% 66%, 83% 66%, 83% 83%, 66% 83%, 66% 100%, 34% 100%, 34% 83%, 17% 83%, 17% 66%, 0 66%, 0 34%, 17% 34%, 17% 17%, 34% 17%);
+  background: radial-gradient(circle, #510e18 0 18%, #ffcf83 20% 27%, #e8ae58 29%);
+  content: '';
+}
+
+.inicio-festejo h2 {
+  margin: 0;
+  font-size: clamp(2rem, 5.6vw, 4.35rem);
+  line-height: .99;
+}
+
+#inicio-festejo-resumen {
+  max-width: 35ch;
+  margin: 1rem auto 1.4rem;
+  color: #e3d8d2;
+  font-size: 1.13rem;
+  line-height: 1.4;
+}
+
+.inicio-festejo__enlace {
+  display: inline-grid;
+  min-width: 8.25rem;
+  min-height: 44px;
+  place-items: center;
+  padding: .55rem 1.1rem;
+  border-radius: .55rem;
+  background: #bc2033;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.inicio-festejo :focus-visible { outline: 2px solid #ffcf83; outline-offset: 3px; }
+
+@media (hover: hover) {
+  .inicio-festejo__cerrar:hover { background: #f8f6f51a; }
+  .inicio-festejo__enlace:hover { background: #a71c2d; }
+}
+
+.inicio-confeti { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .inicio-festejo[open] .inicio-festejo__contenido {
+    animation: inicio-entrada-festejo 380ms var(--ease-out, cubic-bezier(.23, 1, .32, 1)) both;
+  }
+  .inicio-festejo[open] .inicio-confeti {
+    position: fixed;
+    inset: 0;
+    display: block;
+    overflow: clip;
+    pointer-events: none;
+  }
+  .inicio-confeti i {
+    position: absolute;
+    top: 0;
+    left: var(--festejo-x);
+    width: 7px;
+    height: 11px;
+    border-radius: 1px;
+    animation: inicio-caer-confeti var(--festejo-duracion) linear var(--festejo-espera) infinite;
+  }
+  .inicio-confeti i:nth-child(3n) { width: 5px; height: 5px; border-radius: 50%; }
+  .inicio-globo {
+    position: absolute;
+    bottom: -5.2rem;
+    left: var(--globo-x);
+    width: clamp(1.7rem, 4.8vw, 3.2rem);
+    aspect-ratio: .76;
+    border-radius: 50% 50% 47% 47%;
+    background: radial-gradient(ellipse at 34% 25%, #fff9 0%, transparent 36%), var(--globo-color);
+    color: var(--globo-color);
+    animation: inicio-flotar-globo var(--globo-duracion) linear var(--globo-espera) infinite;
+  }
+  .inicio-globo::after {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: .55rem;
+    height: 1.5rem;
+    border-inline-start: 1px solid currentColor;
+    border-radius: 45%;
+    transform: rotate(-12deg);
+    content: '';
+  }
+}
+
+@keyframes inicio-entrada-festejo {
+  from { opacity: 0; transform: translateY(10px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes inicio-caer-confeti {
+  0% { opacity: 0; transform: translateY(-1rem); }
+  10%, 70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--festejo-viento), 102dvh) rotate(var(--festejo-giro)); }
+}
+
+@keyframes inicio-flotar-globo {
+  from { transform: translateY(0) rotate(-8deg); }
+  to { transform: translate(var(--globo-viento), calc(-100dvh - 7rem)) rotate(8deg); }
 }
 
 .qi-presentacion { overflow: clip; }
@@ -121,6 +312,7 @@
 .qi-fundadores h3 { margin-block-end: 1rem; }
 .qi-retratos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.5rem, 1.3vw, 1.1rem); margin-block-end: .75rem; list-style: none; }
 .qi-retrato { aspect-ratio: 4 / 5; overflow: hidden; border-radius: .4rem; background: var(--surface); }
+
 .qi-retrato img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
 .qi-retrato img:not([src]) { visibility: hidden; }
 .qi-retratos li { border-block-end: 1px solid var(--qi-borde); }

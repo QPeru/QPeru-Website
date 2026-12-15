@@ -80,10 +80,10 @@ function Composicion({ texto }) {
         <div className="investigacion-bandas" aria-hidden="true" />
         <div className="investigacion-fotos">
           <div className="investigacion-foto investigacion-foto--uros">
-            <img src="/investigacion/uros.webp" srcSet="/investigacion/uros-640.webp 640w, /investigacion/uros.webp 1350w" sizes="(max-width: 900px) 65vw, 34vw" width="1350" height="695" alt={texto.uros} fetchPriority="high" />
+            <img src="/imagenes/investigacion/uros.webp" srcSet="/imagenes/investigacion/uros-640.webp 640w, /imagenes/investigacion/uros.webp 1350w" sizes="(max-width: 900px) 65vw, 34vw" width="1350" height="695" alt={texto.uros} fetchPriority="high" />
           </div>
           <div className="investigacion-foto investigacion-foto--criostato">
-            <img src="/investigacion/criostato.webp" srcSet="/investigacion/criostato-640.webp 640w, /investigacion/criostato.webp 1120w" sizes="(max-width: 900px) 47vw, 25vw" width="1120" height="935" alt={texto.criostato} />
+            <img src="/imagenes/investigacion/criostato.webp" srcSet="/imagenes/investigacion/criostato-640.webp 640w, /imagenes/investigacion/criostato.webp 1120w" sizes="(max-width: 900px) 47vw, 25vw" width="1120" height="935" alt={texto.criostato} />
           </div>
           <div className="investigacion-union" aria-hidden="true" />
         </div>

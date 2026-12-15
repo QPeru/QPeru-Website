@@ -201,7 +201,7 @@ export default function EventosSeccion() {
   return (
     <section className="ev" id="eventos">
       <CabeceraEditorial titulo={s.hero.titulo} subtitulo={s.hero.subtitulo}
-        imagen="/eventos_fondo.webp" imagenMovil="/eventos-fondo-mobile.webp" />
+        imagen="/imagenes/eventos/archivo/eventos_fondo.webp" imagenMovil="/imagenes/eventos/archivo/eventos-fondo-mobile.webp" />
 
       {/* Filtros + rejilla */}
       <div className="ev-cuerpo">

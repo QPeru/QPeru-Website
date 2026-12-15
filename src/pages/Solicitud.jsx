@@ -10,9 +10,9 @@ const whatsapp = comunidadLinks.find(({ id }) => id === 'whatsapp')
 const discord = comunidadLinks.find(({ id }) => id === 'discord')
 
 const cultura = [
-  { id: 'costa', mascota: 'pinguino', origen: '/unete-costa.webp', pueblos: 'Nazca · Mochica · Chimú · Paracas · Caral', nombre: 'Pingüino de QPerú', nombreEn: 'QPerú penguin' },
-  { id: 'sierra', mascota: 'condor', origen: '/unete-sierra.webp', pueblos: 'Inca · Chavín · Wari · Tiahuanaco · Recuay', nombre: 'Cóndor de QPerú con poncho andino', nombreEn: 'QPerú condor in an Andean poncho' },
-  { id: 'selva', mascota: 'oso', origen: '/unete-selva.webp', pueblos: 'Chachapoyas · Shipibo-Konibo · Asháninka · Awajún · Kukama Kukamiria', nombre: 'Oso de QPerú', nombreEn: 'QPerú bear' },
+  { id: 'costa', mascota: 'pinguino', origen: '/imagenes/unete/unete-costa.webp', pueblos: 'Nazca · Mochica · Chimú · Paracas · Caral', nombre: 'Pingüino de QPerú', nombreEn: 'QPerú penguin' },
+  { id: 'sierra', mascota: 'condor', origen: '/imagenes/unete/unete-sierra.webp', pueblos: 'Inca · Chavín · Wari · Tiahuanaco · Recuay', nombre: 'Cóndor de QPerú con poncho andino', nombreEn: 'QPerú condor in an Andean poncho' },
+  { id: 'selva', mascota: 'oso', origen: '/imagenes/unete/unete-selva.webp', pueblos: 'Chachapoyas · Shipibo-Konibo · Asháninka · Awajún · Kukama Kukamiria', nombre: 'Oso de QPerú', nombreEn: 'QPerú bear' },
 ]
 
 const mensajes = {
@@ -91,7 +91,7 @@ function Orbita({ frontal = false }) {
 function MascotaRegional({ paisaje, lang }) {
   const esCondor = paisaje.mascota === 'condor'
   const imagen = esCondor
-    ? { src: '/condor_capucha.png', width: 1122, height: 1402 }
+    ? { src: '/imagenes/mascotas/condor_capucha.png', width: 1122, height: 1402 }
     : mascotas.find(({ id }) => id === paisaje.mascota)
 
   return (
@@ -99,7 +99,7 @@ function MascotaRegional({ paisaje, lang }) {
       <div className={`unete-personaje unete-personaje--${paisaje.id}`}>
         <Orbita />
         <picture>
-          {esCondor && <source srcSet="/condor_capucha.webp" type="image/webp" />}
+          {esCondor && <source srcSet="/imagenes/mascotas/condor_capucha.webp" type="image/webp" />}
           <img src={imagen.src} width={imagen.width} height={imagen.height}
             alt={lang === 'en' ? paisaje.nombreEn : paisaje.nombre} fetchPriority={esCondor ? 'high' : 'auto'} />
         </picture>

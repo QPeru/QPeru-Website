@@ -86,7 +86,7 @@ export default function VideoBackground() {
 
     const play = () => {
       if (!listo || document.hidden || reducir.matches || !cerca) return
-      const fuente = compacto.matches ? '/quantum-mobile.mp4' : '/quantum.mp4'
+      const fuente = compacto.matches ? '/videos/fondos/quantum-mobile.mp4' : '/videos/fondos/quantum.mp4'
       if (video.getAttribute('src') !== fuente) video.src = fuente
       if (!video.paused) return
       video.muted = true
@@ -153,7 +153,7 @@ export default function VideoBackground() {
     <video
       ref={videoRef}
       className="video-bg"
-      poster="/quantum-poster.webp"
+      poster="/imagenes/portada/quantum-poster.webp"
       muted
       loop
       playsInline

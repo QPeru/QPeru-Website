@@ -53,11 +53,11 @@ for (const path of [...Object.keys(pages), '/404']) {
   const metadata = pageMetadata(path)
   const preload = routeAssets(path)
   if (path === '/') preload.unshift(
-    `<link rel="preload" as="image" href="/quantum-poster-mobile.webp" media="${mobilePortrait}" fetchpriority="high">`,
-    '<link rel="preload" as="image" href="/quantum-poster.webp" media="(width > 600px), (aspect-ratio > 3/4)" fetchpriority="high">',
+    `<link rel="preload" as="image" href="/imagenes/portada/quantum-poster-mobile.webp" media="${mobilePortrait}" fetchpriority="high">`,
+    '<link rel="preload" as="image" href="/imagenes/portada/quantum-poster.webp" media="(width > 600px), (aspect-ratio > 3/4)" fetchpriority="high">',
   )
-  if (path === '/proximos-eventos') preload.unshift('<link rel="preload" as="image" href="/agenda-costa.webp" fetchpriority="high">')
-  if (path === '/noticias') preload.unshift('<link rel="preload" as="image" href="/noticias-planeta.webp" fetchpriority="high">')
+  if (path === '/proximos-eventos') preload.unshift('<link rel="preload" as="image" href="/imagenes/eventos/proximos/agenda-costa.webp" fetchpriority="high">')
+  if (path === '/noticias') preload.unshift('<link rel="preload" as="image" href="/imagenes/noticias/noticias-planeta.webp" fetchpriority="high">')
   const head = template
     .replace(/<title>.*?<\/title>/, `<title>${escape(metadata.title)}</title>`)
     .replace(/(<meta name="description" content=")[^"]*/, `$1${escape(metadata.description ?? '')}`)

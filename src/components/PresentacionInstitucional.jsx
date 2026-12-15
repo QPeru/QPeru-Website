@@ -26,7 +26,7 @@ function Futuro({ copy }) {
 }
 
 const graficos = ['qubit', 'red', 'pulso', 'enlace']
-const fotosActividades = { qubit: '/noticias-criostato.webp', enlace: '/noticias-comunidad.webp' }
+const fotosActividades = { qubit: '/imagenes/noticias/noticias-criostato.webp', enlace: '/imagenes/noticias/noticias-comunidad.webp' }
 
 function Actividades({ copy }) {
   return (

@@ -27,7 +27,7 @@ export default function Reglamento() {
     <div className="reglamento-pagina">
       <section className="reglamento-hero" aria-labelledby="reglamento-titulo">
         <div className="reglamento-hero__palacio" aria-hidden="true">
-          <img src="/reglamento-palacio.webp" srcSet="/reglamento-palacio-small.webp 960w, /reglamento-palacio.webp 1840w"
+          <img src="/imagenes/reglamento/reglamento-palacio.webp" srcSet="/imagenes/reglamento/reglamento-palacio-small.webp 960w, /imagenes/reglamento/reglamento-palacio.webp 1840w"
             sizes="100vw" fetchpriority="high" alt="" width="1840" height="1227" />
         </div>
         <ReglamentoEnergia />

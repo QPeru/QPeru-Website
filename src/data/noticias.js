@@ -44,7 +44,7 @@ export const NOTICIAS = [
       ],
       autor: 'QPerúpa llamkakuna',
     },
-    imagen: fotoQuantumCTF?.src || '/noticias-criostato.webp',
+    imagen: fotoQuantumCTF?.src || '/imagenes/noticias/noticias-criostato.webp',
     foto: fotoQuantumCTF,
     titulo: 'QPerú abre inscripciones al Quantum CTF 2026',
     resumen:
@@ -98,7 +98,7 @@ export const NOTICIAS = [
       ],
       autor: 'Llamkanakuykunapa llamkakuna',
     },
-    imagen: '/noticias-comunidad.webp',
+    imagen: '/imagenes/noticias/noticias-comunidad.webp',
     titulo: 'Así estuvo el Qiskit Fall Fest con sus 3 stages',
     resumen:
       'Charlas, talleres prácticos y demos en paralelo junto a IEEE Computer Society PUCP y la Sociedad de Físicos de la PUCP.',

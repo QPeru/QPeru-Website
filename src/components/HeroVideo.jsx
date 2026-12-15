@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { afterPageLoad } from '../hooks/afterPageLoad'
 import { mobilePortrait } from '../data/media'
 
-const videoUrl = `${import.meta.env.BASE_URL}quantum-loop.mp4`
-const mobileVideoUrl = `${import.meta.env.BASE_URL}quantum-loop-mobile.mp4`
-const posterUrl = `${import.meta.env.BASE_URL}quantum-poster.webp`
+const videoUrl = `${import.meta.env.BASE_URL}videos/portada/quantum-loop.mp4`
+const mobileVideoUrl = `${import.meta.env.BASE_URL}videos/portada/quantum-loop-mobile.mp4`
+const posterUrl = `${import.meta.env.BASE_URL}imagenes/portada/quantum-poster.webp`
 
 export default function HeroVideo({ pausar, reproducir }) {
   const videoRef = useRef(null)
@@ -108,7 +108,7 @@ export default function HeroVideo({ pausar, reproducir }) {
     <>
       <div className="qhero-media" aria-hidden="true">
         <picture>
-          <source media={mobilePortrait} srcSet="/quantum-poster-mobile.webp" />
+          <source media={mobilePortrait} srcSet="/imagenes/portada/quantum-poster-mobile.webp" />
           <img className="qhero-media__poster" src={posterUrl} width="1440" height="826" fetchpriority="high" alt="" />
         </picture>
         <video

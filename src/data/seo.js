@@ -1,5 +1,5 @@
 export const siteOrigin = 'https://www.qperu.net'
-export const ogImage = `${siteOrigin}/og-image.jpg`
+export const ogImage = `${siteOrigin}/imagenes/marca/og-image.jpg`
 
 // Textos estáticos de la versión indexable en español. Las otras lenguas
 // se seleccionan en la misma URL, por lo que comparten su canonical.

@@ -27,7 +27,7 @@ export function IconoExplorador({ nombre }) {
 const centros = [[51, 17], [79, 36], [80, 75], [23, 75], [22, 36]]
 const centrosExpandidos = [[51, 12], [79, 24], [83, 44], [20, 44], [23, 24]]
 const limitar = (valor, min, max) => Math.min(max, Math.max(min, valor))
-const asset = '/investigacion/explorador/'
+const asset = '/imagenes/investigacion/explorador/'
 
 function distribuir(nodos, primeraFila, segundaFila) {
   const columnas = nodos.length > 3 ? 4 : Math.max(1, nodos.length)

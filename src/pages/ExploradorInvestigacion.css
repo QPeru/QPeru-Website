@@ -1,5 +1,5 @@
 .rex {
-  --rex-lago: url('/investigacion/explorador/titicaca.webp');
+  --rex-lago: url('/imagenes/investigacion/explorador/titicaca.webp');
   --rex-borde: #5b4a44;
   --rex-panel: #121216ee;
   --rex-oro: #e8ae58;
@@ -362,7 +362,7 @@
   .rex-lateral { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding-top: .35rem; align-items: start; }
   .rex-lateral .rex-leyenda { grid-column: 2; margin-top: 0; }
   .rex-inspector { max-height: none; }
-  .rex { --rex-lago: url('/investigacion/explorador/titicaca-860.webp'); }
+  .rex { --rex-lago: url('/imagenes/investigacion/explorador/titicaca-860.webp'); }
 }
 
 @media (max-width: 580px) {

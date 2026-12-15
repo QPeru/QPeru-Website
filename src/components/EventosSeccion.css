@@ -173,7 +173,7 @@
 }
 
 /* ── Cabecera de "Próximos Eventos" ──
-   Mismos velos que .ev-hero, pero con /proximos_eventos.png de fondo.
+   Mismos velos que .ev-hero, pero con /imagenes/eventos/proximos/proximos_eventos.png de fondo.
    Altura según el formato de la foto (1672×941 ≈ 1,78) y `contain`:
    así se ve COMPLETA —con `cover` se recortaba arriba y abajo. */
 .ev-hero--proximos {
@@ -186,7 +186,7 @@
     linear-gradient(90deg, rgba(10, 9, 8, 0.9) 0%, rgba(10, 9, 8, 0.62) 32%, rgba(10, 9, 8, 0) 62%),
     /* Fundido inferior suave: la foto llega casi al borde del héroe */
     linear-gradient(180deg, transparent 88%, var(--ev-fondo) 100%),
-    var(--ev-fondo-proximos, url('/proximos_eventos.webp'));
+    var(--ev-fondo-proximos, url('/imagenes/eventos/proximos/proximos_eventos.webp'));
   /* contain = la foto entera; las bandas que sobren las pinta el
      background-color de .ev-hero (#0E0E0F), igual que la sección */
   background-size: auto, auto, contain;
@@ -195,7 +195,7 @@
 }
 
 @media (max-width: 700px) {
-  .ev-hero--proximos { --ev-fondo-proximos: url('/proximos-eventos-mobile.webp'); }
+  .ev-hero--proximos { --ev-fondo-proximos: url('/imagenes/eventos/proximos/proximos-eventos-mobile.webp'); }
 }
 
 /* Pingüino bajo la bajada (solo en Próximos Eventos).
@@ -452,7 +452,7 @@
     /*7· leve tinte del color de la temática hacia la esquina inferior derecha */
     radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--ev-cat) 22%, transparent), transparent 42%),
     linear-gradient(180deg, rgba(10, 9, 8, 0.78) 0%, rgba(10, 9, 8, 0.9) 45%, rgba(10, 9, 8, 0.96) 100%),
-    url('/eventos_fondo2.webp');
+    url('/imagenes/eventos/archivo/eventos_fondo2.webp');
   background-size: auto, cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -520,7 +520,7 @@
   background:
     linear-gradient(115deg, #110c13 4%, #110c13a8 34%, transparent 74%),
     radial-gradient(ellipse at 82% 6%, color-mix(in srgb, var(--ev-cat) 40%, transparent), transparent 60%),
-    #141013 url('/eventos_fondo2.webp') center 42% / cover;
+    #141013 url('/imagenes/eventos/archivo/eventos_fondo2.webp') center 42% / cover;
 }
 
 /*1· Línea fina y clara en el borde inferior de la foto */
@@ -796,11 +796,11 @@
   margin-top: clamp(32px, 5vw, 56px);
   padding: clamp(20px, 3vw, 28px) clamp(20px, 3vw, 32px);
   background-color: #0f0e0e;
-  /* Fondo: ondas rojas (/eventos_fondo2.png) con un velo ligero detrás
+  /* Fondo: ondas rojas (/imagenes/eventos/archivo/eventos_fondo2.png) con un velo ligero detrás
      del texto para que siga legible */
   background-image:
     linear-gradient(90deg, rgba(10, 9, 8, 0.88) 0%, rgba(10, 9, 8, 0.72) 38%, rgba(10, 9, 8, 0.45) 100%),
-    url('/eventos_fondo2.webp');
+    url('/imagenes/eventos/archivo/eventos_fondo2.webp');
   background-size: auto, cover;
   background-position: center;
   background-repeat: no-repeat;

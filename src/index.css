@@ -665,13 +665,13 @@ a.colab-card:hover {
 /* Réplica del nivel "Participantes" de Miembros de Equipo (ver
    Miembrosequipo.css: tm-nivel__head, tema oscuro),
    en dos columnas: mascota a la izquierda, texto y botón a la derecha. */
-/* ── Página "Únete": foto de fondo (/public/unete_fondo.png) ──
+/* ── Página "Únete": foto de fondo (/public/imagenes/unete/unete_fondo.png) ──
    SIN velos ni difuminados: la foto cubre la sección de borde a borde
    y se ve tal cual. Solo en tema oscuro (en claro el texto es oscuro y
    no se leería sobre la foto). El título se apoya con su propia sombra,
    que no oscurece la imagen. */
 :root:not([data-theme='light']) #solicitud {
-  background-image: url('/unete_fondo.webp');
+  background-image: url('/imagenes/unete/unete_fondo.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -767,7 +767,7 @@ a.colab-card:hover {
   color: var(--gris);
 }
 
-/* Mascota de la sección (public/oso.png) */
+/* Mascota de la sección (public/imagenes/mascotas/oso.png) */
 .sol-mascota {
   position: relative;
   display: flex;
@@ -776,7 +776,7 @@ a.colab-card:hover {
   min-height: 380px;
 }
 
-/* Imagen de la mascota (public/oso.png).
+/* Imagen de la mascota (public/imagenes/mascotas/oso.png).
    Al tocarla cambia el mensaje de la burbuja (ver Solicitud.jsx):
    cursor, hover, pulsación y foco para que se note que es clicable.
    El desplazamiento a la izquierda vive en --shift-x para no pelearse

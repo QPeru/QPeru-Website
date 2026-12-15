@@ -21,7 +21,7 @@ ErrorDocument 404 /404.html
   <If "%{REQUEST_URI} =~ m#^/assets/#">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </If>
-  <If "%{REQUEST_URI} =~ m#^/(fonts/.*\.woff2|[^/]+\.(webp|mp4|webm))$#">
+  <If "%{REQUEST_URI} =~ m#^/(fonts/.*\.woff2|((imagenes|videos)/.+|[^/]+)\.(webp|mp4|webm))$#">
     Header set Cache-Control "public, max-age=604800"
   </If>
 </IfModule>

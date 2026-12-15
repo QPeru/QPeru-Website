@@ -55,7 +55,7 @@ export default function NoticiasPlaneta({ textos }) {
         tabIndex={disponible ? 0 : undefined}
         data-disponible={disponible || undefined}
       >
-        <img className="nt-planeta__estatico" src="/noticias-planeta.webp" alt="" width="580" height="323" fetchpriority="high" />
+        <img className="nt-planeta__estatico" src="/imagenes/noticias/noticias-planeta.webp" alt="" width="580" height="323" fetchpriority="high" />
       </div>
     </div>
   )

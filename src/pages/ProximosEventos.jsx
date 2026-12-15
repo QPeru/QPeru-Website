@@ -175,7 +175,7 @@ export default function ProximosEventos() {
         {mascotas.map(({ id }) => (
           <div className={`agenda-fondo agenda-fondo--${regiones[id]}`} key={id}
             data-estado={estadoMascota(id)}>
-            <img src={`/agenda-${regiones[id]}.webp`} alt="" decoding="async" />
+            <img src={`/imagenes/eventos/proximos/agenda-${regiones[id]}.webp`} alt="" decoding="async" />
           </div>
         ))}
       </div>

@@ -1,0 +1,240 @@
+html:has(.achievement-modal[open]) { overflow: hidden; scrollbar-gutter: stable; }
+
+.achievement-modal {
+  --achievement-negro: #0b080a;
+  --achievement-rojo: #c91f32;
+  --achievement-vino: #510e18;
+  --achievement-oro: #e8ae58;
+  --achievement-ambar: #ffcf83;
+  --achievement-metal: #746968;
+  --achievement-blanco: #f8f6f5;
+  --achievement-gris: #c6c0be;
+  --achievement-entrada: var(--ease-out, cubic-bezier(.23, 1, .32, 1));
+  position: fixed;
+  inset: 0;
+  width: min(1000px, calc(100% - 2rem));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: .9rem;
+  background: transparent;
+  color: var(--achievement-blanco);
+  color-scheme: dark;
+  font: 400 1rem/1.35 'DM Sans', system-ui, sans-serif;
+}
+
+.achievement-modal::backdrop { background: #0b080ad4; backdrop-filter: blur(4px); }
+
+.achievement-panel {
+  position: relative;
+  isolation: isolate;
+  max-height: min(48rem, calc(100dvh - 2rem));
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(1.1rem, 2.1vw, 1.9rem) clamp(1.1rem, 3.5vw, 3rem) .8rem;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at 50% 20%, #35141a, var(--achievement-negro) 72%);
+  box-shadow: 0 22px 75px #000b;
+  text-align: center;
+  scrollbar-width: thin;
+  scrollbar-color: var(--achievement-metal) var(--achievement-negro);
+}
+
+.achievement-arte, .achievement-estrellas, .achievement-esquinas { position: absolute; inset: 0; pointer-events: none; }
+.achievement-arte { z-index: -1; overflow: hidden; }
+.achievement-arte img { position: absolute; object-fit: cover; }
+.achievement-paisaje {
+  inset: 0 auto auto 0;
+  width: 47%;
+  height: 77%;
+  object-position: 36% 50%;
+  filter: sepia(.83) saturate(1.21) brightness(.75);
+  mask-image: linear-gradient(90deg, #000 12%, transparent 100%), linear-gradient(#0008, #000 24% 53%, transparent 100%);
+  mask-composite: intersect;
+}
+.achievement-arte .achievement-mascota {
+  inset: 8% 2% auto auto;
+  width: 31%;
+  height: 63%;
+  object-fit: contain;
+  object-position: right center;
+  filter: drop-shadow(0 0 1.2rem #c91f324c);
+  mask-image: linear-gradient(#000 75%, transparent);
+}
+.achievement-estrellas {
+  inset: -12px;
+  opacity: .58;
+  background:
+    radial-gradient(circle, #ffcf839e 0 1px, transparent 1.6px) 12px 27px / 127px 109px,
+    radial-gradient(circle, #e8ae586c 0 .65px, transparent 1.4px) 41px 13px / 89px 151px,
+    radial-gradient(circle, #ffcf836b 0 .8px, transparent 1.4px) 83px 76px / 149px 97px;
+}
+.achievement-esquinas i {
+  position: absolute;
+  width: clamp(2.25rem, 5.8vw, 4.5rem);
+  aspect-ratio: 1;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 2px, #0b080a55 2px 3px),
+    repeating-conic-gradient(from 45deg, #ab5746 0 25%, #4c171a 0 50%, #c69e75 0 75%, #4c171a 0) 0 0 / 13px 13px;
+  clip-path: polygon(0 0, 100% 0, 100% 14%, 75% 14%, 75% 28%, 51% 28%, 51% 51%, 28% 51%, 28% 75%, 14% 75%, 14% 100%, 0 100%);
+}
+.achievement-esquinas i:nth-child(1) { inset: .8rem auto auto .8rem; }
+.achievement-esquinas i:nth-child(2) { inset: .8rem .8rem auto auto; transform: scaleX(-1); }
+.achievement-esquinas i:nth-child(3) { inset: auto auto .8rem .8rem; transform: scaleY(-1); }
+.achievement-esquinas i:nth-child(4) { inset: auto .8rem .8rem auto; transform: scale(-1); }
+.achievement-cerrar {
+  position: absolute;
+  z-index: 3;
+  top: .7rem;
+  right: .75rem;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid #e8ae5860;
+  border-radius: 50%;
+  background: #0b080af2;
+  color: inherit;
+  font: 400 1.55rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.achievement-modal :is(a, button):focus-visible { outline: 2px solid var(--achievement-ambar); outline-offset: 3px; }
+.achievement-modal p { margin: 0; }
+.achievement-logo { display: block; width: clamp(6rem, 11vw, 8.25rem); height: 2rem; object-fit: contain; margin: 0 auto .48rem; }
+.achievement-modal .achievement-etiqueta {
+  color: var(--achievement-oro);
+  font-size: clamp(.66rem, 1.2vw, .78rem);
+  font-weight: 750;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.achievement-insignia { position: relative; width: 5.25rem; height: 4.75rem; margin: .05rem auto -.2rem; color: var(--achievement-oro); }
+.achievement-insignia svg { width: 100%; height: 100%; overflow: visible; }
+.achievement-bloch {
+  position: absolute;
+  inset: 11% 26% auto;
+  aspect-ratio: 1;
+  perspective: 150px;
+  filter: drop-shadow(0 0 .35rem #ffcf8366);
+}
+.achievement-bloch__esfera { position: absolute; inset: 0; border: 1px solid currentColor; border-radius: 50%; transform-style: preserve-3d; }
+.achievement-bloch__esfera span { position: absolute; inset: 0; border: 1px solid currentColor; border-radius: 50%; transform: rotateY(58deg); }
+.achievement-bloch__esfera span:nth-child(2) { transform: rotateY(-58deg); }
+.achievement-bloch__esfera span:nth-child(3) { transform: rotateX(66deg); }
+.achievement-bloch__esfera i {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  width: 1px;
+  height: 38%;
+  transform: rotate(34deg);
+  transform-origin: bottom;
+  background: var(--achievement-ambar);
+  box-shadow: 0 0 4px currentColor;
+}
+.achievement-bloch__esfera i::before { content: ''; position: absolute; top: 0; left: -1px; width: 3px; height: 3px; border-radius: 50%; background: currentColor; }
+.achievement-modal .achievement-equipo { font: 700 clamp(1.55rem, 3.4vw, 2.55rem)/1.1 Georgia, 'Times New Roman', serif; letter-spacing: .015em; }
+.achievement-modal h2 {
+  margin: .25rem 0 .12rem;
+  color: var(--achievement-ambar);
+  font: 800 clamp(2.45rem, 7vw, 5.4rem)/.91 'League Spartan', sans-serif;
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+}
+.achievement-competencia { font: italic 400 clamp(.88rem, 1.75vw, 1.2rem)/1.4 Georgia, 'Times New Roman', serif; text-wrap: balance; }
+.achievement-organizador { color: var(--achievement-gris); font-size: .78rem; }
+.achievement-chakana { display: flex; align-items: center; justify-content: center; gap: .6rem; margin: .6rem auto .45rem; color: var(--achievement-oro); }
+.achievement-chakana::before, .achievement-chakana::after { content: ''; width: min(20%, 4.25rem); height: 1px; background: linear-gradient(90deg, transparent, currentColor); }
+.achievement-chakana::after { transform: scaleX(-1); }
+.achievement-chakana i {
+  width: .94rem;
+  height: .94rem;
+  clip-path: polygon(33% 0,67% 0,67% 17%,83% 17%,83% 33%,100% 33%,100% 67%,83% 67%,83% 83%,67% 83%,67% 100%,33% 100%,33% 83%,17% 83%,17% 67%,0 67%,0 33%,17% 33%,17% 17%,33% 17%);
+  background: radial-gradient(circle, var(--achievement-vino) 0 17%, currentColor 20%);
+}
+.achievement-estadisticas {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 43rem;
+  margin: .9rem auto .65rem;
+  padding: .55rem 0;
+  border-block: 1px solid #e8ae5848;
+  background: #0b080ac9;
+}
+.achievement-estadisticas > div { display: flex; flex-direction: column-reverse; gap: .08rem; padding: 0 .35rem; }
+.achievement-estadisticas > div + div { border-inline-start: 1px solid #7469687d; }
+.achievement-estadisticas dd { display: flex; gap: .32rem; justify-content: center; align-items: center; margin: 0; color: var(--achievement-oro); font: 750 clamp(1.3rem, 2.5vw, 1.85rem)/1 'League Spartan', sans-serif; }
+.achievement-estadisticas dt { color: var(--achievement-gris); font-size: .67rem; text-wrap: balance; }
+.achievement-estadisticas svg { width: .9rem; height: .9rem; }
+.achievement-creditos { color: var(--achievement-gris); font-size: .76rem; }
+.achievement-creditos ul { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem .85rem; margin: .15rem 0 0; padding: 0; list-style: none; }
+.achievement-creditos li {
+  color: var(--achievement-ambar);
+  font: 700 clamp(1.02rem, 2vw, 1.3rem)/1.35 Georgia, 'Times New Roman', serif;
+}
+.achievement-modal a { text-underline-offset: .18em; }
+.achievement-creditos a { text-decoration: none; }
+.achievement-acciones { display: flex; justify-content: center; flex-wrap: wrap; gap: .45rem; margin-top: .75rem; }
+.achievement-acciones a {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-height: 44px;
+  min-width: 11rem;
+  padding: .5rem 1.1rem;
+  border: 1px solid #9e6d43;
+  border-radius: .2rem;
+  background: #211111;
+  color: var(--achievement-ambar);
+  font: 700 .88rem/1.2 'DM Sans', system-ui, sans-serif;
+  text-decoration: none;
+}
+.achievement-acciones a::before, .achievement-acciones a::after {
+  content: '';
+  position: absolute;
+  width: .48rem;
+  height: .48rem;
+  border: 1px solid var(--achievement-ambar);
+  pointer-events: none;
+}
+.achievement-acciones a::before { inset: -1px auto auto -1px; border-right: 0; border-bottom: 0; }
+.achievement-acciones a::after { inset: auto -1px -1px auto; border-top: 0; border-left: 0; }
+
+@media (hover: hover) {
+  .achievement-creditos a:hover { color: var(--achievement-blanco); }
+  .achievement-cerrar:hover, .achievement-acciones a:hover { border-color: var(--achievement-ambar); background: var(--achievement-vino); }
+}
+
+@media (max-width: 38rem) {
+  .achievement-modal { width: calc(100% - 1rem); }
+  .achievement-panel { max-height: calc(100dvh - 1rem); padding-top: 1.15rem; }
+  .achievement-paisaje { opacity: .55; width: 62%; height: 46%; }
+  .achievement-arte .achievement-mascota { opacity: .62; inset: 6% 0 auto auto; width: 30%; height: 38%; }
+  .achievement-insignia { width: 4.25rem; height: 3.95rem; }
+  .achievement-estadisticas { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: .62rem; }
+  .achievement-estadisticas > div:nth-child(3) { border-inline-start: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .achievement-modal[open] { animation: achievement-entrada 460ms var(--achievement-entrada) both; }
+  .achievement-modal[open]::backdrop { animation: achievement-aparecer 360ms ease-out both; }
+  .achievement-modal[open] .achievement-esquinas { animation: achievement-aparecer 480ms ease-out 100ms both; }
+  .achievement-modal[open] .achievement-bloch__esfera { animation: achievement-orbita 15s linear 360ms infinite; }
+  .achievement-modal[open] .achievement-estrellas { animation: achievement-cielo 18s ease-in-out infinite alternate; }
+  .achievement-modal[open] h2 { animation: achievement-logro 720ms ease-out 240ms both; }
+  .achievement-modal[open] .achievement-estadisticas { animation: achievement-aparecer 390ms ease-out 420ms both; }
+  .achievement-modal[open] .achievement-acciones { animation: achievement-aparecer 380ms ease-out 510ms both; }
+  .achievement-modal[open][data-cerrando] { animation: achievement-salida 230ms ease-in both; }
+  .achievement-modal[open][data-cerrando]::backdrop { animation: achievement-salida-fondo 230ms ease-in both; }
+}
+
+@keyframes achievement-entrada { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
+@keyframes achievement-aparecer { from { opacity: 0; } to { opacity: 1; } }
+@keyframes achievement-logro { 0% { opacity: .2; } 45% { opacity: 1; text-shadow: 0 0 .9rem #ffcf8355; } 100% { opacity: 1; text-shadow: none; } }
+@keyframes achievement-orbita { to { transform: rotateY(360deg); } }
+@keyframes achievement-cielo { to { transform: translate3d(7px,-9px,0); opacity: .82; } }
+@keyframes achievement-salida { to { opacity: 0; transform: scale(.97); } }
+@keyframes achievement-salida-fondo { to { opacity: 0; } }

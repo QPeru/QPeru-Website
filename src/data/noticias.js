@@ -183,7 +183,6 @@ export const NOTICIAS = [
       alt: { es: 'Montañas y campos del Valle Sagrado vistos desde el Templo del Sol de Písac.', qu: 'Valle Sagradopa urqunkuna chakraqninkunawan, Písacpa Inti Wasinmanta qawasqa.' },
       titulo: { es: 'Valle Sagrado, Písac, Cusco. Foto de Bcasterline, Wikimedia Commons.', qu: 'Valle Sagrado, Písac, Cusco. Bcasterlinepa foton, Wikimedia Commons.' },
     },
-    seleccionEditorial: true,
     titulo: 'QPerú en quechua: por qué importa acercar la ciencia en nuestra lengua',
     resumen:
       'La versión en quechua sureño de QPerú facilita el acceso a la comunidad y abre más espacio para hablar de ciencia y tecnología en esta lengua.',
@@ -247,7 +246,6 @@ export const NOTICIAS = [
     },
     imagen: fotosUTEC[0].src,
     fotos: fotosUTEC,
-    seleccionEditorial: true,
     titulo: 'Computación cuántica en UTEC',
     resumen: 'Fotos de la exposición y de los participantes reunidos en el auditorio de UTEC.',
     autor: 'Equipo QPerú',

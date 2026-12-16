@@ -10,10 +10,6 @@ import './NoticiasSeccion.css'
 
 const ordenFecha = ({ fecha }) => fecha ? Date.parse(fecha) : Number.MIN_SAFE_INTEGER
 const NOTICIAS_ORDENADAS = [...NOTICIAS].sort((a, b) => ordenFecha(b) - ordenFecha(a))
-const [principal, ...secundarias] = NOTICIAS_ORDENADAS
-const NOTICIAS_EDITORIAL = [principal, ...secundarias.sort((a, b) => (
-  Number(Boolean(b.seleccionEditorial)) - Number(Boolean(a.seleccionEditorial))
-))].slice(0, 3)
 const normalizar = (texto) => texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim()
 
 const FLECHA = 'M6 18 18 6M8 6h10v10'
@@ -37,14 +33,14 @@ function fechaCorta(fecha, formato) {
   return `${dia} ${mes.charAt(0).toUpperCase()}${mes.slice(1).replace(/\.$/, '')}. ${anio}`
 }
 
-function TarjetaNoticia({ noticia, destacada, destino, textos, formatoFecha, Heading }) {
+function TarjetaNoticia({ noticia, destino, textos, formatoFecha }) {
   const foto = noticia.foto || noticia.fotos?.[0]
   const tipo = Object.hasOwn(textos.categorias, noticia.categoria)
     ? textos.categorias[noticia.categoria]
     : textos.categorias.general
 
   return (
-    <article className={`nt-card${destacada ? ' nt-card--destacada' : ''}${noticia.portada ? ' nt-card--con-portada' : ''}`}>
+    <article className={noticia.portada ? 'nt-card nt-card--con-portada' : 'nt-card'}>
       {noticia.imagen === 'fachada' && <div className="nt-card__foto nt-fachada" aria-hidden="true" />}
       {noticia.imagen && noticia.imagen !== 'fachada' && (
         <FotoCercana className="nt-card__foto" src={noticia.portada || foto?.miniatura || noticia.imagen} alt=""
@@ -59,8 +55,7 @@ function TarjetaNoticia({ noticia, destacada, destino, textos, formatoFecha, Hea
         <span className="nt-card__tipo">{tipo}</span>
       </header>
       <div className="nt-card__contenido">
-        {destacada && <p className="nt-card__etiqueta">{textos.destacada}</p>}
-        <Heading className="nt-card__titulo" lang={noticia.idioma}>{noticia.titulo}</Heading>
+        <h2 className="nt-card__titulo" lang={noticia.idioma}>{noticia.titulo}</h2>
         <p className="nt-card__resumen" lang={noticia.idioma}>{noticia.resumen}</p>
         <Link
           className="nt-card__abrir nt-enlace"
@@ -138,11 +133,9 @@ export default function NoticiasSeccion() {
     day: 'numeric', month: 'short', year: 'numeric', timeZone: 'America/Lima',
   })
   const formatoFecha = (fecha) => lang === 'qu' ? fechaTarjeta.format(new Date(fecha)) : fechaCorta(fecha, fechaTarjeta)
-  const todas = params.get('vista') === 'todas'
   const consulta = normalizar(busqueda)
-  const editorial = !todas && !consulta
   const palabras = consulta.split(/\s+/)
-  const visibles = (editorial ? NOTICIAS_EDITORIAL : NOTICIAS_ORDENADAS)
+  const visibles = NOTICIAS_ORDENADAS
     .map((noticia) => localizarNoticia(noticia, lang))
     .filter((noticia) => {
       if (!consulta) return true
@@ -180,9 +173,8 @@ export default function NoticiasSeccion() {
         </div>
       </section>
 
-      <section className="nt-ancho nt-cuerpo" id="lista-noticias" aria-label={textos.todas}>
+      <div className="nt-ancho nt-cuerpo" id="lista-noticias">
         <header className="nt-lista-cabecera">
-          {todas && <h2>{textos.todas}</h2>}
           <div className="nt-buscar" role="search" aria-label={textos.filtros.buscar}>
             <Icono d={BUSCAR} />
             <input
@@ -194,24 +186,15 @@ export default function NoticiasSeccion() {
               onChange={(event) => setBusqueda(event.target.value)}
             />
           </div>
-          <Link
-            className="nt-enlace nt-ver-todas"
-            to={todas ? '/noticias#lista-noticias' : '/noticias?vista=todas#lista-noticias'}
-            onClick={() => setBusqueda('')}
-          >
-            {todas ? textos.acciones.volver : textos.acciones.verTodas} <Icono d={FLECHA} />
-          </Link>
         </header>
-        <div id="nt-resultados" className={editorial ? 'nt-grid nt-grid--editorial' : 'nt-grid nt-grid--lista'}>
-          {visibles.map((noticia, indice) => (
+        <div id="nt-resultados" className="nt-grid">
+          {visibles.map((noticia) => (
             <TarjetaNoticia
               key={noticia.id}
               noticia={noticia}
-              destacada={editorial && indice === 0}
               destino={destinoDetalle(noticia.slug)}
               textos={textos}
               formatoFecha={formatoFecha}
-              Heading={todas ? 'h3' : 'h2'}
             />
           ))}
         </div>
@@ -221,7 +204,7 @@ export default function NoticiasSeccion() {
             <p>{textos.estados.vacioTexto}</p>
           </div>
         )}
-      </section>
+      </div>
 
       {detalle && (
         <DetalleNoticia

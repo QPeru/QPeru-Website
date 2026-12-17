@@ -4,7 +4,7 @@ import { ogImage, pageMetadata, pages, siteOrigin } from '../src/data/seo.js'
 import { mobilePortrait } from '../src/data/media.js'
 
 process.env.NODE_ENV = 'production'
-const { renderPage } = await import('../.vite/ssr/entry-server.js')
+const { renderPage, NOTICIAS, rutaNoticia } = await import('../.vite/ssr/entry-server.js')
 const output = process.argv[2] ?? 'dist'
 const template = await readFile(join(output, 'index.html'), 'utf8')
 const manifest = JSON.parse(await readFile(join(output, '.vite/manifest.json'), 'utf8'))
@@ -14,6 +14,8 @@ const routeFiles = {
   '/sobre-nosotros': 'SobreNosotros', '/eventos': 'Eventos', '/proximos-eventos': 'ProximosEventos',
   '/noticias': 'Noticias', '/articulos': 'Articulos', '/reglamento': 'Reglamento', '/solicitud': 'Solicitud',
 }
+const articles = new Map(NOTICIAS.map((noticia) => [rutaNoticia(noticia.slug), noticia]))
+const publicPaths = [...Object.keys(pages), ...articles.keys()]
 
 const escape = (value) => value.replace(/[&"<>]/g, (char) => ({ '&': '&amp;', '"': '&quot;', '<': '&lt;', '>': '&gt;' }[char]))
 
@@ -31,7 +33,8 @@ function routeAssets(path) {
     }
     if (!template.includes(`"/${entry.file}"`)) assets.add(`<link rel="modulepreload" href="/${entry.file}">`)
   }
-  if (routeFiles[path]) collect(`src/pages/${routeFiles[path]}.jsx`)
+  const page = articles.has(path) ? 'NoticiaDetalle' : routeFiles[path]
+  if (page) collect(`src/pages/${page}.jsx`)
   return [...assets]
 }
 
@@ -43,14 +46,14 @@ function socialGraph(path, metadata) {
   } : {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'QPerú', item: siteOrigin },
-      { '@type': 'ListItem', position: 2, name: pages[path][0], item: metadata.canonical },
+      { '@type': 'ListItem', position: 2, name: articles.get(path)?.titulo ?? pages[path][0], item: metadata.canonical },
     ],
   }
   return `<script type="application/ld+json">${JSON.stringify(data).replaceAll('<', '\\u003c')}</script>`
 }
 
-for (const path of [...Object.keys(pages), '/404']) {
-  const metadata = pageMetadata(path)
+for (const path of [...publicPaths, '/404']) {
+  const metadata = pageMetadata(path, 'es', undefined, articles.get(path))
   const preload = routeAssets(path)
   if (path === '/') preload.unshift(
     `<link rel="preload" as="image" href="/imagenes/portada/quantum-poster-mobile.webp" media="${mobilePortrait}" fetchpriority="high">`,
@@ -74,7 +77,7 @@ for (const path of [...Object.keys(pages), '/404']) {
   await writeFile(file, html)
 }
 
-const urls = Object.keys(pages).map((path) => `  <url><loc>${siteOrigin}${path}</loc></url>`).join('\n')
+const urls = publicPaths.map((path) => `  <url><loc>${siteOrigin}${path}</loc></url>`).join('\n')
 await writeFile(join(output, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`)
 await writeFile(join(output, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${siteOrigin}/sitemap.xml\n`)
-console.log(`Prerendered ${Object.keys(pages).length} public pages and a 404 page.`)
+console.log(`Prerendered ${publicPaths.length} public pages and a 404 page.`)

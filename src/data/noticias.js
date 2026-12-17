@@ -254,6 +254,8 @@ export const NOTICIAS = [
   }
 ]
 
+export const rutaNoticia = (slug) => `/noticias/${encodeURIComponent(slug)}`
+
 export function localizarNoticia(noticia, idioma) {
   const traduccion = noticia[idioma]
   return { ...noticia, ...traduccion, idioma: traduccion ? idioma : 'es' }

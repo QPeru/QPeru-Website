@@ -27,7 +27,7 @@ const routeVariant = (currentPath === '/noticias' && location.search)
   || (currentPath === '/sobre-nosotros' && (location.hash.startsWith('#area-') || esHashInvestigacion(location.hash)))
 
 // The build renders the default language and theme. Saved preferences and
-// URL-driven dialogs can render different tree structures on the client.
+// URL-driven routes can render different tree structures on the client.
 if (matchingPage && (!savedLanguage || savedLanguage === 'es') && savedTheme !== 'light' && !routeVariant) {
   ReactDOM.hydrateRoot(root, application)
 } else {

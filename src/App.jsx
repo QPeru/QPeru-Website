@@ -5,6 +5,7 @@ import Footer from './components/Footer'
 import VideoBackground from './components/VideoBackground'
 import { useLanguage } from './context/LanguageContext'
 import { normalizePath, pageMetadata } from './data/seo'
+import { localizarNoticia, NOTICIAS, rutaNoticia } from './data/noticias'
 import { esHashInvestigacion } from './data/navegacionInvestigacion'
 import './paginasInternas.css'
 
@@ -22,6 +23,7 @@ const routes = {
   '/articulos': lazy(() => import('./pages/Articulos')),
 }
 const rutasConVideo = new Set(['/mision', '/organizacion', '/sobre-nosotros'])
+const NoticiaDetalle = lazy(() => import('./pages/NoticiaDetalle'))
 
 const interfaceCopy = {
   es: ['Ir al contenido', 'Página no encontrada', 'Volver al inicio'],
@@ -53,9 +55,11 @@ export default function App() {
   const { t, lang } = useLanguage()
   const [skipLink, missing, back] = interfaceCopy[lang]
   const main = useRef(null)
+  const noticia = NOTICIAS.find(({ slug }) => rutaNoticia(slug) === path)
+  const noEncontrada = <section className="section container"><h1>{missing}</h1><a href="/">{back}</a></section>
 
   useEffect(() => {
-    const { title, description, canonical } = pageMetadata(path, lang, t)
+    const { title, description, canonical } = pageMetadata(path, lang, t, noticia && localizarNoticia(noticia, lang))
     document.title = title
     for (const [selector, value] of [
       ['meta[name="description"]', description], ['meta[property="og:title"]', title],
@@ -74,7 +78,7 @@ export default function App() {
     } else {
       link?.remove()
     }
-  }, [lang, path, t])
+  }, [lang, noticia, path, t])
 
   useEffect(() => {
     if (pathname === '/' || matchMedia('(prefers-reduced-motion: reduce)').matches || !main.current.animate) return
@@ -95,8 +99,9 @@ export default function App() {
         <Suspense fallback={<div className="route-loading" aria-hidden="true" />}>
           <Routes>
             {Object.entries(routes).map(([url, Page]) => <Route key={url} path={url} element={<Page />} />)}
+            <Route path="/noticias/:slug" element={noticia ? <NoticiaDetalle noticia={noticia} /> : noEncontrada} />
             <Route path="/actividades" element={<Navigate to="/eventos" replace />} />
-            <Route path="*" element={<section className="section container"><h1>{missing}</h1><a href="/">{back}</a></section>} />
+            <Route path="*" element={noEncontrada} />
           </Routes>
           <ScrollManager />
         </Suspense>

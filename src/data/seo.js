@@ -32,8 +32,11 @@ const localized = {
 
 export const normalizePath = (path) => path.replace(/\/+$/, '').toLowerCase() || '/'
 
-export function pageMetadata(path, lang = 'es', copy) {
+export function pageMetadata(path, lang = 'es', copy, noticia) {
   const route = normalizePath(path)
+  if (noticia) return {
+    title: `${noticia.titulo} | QPerú`, description: noticia.resumen, canonical: `${siteOrigin}${route}`,
+  }
   const canonicalPath = route === '/actividades' ? '/eventos' : route
   const page = Object.hasOwn(pages, canonicalPath) ? pages[canonicalPath] : null
   const base = localized[lang]?.[canonicalPath] ?? page?.[0]

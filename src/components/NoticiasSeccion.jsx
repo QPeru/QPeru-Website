@@ -1,7 +1,7 @@
-﻿import { useEffect, useRef, useState } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+﻿import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
-import { localizarNoticia, NOTICIAS } from '../data/noticias'
+import { localizarNoticia, NOTICIAS, rutaNoticia } from '../data/noticias'
 import { crearFormatoFecha } from '../i18n/formatoFecha'
 import CampoEstelar from './CampoEstelar'
 import NoticiasPlaneta from './NoticiasPlaneta'
@@ -12,11 +12,9 @@ const ordenFecha = ({ fecha }) => fecha ? Date.parse(fecha) : Number.MIN_SAFE_IN
 const NOTICIAS_ORDENADAS = [...NOTICIAS].sort((a, b) => ordenFecha(b) - ordenFecha(a))
 const normalizar = (texto) => texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim()
 
-const FLECHA = 'M6 18 18 6M8 6h10v10'
 const DERECHA = 'M4 12h15m-6-6 6 6-6 6'
 const CALENDARIO = 'M4 6h16v14H4zM4 10h16M8 4v4m8-4v4'
 const BUSCAR = 'm15.7 15.7 5 5M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z'
-const CERRAR = 'm6 6 12 12M18 6 6 18'
 
 function Icono({ d }) {
   return (
@@ -33,7 +31,7 @@ function fechaCorta(fecha, formato) {
   return `${dia} ${mes.charAt(0).toUpperCase()}${mes.slice(1).replace(/\.$/, '')}. ${anio}`
 }
 
-function TarjetaNoticia({ noticia, destino, textos, formatoFecha }) {
+function TarjetaNoticia({ noticia, textos, formatoFecha }) {
   const foto = noticia.foto || noticia.fotos?.[0]
   const tipo = Object.hasOwn(textos.categorias, noticia.categoria)
     ? textos.categorias[noticia.categoria]
@@ -59,10 +57,8 @@ function TarjetaNoticia({ noticia, destino, textos, formatoFecha }) {
         <p className="nt-card__resumen" lang={noticia.idioma}>{noticia.resumen}</p>
         <Link
           className="nt-card__abrir nt-enlace"
-          to={destino}
-          state={{ desdeListaNoticias: true }}
+          to={rutaNoticia(noticia.slug)}
           aria-label={`${textos.tarjeta.leerMas}: ${noticia.titulo}`}
-          aria-haspopup="dialog"
         >
           {textos.tarjeta.leerMas} <Icono d={DERECHA} />
         </Link>
@@ -71,64 +67,10 @@ function TarjetaNoticia({ noticia, destino, textos, formatoFecha }) {
   )
 }
 
-function DetalleNoticia({ noticia, cerrar, textos, idioma }) {
-  const dialogo = useRef(null)
-  useEffect(() => {
-    const elemento = dialogo.current
-    if (!elemento.open) elemento.showModal()
-  }, [])
-
-  const fecha = noticia.fecha && crearFormatoFecha(idioma, {
-    day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Lima',
-  }).format(new Date(noticia.fecha))
-  const fotos = noticia.fotos ?? (noticia.foto ? [noticia.foto] : [])
-
-  return (
-    <dialog ref={dialogo} className="nt-dialogo" aria-labelledby="nt-detalle-titulo" onClose={cerrar}>
-      <form method="dialog">
-        <button type="submit" className="nt-dialogo__cerrar" aria-label={textos.acciones.cerrar}>
-          <Icono d={CERRAR} />
-        </button>
-      </form>
-      <div lang={noticia.idioma}>
-        <p className="nt-dialogo__meta">
-          {fecha && <><time dateTime={noticia.fecha}>{fecha}</time> · </>}{noticia.autor}
-        </p>
-        <h2 id="nt-detalle-titulo">{noticia.titulo}</h2>
-        <p className="nt-dialogo__resumen">{noticia.resumen}</p>
-        {fotos.map((foto) => (
-          <figure className="nt-dialogo__foto" key={foto.id}>
-            <img src={foto.src} alt={foto.alt[noticia.idioma] || foto.alt.es} width={foto.width}
-              height={foto.height} decoding="async" />
-            <figcaption>{foto.titulo[noticia.idioma] || foto.titulo.es}</figcaption>
-          </figure>
-        ))}
-        {[noticia.cuerpo].flat().filter(Boolean).map((parrafo) => <p key={parrafo}>{parrafo}</p>)}
-      </div>
-      {noticia.enlace?.href && (
-        <a className="nt-enlace" href={noticia.enlace.href}>
-          {noticia.enlaceEtiqueta || (noticia.idioma === 'es' && noticia.enlace.etiqueta) || textos.tarjeta.ctaExterna} <Icono d={FLECHA} />
-        </a>
-      )}
-      {noticia.fuentes?.length > 0 && (
-        <div className="nt-dialogo__fuentes" lang={noticia.idioma}>
-          {noticia.fuentes.map(({ href, etiqueta }) => (
-            <a className="nt-enlace" href={href} key={href}>{etiqueta[noticia.idioma] || etiqueta.es} <Icono d={FLECHA} /></a>
-          ))}
-        </div>
-      )}
-    </dialog>
-  )
-}
-
 export default function NoticiasSeccion() {
   const { lang, t } = useLanguage()
   const textos = t.noticiasSeccion
-  const ubicacion = useLocation()
-  const navegar = useNavigate()
-  const params = new URLSearchParams(ubicacion.search)
   const [busqueda, setBusqueda] = useState('')
-  const detalle = NOTICIAS.find(({ slug }) => slug === params.get('noticia'))
   const fechaTarjeta = crearFormatoFecha(lang, {
     day: 'numeric', month: 'short', year: 'numeric', timeZone: 'America/Lima',
   })
@@ -142,18 +84,6 @@ export default function NoticiasSeccion() {
       const texto = normalizar([noticia.titulo, noticia.resumen, noticia.autor, noticia.cuerpo].flat().join(' '))
       return palabras.every((palabra) => texto.includes(palabra))
     })
-
-  function destinoDetalle(slug) {
-    const consulta = new URLSearchParams(params)
-    if (slug) consulta.set('noticia', slug)
-    else consulta.delete('noticia')
-    return { pathname: ubicacion.pathname, search: consulta.toString(), hash: ubicacion.hash }
-  }
-
-  function cerrarDetalle() {
-    if (ubicacion.state?.desdeListaNoticias) navegar(-1)
-    else navegar(destinoDetalle(), { replace: true })
-  }
 
   return (
     <div className="nt" id="noticias" lang={lang}>
@@ -192,7 +122,6 @@ export default function NoticiasSeccion() {
             <TarjetaNoticia
               key={noticia.id}
               noticia={noticia}
-              destino={destinoDetalle(noticia.slug)}
               textos={textos}
               formatoFecha={formatoFecha}
             />
@@ -206,15 +135,6 @@ export default function NoticiasSeccion() {
         )}
       </div>
 
-      {detalle && (
-        <DetalleNoticia
-          key={detalle.slug}
-          noticia={localizarNoticia(detalle, lang)}
-          cerrar={cerrarDetalle}
-          textos={textos}
-          idioma={lang}
-        />
-      )}
     </div>
   )
 }

@@ -297,7 +297,7 @@ export const content = {
       },
       todas: 'Todas las noticias',
       destacada: 'Destacado',
-      acciones: { verTodas: 'Ver todas', volver: 'Volver a noticias', cerrar: 'Cerrar noticia' },
+      acciones: { lectura: 'min de lectura' },
       planeta: {
         etiqueta: 'Planeta interactivo',
       },
@@ -562,7 +562,7 @@ export const content = {
       },
       todas: 'All news',
       destacada: 'Featured',
-      acciones: { verTodas: 'View all', volver: 'Back to news', cerrar: 'Close story' },
+      acciones: { lectura: 'min read' },
       planeta: {
         etiqueta: 'Interactive globe',
       },
@@ -864,7 +864,7 @@ export const content = {
       },
       todas: 'Tukuy chaninchikuna', // REVISAR
       destacada: 'Aqllasqa', // REVISAR
-      acciones: { verTodas: 'Tukuyta rikuy', volver: 'Chaninchikunaman kutiy', cerrar: 'Willakuyta wisqay' }, // REVISAR
+      acciones: { lectura: 'min' },
       planeta: { // REVISAR
         etiqueta: 'Pachamama muyuq',
       },

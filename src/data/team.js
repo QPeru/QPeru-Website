@@ -85,11 +85,6 @@ export const PEOPLE = {
     universidad: 'UNMSM',
     cv: { resumen: '', formacion: [], experiencia: [], habilidades: [], linkedin: 'https://www.linkedin.com/in/jimena-rebaza-carpio-31b884197/', github: '' },
   },
-  aaron: {
-    nombre: 'Aaron Cornejo',
-    universidad: 'UCV',
-    cv: { resumen: '', formacion: [], experiencia: [], habilidades: [], linkedin: 'https://www.linkedin.com/in/cqgabriel/', github: '' },
-  },
   adriana: {
     nombre: 'Adriana Justo',
     universidad: 'UCSP',
@@ -202,7 +197,7 @@ export const AREAS = [
     lemaQu: 'Ayni · Rimanakuy · Kamachiy', // REVISAR
     color: '#8B5CF6',
     director: 'jimena',
-    subdirector: 'aaron',
+    subdirector: null,
   },
   {
     id: 'legal',

@@ -45,7 +45,8 @@ function ScrollManager() {
         return
       }
     }
-    window.scrollTo({ top: 0 })
+    const esNoticia = normalizePath(pathname).startsWith('/noticias/')
+    window.scrollTo({ top: 0, behavior: esNoticia ? 'instant' : 'auto' })
   }, [pathname, hash])
 
   return null

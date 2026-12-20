@@ -91,7 +91,6 @@ export default function NoticiasSeccion() {
       <section className="nt-hero" aria-labelledby="nt-titulo">
         <div className="nt-ancho nt-hero__interior">
           <div className="nt-hero__texto">
-            <p className="nt-hero__ceja">{textos.hero.ceja}</p>
             <h1 id="nt-titulo">{textos.hero.titulo}</h1>
             <p className="nt-hero__sub">{textos.hero.subtitulo}</p>
           </div>

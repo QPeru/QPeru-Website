@@ -111,36 +111,19 @@
 }
 
 .nt-hero__texto {
+  container-type: inline-size;
   z-index: 1;
   min-width: 0;
-  padding: 22px 0 26px clamp(0px, 0.8vw, 14px);
-}
-
-.nt-hero__ceja {
-  display: flex;
-  align-items: center;
-  gap: clamp(12px, 1.2vw, 22px);
-  margin-bottom: clamp(12px, 1.32vw, 24px);
-  font-size: clamp(.73rem, .94vw, 1rem);
-  font-weight: 700;
-  letter-spacing: .24em;
-}
-
-.nt-hero__ceja::before {
-  content: "";
-  display: block;
-  flex: 0 0 clamp(35px, 4.25vw, 74px);
-  height: 6px;
-  background: var(--nt-rojo);
+  padding-block: 22px 26px;
 }
 
 .nt-hero h1 {
-  font-size: clamp(5.25rem, 9.65vw, 11.1rem);
-  letter-spacing: -.045em;
-  line-height: .76;
+  font-family: var(--f-display);
+  font-size: min(21.3cqi, 8.4rem);
+  letter-spacing: -.028em;
+  line-height: 1.02;
+  text-transform: uppercase;
   overflow-wrap: anywhere;
-  transform: scaleX(1.085);
-  transform-origin: left;
 }
 
 .nt[lang="qu"] .nt-hero h1 { font-size: clamp(2.85rem, 6vw, 6.9rem); line-height: .87; }
@@ -388,6 +371,7 @@
 .nt-vacio strong { color: var(--nt-texto); }
 
 @media (max-width: 1100px) {
+  .nt-hero h1 { font-size: min(21.3cqi, 10.5vw, 7rem); }
   .nt-hero__interior { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nt-hero__texto { grid-column: 1 / -1; padding-bottom: 0; }
   .nt-card__contenido { width: min(82%, 400px); }
@@ -395,9 +379,7 @@
 
 @media (max-width: 760px) {
   .nt-hero__texto { padding: 19px 0 0; }
-  .nt-hero h1 { font-size: clamp(4.35rem, 15vw, 6.3rem); transform: none; }
-  .nt-hero__ceja { margin-bottom: 17px; }
-  .nt-hero__ceja::before { height: 4px; }
+  .nt-hero h1 { font-size: min(21.3cqi, 16.6vw, 6rem); }
   .nt-hero__sub { max-width: 36ch; margin-top: 8px; line-height: 1.32; }
   .nt-cuerpo { padding-top: 24px; }
   .nt-buscar input { min-height: 44px; }

@@ -36,7 +36,7 @@ export default function NoticiaDetalle({ noticia }) {
     day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Lima',
   }).format(new Date(fecha))
   const [principal, ...galeria] = fotos ?? (foto ? [foto] : [])
-  const fondo = !portada && (principal?.src || (imagen !== 'fachada' ? imagen : null))
+  const fondo = portada || principal?.src || (imagen !== 'fachada' ? imagen : null)
   const parrafos = [cuerpo].flat().filter(Boolean)
   const cargoAutor = cargo || area
   const palabras = [resumen, ...parrafos].join(' ').trim().split(/\s+/u).filter(Boolean).length
@@ -44,18 +44,18 @@ export default function NoticiaDetalle({ noticia }) {
 
   return (
     <article className="nt nt-articulo" aria-labelledby="nt-articulo-titulo" lang={lang}>
-      <header className="nt-articulo__cabecera" data-foto={fondo ? '' : undefined}>
+      <div className="nt-articulo-cielo" aria-hidden="true"><div /></div>
+      <header className="nt-articulo__cabecera" data-foto={fondo ? '' : undefined} data-portada={portada ? '' : undefined}>
         {fondo && (
           <div className="nt-articulo__fondo" aria-hidden="true">
-            <img src={fondo} alt="" style={{ objectPosition: principal?.posicion }} fetchPriority="high" />
+            <img src={fondo} alt="" style={{ objectPosition: portada ? undefined : principal?.posicion }} fetchPriority="high" />
           </div>
         )}
-        <div className="nt-articulo__cabecera-interior" data-portada={portada ? '' : undefined}>
+        <div className="nt-articulo__cabecera-interior">
           <div className="nt-articulo__presentacion">
             <p className="nt-articulo__categoria">{textos.categorias[categoria] ?? textos.categorias.general}</p>
             <h1 id="nt-articulo-titulo" lang={idioma}>{titulo}</h1>
           </div>
-          {portada && <img className="nt-articulo__portada" src={portada} alt="" fetchPriority="high" />}
         </div>
       </header>
       <div className="nt-articulo__lectura">

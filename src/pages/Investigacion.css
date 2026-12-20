@@ -57,14 +57,14 @@
   align-items: center;
   gap: .45em;
   margin-bottom: .72rem;
-  color: var(--inv-oro);
+  color: var(--inv-blanco);
   font-size: clamp(1.12rem, 1.5vw, 1.38rem);
   font-weight: 700;
   letter-spacing: .055em;
   text-transform: uppercase;
 }
 
-.investigacion-marca span { font-family: var(--inv-serif); }
+.investigacion-marca span { color: var(--inv-rojo-luz); font-family: var(--inv-serif); }
 .investigacion-marca::after {
   width: clamp(2.65rem, 4vw, 3.75rem);
   height: 3px;
@@ -74,7 +74,7 @@
   content: '';
 }
 
-.investigacion-intro h1 { font-size: clamp(2.18rem, 3.34vw, 4rem); line-height: 1.08; text-wrap: wrap; }
+.investigacion-intro h1 { font-size: clamp(2.65rem, 5.4vw, 6rem); line-height: 1.08; text-wrap: wrap; }
 .investigacion-intro h1 span { display: block; color: var(--inv-rojo); }
 
 .investigacion-presentacion {
@@ -373,8 +373,7 @@
 
 @media (max-width: 570px) {
   .investigacion-portada { padding-block: 1.85rem 1.6rem; }
-  .investigacion-intro h1 { font-size: clamp(1.72rem, 7.3vw, 2.85rem); }
-  .investigacion-presentacion { margin-top: 1rem; }
+  .investigacion-intro h1 { font-size: clamp(1.72rem, 11vw, 3.65rem); }
   .investigacion-composicion { margin-inline: -.4rem; }
   .investigacion-atomo { width: clamp(3.65rem, 17vw, 6.75rem); }
   .investigacion-chacana-lateral { width: clamp(2.5rem, 11vw, 4.15rem); }

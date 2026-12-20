@@ -192,7 +192,12 @@ export default function Investigacion() {
   }, [hash])
 
   const apartados = {
-    'nuestro-rol': <p>{texto.rol}</p>,
+    'nuestro-rol': <>
+      <div className="investigacion-presentacion">
+        {texto.presentacion.map((parrafo) => <p key={parrafo}>{parrafo}</p>)}
+      </div>
+      <Ancla className="investigacion-cta" id="contacto">{texto.botonContacto}</Ancla>
+    </>,
     'areas-investigacion': <>
       <p>{texto.agenda}</p>
       <ul className="investigacion-lineas">
@@ -234,10 +239,6 @@ export default function Investigacion() {
         <div className="investigacion-intro">
           <p className="investigacion-marca">QPerú Investigación <span aria-hidden="true">{area.simbolo}</span></p>
           <h1>{texto.titulo[0]}{' '}<span>{texto.titulo[1]}</span></h1>
-          <div className="investigacion-presentacion">
-            {texto.presentacion.map((parrafo) => <p key={parrafo}>{parrafo}</p>)}
-          </div>
-          <Ancla className="investigacion-cta" id="contacto">{texto.botonContacto}</Ancla>
         </div>
         <Composicion texto={texto} />
       </header>

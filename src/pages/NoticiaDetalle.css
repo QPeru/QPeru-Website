@@ -72,8 +72,11 @@
 .nt-articulo__texto { max-width: min(75ch, 800px); margin-inline: auto; font-size: 1.125rem; line-height: 1.78; }
 .nt-articulo__texto p { margin: 0 0 1.15em; }
 .nt-articulo__foto { width: min(100%, 800px); margin: 1.75rem auto 0; }
+.nt-articulo__mascara { overflow: clip; width: fit-content; max-width: 100%; margin-inline: auto; }
 .nt-articulo__foto img { display: block; max-width: 100%; height: auto; margin-inline: auto; }
 .nt-articulo__foto figcaption { margin-top: .5rem; color: var(--nt-suave); font-size: .95rem; text-align: center; }
+
+.nt-articulo__fondo { overflow: clip; }
 
 @media (max-width: 720px) {
   .nt.nt-articulo { --nt-articulo-margen: clamp(20px, 5vw, 24px); }

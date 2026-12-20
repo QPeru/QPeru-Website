@@ -19,8 +19,10 @@ function Icono({ d }) {
 function FotoNoticia({ foto, idioma, loading }) {
   return (
     <figure className="nt-articulo__foto">
-      <img src={foto.src} alt={foto.alt[idioma] || foto.alt.es} width={foto.width}
-        height={foto.height} loading={loading} decoding="async" />
+      <div className="nt-articulo__mascara">
+        <img src={foto.src} alt={foto.alt[idioma] || foto.alt.es} width={foto.width}
+          height={foto.height} loading={loading} decoding="async" />
+      </div>
       <figcaption>{foto.titulo[idioma] || foto.titulo.es}</figcaption>
     </figure>
   )

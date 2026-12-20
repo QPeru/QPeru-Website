@@ -27,12 +27,12 @@
   background: #0e0e10;
   pointer-events: none;
 }
-.rex-paisaje::before, .rex-paisaje::after {
+.rex-lago, .rex-paisaje::after {
   position: absolute;
   inset: 0;
   content: '';
 }
-.rex-paisaje::before {
+.rex-lago {
   background: #15181e var(--rex-lago) center 57% / cover no-repeat;
 }
 .rex-agua {
@@ -367,7 +367,7 @@
 
 @media (max-width: 580px) {
   .rex { padding: .82rem; }
-  .rex-paisaje::before, .rex-agua { background-position: 38% 46%; }
+  .rex-lago, .rex-agua { background-position: 38% 46%; }
   .rex-encabezado { margin-bottom: .95rem; }
   .rex-herramientas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .42rem; }
   .rex-herramientas select { width: 100%; padding-inline: .38rem; font-size: .76rem; }

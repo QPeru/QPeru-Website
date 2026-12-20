@@ -6,7 +6,6 @@ import './ExploradorInvestigacion.css'
 const interfaz = {
   es: {
     etiqueta: 'Áreas de investigación', titulo: 'Explorador de', enfasis: 'Investigación',
-    descripcion: 'Grafo interactivo de nuestras líneas de investigación, subáreas y artículos.',
     buscar: 'Buscar área, subárea o artículo...', resultados: 'Resultados de búsqueda', sinResultados: 'No encontramos coincidencias.',
     todas: 'Todas las áreas', todos: 'Todos los artículos', vista: 'Visualización', grafo: 'Grafo', lista: 'Lista',
     presentar: 'Presentar', anterior: 'Anterior', siguiente: 'Siguiente', pausar: 'Pausar', reanudar: 'Reanudar', salir: 'Salir de presentación',
@@ -16,7 +15,7 @@ const interfaz = {
     escena: 'Ilustración del lago Titicaca con islas de totora conectadas',
     camara: 'Mapa interactivo. Pellizca para ampliar o reducir. Arrastra en la pantalla o desplázate con dos dedos en el trackpad. Usa las flechas y cero para ajustar.',
     inicio: 'Volver al nodo principal',
-    leyenda: 'Leyenda', conexion: 'Camino de totora', credito: 'Escena ilustrada inspirada en los Uros. Bandera de Wikimedia Commons.',
+    leyenda: 'Leyenda', conexion: 'Camino de totora',
     tipos: { root: 'Nodo principal', 'research-area': 'Área de investigación', subarea: 'Subárea científica', article: 'Artículo científico' },
     leer: 'Leer artículo', doi: 'Ver DOI', arxiv: 'Consultar arXiv', pdf: 'Ver PDF', copiar: 'Copiar cita', copiado: 'Cita copiada', errorCopia: 'No se pudo copiar la cita.',
     palabras: 'Palabras clave', metodos: 'Métodos', relaciones: 'Subáreas relacionadas',
@@ -271,7 +270,9 @@ export default function ExploradorInvestigacion({ idioma, lineas }) {
         escenario.current.querySelector('[data-isla="qperu-research"]')?.focus({ preventScroll: true })
       }
     }}>
-    <div className="rex-paisaje" aria-hidden="true"><div className="rex-agua" /></div>
+    <div className="rex-paisaje" aria-hidden="true">
+      <div className="rex-lago" data-parallax="background"><div className="rex-agua" /></div>
+    </div>
     <header className="rex-encabezado">
       <Orbita />
       <p className="rex-etiqueta">{texto.etiqueta}</p>
@@ -332,7 +333,7 @@ export default function ExploradorInvestigacion({ idioma, lineas }) {
         {area && <Inspector key={seleccion} texto={texto} grafo={grafo} seleccionado={seleccionado} area={area}
           expandido={expandido} mostrarArticulos={mostrarArticulos} documentos={documentos} total={documentosRelacionados.length} elegir={elegir}
           cerrar={() => { pausar(); reiniciar(); setFiltroArea(''); escenario.current.querySelector('[data-isla="qperu-research"]')?.focus({ preventScroll: true }) }}
-          desplegar={(valor) => { pausar(); setExpandido(valor) }}
+          desplegar={(valor) => { pausar(); setExpandido(valor); if (valor) setMostrarArticulos(false) }}
           alternarArticulos={() => { pausar(); setMostrarArticulos(!mostrarArticulos) }} />}
         {vista === 'grafo' && <Leyenda texto={texto} />}
       </div>

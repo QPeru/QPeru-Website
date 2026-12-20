@@ -7,7 +7,7 @@ main:has(> .qi-presentacion) {
     radial-gradient(circle, #e8ae5864 0 .75px, transparent 1.25px) 92px 12px / 167px 137px;
 }
 
-main:has(> .qi-presentacion) > .qhero::before {
+main:has(> .qi-presentacion) .qhero-stars {
   background: var(--inicio-estrellas), radial-gradient(ellipse at center, #0503036e, transparent 72%);
 }
 
@@ -20,8 +20,12 @@ main:has(> .qi-presentacion) > .qhero::before {
   --qi-capitulo-espacio: clamp(3.5rem, 7.5vw, 7rem);
   --qi-ease-out: var(--ease-out, cubic-bezier(.23, 1, .32, 1));
   color: var(--text);
-  background: var(--inicio-estrellas), var(--fondo);
+  position: relative;
+  isolation: isolate;
+  background: var(--fondo);
 }
+
+.qi-cielo { position: absolute; inset: 0; z-index: -1; background: var(--inicio-estrellas); pointer-events: none; }
 
 .qi-presentacion .qcc {
   background: var(--inicio-estrellas), var(--fondo-oscuro);
@@ -122,14 +126,7 @@ main:has(> .qi-presentacion) > .qhero::before {
 .qi-futuro .qi-ancho { position: relative; z-index: 2; }
 .qi-futuro .qi-texto { max-width: min(100%, 38rem); }
 .qi-andes { position: absolute; inset: 0 0 0 auto; width: min(82%, 1180px); height: 100%; }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .qi-andes[data-dibujado] { animation: qi-parallax linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
-    .qi-futuro .qi-ambiente[data-visible] { animation: qi-parallax-cielo linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
-    @keyframes qi-parallax { from { transform: translateY(1.15rem); } to { transform: translateY(-1.15rem); } }
-    @keyframes qi-parallax-cielo { from { transform: translateY(-.55rem); } to { transform: translateY(.55rem); } }
-  }
-}
+.qi-andes canvas { display: block; width: 100%; height: 100%; }
 .qi-futuro .qi-ambiente { z-index: 1; opacity: .6; }
 .qi-futuro h2 { font-size: clamp(2.7rem, 5.6vw, 5.55rem); }
 

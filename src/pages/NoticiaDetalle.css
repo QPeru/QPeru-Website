@@ -27,6 +27,12 @@
     linear-gradient(90deg, rgb(11 8 10 / 94%) 0%, rgb(11 8 10 / 79%) 71%, rgb(11 8 10 / 28%) 100%);
 }
 
+.nt-articulo__cabecera[data-portada] .nt-articulo__fondo img { width: 60%; margin-inline-start: auto; }
+.nt-articulo__cabecera[data-portada] .nt-articulo__fondo::after {
+  background: linear-gradient(0deg, var(--nt-fondo), transparent var(--nt-fade, 58%)),
+    linear-gradient(90deg, #0e0e0f 40%, rgb(14 14 15 / 78%) 48%, rgb(14 14 15 / 12%) 68%);
+}
+
 .nt-articulo__cabecera-interior {
   display: flex;
   min-height: clamp(320px, 52svh, 460px);
@@ -38,14 +44,7 @@
   justify-content: flex-end;
 }
 .nt-articulo__presentacion { width: 70%; max-width: 950px; }
-.nt-articulo__cabecera-interior[data-portada] {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  align-items: center;
-  gap: clamp(24px, 5vw, 72px);
-}
-.nt-articulo__cabecera-interior[data-portada] .nt-articulo__presentacion { width: 100%; }
-.nt-articulo__portada { display: block; width: 100%; aspect-ratio: 1200 / 630; object-fit: contain; }
+.nt-articulo__cabecera[data-portada] .nt-articulo__presentacion { width: 58%; }
 .nt-articulo__categoria { margin: 0 0 .75rem; color: var(--nt-oro); font-weight: 650; font-size: 1.05rem; }
 .nt.nt-articulo h1 {
   font: 750 clamp(2.2rem, 5.3vw, 4.8rem)/1.02 var(--f-display);
@@ -72,8 +71,60 @@
 .nt-articulo__texto { max-width: min(75ch, 800px); margin-inline: auto; font-size: 1.125rem; line-height: 1.78; }
 .nt-articulo__texto p { margin: 0 0 1.15em; }
 .nt-articulo__foto { width: min(100%, 800px); margin: 1.75rem auto 0; }
+.nt-articulo__mascara { overflow: clip; width: fit-content; max-width: 100%; margin-inline: auto; }
 .nt-articulo__foto img { display: block; max-width: 100%; height: auto; margin-inline: auto; }
 .nt-articulo__foto figcaption { margin-top: .5rem; color: var(--nt-suave); font-size: .95rem; text-align: center; }
+
+.nt-articulo-cielo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.nt-articulo-cielo > div {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+}
+
+.nt-articulo-cielo > div::before,
+.nt-articulo-cielo > div::after {
+  content: "";
+  position: absolute;
+  inset: 0 -180px -300px 0;
+  background:
+    radial-gradient(circle at 12% 28%, #fff9 .8px, transparent 1.4px),
+    radial-gradient(circle at 76% 11%, #ffcf83aa 1px, transparent 1.6px),
+    radial-gradient(circle at 49% 67%, #fff7 .7px, transparent 1.3px),
+    radial-gradient(circle at 91% 87%, #fff9 .9px, transparent 1.5px);
+  background-size: 180px 150px;
+}
+
+.nt-articulo-cielo > div::after {
+  background-size: 137px 113px;
+  opacity: .58;
+}
+
+@keyframes nt-articulo-estrellas {
+  to { transform: translate(-180px, -150px); }
+}
+
+@keyframes nt-articulo-estrellas-lejanas {
+  to { transform: translate(0, -113px); }
+}
+
+
+.nt-articulo__lectura { background-color: var(--nt-fondo); }
+.nt-articulo__fondo { overflow: clip; background: #0e0e0f; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .nt-articulo-cielo > div::before { animation: nt-articulo-estrellas 42s linear infinite; }
+  .nt-articulo-cielo > div::after { animation: nt-articulo-estrellas-lejanas 55s linear infinite; }
+}
 
 @media (max-width: 720px) {
   .nt.nt-articulo { --nt-articulo-margen: clamp(20px, 5vw, 24px); }
@@ -82,6 +133,11 @@
     background: linear-gradient(0deg, var(--nt-fondo), transparent var(--nt-fade, 60%)), rgb(11 8 10 / 72%);
   }
   .nt-articulo__presentacion { width: 100%; }
-  .nt-articulo__cabecera-interior[data-portada] { grid-template-columns: minmax(0, 1fr); }
+  .nt-articulo__cabecera[data-portada] .nt-articulo__cabecera-interior { padding-top: min(47vw, 230px); }
+  .nt-articulo__cabecera[data-portada] .nt-articulo__fondo img { width: 100%; object-fit: contain; object-position: center top; }
+  .nt-articulo__cabecera[data-portada] .nt-articulo__fondo::after {
+    background: linear-gradient(180deg, transparent min(35vw, 180px), var(--nt-fondo) min(51vw, 370px));
+  }
+  .nt-articulo__cabecera[data-portada] .nt-articulo__presentacion { width: 100%; }
   .nt-articulo__datos { margin-inline-start: 0; }
 }

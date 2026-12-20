@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { useReveal } from '../hooks/useReveal'
 import { useLanguage } from '../context/LanguageContext'
 import { nacionales, internacionales } from '../data/colaboraciones'
 
@@ -60,12 +59,11 @@ function Bloque({ titulo, items }) {
 }
 
 export default function Colaboraciones() {
-  const ref = useReveal()
   const { t } = useLanguage()
   const c = t.colaboraciones
 
   return (
-    <section className="acerca-colaboraciones acerca-ancho reveal-group" id="colaboraciones" aria-labelledby="acerca-colaboraciones-titulo" ref={ref}>
+    <section className="acerca-colaboraciones acerca-ancho" id="colaboraciones" aria-labelledby="acerca-colaboraciones-titulo">
       <div className="acerca-colaboraciones-cabecera">
         <h2 id="acerca-colaboraciones-titulo">{c.title}</h2>
         {c.texto && <p className="acerca-texto">{c.texto}</p>}

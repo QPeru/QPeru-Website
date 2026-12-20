@@ -33,7 +33,7 @@ export const lineasInvestigacion = [
 
 export const textosInvestigacion = {
   es: {
-    titulo: ['Investigación en ciencia y', 'tecnologías cuánticas'],
+    titulo: ['Área de', 'Investigación'],
     presentacion: [
       'El Área de Investigación de QPerú tiene como propósito promover el desarrollo de investigación científica en computación, información y tecnologías cuánticas, mediante el trabajo colaborativo de estudiantes, profesionales e investigadores.',
       'Sus actividades comprenden la formulación de proyectos, el estudio de problemas científicos, el desarrollo de métodos y herramientas computacionales, la evaluación experimental y la difusión de resultados.',
@@ -43,7 +43,6 @@ export const textosInvestigacion = {
     indice: 'Índice de Investigación',
     uros: 'Viviendas e islas de totora y embarcaciones de los Uros en el lago Titicaca, Puno',
     criostato: 'Render de un refrigerador de dilución con plataformas metálicas y cableado',
-    rol: 'Impulsamos la investigación en computación, información y tecnologías cuánticas mediante la colaboración entre estudiantes, profesionales e investigadores. Buscamos fortalecer las capacidades de investigación en el Perú y favorecer el intercambio con la comunidad científica.',
     agenda: 'La agenda científica de QPerú Research contempla cinco líneas.',
     proyectos: 'El registro público de proyectos, avances y publicaciones del área está pendiente.',
     metodo: ['Formulación de proyectos y estudio de problemas científicos', 'Desarrollo de métodos y herramientas computacionales', 'Evaluación experimental', 'Difusión de resultados'],
@@ -55,7 +54,7 @@ export const textosInvestigacion = {
     formularioPendiente: 'El formulario de reclutamiento aún no está disponible.',
   },
   en: {
-    titulo: ['Research in science and', 'quantum technologies'],
+    titulo: ['Research', 'Area'],
     presentacion: [
       'The QPerú Research area promotes scientific research in quantum computing, information, and technologies through collaboration among students, professionals, and researchers.',
       'Its activities include designing projects, studying scientific problems, developing computational methods and tools, conducting experimental evaluations, and sharing results.',
@@ -65,7 +64,6 @@ export const textosInvestigacion = {
     indice: 'Research index',
     uros: 'Reed homes, floating islands and boats in the Uros community on Lake Titicaca, Puno',
     criostato: 'Render of a dilution refrigerator with metal platforms and cabling',
-    rol: 'We promote research in quantum computing, information and technologies through collaboration among students, professionals and researchers. We aim to build research capabilities in Peru and share knowledge with the scientific community.',
     agenda: 'QPerú Research pursues five areas of scientific inquiry.',
     proyectos: 'A public record of the area’s projects, progress and publications is pending.',
     metodo: ['Project design and study of scientific problems', 'Development of computational methods and tools', 'Experimental evaluation', 'Sharing of results'],

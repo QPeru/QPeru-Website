@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { useReveal } from '../hooks/useReveal'
 import { useLanguage } from '../context/LanguageContext'
 import { content } from '../i18n/content'
 import { fotos } from '../data/fotos'
@@ -30,15 +29,10 @@ function Titulo({ n, children }) {
   )
 }
 
-// Sección del equipo dentro de un área. Va en su propio componente (y el
-// llamador le pasa key con el id del área) para que useReveal() se vuelva a
-// ejecutar al cambiar de área: el ref debe apuntar al nodo nuevo, si no, la
-// sección se quedaría en opacity:0 (.reveal-group sin .visto).
 function EquipoArea({ n, titulo, area }) {
-  const revealRef = useReveal()
   return (
     <section className="area-seccion" id="equipo-area">
-      <div className="reveal-group" ref={revealRef}>
+      <div>
         {titulo && <Titulo n={n}>{titulo}</Titulo>}
         <MiembrosEquipo fotos={fotos} tema="oscuro" area={area} />
       </div>
@@ -149,7 +143,7 @@ export default function Equipo() {
       >
         {area && <span className="area-wash" aria-hidden="true" />}
         <div className="container">
-          <h1>
+          <h1 key={areaId}>
             {titulo}
             {area && (
               <span className="tm-simbolo" aria-hidden="true">

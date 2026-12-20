@@ -133,7 +133,9 @@ export default function NuestrosValores({ title, items, lang }) {
 
   return (
     <section id="valores" className="qv" ref={section} aria-labelledby="qv-title">
-      <canvas ref={canvas} className="qv-scene" aria-hidden="true" />
+      <div className="qv-scene" data-parallax="object" aria-hidden="true">
+        <canvas ref={canvas} />
+      </div>
       <h2 id="qv-title">{title}</h2>
       <div className="qv-track">
         {items.map((item) => (
@@ -156,7 +158,9 @@ export default function NuestrosValores({ title, items, lang }) {
         ))}
       </div>
       <div className="qv-core-space" ref={core} aria-hidden="true" />
-      <canvas ref={sphere} className="qv-sphere" aria-hidden="true" />
+      <div className="qv-sphere-layer" aria-hidden="true" data-parallax="object" data-reveal="graphic">
+        <canvas ref={sphere} className="qv-sphere" />
+      </div>
       <dialog className={`qv-dialog${detail && detail.id % 2 === 0 ? ' qv-metal' : ''}`} ref={dialog} aria-labelledby="qv-detail-title" aria-describedby="qv-detail-description" onClose={() => {
         setSelected(null)
         opener.current?.focus({ preventScroll: true })

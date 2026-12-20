@@ -210,6 +210,7 @@ export default function PresentacionInstitucional() {
   const copy = presentacion[idioma]
   return (
     <section id="presentacion" className="qi-presentacion" aria-labelledby="inicio-futuro-titulo" lang={idioma}>
+      <div className="qi-cielo" data-parallax="stars" aria-hidden="true" />
       <Futuro copy={copy.futuro} />
       <Origen copy={copy.origen} />
       <Actividades copy={copy.actividades} />

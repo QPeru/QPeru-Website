@@ -25,7 +25,6 @@ export function IconoExplorador({ nombre }) {
 }
 
 const centros = [[51, 17], [79, 36], [80, 75], [23, 75], [22, 36]]
-const centrosExpandidos = [[51, 12], [79, 24], [83, 44], [20, 44], [23, 24]]
 const limitar = (valor, min, max) => Math.min(max, Math.max(min, valor))
 const asset = '/imagenes/investigacion/explorador/'
 
@@ -40,12 +39,21 @@ function distribuir(nodos, primeraFila, segundaFila) {
 }
 
 function disposicion(grafo, area, expandido, documentos) {
-  const ramificado = expandido && area
-  const agua = ramificado ? centrosExpandidos : centros
+  if (expandido && area) {
+    const conArticulos = documentos.length > 0
+    const y = conArticulos ? 38 : 46
+    return [
+      { ...area, x: 50, y, arte: area.id },
+      ...area.subareas.map((nodo, orden) => {
+        const angulo = 2 * Math.PI * orden / area.subareas.length - Math.PI / 2
+        return { ...nodo, orden, x: 50 + 36 * Math.cos(angulo), y: y + (conArticulos ? 27 : 34) * Math.sin(angulo) }
+      }),
+      ...distribuir(documentos, 86, 96),
+    ]
+  }
   return [
-    { ...grafo.raiz, x: 51, y: ramificado ? 35 : 53, arte: 'central' },
-    ...grafo.areas.map((nodo, i) => ({ ...nodo, x: agua[i][0], y: agua[i][1], arte: nodo.id, orden: i })),
-    ...(ramificado ? distribuir(area.subareas, documentos.length ? 59 : 66, documentos.length ? 73 : 87) : []),
+    { ...grafo.raiz, x: 51, y: 53, arte: 'central' },
+    ...grafo.areas.map((nodo, i) => ({ ...nodo, x: centros[i][0], y: centros[i][1], arte: nodo.id, orden: i })),
     ...distribuir(documentos, 89, 96),
   ]
 }

@@ -120,6 +120,7 @@ export default function HeroVideo({ pausar, reproducir }) {
           disablePictureInPicture
           preload="none"
         />
+        <div className="qhero-stars" data-parallax="stars" />
       </div>
       <button
         className="qhero-media-control"

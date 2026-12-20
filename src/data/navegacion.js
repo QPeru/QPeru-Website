@@ -8,9 +8,7 @@ export const navegacion = [
     href: '/acerca-de',
     children: [
       { href: '/mision', es: 'Misión y Visión', en: 'Mission and Vision', qu: 'Kamachiy ñawpaq' },
-      { href: '/organizacion', es: 'Organización', en: 'Organization', qu: 'Kamachiy' },
       { href: '/reglamento', es: 'Reglamentos y Políticas', en: 'Regulations and Policies', qu: 'Kamachiykuna política' },
-      { href: '/acerca-de#colaboraciones' },
     ],
   },
   {

@@ -80,10 +80,14 @@ function Composicion({ texto }) {
         <div className="investigacion-bandas" aria-hidden="true" />
         <div className="investigacion-fotos">
           <div className="investigacion-foto investigacion-foto--uros">
-            <img src="/imagenes/investigacion/uros.webp" srcSet="/imagenes/investigacion/uros-640.webp 640w, /imagenes/investigacion/uros.webp 1350w" sizes="(max-width: 900px) 65vw, 34vw" width="1350" height="695" alt={texto.uros} fetchPriority="high" />
+            <div data-parallax="image">
+              <img src="/imagenes/investigacion/uros.webp" srcSet="/imagenes/investigacion/uros-640.webp 640w, /imagenes/investigacion/uros.webp 1350w" sizes="(max-width: 900px) 65vw, 34vw" width="1350" height="695" alt={texto.uros} fetchPriority="high" />
+            </div>
           </div>
           <div className="investigacion-foto investigacion-foto--criostato">
-            <img src="/imagenes/investigacion/criostato.webp" srcSet="/imagenes/investigacion/criostato-640.webp 640w, /imagenes/investigacion/criostato.webp 1120w" sizes="(max-width: 900px) 47vw, 25vw" width="1120" height="935" alt={texto.criostato} />
+            <div data-parallax="object">
+              <img src="/imagenes/investigacion/criostato.webp" srcSet="/imagenes/investigacion/criostato-640.webp 640w, /imagenes/investigacion/criostato.webp 1120w" sizes="(max-width: 900px) 47vw, 25vw" width="1120" height="935" alt={texto.criostato} />
+            </div>
           </div>
           <div className="investigacion-union" aria-hidden="true" />
         </div>
@@ -99,7 +103,7 @@ function Indice({ idioma, etiqueta }) {
     <nav className="investigacion-indice investigacion-ancho" aria-label={etiqueta}>
       <ul>
         {seccionesInvestigacion.map(([id, es, en], index) => (
-          <li key={id} style={{ '--orden': index }}>
+          <li key={id}>
             <Ancla id={id === 'areas-investigacion' ? 'explorador-investigacion' : id}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.15" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d={iconos[index]} />
@@ -188,7 +192,12 @@ export default function Investigacion() {
   }, [hash])
 
   const apartados = {
-    'nuestro-rol': <p>{texto.rol}</p>,
+    'nuestro-rol': <>
+      <div className="investigacion-presentacion">
+        {texto.presentacion.map((parrafo) => <p key={parrafo}>{parrafo}</p>)}
+      </div>
+      <Ancla className="investigacion-cta" id="contacto">{texto.botonContacto}</Ancla>
+    </>,
     'areas-investigacion': <>
       <p>{texto.agenda}</p>
       <ul className="investigacion-lineas">
@@ -230,10 +239,6 @@ export default function Investigacion() {
         <div className="investigacion-intro">
           <p className="investigacion-marca">QPerú Investigación <span aria-hidden="true">{area.simbolo}</span></p>
           <h1>{texto.titulo[0]}{' '}<span>{texto.titulo[1]}</span></h1>
-          <div className="investigacion-presentacion">
-            {texto.presentacion.map((parrafo) => <p key={parrafo}>{parrafo}</p>)}
-          </div>
-          <Ancla className="investigacion-cta" id="contacto">{texto.botonContacto}</Ancla>
         </div>
         <Composicion texto={texto} />
       </header>

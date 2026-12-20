@@ -1,4 +1,3 @@
-import { useReveal } from '../hooks/useReveal'
 import { useLanguage } from '../context/LanguageContext'
 import CampoEstelar from '../components/CampoEstelar'
 import Colaboraciones from '../components/Colaboraciones'
@@ -13,8 +12,6 @@ const nombres = {
 }
 
 export default function AcercaDe() {
-  const descRef = useReveal()
-  const propositoRef = useReveal()
   const { t, lang } = useLanguage()
   const a = t.acercaDe
   const { vision, mision } = t.sobreNosotros
@@ -36,7 +33,7 @@ export default function AcercaDe() {
         </div>
       </header>
 
-      <section className="acerca-descripcion acerca-ancho reveal-group" id="descripcion" aria-labelledby="acerca-descripcion-titulo" ref={descRef}>
+      <section className="acerca-descripcion acerca-ancho" id="descripcion" aria-labelledby="acerca-descripcion-titulo">
         <div>
           <h2 id="acerca-descripcion-titulo">{a.descripcion.title}</h2>
           <p className="acerca-destacado">{a.descripcion.lede}</p>
@@ -46,7 +43,7 @@ export default function AcercaDe() {
         </div>
       </section>
 
-      <div className="acerca-proposito acerca-ancho reveal-group" ref={propositoRef}>
+      <div className="acerca-proposito acerca-ancho">
         {Object.entries({ vision, mision }).map(([id, contenido]) => (
           <section className="acerca-panel" key={id} id={id} aria-labelledby={`acerca-${id}-titulo`}>
             <h2 id={`acerca-${id}-titulo`}>{nombre[id]}</h2>

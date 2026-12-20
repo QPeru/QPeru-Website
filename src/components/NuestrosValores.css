@@ -21,7 +21,7 @@
   font-family: system-ui, sans-serif;
 }
 
-.qv .qv-scene {
+.qv .qv-scene, .qv .qv-scene canvas {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -185,6 +185,13 @@
 }
 
 .qv .qv-core-space { height: clamp(218px, 22cqw, 390px); }
+
+.qv .qv-sphere-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
 
 .qv .qv-sphere {
   position: absolute;

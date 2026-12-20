@@ -7,6 +7,7 @@ import { useLanguage } from './context/LanguageContext'
 import { normalizePath, pageMetadata } from './data/seo'
 import { localizarNoticia, NOTICIAS, rutaNoticia } from './data/noticias'
 import { esHashInvestigacion } from './data/navegacionInvestigacion'
+import { usePageMotion } from './animations/usePageMotion'
 import './paginasInternas.css'
 
 const routes = {
@@ -33,6 +34,7 @@ const interfaceCopy = {
 
 function ScrollManager() {
   const { pathname, hash } = useLocation()
+  usePageMotion(normalizePath(pathname))
 
   useEffect(() => {
     if (hash) {
@@ -43,7 +45,8 @@ function ScrollManager() {
         return
       }
     }
-    window.scrollTo({ top: 0 })
+    const esNoticia = normalizePath(pathname).startsWith('/noticias/')
+    window.scrollTo({ top: 0, behavior: esNoticia ? 'instant' : 'auto' })
   }, [pathname, hash])
 
   return null
@@ -79,12 +82,6 @@ export default function App() {
       link?.remove()
     }
   }, [lang, noticia, path, t])
-
-  useEffect(() => {
-    if (pathname === '/' || matchMedia('(prefers-reduced-motion: reduce)').matches || !main.current.animate) return
-    const entrada = main.current.animate([{ opacity: 0.94 }, { opacity: 1 }], { duration: 210, easing: 'ease-out' })
-    return () => entrada.cancel()
-  }, [pathname])
 
   return (
     <>

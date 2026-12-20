@@ -164,25 +164,12 @@ function Participantes({ t }) {
 }
 
 function Beneficios({ mensajes }) {
-  const lista = useRef(null)
   const iconos = ['conecta', 'aprende', 'crea', 'impulsa']
 
-  useEffect(() => {
-    const elemento = lista.current
-    const observer = new IntersectionObserver(([entrada]) => {
-      if (entrada.isIntersecting) {
-        elemento.dataset.revelado = ''
-        observer.disconnect()
-      }
-    }, { threshold: .18 })
-    observer.observe(elemento)
-    return () => observer.disconnect()
-  }, [])
-
   return (
-    <ul className="unete-beneficios" ref={lista}>
+    <ul className="unete-beneficios" data-reveal="stagger">
       {mensajes.map(([titulo, descripcion], i) => (
-        <li key={iconos[i]} style={{ '--unete-orden': i }}>
+        <li key={iconos[i]}>
           <Icono nombre={iconos[i]} />
           <h2>{titulo}</h2>
           <p>{descripcion}</p>

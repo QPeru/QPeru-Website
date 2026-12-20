@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import CampoEstelar from './CampoEstelar'
 import { drawMachuPicchu } from './misionIlustraciones'
 
@@ -36,7 +36,6 @@ export function AmbienteInstitucional() {
 
 export function PaisajeCuantico() {
   const ref = useRef(null)
-  const [dibujado, marcarDibujado] = useState(false)
 
   useEffect(() => {
     const canvas = ref.current
@@ -59,7 +58,6 @@ export function PaisajeCuantico() {
       context.save()
       drawMachuPicchu(context, width, height)
       context.restore()
-      marcarDibujado(true)
     }
     const tamano = new ResizeObserver(([entrada]) => {
       medidas = entrada.contentRect
@@ -77,5 +75,7 @@ export function PaisajeCuantico() {
     }
   }, [])
 
-  return <canvas className="qi-andes" data-dibujado={dibujado ? '' : undefined} ref={ref} aria-hidden="true" />
+  return <div className="qi-andes" aria-hidden="true" data-parallax="decoration" data-reveal="graphic">
+    <canvas ref={ref} />
+  </div>
 }

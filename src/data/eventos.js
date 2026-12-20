@@ -3,7 +3,7 @@
 // "Fecha" es ISO con huso explícito; la hora se lee tal cual del string.
 
 import { fotoQuantumCTF, fotosUTEC, galeria } from './galeria'
-import aficheStage1 from '../assets/qiskit_fall_fest/stage1/ignaguracion_ponentes.png'
+import aficheStage1 from '../assets/qiskit_fall_fest/stage1/ignaguracion_ponentes-698.webp'
 import miniaturaStage1 from '../assets/qiskit_fall_fest/stage1/ignaguracion_ponentes-thumb.webp'
 
 const fotoStage1 = {

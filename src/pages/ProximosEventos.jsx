@@ -117,7 +117,9 @@ export default function ProximosEventos() {
   const inicioTactil = useRef(null)
   const vistas = escenas.length ? escenas : mascotas.map(({ id }) => ({ mascota: id }))
   const mascotaActual = vistas[actual]?.mascota || mascotas[0].id
+  const adjacent = vistas[(actual + 1) % vistas.length]?.mascota
   const mascotaAnterior = vistas[anterior]?.mascota
+  const precargar = id => id === mascotaActual || id === mascotaAnterior || id === adjacent
   const estadoMascota = (id) => id === mascotaActual ? 'activa' : id === mascotaAnterior ? 'saliente' : 'inactiva'
   const movimiento = enVista && visible && !reducido && !pausado
 
@@ -175,7 +177,11 @@ export default function ProximosEventos() {
         {mascotas.map(({ id }) => (
           <div className={`agenda-fondo agenda-fondo--${regiones[id]}`} key={id}
             data-estado={estadoMascota(id)}>
-            <img src={`/imagenes/eventos/proximos/agenda-${regiones[id]}.webp`} alt="" decoding="async" />
+            {precargar(id) && <picture>
+              <source media="(max-width: 700px)" srcSet={`/imagenes/eventos/proximos/agenda-${regiones[id]}-900.webp`} />
+              <img src={`/imagenes/eventos/proximos/agenda-${regiones[id]}.webp`} width="1672" height="941" alt="" decoding="async"
+                fetchpriority={id === mascotaActual ? 'high' : 'low'} />
+            </picture>}
           </div>
         ))}
       </div>
@@ -216,11 +222,13 @@ export default function ProximosEventos() {
             })}
           </div>
           <div className="agenda-escena" aria-hidden="true">
-            {mascotas.map(({ id, src, width, height }) => (
+            {mascotas.map(({ id, src, small, width, height }) => (
               <div className={`agenda-mascota agenda-mascota--${id}`} key={id}
                 data-estado={estadoMascota(id)}>
                 <div className="agenda-figura" style={{ aspectRatio: `${width} / ${height}` }}>
-                  <img src={src} width={width} height={height} alt="" draggable="false" decoding="async" />
+                  <img src={src} srcSet={`${small} 360w, ${src} ${Math.min(width, 720)}w`}
+                    sizes="(max-width: 800px) 38vw, 30vw"
+                    width={width} height={height} alt="" draggable="false" decoding="async" />
                 </div>
               </div>
             ))}

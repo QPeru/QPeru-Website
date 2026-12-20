@@ -141,3 +141,5 @@
   .nt-articulo__cabecera[data-portada] .nt-articulo__presentacion { width: 100%; }
   .nt-articulo__datos { margin-inline-start: 0; }
 }
+
+:root[data-theme="light"] .nt-articulo__cabecera:not([data-foto]) .nt-articulo__categoria { color: #510E18; }

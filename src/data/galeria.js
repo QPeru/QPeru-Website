@@ -2,8 +2,8 @@ import grupalFases from '../assets/qiskit_fall_fest/hackathon_fases/grupal.jpg'
 import panoramica from '../assets/qiskit_fall_fest/hackathon_fases/panarama.jpg'
 import grupalFinal from '../assets/qiskit_fall_fest/hackathon_final/grupal.jpg'
 import ganadores from '../assets/qiskit_fall_fest/hackathon_final/ganadores.jpg'
-import grupalUTEC from '../assets/qiskit_fall_fest/utec/grupal_utec.png'
-import exposicionUTEC from '../assets/qiskit_fall_fest/utec/expo_utec.png'
+import grupalUTEC from '../assets/qiskit_fall_fest/utec/grupal_utec-1518.webp'
+import exposicionUTEC from '../assets/qiskit_fall_fest/utec/expo_utec-684.webp'
 import miniaturaFases from '../assets/qiskit_fall_fest/hackathon_fases/grupal-thumb.webp'
 import miniaturaPanoramica from '../assets/qiskit_fall_fest/hackathon_fases/panarama-thumb.webp'
 import miniaturaFinal from '../assets/qiskit_fall_fest/hackathon_final/grupal-thumb.webp'
@@ -11,17 +11,15 @@ import miniaturaGanadores from '../assets/qiskit_fall_fest/hackathon_final/ganad
 import miniaturaCTF from '../assets/qiskit_fall_fest/qcf/ganadores-thumb.webp'
 import miniaturaUTEC from '../assets/qiskit_fall_fest/utec/grupal_utec-thumb.webp'
 import miniaturaExposicion from '../assets/qiskit_fall_fest/utec/expo_utec-thumb.webp'
-const archivosCTF = import.meta.glob('../assets/qiskit_fall_fest/qcf/ganadores.{png,jpg,jpeg,webp}', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-})
-const ganadoresCTF = Object.values(archivosCTF)[0]
+import ganadoresCTF from '../assets/qiskit_fall_fest/qcf/ganadores-1597.webp'
+import compactoCTF from '../assets/qiskit_fall_fest/qcf/ganadores-800.webp'
+import compactoUTEC from '../assets/qiskit_fall_fest/utec/grupal_utec-800.webp'
 
 // REVISAR: pies y descripciones en quechua sureño unificado.
 export const fotoQuantumCTF = ganadoresCTF ? {
   id: 'qiskit-quantum-ctf-ganadores',
   src: ganadoresCTF,
+  compacto: compactoCTF,
   miniatura: miniaturaCTF,
   width: 1597,
   height: 1048,
@@ -37,6 +35,7 @@ export const fotosUTEC = [
   {
     id: 'qiskit-utec-grupal',
     src: grupalUTEC,
+    compacto: compactoUTEC,
     miniatura: miniaturaUTEC,
     width: 1518,
     height: 912,

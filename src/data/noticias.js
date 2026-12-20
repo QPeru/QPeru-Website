@@ -23,8 +23,8 @@
 // publicados en src/data/eventos.js. Sustituir por noticias reales
 // antes de dar la sección por buena.
 
-import campusPUCP from '../assets/noticias/campus-pucp.jpg'
-import valleSagrado from '../assets/noticias/valle-sagrado-pisac.jpg'
+import campusPUCP from '../assets/noticias/campus-pucp-1280.webp'
+import valleSagrado from '../assets/noticias/valle-sagrado-pisac-1280.webp'
 import campusMiniatura from '../assets/noticias/campus-pucp-thumb.webp'
 import valleMiniatura from '../assets/noticias/valle-sagrado-pisac-thumb.webp'
 import { fotoQuantumCTF, fotosUTEC } from './galeria'
@@ -61,7 +61,8 @@ export const NOTICIAS = [
     verificada: true,
     destacadaEnInicio: true,
     imagen: '/imagenes/noticias/qhack-2026/qoders.webp',
-    portada: '/imagenes/noticias/qhack-2026/qhack_logo.png',
+    portada: '/imagenes/noticias/qhack-2026/qhack_logo-1200.webp',
+    portadaCompacta: '/imagenes/noticias/qhack-2026/qhack_logo-640.webp',
     foto: {
       id: 'qoders-qhack-2026-certificado',
       src: '/imagenes/noticias/qhack-2026/qoders.webp',

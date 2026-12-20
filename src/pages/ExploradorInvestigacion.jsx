@@ -271,7 +271,9 @@ export default function ExploradorInvestigacion({ idioma, lineas }) {
         escenario.current.querySelector('[data-isla="qperu-research"]')?.focus({ preventScroll: true })
       }
     }}>
-    <div className="rex-paisaje" aria-hidden="true"><div className="rex-agua" /></div>
+    <div className="rex-paisaje" aria-hidden="true">
+      <div className="rex-lago" data-parallax="background"><div className="rex-agua" /></div>
+    </div>
     <header className="rex-encabezado">
       <Orbita />
       <p className="rex-etiqueta">{texto.etiqueta}</p>

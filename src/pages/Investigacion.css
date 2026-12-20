@@ -139,6 +139,7 @@
   border-radius: 0 10px 0 10px;
 }
 
+.investigacion-foto > div { height: 100%; }
 .investigacion-foto img {
   display: block;
   height: 100%;
@@ -343,21 +344,10 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .investigacion-marca, .investigacion-intro h1, .investigacion-presentacion, .investigacion-cta,
-  .investigacion-indice li, .investigacion-separador { animation: investigacion-entrada 540ms var(--inv-ease) both; }
-  .investigacion-intro h1 { animation-delay: 75ms; }
-  .investigacion-presentacion { animation-delay: 155ms; }
-  .investigacion-cta { animation-delay: 235ms; }
   .investigacion-fotos { animation: investigacion-revelar 830ms var(--inv-ease) 90ms both; }
   .investigacion-atomo { animation: investigacion-giro 4.8s ease-out both; }
-  .investigacion-indice li { animation-delay: calc(350ms + var(--orden) * 37ms); }
-  .investigacion-separador { animation-delay: 560ms; }
 }
 
-@keyframes investigacion-entrada {
-  from { opacity: 0; translate: 0 .65rem; }
-  to { opacity: 1; translate: 0 0; }
-}
 @keyframes investigacion-revelar {
   from { opacity: .25; clip-path: polygon(18% 0, 22% 0, 0 100%, 0 100%); }
   to { opacity: 1; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }

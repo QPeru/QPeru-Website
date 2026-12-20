@@ -19,18 +19,18 @@ export function motionProfile(width) {
 }
 
 // Tiempos en ms salvo data-reveal-delay, que se expresa en segundos.
-export const ease = 'cubic-bezier(.22, .61, .36, 1)'
-export const maxStagger = 600
+export const ease = 'cubic-bezier(.22, .88, .36, 1)'
+export const maxStagger = 420
 export const reveals = {
-  graphic:    { delay: 100, duration: 1250, y: 0 },
-  fade:       { delay: 150, duration: 800, y: 10, stagger: 40 },
-  characters: { delay: 200, duration: 1750, percent: 110, stagger: 35 },
-  words:      { delay: 200, duration: 1450, percent: 100, stagger: 85 },
-  subtitle:   { delay: 350, duration: 1150, y: 24, stagger: 50 },
-  lines:      { delay: 450, duration: 1250, y: 20, stagger: 95 },
-  image:      { delay: 550, duration: 1350, stagger: 55 },
-  card:       { delay: 650, duration: 1150, y: 16, stagger: 70 },
-  button:     { delay: 750, duration: 850, y: 16, stagger: 45 },
+  graphic:    { delay: 80, duration: 960, y: 0 },
+  fade:       { delay: 120, duration: 500, y: 10, stagger: 40 },
+  characters: { delay: 160, duration: 1100, percent: 105, stagger: 28, ease: 'cubic-bezier(.22,1,.36,1)' },
+  words:      { delay: 180, duration: 900, percent: 100, stagger: 65 },
+  subtitle:   { delay: 260, duration: 700, y: 16, stagger: 50 },
+  lines:      { delay: 340, duration: 700, y: 18, stagger: 80 },
+  image:      { delay: 400, duration: 750, stagger: 55 },
+  card:       { delay: 480, duration: 600, y: 20, stagger: 65 },
+  button:     { delay: 560, duration: 650, y: 16, stagger: 45 },
 }
 
 export const sceneSelector = [

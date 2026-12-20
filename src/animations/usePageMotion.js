@@ -9,12 +9,13 @@ const useClientLayoutEffect = typeof window === 'undefined' ? useEffect : useLay
 function mount(root, seen) {
   const parallax = createParallax()
   const reveals = createReveals(seen)
+  let initial = root.hasAttribute('data-prerendered') && !root.hasAttribute('data-q-ready')
 
   function register(element) {
     const info = classify(element)
     if (!info) return
     if (info.layer) parallax.observe(element, info.layer)
-    if (info.entry) reveals.observe(element, info)
+    if (info.entry) reveals.observe(element, info, initial)
   }
   function scan(node) {
     if (node.matches(candidates)) register(node)
@@ -66,6 +67,7 @@ function mount(root, seen) {
       attributeFilter: ['data-animation-disabled', 'data-reveal', 'data-reveal-delay', 'data-parallax', 'data-parallax-speed'],
     })
   }
+  initial = false
   const video = root.querySelector('.video-bg')
   if (video) parallax.observe(video, 'background')
   changes.observe(root, { childList: true })

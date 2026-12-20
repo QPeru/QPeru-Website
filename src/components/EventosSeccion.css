@@ -424,7 +424,7 @@
   /* Nada rectangular fuera de la tarjeta: los hijos se recortan al mismo
      radio y no hay sombra/halo exterior */
   overflow: hidden;
-  transition: transform 0.25s ease;
+  transition: translate .25s ease, scale .18s ease;
 }
 
 /* Un color por temática (misma fuente que la etiqueta) */
@@ -492,9 +492,6 @@
   z-index: 1;
 }
 
-.ev-card:hover {
-  transform: translateY(-5px);
-}
 
 /* ── Zona superior (foto) ──
    Ocupa ~49% de la tarjeta (aspecto de la referencia), a sangre. El

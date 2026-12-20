@@ -7,7 +7,20 @@
     "dev": "vite",
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir .vite/ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
-    "lint": "eslint . --ext js,jsx"
+    "lint": "eslint . --ext js,jsx",
+    "test": "node --test scripts/regression.test.mjs",
+    "audit:routes": "node scripts/analyze.mjs --routes",
+    "analyze": "node scripts/analyze.mjs",
+    "performance": "node scripts/performance.mjs",
+    "performance:mobile": "node scripts/performance.mjs mobile",
+    "performance:desktop": "node scripts/performance.mjs desktop",
+    "performance:report": "node scripts/compare.mjs",
+    "performance:check": "node scripts/analyze.mjs --results",
+    "test:visual": "node scripts/visual.mjs",
+    "test:layout": "node scripts/layout.mjs",
+    "test:ui": "node scripts/interactions.mjs",
+    "test:widths": "node scripts/visual.mjs --widths",
+    "media": "node scripts/media.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",
@@ -20,6 +33,9 @@
     "eslint": "^8.57.1",
     "eslint-plugin-react": "^7.37.5",
     "eslint-plugin-react-hooks": "^4.6.2",
+    "lighthouse": "13.9.1",
+    "puppeteer-core": "26.3.0",
+    "sharp": "0.35.6",
     "vite": "^7.3.8"
   }
 }

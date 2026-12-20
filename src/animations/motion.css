@@ -1,0 +1,49 @@
+/* Sólo existen mientras se anima el texto. El original sigue ocupando su
+   espacio, seleccionable y accesible. Ninguna regla oculta el HTML estático. */
+[data-q-split="relative"] { position: relative; }
+[data-q-split] {
+  -webkit-text-fill-color: transparent;
+  text-shadow: none !important;
+}
+/* Los números ornamentales y los iconos se excluyen de la división. */
+[data-q-split] [aria-hidden="true"] { -webkit-text-fill-color: currentColor; }
+
+.q-motion-copy {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-text-fill-color: currentColor;
+  text-align: left;
+}
+
+.q-motion-copy > div {
+  position: absolute;
+  width: max-content;
+  overflow: clip;
+  white-space: pre;
+  /* League Spartan dibuja las tildes por encima de la caja tipográfica. */
+  padding: .24em .16em .09em;
+  margin: -.24em -.16em -.09em;
+  -webkit-text-fill-color: currentColor;
+}
+
+.q-motion-copy [data-glyph]::before { content: attr(data-glyph); }
+
+/* Evitar el destello durante la hidratación sin scripts inline. Con JS
+   desactivado no se aplica, y si el módulo no carga caduca por sí sola. */
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  #root[data-prerendered]:not([data-q-ready]) :where(main, footer)
+    :where(h1, h2, h3, h4, p, .qhero-scroll, .ev-card, .nt-card, .tm-card, .qmv-art, .btn):not(:focus-within) {
+    animation: q-wait-for-hydration 800ms step-end;
+  }
+  @keyframes q-wait-for-hydration { from { opacity: 0; } }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-q-wait]:not(:focus-within) { opacity: 0; }
+}
+@media print {
+  [data-q-split] { -webkit-text-fill-color: currentColor; }
+  .q-motion-copy { display: none; }
+}

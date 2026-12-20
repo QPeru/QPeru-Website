@@ -73,7 +73,6 @@
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
-  animation: unete-entrada 520ms var(--unete-ease) 160ms both;
 }
 
 .unete-etiqueta::before {
@@ -95,12 +94,8 @@
 
 .unete-invitacion h1 span {
   display: block;
-  animation: unete-entrada 680ms var(--unete-ease) both;
 }
 
-.unete-invitacion h1 span:nth-of-type(1) { animation-delay: 240ms; }
-.unete-invitacion h1 span:nth-of-type(2) { animation-delay: 315ms; }
-.unete-invitacion h1 span:nth-of-type(3) { animation-delay: 390ms; }
 
 .unete-titulo-rojo {
   color: var(--unete-intenso);
@@ -116,7 +111,6 @@
   color: var(--unete-gris);
   font-size: clamp(1.125rem, 1.36vw, 1.25rem);
   line-height: 1.5;
-  animation: unete-entrada 600ms var(--unete-ease) 455ms both;
 }
 
 .unete-paisajes {
@@ -307,7 +301,6 @@
   width: min(100%, 25rem);
   margin-block-start: clamp(1.65rem, 2.3vw, 2.4rem);
   scroll-margin-block-start: 6rem;
-  animation: unete-entrada 700ms var(--unete-ease) 610ms both;
 }
 
 .unete-participantes h2 {
@@ -408,10 +401,6 @@
 .unete-beneficios li {
   position: relative;
   padding: .15rem clamp(.45rem, 1.9vw, 1.45rem);
-}
-
-.unete-beneficios[data-revelado] li {
-  animation: unete-entrada 620ms var(--unete-ease) calc(var(--unete-orden) * 85ms) both;
 }
 
 .unete-beneficios li + li::before {
@@ -570,11 +559,6 @@
 @keyframes unete-revelar-diagonal {
   from { clip-path: polygon(0 0, 100% 0, 100% -24%, 0 0); }
   to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 124%); }
-}
-
-@keyframes unete-entrada {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes unete-luz-chacana {

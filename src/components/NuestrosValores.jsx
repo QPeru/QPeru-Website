@@ -1,3 +1,4 @@
+import { ambientScene, watchQuality } from '../performance/quality'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createValuesScene, drawValueIcon } from './valoresEscena'
 import './NuestrosValores.css'
@@ -31,28 +32,9 @@ export default function NuestrosValores({ title, items, lang }) {
   useEffect(() => {
     const root = section.current
     const anchor = core.current
-    const motion = matchMedia('(prefers-reduced-motion: reduce)')
     const compact = matchMedia('(max-width: 960px)')
     let scene
-    let frame = 0
-    let visible = false
-    let last = null
-    let elapsed = 0
-
-    function render(time) {
-      frame = 0
-      if (last !== null && !motion.matches) elapsed += Math.min(time - last, 64) / 1000
-      last = time
-      scene.draw(elapsed)
-      if (scene && visible && !document.hidden && !motion.matches) frame = requestAnimationFrame(render)
-    }
-
-    function sync() {
-      cancelAnimationFrame(frame)
-      frame = 0
-      last = null
-      if (scene && visible && !document.hidden && !motion.matches) frame = requestAnimationFrame(render)
-    }
+    const clock = ambientScene(root, ms => scene?.draw(ms / 1000), 40)
 
     function resize() {
       if (!scene) return
@@ -62,14 +44,9 @@ export default function NuestrosValores({ title, items, lang }) {
       const radius = small ? Math.min(70, width * 0.139) : width * 0.046
       const centerY = anchor.offsetTop + anchor.offsetHeight * 0.43
       scene.resize(width, height, small, centerY, radius)
-      scene.draw(elapsed)
-      sync()
+      clock.invalidate()
     }
 
-    const intersection = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting
-      sync()
-    })
     const dimensions = new ResizeObserver(resize)
     const proximity = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return
@@ -81,18 +58,14 @@ export default function NuestrosValores({ title, items, lang }) {
       }
     }, { rootMargin: '140px' })
     proximity.observe(root)
-    intersection.observe(root)
-    motion.addEventListener('change', sync)
+    const stop = watchQuality(resize)
     compact.addEventListener('change', resize)
-    document.addEventListener('visibilitychange', sync)
     return () => {
-      cancelAnimationFrame(frame)
+      stop()
+      clock.destroy()
       dimensions.disconnect()
-      intersection.disconnect()
       proximity.disconnect()
-      motion.removeEventListener('change', sync)
       compact.removeEventListener('change', resize)
-      document.removeEventListener('visibilitychange', sync)
     }
   }, [])
 

@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react'
+import { ambientScene, pixelRatio, quality, watchQuality } from '../performance/quality'
+import { useEffect, useRef, useSyncExternalStore } from 'react'
 import './CampoEstelar.css'
 
 const colores = ['#c91f32', '#e8ae58', '#ffcf83']
@@ -63,7 +64,19 @@ function dibujarAtomo(ctx, atomo, ancho, alto, tiempo) {
   ctx.restore()
 }
 
-export default function CampoEstelar({ className, conAtomos = false }) {
+function watchWeather(change) {
+  window.addEventListener('qperu:weather', change)
+  return () => window.removeEventListener('qperu:weather', change)
+}
+
+const snowing = () => document.documentElement.dataset.season === 'christmas'
+
+export default function CampoEstelar(props) {
+  const snow = useSyncExternalStore(watchWeather, snowing, () => false)
+  return snow ? null : <StarCanvas {...props} />
+}
+
+function StarCanvas({ className, conAtomos = false }) {
   const ref = useRef(null)
 
   useEffect(() => {
@@ -77,9 +90,6 @@ export default function CampoEstelar({ className, conAtomos = false }) {
     let atomos = []
     let ancho = 0
     let alto = 0
-    let visible = false
-    let frame = 0
-    let ultimo = null
     let tiempo = 0
     let punteroX = 0
     let punteroY = 0
@@ -109,61 +119,44 @@ export default function CampoEstelar({ className, conAtomos = false }) {
       for (const atomo of atomos) dibujarAtomo(ctx, atomo, ancho, alto, tiempo)
     }
 
-    function animar(ahora) {
-      if (ultimo === null || ahora - ultimo >= 30) {
-        if (ultimo !== null) tiempo += Math.min(ahora - ultimo, 64) / 1000
-        ultimo = ahora
-        dibujar()
-      }
-      frame = requestAnimationFrame(animar)
-    }
-
-    function sincronizar() {
-      cancelAnimationFrame(frame)
-      ultimo = null
-      if (visible && !document.hidden && !reducir.matches) frame = requestAnimationFrame(animar)
-    }
+    const scene = ambientScene(canvas, elapsed => {
+      tiempo = elapsed / 1000
+      if (ancho && alto) dibujar()
+    }, 30)
 
     function moverPuntero(evento) {
       if (evento.pointerType !== 'mouse' || reducir.matches) return
-      const bounds = pagina.getBoundingClientRect()
-      punteroX = ((evento.clientX - bounds.left) / bounds.width - 0.5) * 9
-      punteroY = ((evento.clientY - bounds.top) / bounds.height - 0.5) * 6
+      punteroX = (evento.clientX / innerWidth - 0.5) * 9
+      punteroY = (evento.clientY / innerHeight - 0.5) * 6
     }
 
     function centrarPuntero() { punteroX = punteroY = 0 }
 
-    const tamano = new ResizeObserver(([{ contentRect }]) => {
-      ancho = contentRect.width
-      alto = contentRect.height
+    function size() {
       if (!ancho || !alto) return
-      const ratio = Math.min(devicePixelRatio || 1, 1.6, 2350 / Math.max(ancho, alto))
+      const ratio = Math.min(pixelRatio(1.6), 2350 / Math.max(ancho, alto))
       canvas.width = Math.ceil(ancho * ratio)
       canvas.height = Math.ceil(alto * ratio)
       ctx.setTransform(canvas.width / ancho, 0, 0, canvas.height / alto, 0, 0)
-      const cantidad = Math.max(380, Math.min(2100, Math.round(ancho * alto / 1170)))
+      const cantidad = Math.round(quality().density * Math.max(240, Math.min(2100, ancho * alto / 1170)))
       if (cantidad !== estrellas.length) estrellas = crearEstrellas(cantidad)
       if (conAtomos) atomos = crearAtomos(ancho, alto)
-      dibujar()
-      sincronizar()
-    })
-    const vista = new IntersectionObserver(([entrada]) => {
-      visible = entrada.isIntersecting
-      sincronizar()
+      scene.invalidate()
+    }
+    const stop = watchQuality(size)
+    const tamano = new ResizeObserver(([{ contentRect }]) => {
+      ancho = contentRect.width
+      alto = contentRect.height
+      size()
     })
     tamano.observe(pagina)
-    vista.observe(pagina)
-    reducir.addEventListener('change', sincronizar)
-    document.addEventListener('visibilitychange', sincronizar)
     pagina.addEventListener('pointermove', moverPuntero)
     pagina.addEventListener('pointerleave', centrarPuntero)
 
     return () => {
-      cancelAnimationFrame(frame)
+      stop()
+      scene.destroy()
       tamano.disconnect()
-      vista.disconnect()
-      reducir.removeEventListener('change', sincronizar)
-      document.removeEventListener('visibilitychange', sincronizar)
       pagina.removeEventListener('pointermove', moverPuntero)
       pagina.removeEventListener('pointerleave', centrarPuntero)
     }

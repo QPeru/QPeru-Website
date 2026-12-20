@@ -1,3 +1,4 @@
+import { pixelRatio } from '../performance/quality'
 import { useEffect, useRef } from 'react'
 import CampoEstelar from './CampoEstelar'
 import { drawMachuPicchu } from './misionIlustraciones'
@@ -48,7 +49,7 @@ export function PaisajeCuantico() {
     const dibujar = () => {
       if (!cerca || !medidas?.width || !medidas.height) return
       const { width, height } = medidas
-      const ratio = Math.min(devicePixelRatio || 1, 1.8)
+      const ratio = pixelRatio(1.8)
       const escala = [width, height, ratio].join(':')
       if (escala === escalaAnterior) return
       escalaAnterior = escala

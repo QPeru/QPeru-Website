@@ -1,4 +1,5 @@
-﻿import * as THREE from 'three'
+import { pixelRatio, quality, subscribeFrames, watchQuality } from '../performance/quality'
+import * as THREE from 'three'
 import costas from '../assets/noticias/costas.png'
 
 const VUELTA = Math.PI * 2
@@ -90,7 +91,7 @@ const orbitaFragment = /* glsl */ `
 export async function iniciarGlobo(zona, signal, notificar) {
   const lienzo = document.createElement('canvas')
   const contexto = lienzo.getContext('webgl2', {
-    alpha: true, antialias: true, powerPreference: 'low-power', stencil: false,
+    alpha: true, antialias: quality().name !== 'low', powerPreference: 'low-power', stencil: false,
   })
   if (!contexto) return
 
@@ -121,6 +122,7 @@ export async function iniciarGlobo(zona, signal, notificar) {
   lienzo.setAttribute('aria-hidden', 'true')
   const compacto = matchMedia('(max-width: 600px)').matches
 
+  const segments = Math.min(compacto ? 56 : 80, quality().segments)
   const camara = new THREE.OrthographicCamera(-2, 2, ENCUADRE, -ENCUADRE, 0.1, 12)
   camara.position.z = 5
   const escena = new THREE.Scene()
@@ -128,7 +130,7 @@ export async function iniciarGlobo(zona, signal, notificar) {
   eje.rotation.z = 0.27
   escena.add(eje)
   const planeta = new THREE.Mesh(
-    new THREE.SphereGeometry(RADIO, compacto ? 56 : 80, compacto ? 40 : 56),
+    new THREE.SphereGeometry(RADIO, segments, Math.round(segments * .7)),
     new THREE.ShaderMaterial({
       uniforms: { uMapa: { value: mapa } }, vertexShader: esferaVertex, fragmentShader: esferaFragment,
     }),
@@ -178,7 +180,7 @@ export async function iniciarGlobo(zona, signal, notificar) {
   let pausado = false
   let visible = false
   let perdido = false
-  let cuadro = 0
+  let cancelarGiro
   let cuadroManual = 0
   let temporizador = 0
   let reanudarDesde = 0
@@ -202,7 +204,8 @@ export async function iniciarGlobo(zona, signal, notificar) {
   }
 
   function detener() {
-    cancelAnimationFrame(cuadro)
+    cancelarGiro?.()
+    cancelarGiro = null
     clearTimeout(temporizador)
     tiempoAnterior = 0
   }
@@ -215,7 +218,6 @@ export async function iniciarGlobo(zona, signal, notificar) {
     }
     tiempoAnterior = ahora
     pintar()
-    cuadro = requestAnimationFrame(animar)
   }
 
   function sincronizar() {
@@ -226,7 +228,7 @@ export async function iniciarGlobo(zona, signal, notificar) {
       temporizador = setTimeout(sincronizar, espera)
     } else {
       inicioRampa = performance.now()
-      cuadro = requestAnimationFrame(animar)
+      cancelarGiro = subscribeFrames(animar, 40)
     }
   }
 
@@ -241,7 +243,7 @@ export async function iniciarGlobo(zona, signal, notificar) {
     camara.top = mitad
     camara.bottom = -mitad
     camara.updateProjectionMatrix()
-    const escala = Math.min(window.devicePixelRatio || 1, ancho <= 520 ? 1.35 : 1.7, Math.sqrt(440_000 / (ancho * alto)))
+    const escala = Math.min(pixelRatio(ancho <= 520 ? 1.25 : 1.7), Math.sqrt(440_000 / (ancho * alto)))
     renderer.setDrawingBufferSize(ancho, alto, escala)
     pintar()
   }
@@ -369,6 +371,7 @@ export async function iniciarGlobo(zona, signal, notificar) {
     pintar()
     sincronizar()
   })
+  const stop = watchQuality(ajustarTamano)
   dimensiones.observe(zona)
   presencia.observe(zona)
   ajustarTamano()
@@ -378,6 +381,7 @@ export async function iniciarGlobo(zona, signal, notificar) {
     desmontar() {
       detener()
       cancelAnimationFrame(cuadroManual)
+      stop()
       dimensiones.disconnect()
       presencia.disconnect()
       liberarRecursos()

@@ -28,12 +28,13 @@ export function mountCurvedCarousel(stage, { length, cycleSeconds, onPlaybackCha
   let angleStep = 0.32
   let edge = 2.7
   let drawn = new Set()
+  let nextDrawn = new Set()
 
   function render() {
     const nearest = Math.round(position)
     const nextCenter = wrap(nearest, slots)
     const radius = step / angleStep
-    const nextDrawn = new Set()
+    nextDrawn.clear()
     const reach = Math.ceil(edge + 0.5)
 
     for (let offset = -reach; offset <= reach; offset++) {
@@ -55,7 +56,9 @@ export function mountCurvedCarousel(stage, { length, cycleSeconds, onPlaybackCha
     for (const index of drawn) {
       if (!nextDrawn.has(index)) cards[index].element.removeAttribute('data-visible')
     }
+    const previous = drawn
     drawn = nextDrawn
+    nextDrawn = previous
 
     if (center !== nextCenter) {
       if (center !== -1) {

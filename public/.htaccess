@@ -5,7 +5,7 @@ ErrorDocument 404 /404.html
   RewriteEngine On
   RewriteRule ^actividades/?$ /eventos [R=301,L]
   RewriteCond %{REQUEST_FILENAME}/index.html -f
-  RewriteRule ^([^/]+)/?$ $1/index.html [L]
+  RewriteRule ^(.+?)/?$ $1/index.html [L]
 </IfModule>
 
 <IfModule mod_headers.c>
@@ -14,7 +14,10 @@ ErrorDocument 404 /404.html
   Header always set X-Frame-Options "DENY"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
   Header always set Strict-Transport-Security "max-age=31536000" "expr=%{HTTPS} == 'on'"
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-PSGn1dET9Vv395q2ZUgG+kAAwB1Qe0m9DMygDVZpKig='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests"
+  <Files "seasons.json">
+    Header set Cache-Control "no-store"
+  </Files>
   <FilesMatch "\.html$">
     Header set Cache-Control "public, max-age=0, must-revalidate"
   </FilesMatch>
@@ -26,6 +29,11 @@ ErrorDocument 404 /404.html
   </If>
 </IfModule>
 
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>
+<IfModule !mod_brotli.c>
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>
 </IfModule>

@@ -81,7 +81,7 @@ function Composicion({ texto }) {
         <div className="investigacion-fotos">
           <div className="investigacion-foto investigacion-foto--uros">
             <div data-parallax="image">
-              <img src="/imagenes/investigacion/uros.webp" srcSet="/imagenes/investigacion/uros-640.webp 640w, /imagenes/investigacion/uros.webp 1350w" sizes="(max-width: 900px) 65vw, 34vw" width="1350" height="695" alt={texto.uros} fetchPriority="high" />
+              <img src="/imagenes/investigacion/uros.webp" srcSet="/imagenes/investigacion/uros-640.webp 640w, /imagenes/investigacion/uros.webp 1350w" sizes="(max-width: 900px) 65vw, 34vw" width="1350" height="695" alt={texto.uros} fetchpriority="high" />
             </div>
           </div>
           <div className="investigacion-foto investigacion-foto--criostato">

@@ -85,7 +85,7 @@ function universidad(siglas, en) {
 }
 
 // Tarjeta de persona. Si no hay id, es un puesto vacante.
-function Tarjeta({ id, rol, foto, L, en }) {
+function Tarjeta({ id, rol, foto, L, en, Heading }) {
   const [falla, setFalla] = useState(false)
   // id ausente o id que no existe en PEOPLE (clave mal escrita en team.js)
   const p = id ? PEOPLE[id] : undefined
@@ -102,7 +102,7 @@ function Tarjeta({ id, rol, foto, L, en }) {
         <div className="tm-foto">
           <span aria-hidden="true">?</span>
         </div>
-        <h3 className="tm-nombre">{L.vacante}</h3>
+        <Heading className="tm-nombre" data-reveal="subtitle">{L.vacante}</Heading>
         <p className="tm-rol">{rol}</p>
       </article>
     )
@@ -122,7 +122,7 @@ function Tarjeta({ id, rol, foto, L, en }) {
         )}
       </div>
 
-      <h3 className="tm-nombre">{nombre}</h3>
+      <Heading className="tm-nombre" data-reveal="subtitle">{nombre}</Heading>
       {rol && <p className="tm-rol">{rol}</p>}
       {/* Solo si hay universidad: evita una línea vacía en la tarjeta */}
       {p.universidad && <p className="tm-uni">{universidad(p.universidad, en)}</p>}
@@ -219,7 +219,7 @@ export default function MiembrosEquipo({ fotos = {}, tema = 'claro', area = null
   const fila = (items) => (
     <div className="tm-fila">
       {items.map((it) => (
-        <Tarjeta key={it.key} id={it.id} rol={it.rol} foto={it.id ? fotos[it.id] : null} L={L} en={en} />
+        <Tarjeta Heading={area && area.id !== 'operaciones' ? 'h2' : 'h3'} key={it.key} id={it.id} rol={it.rol} foto={it.id ? fotos[it.id] : null} L={L} en={en} />
       ))}
     </div>
   )

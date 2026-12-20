@@ -2,14 +2,7 @@ import { useEffect, useRef } from 'react'
 import { afterPageLoad } from '../hooks/afterPageLoad'
 import { mobilePortrait } from '../data/media'
 
-// Fondo de video en bucle: quantum.mp4 (5.088s, 1728x992), mudo y sin
-// controles. Donde el navegador admite `playbackRate` negativo (Safari) se
-// reproduce "ida y vuelta" para que el reinicio no se note —el mismo
-// efecto del archivo boomerang de 17MB que ya no usamos—; el resto
-// (Chrome, Firefox…) cae al `loop` nativo. Si la marcha atrás anunciada
-// no funciona de verdad, se desactiva sola y manda el loop. Autoplay
-// bloqueado → se reintenta en el primer clic o tecla; pestaña oculta →
-// se pausa para no gastar CPU.
+// Fondo ambiental H.264 sin audio. La marcha atrás conserva el bucle en Safari.
 export default function VideoBackground() {
   const videoRef = useRef(null)
 
@@ -20,7 +13,8 @@ export default function VideoBackground() {
     const compacto = matchMedia(mobilePortrait)
     let montado = true
     let listo = false
-    let cerca = window.scrollY < window.innerHeight
+    let cabecera
+    let cerca = false
 
     // Firefox lanza NotSupportedError y Chrome/-Edge aceptan el valor pero
     // reproducen hacia adelante: solo confiamos en la marcha atrás si el
@@ -111,13 +105,24 @@ export default function VideoBackground() {
     }
 
     const onVisibility = () => (document.hidden || reducir.matches || !cerca ? video.pause() : play())
-    const onScroll = () => {
-      const siguiente = window.scrollY < window.innerHeight
-      if (cerca !== siguiente) {
-        cerca = siguiente
-        onVisibility()
-      }
+    const presencia = new IntersectionObserver(([entrada]) => {
+      cerca = entrada.isIntersecting
+      onVisibility()
+    })
+    // El fondo puede montarse antes que la ruta lazy o sobrevivir al
+    // cambio entre dos páginas con vídeo. Seguir su cabecera actual.
+    function conectar() {
+      const siguiente = document.querySelector('.hero-blend')
+      if (siguiente === cabecera) return
+      presencia.disconnect()
+      cabecera = siguiente
+      cerca = false
+      onVisibility()
+      if (cabecera) presencia.observe(cabecera)
     }
+    const cambios = new MutationObserver(conectar)
+    cambios.observe(document.querySelector('main'), { childList: true })
+    conectar()
 
     video.addEventListener('timeupdate', onTimeUpdate)
     video.addEventListener('ended', onEnded)
@@ -125,14 +130,14 @@ export default function VideoBackground() {
       listo = true
       onVisibility()
     })
-    window.addEventListener('scroll', onScroll, { passive: true })
     compacto.addEventListener('change', onVisibility)
     document.addEventListener('visibilitychange', onVisibility)
     reducir.addEventListener('change', onVisibility)
     return () => {
       montado = false
       cancelarInicio()
-      window.removeEventListener('scroll', onScroll)
+      cambios.disconnect()
+      presencia.disconnect()
       compacto.removeEventListener('change', onVisibility)
       video.pause()
       if (video.hasAttribute('src')) {
@@ -150,15 +155,12 @@ export default function VideoBackground() {
   }, [])
 
   return (
-    <video
-      ref={videoRef}
-      className="video-bg"
-      poster="/imagenes/portada/quantum-poster.webp"
-      muted
-      loop
-      playsInline
-      preload="none"
-      aria-hidden="true"
-    />
+    <div className="video-bg" aria-hidden="true">
+      <picture>
+        <source media={mobilePortrait} srcSet="/imagenes/portada/quantum-poster-mobile.webp" />
+        <img src="/imagenes/portada/quantum-poster.webp" alt="" decoding="async" />
+      </picture>
+      <video ref={videoRef} muted loop playsInline preload="none" />
+    </div>
   )
 }

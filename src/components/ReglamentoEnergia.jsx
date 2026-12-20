@@ -1,11 +1,14 @@
 ﻿import { useEffect, useRef } from 'react'
+import { REGLAMENTO } from './paletasEscena'
+import { usePaletaEscena } from '../hooks/usePaletaEscena'
 
 const VUELTA = Math.PI * 2
 const CICLO = 24_000
+// El color de cada órbita sale de la paleta (REGLAMENTO.*.orbitas[i])
 const ORBITAS = [
-  { curva: [[.445, 1.02], [.49, .46], [.59, .05], [.735, -.08]], color: '255, 162, 52', periodo: 8000, fase: .42 },
-  { curva: [[.54, .83], [.55, .32], [.66, .20], [.78, .49]], color: '255, 191, 89', periodo: 12000, fase: .57 },
-  { curva: [[.72, .76], [.82, .36], [.94, -.02], [1.035, .28]], color: '255, 41, 26', periodo: 6000, fase: .71 },
+  { curva: [[.445, 1.02], [.49, .46], [.59, .05], [.735, -.08]], periodo: 8000, fase: .42 },
+  { curva: [[.54, .83], [.55, .32], [.66, .20], [.78, .49]], periodo: 12000, fase: .57 },
+  { curva: [[.72, .76], [.82, .36], [.94, -.02], [1.035, .28]], periodo: 6000, fase: .71 },
 ]
 
 function puntoCurva(curva, t) {
@@ -59,12 +62,12 @@ function crearCampo(campo) {
     width * (compacto ? .55 + (x - .69) * 1.63 : x),
     height * (compacto ? .43 + y * .55 : y),
   ]
-  const orbitas = ORBITAS.map(({ curva, ...orbita }) => {
+  const orbitas = ORBITAS.map(({ curva, ...orbita }, indice) => {
     const puntos = curva.map(proyectar)
     const trazo = new Path2D()
     trazo.moveTo(...puntos[0])
     trazo.bezierCurveTo(...puntos[1], ...puntos[2], ...puntos[3])
-    return { ...orbita, puntos, trazo }
+    return { ...orbita, indice, puntos, trazo }
   })
 
   return { ...campo, cupula, orbitas }
@@ -79,19 +82,20 @@ function brillo(ctx, x, y, radio, color, opacidad) {
   ctx.fillRect(x - radio, y - radio, radio * 2, radio * 2)
 }
 
-function pintarCampo({ ctx, width, height, compacto, cupula, orbitas }, tiempo) {
+function pintarCampo({ ctx, width, height, compacto, cupula, orbitas }, tiempo, p) {
   ctx.clearRect(0, 0, width, height)
   const fase = tiempo / 12000 * VUELTA
   for (const punto of cupula) {
     const movimiento = fase + punto.fase
     const intensidad = punto.brillo * (.78 + .22 * Math.cos(movimiento))
     ctx.globalAlpha = intensidad
-    ctx.fillStyle = punto.rojo ? '#e35422' : '#ff9a32'
+    ctx.fillStyle = punto.rojo ? p.cupula[0] : p.cupula[1]
     ctx.fillRect(punto.x + Math.sin(movimiento) * .85, punto.y + Math.cos(movimiento) * .73, punto.tamano, punto.tamano)
   }
   ctx.globalAlpha = 1
   ctx.lineCap = 'round'
-  for (const { color, fase: desfase, periodo, puntos, trazo } of orbitas) {
+  for (const { indice, fase: desfase, periodo, puntos, trazo } of orbitas) {
+    const color = p.orbitas[indice]
     ctx.strokeStyle = `rgba(${color}, .07)`
     ctx.lineWidth = 4
     ctx.stroke(trazo)
@@ -117,8 +121,8 @@ function pintarCampo({ ctx, width, height, compacto, cupula, orbitas }, tiempo) 
       const t = (avance + desplazamiento) % 1
       const [x, y] = puntoCurva(puntos, t)
       const pulso = Math.sin(t * Math.PI) ** 2 * fuerza
-      brillo(ctx, x, y, (compacto ? 15 : 28) * fuerza, color, pulso * .92)
-      ctx.fillStyle = `rgba(255, 231, 178, ${pulso * .93})`
+      if (p.halo) brillo(ctx, x, y, (compacto ? 15 : 28) * fuerza, color, pulso * .92)
+      ctx.fillStyle = `rgba(${p.nucleo}, ${pulso * .93})`
       ctx.beginPath()
       ctx.arc(x, y, 1.2 + pulso * 1.6, 0, VUELTA)
       ctx.fill()
@@ -126,7 +130,7 @@ function pintarCampo({ ctx, width, height, compacto, cupula, orbitas }, tiempo) 
   }
 }
 
-function pintarOnda({ ctx, width, height, compacto }, tiempo) {
+function pintarOnda({ ctx, width, height, compacto }, tiempo, p) {
   ctx.clearRect(0, 0, width, height)
   const fase = tiempo / 8000 * VUELTA
   const columnas = compacto ? 76 : 185
@@ -143,13 +147,13 @@ function pintarOnda({ ctx, width, height, compacto }, tiempo) {
       ctx.lineTo(t * width, proyectarY(t))
     }
     if (fila === 0) {
-      ctx.strokeStyle = 'rgba(241, 26, 13, .21)'
+      ctx.strokeStyle = `rgba(${p.ondaResplandor}, .21)`
       ctx.lineWidth = 8
       ctx.stroke()
-      ctx.strokeStyle = 'rgba(255, 52, 28, .9)'
+      ctx.strokeStyle = `rgba(${p.ondaLinea}, .9)`
       ctx.lineWidth = 1.65
     } else {
-      ctx.strokeStyle = `rgba(213, 17, 10, ${.24 * (1 - z) ** 2})`
+      ctx.strokeStyle = `rgba(${p.ondaFina}, ${.24 * (1 - z) ** 2})`
       ctx.lineWidth = .62
     }
     ctx.stroke()
@@ -160,7 +164,8 @@ function pintarOnda({ ctx, width, height, compacto }, tiempo) {
       const lado = .61 + z * .38
       ctx.rect(t * width, proyectarY(t), lado, lado)
     }
-    ctx.fillStyle = `rgba(255, ${23 + fila * 2}, 11, ${(1 - z) ** 1.4 * .72 + .10})`
+    const [r, g, b, paso] = p.ondaPuntos
+    ctx.fillStyle = `rgba(${r}, ${g + fila * paso}, ${b}, ${(1 - z) ** 1.4 * .72 + .10})`
     ctx.fill()
   }
 }
@@ -168,6 +173,7 @@ function pintarOnda({ ctx, width, height, compacto }, tiempo) {
 export default function ReglamentoEnergia() {
   const campoRef = useRef(null)
   const ondaRef = useRef(null)
+  const { paleta, alCambiar } = usePaletaEscena(campoRef, REGLAMENTO)
 
   useEffect(() => {
     const campo = campoRef.current
@@ -187,8 +193,8 @@ export default function ReglamentoEnergia() {
     let cuadro = 0
 
     function dibujar(tiempo) {
-      if (escena) pintarCampo(escena, tiempo)
-      if (malla) pintarOnda(malla, tiempo)
+      if (escena) pintarCampo(escena, tiempo, paleta.current)
+      if (malla) pintarOnda(malla, tiempo, paleta.current)
     }
 
     function animar(ahora) {
@@ -232,16 +238,22 @@ export default function ReglamentoEnergia() {
     const opciones = { signal: eventos.signal }
     preferencia.addEventListener('change', sincronizar, opciones)
     document.addEventListener('visibilitychange', sincronizar, opciones)
+    // cambio de tema: con el bucle activo el próximo cuadro ya usa la paleta;
+    // si está detenido (movimiento reducido), se repinta el cuadro fijo
+    alCambiar.current = () => {
+      if (inicio === null && visible && !document.hidden) dibujar(preferencia.matches ? 0 : transcurrido)
+    }
     tamano.observe(hero)
     presencia.observe(hero)
 
     return () => {
+      alCambiar.current = null
       eventos.abort()
       tamano.disconnect()
       presencia.disconnect()
       detener()
     }
-  }, [])
+  }, [paleta, alCambiar])
 
   return (
     <>

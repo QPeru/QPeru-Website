@@ -1,10 +1,13 @@
 ﻿import { useEffect, useRef, useState } from 'react'
 import { afterPageLoad } from '../hooks/afterPageLoad'
+import { usePaletaEscena } from '../hooks/usePaletaEscena'
+import { GLOBO } from './paletasEscena'
 
 export default function NoticiasPlaneta({ textos }) {
   const vista = useRef(null)
   const motor = useRef(null)
   const [disponible, setDisponible] = useState(false)
+  const { paleta, alCambiar } = usePaletaEscena(vista, GLOBO)
 
   useEffect(() => {
     const cancelar = new AbortController()
@@ -14,12 +17,16 @@ export default function NoticiasPlaneta({ textos }) {
       import('./noticiasGlobo')
         .then(({ iniciarGlobo }) => {
           if (!cancelar.signal.aborted) {
-            return iniciarGlobo(zona, cancelar.signal, setDisponible)
+            return iniciarGlobo(zona, cancelar.signal, setDisponible, paleta.current)
           }
         })
         .then((globo) => {
           if (cancelar.signal.aborted) globo?.desmontar()
-          else motor.current = globo
+          else {
+            motor.current = globo
+            // por si el tema cambió mientras se cargaba el módulo
+            globo?.setPaleta(paleta.current)
+          }
         })
         .catch(() => {
           if (!cancelar.signal.aborted) setDisponible(false)
@@ -33,15 +40,17 @@ export default function NoticiasPlaneta({ textos }) {
       cancelarInicio = afterPageLoad(iniciar)
     }, { rootMargin: '160px' })
     proximidad.observe(zona)
+    alCambiar.current = (nueva) => motor.current?.setPaleta(nueva)
 
     return () => {
+      alCambiar.current = null
       cancelar.abort()
       proximidad.disconnect()
       cancelarInicio?.()
       motor.current?.desmontar()
       motor.current = null
     }
-  }, [])
+  }, [paleta, alCambiar])
 
   return (
     <div className="nt-planeta">
@@ -55,7 +64,8 @@ export default function NoticiasPlaneta({ textos }) {
         tabIndex={disponible ? 0 : undefined}
         data-disponible={disponible || undefined}
       >
-        <img className="nt-planeta__estatico" src="/imagenes/noticias/noticias-planeta.webp" alt="" width="580" height="323" fetchpriority="high" />
+        <img className="nt-planeta__estatico solo-oscuro" src="/imagenes/noticias/noticias-planeta.webp" alt="" width="580" height="323" fetchpriority="high" />
+        <img className="nt-planeta__estatico solo-claro" src="/imagenes/noticias/noticias-planeta-claro.webp" alt="" width="580" height="323" loading="lazy" />
       </div>
     </div>
   )

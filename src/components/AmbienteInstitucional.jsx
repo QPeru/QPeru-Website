@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import CampoEstelar from './CampoEstelar'
 import { drawMachuPicchu } from './misionIlustraciones'
+import { MISION } from './paletasEscena'
+import { usePaletaEscena } from '../hooks/usePaletaEscena'
 
 export function useVisibilidad(margen = '0px') {
   const ref = useRef(null)
@@ -37,6 +39,7 @@ export function AmbienteInstitucional() {
 export function PaisajeCuantico() {
   const ref = useRef(null)
   const [dibujado, marcarDibujado] = useState(false)
+  const { paleta, alCambiar } = usePaletaEscena(ref, MISION)
 
   useEffect(() => {
     const canvas = ref.current
@@ -50,14 +53,15 @@ export function PaisajeCuantico() {
       if (!cerca || !medidas?.width || !medidas.height) return
       const { width, height } = medidas
       const ratio = Math.min(devicePixelRatio || 1, 1.8)
-      const escala = [width, height, ratio].join(':')
+      // la paleta forma parte de la clave: un cambio de tema obliga a redibujar
+      const escala = [width, height, ratio, paleta.current === MISION.claro ? 'claro' : 'oscuro'].join(':')
       if (escala === escalaAnterior) return
       escalaAnterior = escala
       canvas.width = Math.ceil(width * ratio)
       canvas.height = Math.ceil(height * ratio)
       context.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0)
       context.save()
-      drawMachuPicchu(context, width, height)
+      drawMachuPicchu(context, width, height, paleta.current)
       context.restore()
       marcarDibujado(true)
     }
@@ -69,13 +73,15 @@ export function PaisajeCuantico() {
       cerca = entrada.isIntersecting
       dibujar()
     })
+    alCambiar.current = dibujar // si está lejos de la vista, se dibujará al acercarse
     tamano.observe(canvas)
     presencia.observe(canvas)
     return () => {
+      alCambiar.current = null
       tamano.disconnect()
       presencia.disconnect()
     }
-  }, [])
+  }, [paleta, alCambiar])
 
   return <canvas className="qi-andes" data-dibujado={dibujado ? '' : undefined} ref={ref} aria-hidden="true" />
 }

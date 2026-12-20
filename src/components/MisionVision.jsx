@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { useReveal } from '../hooks/useReveal'
+import { usePaletaEscena } from '../hooks/usePaletaEscena'
 import { drawBlochSphere, drawMachuPicchu } from './misionIlustraciones'
+import { MISION } from './paletasEscena'
 import './MisionVision.css'
 
 const labels = {
@@ -9,8 +11,12 @@ const labels = {
   qu: ['Kamachiy', 'Qhaway'],
 }
 
+// La montaña es estática: ignora el tiempo y recibe solo la paleta
+const drawMountain = (ctx, width, height, _elapsed, paleta) => drawMachuPicchu(ctx, width, height, paleta)
+
 function useIllustration(draw, animated = false) {
   const ref = useRef(null)
+  const { paleta, alCambiar } = usePaletaEscena(ref, MISION)
 
   useEffect(() => {
     const canvas = ref.current
@@ -29,7 +35,7 @@ function useIllustration(draw, animated = false) {
       frame = 0
       if (last !== null) elapsed += Math.min(now - last, 64) / 1000
       last = now
-      if (width && height) draw(ctx, width, height, elapsed)
+      if (width && height) draw(ctx, width, height, elapsed, paleta.current)
       if (animated && visible && !document.hidden && !motion.matches) frame = requestAnimationFrame(render)
     }
 
@@ -50,6 +56,8 @@ function useIllustration(draw, animated = false) {
       sync()
     })
     dimensions.observe(canvas)
+    // cambio de tema: repinta el cuadro actual (aunque no haya bucle)
+    alCambiar.current = () => { if (width && height) draw(ctx, width, height, elapsed, paleta.current) }
 
     const intersection = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting
@@ -60,13 +68,14 @@ function useIllustration(draw, animated = false) {
     document.addEventListener('visibilitychange', sync)
 
     return () => {
+      alCambiar.current = null
       cancelAnimationFrame(frame)
       dimensions.disconnect()
       intersection.disconnect()
       motion.removeEventListener('change', sync)
       document.removeEventListener('visibilitychange', sync)
     }
-  }, [draw, animated])
+  }, [draw, animated, paleta, alCambiar])
 
   return ref
 }
@@ -95,7 +104,7 @@ function NarrativePanel({ id, label, content, illustration }) {
 
 export default function MisionVision({ mision, vision, lang }) {
   const sphere = useIllustration(drawBlochSphere, true)
-  const mountain = useIllustration(drawMachuPicchu)
+  const mountain = useIllustration(drawMountain)
   const [missionLabel, visionLabel] = labels[lang] || labels.es
 
   return (

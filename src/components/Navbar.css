@@ -228,20 +228,17 @@ html {
 }
 
 /* Tema claro: la barra se invierte a superficie clara (mismo diseño).
-   Los tokens locales de header.nav ganan por especificidad en el propio
-   elemento, así que se redefinen aquí con el ancestro html[data-theme]. */
+   Texto, bordes, superficie, rojo y dorado ya siguen a los tokens globales;
+   aquí solo va lo que header.nav fija con valores propios. */
 html[data-theme="light"] header.nav {
   --nav-bg: linear-gradient(180deg, rgba(245, 241, 232, 0.94) 0%, rgba(245, 241, 232, 0.86) 100%);
   --nav-bg-fallback: #F5F1E8;
-  --nav-text: #1C1B19;
-  --nav-text-muted: #6B665C;
-  --nav-border: #E3DDD0;
-  --nav-surface: #FBF9F4;
-  --nav-accent: var(--brand, #E0272F);
-  --nav-gold: var(--accent, #A87A14);
-  --drop-bg: var(--nav-surface);
-  --drop-text: var(--nav-text);
   --drop-hover-bg: #F0ECE2;
+}
+
+html[data-theme="light"] header.nav .nav__lang-menu,
+html[data-theme="light"] header.nav .nav__dropdown {
+  box-shadow: 0 14px 32px var(--sombra);
 }
 
 .nav__list {

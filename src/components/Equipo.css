@@ -556,6 +556,9 @@
   text-shadow: 0 2px 24px rgba(15, 15, 20, 0.55), 0 1px 3px rgba(15, 15, 20, 0.4);
 }
 
+/* En claro el título es tinta sobre el velo crema: sin sombra oscura */
+:root[data-theme='light'] .hero-blend.rp-pagina h1 { text-shadow: none; }
+
 /* Overlay único que cubre TODO el hero:
    · capa 1 (arriba): el fundido inferior que pide el enunciado —
      transparente hasta el 55% y macizo en el color EXACTO de la

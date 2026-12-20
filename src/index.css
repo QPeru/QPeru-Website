@@ -65,6 +65,14 @@
 
   /* Tema */
   --fg: var(--text);
+
+  /* Detalles que cambian con el tema (el claro los redefine abajo) */
+  --borde-suave: rgba(242, 242, 243, 0.22);   /* bordes finos sobre el fondo */
+  --superficie-hover: rgba(242, 242, 243, 0.12);
+  --sombra: rgba(0, 0, 0, 0.55);              /* color de sombras de menús y tarjetas */
+  --campo: #141312;                           /* fondo de buscadores y campos */
+  --borde-campo: #8c8a87;
+  --foco: #ffcf83;                            /* contorno de foco sobre fondos de sección */
 }
 
 /* Tema claro (se activa con el botón del navbar; el oscuro sigue siendo el
@@ -78,9 +86,67 @@
   --superficie-alta: #F0ECE2;
   --rojo-oscuro: #C8102E;
   --rojo-claro: #C8102E;
-  --accent: #A87A14;
+  /* Rojo y dorado más profundos: sobre crema el #E0272F y el #A87A14 no llegan
+     al contraste 4.5:1 del texto pequeño (quedan en 5.2:1 y 4.8:1) */
+  --brand: #C8102E;
+  --rojo-cta-hover: #A50D26;
+  --accent: #8A6410;
+  --borde-suave: rgba(28, 27, 25, 0.16);
+  --superficie-hover: rgba(28, 27, 25, 0.06);
+  --sombra: rgba(60, 45, 20, 0.16);
+  --campo: #ffffff;
+  --borde-campo: #c9c1b2;
+  --foco: #9d1d2d;
   color-scheme: light;
 }
+
+/* Islas oscuras: contenido sobre foto o video que sigue en claro-sobre-oscuro
+   con el tema claro. Se repiten también los alias porque se resuelven en :root
+   (cambiar solo --text no cambiaría --blanco ni --tinta dentro de la isla). */
+:root[data-theme="light"] .isla-oscura {
+  --bg: var(--fondo-oscuro);
+  --surface: #18181A;
+  --border: #2A2A2D;
+  --text: #F2F2F3;
+  --text-muted: #A1A1A6;
+  --superficie-alta: #202023;
+  --brand: #E0272F;
+  --accent: #E0B04A;
+  --rojo-oscuro: #B71C23;
+  --rojo-claro: #F4757A;
+  --rojo-cta-hover: #F04A50;
+  --fondo: var(--bg);
+  --fg: var(--text);
+  --tinta: var(--text);
+  --blanco: var(--text);
+  --gris: var(--text-muted);
+  --linea: var(--border);
+  --humo: var(--bg);
+  --superficie: var(--surface);
+  --azul-card: var(--surface);
+  --rojo: var(--brand);
+  --rojo-cta: var(--brand);
+  --rojo-regla: var(--brand);
+  --oro: var(--accent);
+  --dorado: var(--accent);
+  --borde-suave: rgba(242, 242, 243, 0.22);
+  --superficie-hover: rgba(242, 242, 243, 0.12);
+  --sombra: rgba(0, 0, 0, 0.55);
+  --campo: #141312;
+  --borde-campo: #8c8a87;
+  --foco: #ffcf83;
+  color-scheme: dark;
+}
+
+/* Variantes por tema que van juntas en el HTML (logos, iconos): el CSS muestra
+   la que corresponde, así el prerender y la hidratación no dependen del tema. */
+:root[data-theme="light"] .solo-oscuro,
+:root:not([data-theme="light"]) .solo-claro { display: none; }
+
+/* Durante el cambio de tema (aplicarTema en hooks/useTheme.js) no se anima nada */
+.tema-cambiando *,
+.tema-cambiando *::before,
+.tema-cambiando *::after { transition: none !important; }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -161,6 +227,8 @@ p + p { margin-top: 1rem; }
 
 .btn-linea { border: 2px solid var(--rojo); color: var(--rojo); background: transparent; }
 .btn-linea:hover { background: var(--rojo); color: var(--blanco); }
+/* En claro --blanco es tinta oscura: sobre el rojo no se leería */
+:root[data-theme="light"] .btn-linea:hover { color: #fff; }
 
 
 /* ═══ 3. LAYOUT GENERAL ═════════════════════════════ */
@@ -224,6 +292,9 @@ p + p { margin-top: 1rem; }
   background: rgba(14, 14, 15, 0.45);
   pointer-events: none;
 }
+
+/* Tema claro: el velo crema de .hero-blend ya da la legibilidad */
+:root[data-theme="light"] #equipo::before { content: none; }
 
 /* Tarjetas de comunidad (WhatsApp + Discord) */
 .contacto-card {
@@ -399,6 +470,38 @@ p + p { margin-top: 1rem; }
   text-shadow: 0 2px 14px rgba(14, 14, 15, 0.8);
 }
 
+/* Portada clara (prueba): el video se invierte (negro → blanco) y el giro de
+   matiz devuelve el rojo y el oro; una capa crema en multiply lo funde con el
+   fondo. El texto pasa a tinta. */
+:root[data-theme="light"] .qhero {
+  --tinta: var(--text);
+  --gris: color-mix(in srgb, var(--text) 72%, var(--fondo));
+  background: var(--fondo);
+}
+:root[data-theme="light"] .qhero-media :is(img, video) {
+  filter: invert(1) hue-rotate(180deg) saturate(1.3);
+}
+:root[data-theme="light"] .qhero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--fondo);
+  mix-blend-mode: multiply;
+}
+:root[data-theme="light"] :is(.qhero-title, .qhero-sub) { text-shadow: none; }
+:root[data-theme="light"] .qhero::before,
+:root[data-theme="light"] main:has(> .qi-presentacion) > .qhero::before {
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--fondo) 70%, transparent), transparent 72%);
+}
+:root[data-theme="light"] .qhero-scroll i { background: linear-gradient(var(--tinta), transparent); }
+:root[data-theme="light"] .qhero-media-control {
+  border-color: color-mix(in srgb, var(--text) 25%, transparent);
+  background: color-mix(in srgb, var(--fondo) 85%, transparent);
+  color: var(--text);
+}
+:root[data-theme="light"] .qhero-media-control:hover { background: var(--superficie-hover); }
+:root[data-theme="light"] .qhero-media-control:focus-visible { outline-color: var(--text); }
+
 .qhero-scroll:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
 
 /* indicador "scroll down" */
@@ -532,6 +635,21 @@ p + p { margin-top: 1rem; }
   );
 }
 
+/* Tema claro ("Nazca de día"): el video queda tras un velo crema y el texto
+   pasa a tinta; el degradado inferior termina en crema sin pasar por gris. */
+:root[data-theme="light"] .hero-blend {
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+}
+
+:root[data-theme="light"] .hero-blend::after {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--bg) 0%, transparent) 0%,
+    color-mix(in srgb, var(--bg) 45%, transparent) 50%,
+    var(--bg) 100%
+  );
+}
+
 /* El bloque siguiente se funde por encima del video con un degradado que
    sube desde su borde superior: así desaparece cualquier línea visible. */
 .hero-blend + .section-humo { position: relative; }
@@ -546,6 +664,9 @@ p + p { margin-top: 1rem; }
   pointer-events: none;
   background: linear-gradient(to bottom, rgba(14, 14, 15, 0) 0%, var(--bg) 100%);
 }
+
+/* En claro el velo crema ya funde el encabezado; esta rampa taparía el título */
+:root[data-theme="light"] .hero-blend + .section-humo::before { content: none; }
 
 /* El texto queda por encima del degradado */
 .hero-blend > * { position: relative; z-index: 3; }

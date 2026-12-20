@@ -1,8 +1,7 @@
-const BLACK = '#080505'
-const RED = '#c91f32'
-const GOLD = '#e8ae58'
-const AMBER = '#ffcf83'
-const WHITE = '#f8f6f5'
+import { MISION } from './paletasEscena'
+
+// Todas las funciones de dibujo reciben la paleta (MISION.oscuro u MISION.claro,
+// ver paletasEscena.js); por defecto, la oscura original.
 const TAU = Math.PI * 2
 
 function fit(ctx, w, h, vw, vh, align = 0.5) {
@@ -42,10 +41,10 @@ function halo(ctx, x, y, rx, ry, color) {
   ctx.restore()
 }
 
-function spark(ctx, x, y, size, color) {
+function spark(ctx, x, y, size, color, p = MISION.oscuro) {
   halo(ctx, x, y, size * 6, size * 4, color + 'ed')
   halo(ctx, x, y, size * 9, size * 0.9, color + 'da')
-  ctx.fillStyle = WHITE
+  ctx.fillStyle = p.nucleo
   ellipse(ctx, x, y, size, size)
   ctx.fill()
 }
@@ -57,7 +56,8 @@ function randomSource(seed) {
   }
 }
 
-export function drawBlochSphere(ctx, w, h, time) {
+export function drawBlochSphere(ctx, w, h, time, p = MISION.oscuro) {
+  const { rojo: RED, oro: GOLD, ambar: AMBER } = p
   fit(ctx, w, h, 465, 294)
   const x = 234
   const y = 145
@@ -73,9 +73,9 @@ export function drawBlochSphere(ctx, w, h, time) {
   ]) {
     ctx.globalAlpha = alpha * pulse
     ctx.strokeStyle = linear(ctx, x - rx, base, x + rx, base, [
-      [0, RED], [0.22, RED], [0.51, '#5b1510'], [0.79, GOLD], [1, AMBER],
+      [0, RED], [0.22, RED], [0.51, p.anilloMedio], [0.79, GOLD], [1, AMBER],
     ])
-    ctx.shadowBlur = thickness * 4
+    ctx.shadowBlur = thickness * 4 * p.sombra
     ctx.shadowColor = RED
     ctx.lineWidth = thickness
     ellipse(ctx, x, base, rx, ry)
@@ -87,7 +87,7 @@ export function drawBlochSphere(ctx, w, h, time) {
     halo(ctx, x + rx * Math.cos(phase), base + ry * Math.sin(phase), 20, 6, color + 'dd')
   }
 
-  paintBlochSphere(ctx, x, y, r, time)
+  paintBlochSphere(ctx, x, y, r, time, { paleta: p })
   ctx.restore()
 }
 
@@ -103,7 +103,8 @@ function projectBloch(x, y, radius, polar, azimuth, tilt) {
   ]
 }
 
-function drawBlochMeridians(ctx, x, y, radius, yaw, tilt) {
+function drawBlochMeridians(ctx, x, y, radius, yaw, tilt, p) {
+  const { oro: GOLD, ambar: AMBER } = p
   for (let meridian = 0; meridian < 5; meridian++) {
     const azimuth = yaw + meridian * TAU / 5
     const segments = 24
@@ -120,7 +121,8 @@ function drawBlochMeridians(ctx, x, y, radius, yaw, tilt) {
 }
 
 // The sphere and its notation can sit over different platforms.
-export function paintBlochSphere(ctx, centerX, centerY, radius, time, { geometricRotation = false } = {}) {
+export function paintBlochSphere(ctx, centerX, centerY, radius, time, { geometricRotation = false, paleta: p = MISION.oscuro } = {}) {
+  const { rojo: RED, oro: GOLD, ambar: AMBER, blanco: WHITE } = p
   const x = 234
   const y = 145
   const r = 94
@@ -131,7 +133,7 @@ export function paintBlochSphere(ctx, centerX, centerY, radius, time, { geometri
   ctx.translate(-x, -y)
 
   const surface = ctx.createRadialGradient(x - r * 0.34, y - r * 0.39, r * 0.12, x + 8, y, r + 9)
-  ;[[0, '#221b18'], [0.65, '#170a0798'], [0.87, '#451409cb'], [1, '#af3d15e0']]
+  ;[0, 0.65, 0.87, 1].map((at, i) => [at, p.esfera[i]])
     .forEach(([at, color]) => surface.addColorStop(at, color))
   ellipse(ctx, x, y, r, r)
   ctx.fillStyle = surface
@@ -151,7 +153,7 @@ export function paintBlochSphere(ctx, centerX, centerY, radius, time, { geometri
   const yaw = time * 0.33
   const tilt = Math.asin(11.5 / r)
   if (geometricRotation) {
-    drawBlochMeridians(ctx, x, y, r, yaw, tilt)
+    drawBlochMeridians(ctx, x, y, r, yaw, tilt, p)
   } else {
     for (let i = 0; i < 5; i++) {
       const phase = yaw + i * TAU / 5
@@ -171,18 +173,18 @@ export function paintBlochSphere(ctx, centerX, centerY, radius, time, { geometri
   ctx.restore()
 
   const rim = linear(ctx, x - 39, y - r, x + 33, y + r, [
-    [0, WHITE], [0.26, '#d9bba2'], [0.56, RED], [0.82, AMBER], [1, AMBER],
+    [0, WHITE], [0.26, p.bordeEsfera], [0.56, RED], [0.82, AMBER], [1, AMBER],
   ])
   ctx.strokeStyle = rim
   ctx.lineWidth = 1.3
   ellipse(ctx, x, y, r, r)
   ctx.stroke()
   ctx.save()
-  ctx.strokeStyle = WHITE
+  ctx.strokeStyle = p.texto
   ctx.lineWidth = 1.3
   path(ctx, [[x, 34], [x, 256]])
   ctx.stroke()
-  ctx.fillStyle = WHITE
+  ctx.fillStyle = p.texto
   for (const [tip, baseY] of [[32, 41], [258, 249]]) {
     path(ctx, [[x, tip], [x - 4.2, baseY], [x + 4.2, baseY]], true)
     ctx.fill()
@@ -193,21 +195,21 @@ export function paintBlochSphere(ctx, centerX, centerY, radius, time, { geometri
   const front = depth >= 0
   const center = geometricRotation ? y : y + 3
   ctx.shadowColor = AMBER
-  ctx.shadowBlur = (front ? 9 : 4) * pulse
+  ctx.shadowBlur = (front ? 9 : 4) * pulse * p.sombra
   ctx.strokeStyle = linear(ctx, geometricRotation ? x : x - 52, geometricRotation ? center : y + 73, psiX, psiY,
-    [[0, RED], [0.45, GOLD], [1, front ? WHITE : AMBER]])
+    [[0, RED], [0.45, GOLD], [1, front ? p.nucleo : AMBER]])
   ctx.lineWidth = 2
   path(ctx, geometricRotation ? [[x, center], [psiX, psiY]] : [[x - 52, y + 72], [x, center], [psiX, psiY]])
   ctx.stroke()
   ctx.restore()
-  spark(ctx, psiX, psiY, front ? 3.2 : 2.3, AMBER)
-  spark(ctx, x, center, 2, AMBER)
+  spark(ctx, psiX, psiY, front ? 3.2 : 2.3, AMBER, p)
+  spark(ctx, x, center, 2, AMBER, p)
   const equator = (geometricRotation ? yaw : time * 0.65) + 2.5
   const [dotX, dotY] = geometricRotation
     ? projectBloch(x, y, r, Math.PI / 2, equator, tilt)
     : [x + r * Math.cos(equator), y + 2 + 11.5 * Math.sin(equator)]
-  spark(ctx, dotX, dotY, 1.65, GOLD)
-  ctx.fillStyle = WHITE
+  spark(ctx, dotX, dotY, 1.65, GOLD, p)
+  ctx.fillStyle = p.texto
   ctx.textAlign = 'center'
   ctx.font = '575 23px system-ui, sans-serif'
   ctx.fillText('|0⟩', x, 25)
@@ -237,35 +239,38 @@ const ridges = [
   [[527, 112], [536, 142], [552, 157], [567, 190], [596, 214]],
 ]
 
-function ledge(ctx, [x, y, w, depth, rise], light, clipped = false) {
+function ledge(ctx, [x, y, w, depth, rise], light, clipped, p) {
   const slant = depth * 0.72
   const a = [x, y]
   const b = [x + w, y]
   const c = [x + w + slant, y - depth]
   const d = [x + slant, y - depth]
   path(ctx, [a, b, [b[0], y + rise], [x, y + rise]], true)
-  ctx.fillStyle = linear(ctx, x, y, x, y + rise, [[0, light ? GOLD : '#a43610'], [0.21, light ? '#a94214' : '#4a1109'], [1, '#1b0a08']])
+  const frente = light ? p.frenteLuz : p.frente
+  ctx.fillStyle = linear(ctx, x, y, x, y + rise, [[0, frente[0]], [0.21, frente[1]], [1, frente[2]]])
   ctx.fill()
   path(ctx, [b, c, [c[0], c[1] + rise], [b[0], y + rise]], true)
-  ctx.fillStyle = '#49130c'
+  ctx.fillStyle = p.lado
   ctx.fill()
   path(ctx, [a, b, c, d], true)
-  ctx.fillStyle = linear(ctx, x, y, c[0], c[1], [[0, light ? '#d37924' : '#68210d'], [0.46, light ? '#76320d' : '#43110b'], [1, '#25100b']])
+  const techo = light ? p.techoLuz : p.techo
+  ctx.fillStyle = linear(ctx, x, y, c[0], c[1], [[0, techo[0]], [0.46, techo[1]], [1, techo[2]]])
   ctx.fill()
-  ctx.strokeStyle = light ? AMBER : RED
+  ctx.strokeStyle = light ? p.ambar : p.rojo
   ctx.lineWidth = clipped ? 0.85 : 1.3
   path(ctx, [d, a, b, c])
   ctx.stroke()
 }
 
-export function drawMachuPicchu(ctx, w, h) {
+export function drawMachuPicchu(ctx, w, h, p = MISION.oscuro) {
+  const { rojo: RED, oro: GOLD, ambar: AMBER } = p
   fit(ctx, w, h, 620, 243, 1)
   const random = randomSource(4291)
   halo(ctx, 365, 131, 220, 141, GOLD + '29')
   halo(ctx, 365, 224, 264, 28, RED + '5e')
   path(ctx, summit, true)
   ctx.fillStyle = linear(ctx, 130, 55, 527, 209, [
-    [0, '#210b07'], [0.48, '#50200a'], [0.69, '#190a07'], [1, BLACK + '15'],
+    [0, p.montana[0]], [0.48, p.montana[1]], [0.69, p.montana[2]], [1, p.montana[3]],
   ])
   ctx.fill()
   ctx.save()
@@ -275,8 +280,8 @@ export function drawMachuPicchu(ctx, w, h) {
     const fan = ridge.map(([x, y], i) => [x - (lit ? 1 : -1) * (7 + i * (lit ? 7 : 5)), y + 11 + i * 2]).reverse()
     path(ctx, [...ridge, ...fan], true)
     ctx.fillStyle = linear(ctx, ridge[0][0] - 21, ridge[0][1], ridge[0][0] + 31, ridge[0][1] + 132, [
-      [0, lit ? AMBER : '#a14a16'], [0.28, lit ? '#d88229' : '#54220d'],
-      [0.58, lit ? '#a74710' : '#27120b'], [1, BLACK + '51'],
+      [0, (lit ? p.crestaLuz : p.crestaSombra)[0]], [0.28, (lit ? p.crestaLuz : p.crestaSombra)[1]],
+      [0.58, (lit ? p.crestaLuz : p.crestaSombra)[2]], [1, p.crestaFin],
     ])
     ctx.fill()
     path(ctx, ridge)
@@ -306,7 +311,7 @@ export function drawMachuPicchu(ctx, w, h) {
   ctx.restore()
   ctx.save()
   ctx.shadowColor = GOLD
-  ctx.shadowBlur = 8
+  ctx.shadowBlur = 8 * p.sombra
   ctx.strokeStyle = linear(ctx, 0, 200, 570, 125, [[0, RED + '00'], [0.3, RED], [0.69, AMBER], [1, GOLD + '30']])
   ctx.lineWidth = 1.55
   path(ctx, summit.slice(0, -2))
@@ -314,7 +319,7 @@ export function drawMachuPicchu(ctx, w, h) {
   ctx.restore()
 
   path(ctx, [[0, 238], [98, 215], [161, 185], [197, 151], [263, 132], [330, 134], [414, 142], [485, 169], [532, 199], [581, 226], [620, 239]], true)
-  ctx.fillStyle = linear(ctx, 193, 143, 318, 252, [[0, '#7e300d'], [0.43, '#4c1709'], [0.77, '#1a0805'], [1, BLACK]])
+  ctx.fillStyle = linear(ctx, 193, 143, 318, 252, [[0, p.primerPlano[0]], [0.43, p.primerPlano[1]], [0.77, p.primerPlano[2]], [1, p.primerPlano[3]]])
   ctx.fill()
 
   for (let row = 0; row < 9; row++) {
@@ -323,12 +328,12 @@ export function drawMachuPicchu(ctx, w, h) {
     const left = 232 - 109 * t
     const right = 377 + 144 * t
     const focal = 266 + 36 * t
-    ledge(ctx, [left, y, focal - left, 5 + 5 * t, 4 + 3 * t], true)
-    ledge(ctx, [focal + 6, y + 1, right - focal - 6, 6 + 5 * t, 4 + 2.5 * t], row % 3 === 1)
+    ledge(ctx, [left, y, focal - left, 5 + 5 * t, 4 + 3 * t], true, false, p)
+    ledge(ctx, [focal + 6, y + 1, right - focal - 6, 6 + 5 * t, 4 + 2.5 * t], row % 3 === 1, false, p)
     for (let col = 0; col < 7; col++) {
       const x = left + 9 + col * (right - left - 20) / 7 + random() * 7
       const depth = 3 + random() * 4
-      if (col !== 2 || row < 4) ledge(ctx, [x, y - 4, 9 + random() * 10, depth, 2.2 + random() * 3], (col + row) % 3 !== 0, true)
+      if (col !== 2 || row < 4) ledge(ctx, [x, y - 4, 9 + random() * 10, depth, 2.2 + random() * 3], (col + row) % 3 !== 0, true, p)
     }
   }
   for (const structure of [
@@ -336,15 +341,15 @@ export function drawMachuPicchu(ctx, w, h) {
     [235, 171, 19, 11, 10], [272, 177, 32, 14, 10], [327, 188, 19, 13, 10], [380, 188, 18, 8, 12],
     [208, 204, 21, 12, 11], [255, 197, 21, 10, 8], [306, 215, 55, 13, 13], [426, 211, 23, 11, 10],
   ]) {
-    ledge(ctx, structure, true)
+    ledge(ctx, structure, true, false, p)
   }
   ctx.save()
-  ctx.globalCompositeOperation = 'screen'
+  ctx.globalCompositeOperation = p.composicion
   halo(ctx, 269, 183, 146, 49, GOLD + '44')
   halo(ctx, 426, 196, 133, 35, RED + '45')
   halo(ctx, 382, 69, 50, 83, AMBER + '33')
   ctx.restore()
-  ctx.fillStyle = linear(ctx, 0, 203, 0, 243, [[0, BLACK + '00'], [0.75, BLACK + '05'], [1, BLACK + 'e3']])
+  ctx.fillStyle = linear(ctx, 0, 203, 0, 243, [[0, p.fundido + '00'], [0.75, p.fundido + '05'], [1, p.fundido + 'e3']])
   ctx.fillRect(0, 203, 620, 40)
   ctx.restore()
 }

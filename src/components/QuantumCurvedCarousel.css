@@ -54,6 +54,9 @@
 
 .qcc-card[data-visible] { visibility: visible; }
 
+/* Tema claro: sombra cálida y suave sobre crema (la tarjeta es una foto: sigue oscura) */
+:root[data-theme='light'] .qcc-card { box-shadow: 0 18px 38px var(--sombra); }
+
 .qcc-stage:has(.qcc-card[data-horizontal]) {
   --qcc-horizontal-width: clamp(26rem, 36vw, 34rem);
   height: calc(var(--qcc-horizontal-width) * .75 + clamp(3rem, 6vw, 7rem));

@@ -54,6 +54,20 @@
   --tm-social-fg: #0E0E0F;
 }
 
+/* Equipo.jsx siempre usa la variante oscura; con el tema claro del sitio
+   la misma variante pasa a los tokens claros (fondo crema, tinta oscura). */
+:root[data-theme='light'] .tm-wrap--oscuro {
+  --tm-heading: var(--text);
+  --tm-card-bg: color-mix(in srgb, var(--surface) 88%, transparent);
+  --tm-line: var(--borde-suave);
+  --tm-border: var(--border);
+  --tm-name: var(--text);
+  --tm-muted: var(--text-muted);
+  --tm-ring: var(--fondo);
+  --tm-social-bg: var(--text);
+  --tm-social-fg: var(--fondo);
+}
+
 /* sobre el video del fondo, las tarjetas llevan un leve desenfoque */
 .tm-wrap--oscuro .tm-card {
   backdrop-filter: blur(6px);

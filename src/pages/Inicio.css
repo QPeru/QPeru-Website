@@ -297,6 +297,26 @@ main:has(> .qi-presentacion) > .qhero::before {
 :root[data-theme='light'] .qi-presentacion {
   --qi-acento: #9d1d2d;
   --qi-oro: #805b0d;
+  --escena: claro; /* estrellas y Andes en la paleta de tinta */
+}
+
+/* Tema claro: el carrusel y la banda "futuro" pasan a crema; los Andes se
+   dibujan como terrazas de tinta y arena (MISION.claro). Las fotos del
+   carrusel y su visor ampliado siguen siendo islas oscuras. */
+:root[data-theme='light'] .qi-presentacion .qcc {
+  background: var(--inicio-estrellas), var(--fondo);
+}
+:root[data-theme='light'] .qi-publicacion-foto { background: var(--superficie-alta); }
+
+:root[data-theme='light'] .qi-futuro {
+  --qi-texto-sec: color-mix(in srgb, var(--text) 76%, var(--fondo));
+  --qi-acento: #9d1d2d;
+  color: var(--text);
+  background: var(--fondo);
+}
+:root[data-theme='light'] .qi-futuro::before {
+  background: linear-gradient(90deg, #f5f1e8f2, #f5f1e8a6 43%, transparent 72%),
+    linear-gradient(#f5f1e8a3, transparent 22% 68%, #f5f1e8c7);
 }
 
 @media (max-width: 800px) {
@@ -312,6 +332,7 @@ main:has(> .qi-presentacion) > .qhero::before {
   .qi-futuro { min-height: 0; align-items: start; padding-block-end: min(72vw, 22rem); }
   .qi-andes { inset: auto 0 0; width: 100%; height: min(80vw, 25rem); }
   .qi-futuro::before { background: linear-gradient(var(--fondo-oscuro) 13%, #0e0e0fc9 47%, transparent 73%, #0e0e0f5e); }
+  :root[data-theme='light'] .qi-futuro::before { background: linear-gradient(var(--fondo) 13%, #f5f1e8c9 47%, transparent 73%, #f5f1e85e); }
   .qi-bento { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .qi-bento :is(.qi-bento-qubit, .qi-bento-red, .qi-bento-pulso, .qi-bento-enlace) { grid-column: span 2; min-height: 11rem; }
   .qi-bento .qi-bento-qubit { min-height: 14.5rem; }

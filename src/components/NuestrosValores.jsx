@@ -1,5 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createValuesScene, drawValueIcon } from './valoresEscena'
+import { VALORES } from './paletasEscena'
+import { usePaletaEscena } from '../hooks/usePaletaEscena'
 import './NuestrosValores.css'
 
 const closeLabels = { es: 'Cerrar', en: 'Close', qu: 'Wichqay' }
@@ -27,6 +29,7 @@ export default function NuestrosValores({ title, items, lang }) {
   const dialog = useRef(null)
   const opener = useRef(null)
   const [selected, setSelected] = useState(null)
+  const { paleta, alCambiar } = usePaletaEscena(canvas, VALORES)
 
   useEffect(() => {
     const root = section.current
@@ -74,18 +77,25 @@ export default function NuestrosValores({ title, items, lang }) {
     const proximity = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return
       proximity.disconnect()
-      scene = createValuesScene(canvas.current, sphere.current)
+      scene = createValuesScene(canvas.current, sphere.current, paleta.current)
       if (scene) {
         dimensions.observe(root)
         dimensions.observe(anchor)
       }
     }, { rootMargin: '140px' })
+    // cambio de tema: repinta el fondo fijo y el cuadro actual (aunque no haya bucle)
+    alCambiar.current = (nueva) => {
+      if (!scene) return
+      scene.setPalette(nueva)
+      scene.draw(elapsed)
+    }
     proximity.observe(root)
     intersection.observe(root)
     motion.addEventListener('change', sync)
     compact.addEventListener('change', resize)
     document.addEventListener('visibilitychange', sync)
     return () => {
+      alCambiar.current = null
       cancelAnimationFrame(frame)
       dimensions.disconnect()
       intersection.disconnect()
@@ -94,7 +104,7 @@ export default function NuestrosValores({ title, items, lang }) {
       compact.removeEventListener('change', resize)
       document.removeEventListener('visibilitychange', sync)
     }
-  }, [])
+  }, [paleta, alCambiar])
 
   useLayoutEffect(() => {
     if (selected === null) return

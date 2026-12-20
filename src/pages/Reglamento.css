@@ -283,3 +283,43 @@
 @media (prefers-reduced-motion: reduce) {
   .reglamento-pagina :is(.regla-mas, .regla-btn svg) { transition: none; }
 }
+
+/* ── Tema claro ("Nazca de día") ──
+   Página de papel, campo de energía en tinta (REGLAMENTO.claro vía --escena) y
+   tarjetas de reglas como fichas de papel con el mismo corte rojo en la esquina. */
+:root[data-theme='light'] .reglamento-pagina {
+  --escena: claro;
+  --reglamento-fondo: var(--fondo);
+  --reglamento-tinta: var(--text);
+  --reglamento-oro: #8a6410;
+  --reglamento-rojo: #c8102e;
+  color-scheme: light;
+}
+:root[data-theme='light'] .reglamento-hero__ceja { color: var(--text-muted); }
+:root[data-theme='light'] .reglamento-hero h1 { text-shadow: none; }
+:root[data-theme='light'] .reglamento-hero__descripcion { color: color-mix(in srgb, var(--text) 80%, var(--fondo)); }
+:root[data-theme='light'] .reglamento-hero__palacio {
+  mix-blend-mode: multiply;
+  filter: grayscale(1) sepia(.35) contrast(1.05) brightness(1.7);
+  opacity: .42;
+}
+
+/* Fichas de reglas */
+:root[data-theme='light'] .reglamento-pagina .reglas > li {
+  background: linear-gradient(145deg, #c8102e8c, var(--border) 34%, #cdbca4 79%, var(--border));
+  filter: drop-shadow(0 10px 18px var(--sombra));
+}
+:root[data-theme='light'] .reglamento-pagina .reglas > li::before { background: var(--surface); }
+:root[data-theme='light'] .reglamento-pagina .reglas > li::after {
+  background: linear-gradient(132deg, #f6ecea 8%, #f1dcd8 40%, #e9aaa2 50%, #c8102e 50.45%, #c8102e 50.9%, transparent 51.4%);
+}
+:root[data-theme='light'] .reglamento-pagina .regla-n { border-right-color: var(--border); }
+:root[data-theme='light'] .reglamento-pagina .regla-icono {
+  border-color: #c9a35a73;
+  border-right-color: transparent;
+  border-bottom-color: var(--border);
+  background: radial-gradient(ellipse at 50% 0%, #d4a04a2e, transparent 34%);
+}
+:root[data-theme='light'] .reglamento-pagina .regla-btn { background: var(--surface); }
+:root[data-theme='light'] .reglamento-pagina .regla-mas-texto { color: color-mix(in srgb, var(--text) 80%, var(--fondo)); }
+:root[data-theme='light'] .reglamento-credito { color: var(--text-muted); }

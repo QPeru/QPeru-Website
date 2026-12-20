@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react'
-import { useReveal } from '../hooks/useReveal'
 import { drawBlochSphere, drawMachuPicchu } from './misionIlustraciones'
 import './MisionVision.css'
 
@@ -72,11 +71,10 @@ function useIllustration(draw, animated = false) {
 }
 
 function NarrativePanel({ id, label, content, illustration }) {
-  const ref = useReveal()
   const headline = `${id}-titulo`
   const hasPeriod = content.title2.endsWith('.')
   return (
-    <section id={id} className={`qmv-panel qmv-${id}`} aria-labelledby={headline} ref={ref}>
+    <section id={id} className={`qmv-panel qmv-${id}`} aria-labelledby={headline}>
       <div className="qmv-heading">
         <span className="qmv-kicker">{label}</span>
         <h2 id={headline}>
@@ -104,7 +102,7 @@ export default function MisionVision({ mision, vision, lang }) {
         id="mision"
         label={missionLabel}
         content={mision}
-        illustration={<canvas className="qmv-art qmv-sphere" ref={sphere} aria-hidden="true" />}
+        illustration={<div className="qmv-art qmv-sphere" aria-hidden="true"><canvas ref={sphere} /></div>}
       />
       <NarrativePanel
         id="vision"

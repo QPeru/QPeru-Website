@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef } from 'react'
 import { Routes, Route, useLocation, Navigate } from 'react-router-dom'
+import SeasonController from './seasons/SeasonController'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import VideoBackground from './components/VideoBackground'
@@ -89,6 +90,7 @@ export default function App() {
             <Route path="*" element={noEncontrada} />
           </Routes>
           <ScrollManager />
+          <SeasonController />
         </Suspense>
       </main>
       <Footer />

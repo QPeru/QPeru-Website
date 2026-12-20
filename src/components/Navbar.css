@@ -7,7 +7,7 @@
 header.nav {
   --nav-bg: linear-gradient(180deg, rgba(14, 14, 15, 0.92) 0%, rgba(14, 14, 15, 0.82) 100%);
   --nav-bg-fallback: var(--bg, #0E0E0F);
-  --nav-blur: 16px;
+  --nav-blur: 12px;
   --nav-text: var(--text, #F2F2F3);
   --nav-text-muted: var(--text-muted, #A1A1A6);
   --nav-border: var(--border, #2A2A2D);
@@ -98,8 +98,8 @@ html {
   font-weight: 600;
   letter-spacing: 0.06em;
   cursor: pointer;
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   transition: background 0.2s ease, border-color 0.2s ease;
 }
 
@@ -143,13 +143,14 @@ html {
   border: 1px solid var(--nav-border);
   border-radius: 14px;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   transform: translateY(-6px);
-  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+  transform-origin: top center;
+  transition: opacity 160ms ease-out, transform 200ms var(--motion-out), visibility 160ms;
 }
 
 .nav__lang.is-open .nav__lang-menu {
@@ -210,8 +211,8 @@ html {
   border-radius: 999px;
   color: var(--nav-text);
   cursor: pointer;
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
@@ -371,7 +372,8 @@ html[data-theme="light"] header.nav {
   visibility: hidden;
   pointer-events: none;
   transform: translateX(-50%) translateY(-4px);
-  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
+  transform-origin: top center;
+  transition: opacity 160ms ease-out, transform 200ms var(--motion-out), visibility 160ms;
 }
 
 .nav__item.is-open > .nav__dropdown {
@@ -563,3 +565,47 @@ html[data-theme="light"] header.nav {
   }
   .nav__item.is-open > .nav__dropdown { animation: none; }
 }
+
+.season-settings {
+  background: var(--nav-surface);
+  color: var(--nav-text);
+  border: 1px solid var(--nav-border);
+  border-radius: 1rem;
+  padding: 1.3rem;
+  width: min(19rem, 90vw);
+  margin: auto;
+}
+.season-settings::backdrop { background: #0b080a99; }
+.season-settings h2 { margin: 0 0 .85rem; font: 600 1.1rem/1.4 'Poppins', sans-serif; }
+.season-settings button {
+  display: block;
+  width: 100%;
+  text-align: start;
+  padding: .65rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  border: 1px solid transparent;
+  border-radius: .5rem;
+  cursor: pointer;
+}
+.season-settings [aria-pressed="true"] { border-color: var(--nav-accent); }
+.season-settings button:focus-visible { outline: 2px solid currentColor; }
+@media (hover:hover) and (pointer:fine) {
+  .season-settings button:hover { background: var(--drop-hover-bg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  header.nav > .nav__logo, header.nav > .nav__actions { animation: nav-intro 280ms var(--motion-out); }
+  header.nav :is(.nav__theme-btn,.nav__lang-btn,.nav__toggle,.nav__disclosure):active { scale: .98; }
+  header.nav :is(.nav__theme-btn,.nav__lang-btn,.nav__toggle) {
+    transition: scale 135ms var(--motion-out), background-color 175ms, border-color 175ms, color 175ms;
+  }
+  .season-settings[open] { animation: nav-intro 210ms var(--motion-out); }
+}
+@media (max-width:1180px) and (prefers-reduced-motion:no-preference) {
+  .nav__menu.is-open { animation: nav-desplegar 220ms var(--motion-out); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav__item.is-open > .nav__dropdown { animation: none; }
+}
+@keyframes nav-intro { from { opacity: .78; } }

@@ -1,4 +1,11 @@
 import { AREAS } from './team'
+import { esHashInvestigacion } from './navegacionInvestigacion'
+
+// Una sección enlazada conserva la portada y el submenú de su área.
+export function areaPorHash(hash) {
+  const ancla = esHashInvestigacion(hash) ? '#area-investigacion' : hash
+  return AREAS.find(({ id }) => ancla === `#area-${id}` || ancla.startsWith(`#area-${id}-`))
+}
 
 export const articulosTitulo = { es: 'Artículos', en: 'Articles', qu: 'Qillqakuna' }
 

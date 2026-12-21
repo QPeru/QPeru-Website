@@ -1,11 +1,11 @@
 export const seccionesInvestigacion = [
-  ['nuestro-rol', 'Nuestro rol', 'Our role'],
-  ['areas-investigacion', 'Áreas de investigación', 'Research areas'],
-  ['proyectos-avances', 'Proyectos y avances', 'Projects and progress'],
-  ['como-investigamos', 'Cómo investigamos', 'How we research'],
-  ['nuestro-equipo', 'Nuestro equipo', 'Our team'],
-  ['participa-colabora', 'Participa y colabora', 'Get involved'],
-  ['contacto', 'Contacto', 'Contact'],
+  ['nuestro-rol', 'Nuestro rol', 'Our role', 'rol'],
+  ['areas-investigacion', 'Áreas de investigación', 'Research areas', 'areas'],
+  ['proyectos-avances', 'Proyectos y avances', 'Projects and progress', 'avances'],
+  ['como-investigamos', 'Cómo investigamos', 'How we research', 'metodo'],
+  ['nuestro-equipo', 'Nuestro equipo', 'Our team', 'equipo'],
+  ['participa-colabora', 'Participa y colabora', 'Get involved', 'colabora'],
+  ['contacto', 'Contacto', 'Contact', 'contacto'],
 ]
 
 export function esHashInvestigacion(hash) {

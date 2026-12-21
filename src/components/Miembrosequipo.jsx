@@ -59,6 +59,11 @@ const TXT = {
   },
 }
 
+export function cargosDeArea(lang) {
+  const { rolDir, rolSub } = TXT[lang] || TXT.es
+  return [rolDir, rolSub]
+}
+
 function iniciales(nombre) {
   return nombre
     .split(' ')
@@ -219,7 +224,7 @@ export default function MiembrosEquipo({ fotos = {}, tema = 'claro', area = null
   const fila = (items) => (
     <div className="tm-fila">
       {items.map((it) => (
-        <Tarjeta Heading={area && area.id !== 'operaciones' ? 'h2' : 'h3'} key={it.key} id={it.id} rol={it.rol} foto={it.id ? fotos[it.id] : null} L={L} en={en} />
+        <Tarjeta Heading={area ? 'h2' : 'h3'} key={it.key} id={it.id} rol={it.rol} foto={it.id ? fotos[it.id] : null} L={L} en={en} />
       ))}
     </div>
   )

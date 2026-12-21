@@ -3,7 +3,8 @@ import { Link, useLocation } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
 import SeasonMenu from '../seasons/SeasonMenu'
 import { useTheme } from '../hooks/useTheme'
-import { navegacion } from '../data/navegacion'
+import { areaPorHash, navegacion } from '../data/navegacion'
+import { normalizePath } from '../data/seo'
 import logo from '../assets/LOGO2 FINAL nav.svg'
 import logoClaro from '../assets/LOGO2 FINAL.svg'
 import './Navbar.css'
@@ -26,7 +27,8 @@ export default function Navbar() {
   useEffect(() => () => clearTimeout(hold.current), [])
   const cierre = useRef(null)
   const enfocarMenu = useRef(null)
-  const { pathname, hash, key: locationKey } = useLocation()
+  const { pathname: rutaActual, hash, key: locationKey } = useLocation()
+  const pathname = normalizePath(rutaActual)
   const { lang, setLang, t } = useLanguage()
   const { theme, toggleTheme } = useTheme()
   const hint = lang === 'en' ? 'Hold or press ↓ for seasonal themes' : 'Mantén pulsado o usa ↓ para elegir temporada'
@@ -141,9 +143,11 @@ export default function Navbar() {
     navRef.current.querySelector('.nav__lang-btn').focus()
   }
 
+  const areaActiva = pathname === '/sobre-nosotros' && areaPorHash(hash)
+  const hashActivo = areaActiva ? `#area-${areaActiva.id}` : hash
   function actual(href) {
     const [ruta, ancla] = href.split('#')
-    return pathname === ruta && (ancla ? hash === `#${ancla}` : !hash) ? (ancla ? 'location' : 'page') : undefined
+    return pathname === ruta && (ancla ? hashActivo === `#${ancla}` : !hashActivo) ? (ancla ? 'location' : 'page') : undefined
   }
 
   function links(items) {

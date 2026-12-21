@@ -1,0 +1,195 @@
+.portada-area {
+  --portada-serif: Georgia, 'Times New Roman', serif;
+  --portada-ease: var(--ease-out, cubic-bezier(.23, 1, .32, 1));
+  --portada-luz: var(--area-color);
+  --portada-banda: color-mix(in srgb, var(--area-color) 43%, #0b080a);
+  --portada-sombra: color-mix(in srgb, var(--area-color) 17%, #0b080a);
+  --portada-reflejo: color-mix(in srgb, var(--area-color) 80%, #0b080a);
+  --portada-borde: var(--portada-sombra);
+  overflow-x: clip;
+  background: #0e0e10;
+  color: #f8f6f5;
+  font: 400 1.0625rem/1.55 'DM Sans', var(--f-body);
+}
+
+.portada-area[data-area="investigacion"] {
+  --portada-luz: #e21b36;
+  --portada-banda: #510e18;
+  --portada-sombra: #250b12;
+  --portada-reflejo: #781526;
+  --portada-borde: #260d13;
+}
+
+:root[data-theme="light"] .portada-area {
+  --portada-banda: color-mix(in srgb, var(--area-color) 23%, var(--fondo));
+  --portada-sombra: color-mix(in srgb, var(--area-color) 38%, var(--fondo));
+  --portada-tinta: color-mix(in srgb, var(--area-color) 74%, #0b080a);
+  background: var(--fondo);
+  color: var(--text);
+}
+
+:root[data-theme="light"] .portada-area__atomo { color: var(--oro); }
+
+.portada-area__interior {
+  width: min(100% - 2 * clamp(1.25rem, 4.3vw, 4.65rem), 112rem);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 48fr) minmax(0, 52fr);
+  align-items: center;
+  gap: clamp(1.25rem, 2.5vw, 3rem);
+  min-height: clamp(32.5rem, 36.5vw, 36.25rem);
+  padding-block: clamp(2.1rem, 3vw, 3.25rem) 2.1rem;
+}
+
+/* El título se ajusta a su columna, también cuando las fotos pasan debajo.
+   La palabra más ancha de cada nombre determina el tamaño máximo. */
+.portada-area__intro {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  container-type: inline-size;
+}
+.portada-area[data-area="academica"] { --tamano-titulo: 15.9cqi; }
+.portada-area[data-area="investigacion"] { --tamano-titulo: 14.4cqi; }
+.portada-area[data-area="operaciones"] { --tamano-titulo: 15.3cqi; }
+.portada-area[data-area="marketing"] { --tamano-titulo: 17.6cqi; }
+.portada-area:lang(qu)[data-area="relaciones"] { --tamano-titulo: 11.8cqi; }
+
+.portada-area__intro h1 {
+  margin: 0;
+  color: inherit;
+  font: 700 min(6vw, 7.8rem)/1.03 var(--portada-serif);
+  font-size: min(var(--tamano-titulo, 16.65cqi), var(--limite-titulo, 8rem));
+  letter-spacing: -.032em;
+  text-wrap: balance;
+}
+.portada-area__intro h1 > span {
+  display: block;
+  color: var(--portada-tinta, var(--area-color));
+}
+
+.portada-area__figura { position: relative; min-width: 0; margin: 0; }
+.portada-area__composicion { position: relative; isolation: isolate; height: clamp(24rem, 32vw, 30.5rem); }
+.portada-area__bandas, .portada-area__bandas::after, .portada-area__fotos,
+.portada-area__foto, .portada-area__union { position: absolute; }
+
+.portada-area__bandas {
+  inset: 1% 0 0 0;
+  background: linear-gradient(133deg, transparent 5%, var(--portada-banda) 44%, var(--portada-sombra) 78%, transparent);
+  clip-path: polygon(36% 0, 100% 0, 73% 100%, 6% 100%);
+}
+
+.portada-area__bandas::after {
+  inset: 0;
+  background: linear-gradient(145deg, var(--portada-luz), var(--portada-reflejo) 63%, var(--portada-borde));
+  clip-path: polygon(81% 0, 97% 0, 70% 100%, 58% 100%);
+  opacity: .8;
+  content: '';
+}
+
+.portada-area__fotos { inset: 9% 2% 6% 0; }
+.portada-area__foto { inset-block: 0; overflow: hidden; background: #0b080a; }
+.portada-area__foto--cuantica {
+  inset-inline: 0 32%;
+  clip-path: polygon(38% 0, 97% 0, 62% 100%, 3% 100%);
+  border-radius: 0 10px 0 10px;
+}
+
+.portada-area__foto--referencia {
+  inset-inline: 40% 0;
+  clip-path: polygon(44% 0, 100% 0, 62% 100%, 4% 100%);
+  border-radius: 0 10px 0 10px;
+}
+
+.portada-area__foto > div { height: 100%; }
+.portada-area__foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  transform: translate(var(--foto-x, 0px), var(--foto-y, 0px)) scale(1.025);
+  transition: transform 350ms var(--portada-ease);
+}
+
+.portada-area[data-area="investigacion"] .portada-area__foto--cuantica img { object-fit: contain; }
+.portada-area[data-area="operaciones"] .portada-area__foto--referencia img { object-position: 47% center; }
+
+/* Mantener la esfera, el birrete y la balanza dentro de sus diagonales. */
+.portada-area[data-area="academica"] .portada-area__foto--cuantica > div,
+.portada-area:is([data-area="academica"], [data-area="legal"]) .portada-area__foto--referencia > div {
+  display: grid;
+  place-items: center;
+}
+.portada-area[data-area="academica"] .portada-area__foto--cuantica img,
+.portada-area:is([data-area="academica"], [data-area="legal"]) .portada-area__foto--referencia img {
+  width: 80%;
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+  mask-image: linear-gradient(transparent, #000 10%, #000 93%, transparent);
+}
+.portada-area[data-area="legal"] .portada-area__foto--referencia { background: #03070d; }
+.portada-area[data-area="academica"] .portada-area__foto--referencia img { width: 82%; margin-left: 6%; }
+
+.portada-area__union {
+  inset: 0;
+  clip-path: polygon(65.9% 0, 66.25% 0, 42.4% 100%, 42.05% 100%);
+  background: linear-gradient(#f8f6f5, #f8f6f5 46%, var(--portada-luz));
+  pointer-events: none;
+}
+
+.portada-area__atomo {
+  position: absolute;
+  z-index: 1;
+  top: -.25rem;
+  left: .3rem;
+  width: clamp(6.4rem, 10vw, 10.5rem);
+  color: #e8ae58;
+  opacity: .73;
+  pointer-events: none;
+}
+
+.portada-area__chacana-lateral {
+  position: absolute;
+  right: 1%;
+  bottom: 6%;
+  width: clamp(3.8rem, 6vw, 5.95rem);
+  color: var(--area-color);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .portada-area__fotos { animation: portada-area-revelar 830ms var(--portada-ease) 90ms both; }
+  .portada-area__atomo { animation: portada-area-giro 4.8s ease-out both; }
+}
+
+@keyframes portada-area-revelar {
+  from { opacity: .25; clip-path: polygon(18% 0, 22% 0, 0 100%, 0 100%); }
+  to { opacity: 1; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
+@keyframes portada-area-giro {
+  from { transform: rotate(-4deg); opacity: .45; }
+  to { transform: rotate(0); opacity: .73; }
+}
+
+@media (max-width: 900px) {
+  .portada-area__interior {
+    --limite-titulo: 4.85rem;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    gap: clamp(1.2rem, 4.5vw, 2.3rem);
+  }
+  .portada-area__composicion { height: clamp(13.5rem, 55vw, 26rem); }
+}
+
+@media (max-width: 570px) {
+  .portada-area__interior { padding-block: 1.85rem 1.6rem; }
+  .portada-area__composicion { margin-inline: -.4rem; }
+  .portada-area__atomo { width: clamp(3.65rem, 17vw, 6.75rem); }
+  .portada-area__chacana-lateral { width: clamp(2.5rem, 11vw, 4.15rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portada-area__foto img { transition: none; transform: none; }
+}

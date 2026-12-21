@@ -91,6 +91,21 @@ try {
           result.canvas=document.querySelectorAll('canvas').length
           result.height=document.documentElement.scrollHeight
           result.heading=document.querySelector('main h1')?.textContent
+          // La portada recorta sus fotos diagonales. Medir solo el documento
+          // no detectaría un título desbordado dentro de ese recorte.
+          if (location.hash.startsWith('#area-')) {
+            const hero = document.querySelector('.portada-area')
+            const title = hero?.querySelector('h1')
+            if (!title || document.querySelectorAll('main h1').length !== 1) result.errors.push('Título de área ausente o duplicado')
+            else if (title.scrollWidth > title.clientWidth + 1) result.errors.push('El título excede su columna')
+            const photos = hero?.querySelectorAll('.portada-area__foto img')
+            if (photos?.length !== 2 || [...photos].some(photo => !photo.alt || (photo.complete && !photo.naturalWidth))) {
+              result.errors.push('Faltan imágenes o descripciones de la portada')
+            } else if (!photos[0].closest('.portada-area__foto--cuantica') || !photos[1].closest('.portada-area__foto--referencia') ||
+                       photos[0].getBoundingClientRect().left >= photos[1].getBoundingClientRect().left) {
+              result.errors.push('La foto cuántica debe quedar a la izquierda de la foto del área')
+            }
+          }
           result.navHeight=document.querySelector('header.nav').offsetHeight
           return result
         },responsive)
@@ -100,7 +115,7 @@ try {
           await wait(300)
           row.warmBytes=await page.evaluate(()=>performance.getEntriesByType('resource').reduce((sum,e)=>sum+e.transferSize,0))
         }
-        row.errors=errors.splice(0)
+        row.errors.push(...errors.splice(0))
         if(row.overflow>1 || row.nav>1 || row.duplicates || row.errors.length || !row.heading || (!theme.endsWith('xmas') && row.christmas)) {
           issues.push({theme,route,width,overflow:row.overflow,nav:row.nav,duplicates:row.duplicates, errors:row.errors})
         }

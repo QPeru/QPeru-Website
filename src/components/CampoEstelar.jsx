@@ -1,8 +1,11 @@
 import { ambientScene, pixelRatio, quality, watchQuality } from '../performance/quality'
 import { useEffect, useRef, useSyncExternalStore } from 'react'
+import { ESTELAR } from './paletasEscena'
+import { usePaletaEscena } from '../hooks/usePaletaEscena'
 import './CampoEstelar.css'
 
-const colores = ['#c91f32', '#e8ae58', '#ffcf83']
+// Cada estrella y átomo guarda un índice de tono; el color sale de la paleta
+// activa al dibujar (ver paletasEscena.js).
 const vuelta = Math.PI * 2
 
 function crearEstrellas(cantidad) {
@@ -17,7 +20,7 @@ function crearEstrellas(cantidad) {
       frecuencia: 0.7 + Math.random() * 1.8,
       tamano: 0.62 + profundidad * 1.25,
       brillo: 0.3 + profundidad * 0.65,
-      color: colores[i % colores.length],
+      tono: i % 3,
       destello: i % 31 === 0,
     }
   })
@@ -33,19 +36,20 @@ function crearAtomos(ancho, alto) {
       y: (fila + 0.19 + Math.random() * 0.62) / filas,
       radio: (25 + Math.random() * 25) * (ancho < 680 ? 0.68 : 1),
       fase: Math.random() * vuelta,
-      color: colores[(fila + i) % colores.length],
+      tono: (fila + i) % 3,
     }))
   ).flat()
 }
 
-function dibujarAtomo(ctx, atomo, ancho, alto, tiempo) {
-  const { x, y, radio, fase, color } = atomo
+function dibujarAtomo(ctx, atomo, ancho, alto, tiempo, paleta) {
+  const { x, y, radio, fase } = atomo
+  const color = paleta.tonos[atomo.tono]
   ctx.save()
   ctx.translate(x * ancho + Math.sin(tiempo * 0.34 + fase) * 9, y * alto + Math.cos(tiempo * 0.42 + fase) * 11)
   ctx.rotate(fase + tiempo * 0.16)
   ctx.strokeStyle = color
   ctx.fillStyle = color
-  ctx.globalAlpha = 0.33 + Math.sin(tiempo * 0.9 + fase) * 0.09
+  ctx.globalAlpha = (0.33 + Math.sin(tiempo * 0.9 + fase) * 0.09) * paleta.opacidad
   ctx.lineWidth = 1
 
   for (let i = 0; i < 3; i++) {
@@ -55,7 +59,7 @@ function dibujarAtomo(ctx, atomo, ancho, alto, tiempo) {
   }
 
   const angulo = fase + tiempo * 1.1
-  ctx.globalAlpha = 0.65
+  ctx.globalAlpha = 0.65 * paleta.opacidad
   ctx.beginPath()
   ctx.arc(0, 0, radio * 0.075, 0, vuelta)
   ctx.moveTo(Math.cos(angulo) * radio + 2, Math.sin(angulo) * radio * 0.36)
@@ -78,6 +82,7 @@ export default function CampoEstelar(props) {
 
 function StarCanvas({ className, conAtomos = false }) {
   const ref = useRef(null)
+  const { paleta, alCambiar } = usePaletaEscena(ref, ESTELAR)
 
   useEffect(() => {
     const canvas = ref.current
@@ -100,23 +105,24 @@ function StarCanvas({ className, conAtomos = false }) {
       desplazamientoX += (punteroX - desplazamientoX) * 0.08
       desplazamientoY += (punteroY - desplazamientoY) * 0.08
       ctx.clearRect(0, 0, ancho, alto)
+      const { tonos, opacidad } = paleta.current
       for (const estrella of estrellas) {
         const { tamano, brillo } = estrella
         const x = (estrella.x * ancho + tiempo * estrella.velocidadX % ancho + desplazamientoX * tamano + ancho * 2) % ancho
         const y = (estrella.y * alto - tiempo * estrella.velocidadY % alto + desplazamientoY * tamano + alto * 2) % alto
         const luz = 0.76 + Math.sin(estrella.fase + tiempo * estrella.frecuencia) * 0.24
-        ctx.fillStyle = estrella.color
+        ctx.fillStyle = tonos[estrella.tono]
 
         if (estrella.destello) {
-          ctx.globalAlpha = brillo * luz * 0.25
+          ctx.globalAlpha = brillo * luz * 0.25 * opacidad
           ctx.fillRect(x - tamano * 2.2, y - 0.36, tamano * 4.4, 0.72)
           ctx.fillRect(x - 0.36, y - tamano * 1.75, 0.72, tamano * 3.5)
         }
-        ctx.globalAlpha = brillo * luz
+        ctx.globalAlpha = brillo * luz * opacidad
         ctx.fillRect(x - tamano / 2, y - tamano / 2, tamano, tamano)
       }
       ctx.globalAlpha = 1
-      for (const atomo of atomos) dibujarAtomo(ctx, atomo, ancho, alto, tiempo)
+      for (const atomo of atomos) dibujarAtomo(ctx, atomo, ancho, alto, tiempo, paleta.current)
     }
 
     const scene = ambientScene(canvas, elapsed => {
@@ -149,18 +155,22 @@ function StarCanvas({ className, conAtomos = false }) {
       alto = contentRect.height
       size()
     })
+    // cambio de tema: repinta el cuadro actual si está a la vista (también sin
+    // bucle, con movimiento reducido); fuera de vista se pinta al volver
+    alCambiar.current = () => scene.invalidate()
     tamano.observe(pagina)
     pagina.addEventListener('pointermove', moverPuntero)
     pagina.addEventListener('pointerleave', centrarPuntero)
 
     return () => {
+      alCambiar.current = null
       stop()
       scene.destroy()
       tamano.disconnect()
       pagina.removeEventListener('pointermove', moverPuntero)
       pagina.removeEventListener('pointerleave', centrarPuntero)
     }
-  }, [conAtomos])
+  }, [conAtomos, paleta, alCambiar])
 
   return <canvas className={`campo-estelar ${className}`} aria-hidden="true" ref={ref} />
 }

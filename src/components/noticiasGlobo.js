@@ -1,6 +1,7 @@
 import { pixelRatio, quality, subscribeFrames, watchQuality } from '../performance/quality'
 import * as THREE from 'three'
 import costas from '../assets/noticias/costas.png'
+import { GLOBO } from './paletasEscena'
 
 const VUELTA = Math.PI * 2
 const VELOCIDAD = VUELTA / 52
@@ -24,6 +25,7 @@ const esferaVertex = /* glsl */ `
 const esferaFragment = /* glsl */ `
   // Natural Earth, 1:110m Land. Red stores the land mask, green the coastline.
   uniform sampler2D uMapa;
+  uniform float uClaro; // 0 = noche (suma luz sobre carbón), 1 = día (tinta sobre pergamino)
   varying vec2 vUv;
   varying vec3 vLocal;
   varying vec3 vNormal;
@@ -48,6 +50,23 @@ const esferaFragment = /* glsl */ `
     vec2 celdas = abs(fract(vUv * vec2(208.0, 104.0)) - 0.5);
     float puntos = 1.0 - smoothstep(0.08, 0.24, length(celdas));
     puntos *= 1.0 - smoothstep(0.24, 0.62, max(fwidth(vUv.x) * 208.0, fwidth(vUv.y) * 104.0));
+
+    if (uClaro > 0.5) {
+      vec3 papel = vec3(0.945, 0.910, 0.840);
+      vec3 arena = vec3(0.850, 0.760, 0.610);
+      vec3 tinta = vec3(0.110, 0.106, 0.098);
+      vec3 rojo = vec3(0.784, 0.063, 0.180);
+      vec3 oroTinta = vec3(0.659, 0.478, 0.078);
+      vec3 dia = papel * (0.82 + luzDirecta * 0.24);
+      dia = mix(dia, arena * (0.86 + luzDirecta * 0.2), geo.r * 0.6);
+      dia = mix(dia, oroTinta, linea * 0.24 * mix(1.0, 0.7, geo.r));
+      dia = mix(dia, tinta, puntos * geo.r * 0.28);
+      dia = mix(dia, rojo, geo.g * 0.9);
+      dia = mix(dia, tinta, borde * 0.42);
+      dia += vec3(1.0, 0.97, 0.9) * (foco * 0.5 + reflejo * 0.25);
+      gl_FragColor = vec4(dia, 1.0);
+      return;
+    }
 
     vec3 carbon = vec3(0.029, 0.024, 0.019);
     vec3 oro = vec3(1.0, 0.51, 0.095);
@@ -77,18 +96,21 @@ const orbitaVertex = /* glsl */ `
 
 const orbitaFragment = /* glsl */ `
   uniform float uOpacidad;
+  uniform float uClaro;
   varying float vPosicion;
   varying float vProfundidad;
   void main() {
     float tramo = 0.30 + 0.70 * smoothstep(-5.32, -4.33, vProfundidad);
     float destello = pow(max(cos(vPosicion * 6.283185 - 2.35), 0.0), 180.0);
     float colorDestello = clamp(destello + tramo * 0.27, 0.0, 1.0);
-    vec3 color = mix(vec3(1.0, 0.54, 0.06), vec3(1.0, 0.95, 0.70), colorDestello);
+    vec3 color = uClaro > 0.5
+      ? mix(vec3(0.66, 0.48, 0.08), vec3(0.78, 0.06, 0.18), colorDestello)
+      : mix(vec3(1.0, 0.54, 0.06), vec3(1.0, 0.95, 0.70), colorDestello);
     gl_FragColor = vec4(color, uOpacidad * tramo);
   }
 `
 
-export async function iniciarGlobo(zona, signal, notificar) {
+export async function iniciarGlobo(zona, signal, notificar, paletaInicial = GLOBO.oscuro) {
   const lienzo = document.createElement('canvas')
   const contexto = lienzo.getContext('webgl2', {
     alpha: true, antialias: quality().name !== 'low', powerPreference: 'low-power', stencil: false,
@@ -132,7 +154,7 @@ export async function iniciarGlobo(zona, signal, notificar) {
   const planeta = new THREE.Mesh(
     new THREE.SphereGeometry(RADIO, segments, Math.round(segments * .7)),
     new THREE.ShaderMaterial({
-      uniforms: { uMapa: { value: mapa } }, vertexShader: esferaVertex, fragmentShader: esferaFragment,
+      uniforms: { uMapa: { value: mapa }, uClaro: { value: paletaInicial.claro } }, vertexShader: esferaVertex, fragmentShader: esferaFragment,
     }),
   )
   planeta.rotation.order = 'XYZ'
@@ -143,12 +165,14 @@ export async function iniciarGlobo(zona, signal, notificar) {
   orbita.rotation.set(-1.34, 0, 0.30, 'ZYX')
   orbita.position.set(0.04, -0.08, 0)
   escena.add(orbita)
+  const mezclaDe = (paleta) => (paleta.mezcla === 'normal' ? THREE.NormalBlending : THREE.AdditiveBlending)
   for (const [grosor, opacidad] of [[0.019, 0.13], [0.006, 0.96]]) {
     orbita.add(new THREE.Mesh(
       new THREE.TorusGeometry(1.59, grosor, 8, compacto ? 144 : 208),
       new THREE.ShaderMaterial({
-        uniforms: { uOpacidad: { value: opacidad } }, vertexShader: orbitaVertex, fragmentShader: orbitaFragment,
-        blending: THREE.AdditiveBlending, transparent: true, depthWrite: false,
+        uniforms: { uOpacidad: { value: opacidad }, uClaro: { value: paletaInicial.claro } },
+        vertexShader: orbitaVertex, fragmentShader: orbitaFragment,
+        blending: mezclaDe(paletaInicial), transparent: true, depthWrite: false,
       }),
     ))
   }
@@ -378,6 +402,17 @@ export async function iniciarGlobo(zona, signal, notificar) {
   comunicar()
 
   return {
+    // Cambio de tema: solo se actualizan uniformes y mezcla; el contexto WebGL
+    // no se reconstruye (no hay que volver a cargar textura ni compilar).
+    setPaleta(paleta) {
+      planeta.material.uniforms.uClaro.value = paleta.claro
+      for (const anillo of orbita.children) {
+        anillo.material.uniforms.uClaro.value = paleta.claro
+        anillo.material.blending = mezclaDe(paleta)
+        anillo.material.needsUpdate = true
+      }
+      pedirPintura()
+    },
     desmontar() {
       detener()
       cancelAnimationFrame(cuadroManual)

@@ -1,6 +1,8 @@
 import { ambientScene, pixelRatio, watchQuality } from '../performance/quality'
 import { useEffect, useRef } from 'react'
+import { usePaletaEscena } from '../hooks/usePaletaEscena'
 import { drawBlochSphere, drawMachuPicchu } from './misionIlustraciones'
+import { MISION } from './paletasEscena'
 import './MisionVision.css'
 
 const labels = {
@@ -9,8 +11,12 @@ const labels = {
   qu: ['Kamachiy', 'Qhaway'],
 }
 
+// La montaña es estática: ignora el tiempo y recibe solo la paleta
+const drawMountain = (ctx, width, height, _elapsed, paleta) => drawMachuPicchu(ctx, width, height, paleta)
+
 function useIllustration(draw, animated = false) {
   const ref = useRef(null)
+  const { paleta, alCambiar } = usePaletaEscena(ref, MISION)
 
   useEffect(() => {
     const canvas = ref.current
@@ -19,7 +25,7 @@ function useIllustration(draw, animated = false) {
 
     let width = 0, height = 0, ratio = 0
     const scene = ambientScene(canvas, elapsed => {
-      if (width && height) draw(ctx, width, height, elapsed / 1000)
+      if (width && height) draw(ctx, width, height, elapsed / 1000, paleta.current)
     }, animated ? 40 : 0)
 
     function size() {
@@ -36,13 +42,17 @@ function useIllustration(draw, animated = false) {
       size()
     })
     dimensions.observe(canvas)
+    // cambio de tema: repinta el cuadro actual si está a la vista (también sin
+    // bucle); fuera de vista se pinta con la paleta nueva al volver
+    alCambiar.current = () => scene.invalidate()
     const stop = watchQuality(() => { if (ratio !== pixelRatio()) size() })
     return () => {
+      alCambiar.current = null
       stop()
       dimensions.disconnect()
       scene.destroy()
     }
-  }, [draw, animated])
+  }, [draw, animated, paleta, alCambiar])
 
   return ref
 }
@@ -70,7 +80,7 @@ function NarrativePanel({ id, label, content, illustration }) {
 
 export default function MisionVision({ mision, vision, lang }) {
   const sphere = useIllustration(drawBlochSphere, true)
-  const mountain = useIllustration(drawMachuPicchu)
+  const mountain = useIllustration(drawMountain)
   const [missionLabel, visionLabel] = labels[lang] || labels.es
 
   return (

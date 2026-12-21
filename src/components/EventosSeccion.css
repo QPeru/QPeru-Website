@@ -253,6 +253,31 @@
   text-wrap: pretty;
 }
 
+/* Tema claro ("Nazca de día"): las cabeceras editoriales cambian el velo
+   oscuro por uno crema y el texto pasa a tinta, tanto sobre foto como sobre
+   el video de fondo (el velo del video lo pone .hero-blend en index.css). */
+:root[data-theme='light'] .ev-hero--archivo {
+  --ev-texto: var(--text);
+  --ev-cobre: #a5601c;
+}
+:root[data-theme='light'] .ev-hero__titulo { text-shadow: none; }
+:root[data-theme='light'] .ev-hero__sub,
+:root[data-theme='light'] .ev-hero--archivo .ev-hero__sub {
+  color: color-mix(in srgb, var(--text) 80%, var(--fondo));
+}
+:root[data-theme='light'] .ev-hero__escena::after {
+  background:
+    linear-gradient(90deg, #f5f1e8 0%, #f5f1e8e6 16%, #f5f1e8a6 38%, #f5f1e800 64%),
+    linear-gradient(0deg, var(--ev-fondo), #f5f1e800 38%);
+}
+:root[data-theme='light'] .ev-hero__reflejo { mix-blend-mode: soft-light; }
+
+@media (max-width: 700px) {
+  :root[data-theme='light'] .ev-hero__escena::after {
+    background: linear-gradient(0deg, var(--ev-fondo) 0%, #f5f1e8f2 40%, #f5f1e87a 64%, transparent 84%);
+  }
+}
+
 /* ── Cuerpo: filtros + rejilla + propuesta ── */
 .ev-cuerpo {
   padding: clamp(16px, 3vw, 40px) 0 clamp(56px, 8vw, 96px);
@@ -894,3 +919,54 @@
   .ev-propuesta__btn:hover,
   .ev-card__flecha:hover { transform: none; }
 }
+
+/* ── Tema claro ("Nazca de día") ──
+   La sección, los filtros y el buscador pasan a papel; las tarjetas (arte e
+   imagen de fondo) y la caja de propuesta siguen siendo islas oscuras, por eso
+   recuperan aquí sus --ev-* originales. */
+:root[data-theme='light'] .ev {
+  --ev-fondo: var(--fondo);
+  --ev-borde: var(--border);
+  --ev-texto: var(--text);
+  --ev-suave: color-mix(in srgb, var(--text) 74%, var(--fondo));
+  --ev-rojo: #c8102e;
+  --ev-boton-borde: #d48a93;
+  --ev-boton-borde-activo: #c8102e;
+  --ev-boton-resplandor: none;
+  --ev-boton-resplandor-activo: 0 6px 16px rgba(200, 16, 46, 0.2);
+  color-scheme: light;
+}
+
+:root[data-theme='light'] .ev :is(.ev-card, .ev-propuesta) {
+  --ev-borde: #2a2827;
+  --ev-texto: #ffffff;
+  --ev-suave: #a8a4a0;
+  --ev-rojo: #e8112b;
+  --ev-boton-borde: #e74758;
+  --ev-boton-borde-activo: #ff8a93;
+  --ev-boton-resplandor: 0 0 13px #ff243c45, inset 0 0 9px #ff243c24;
+  --ev-boton-resplandor-activo: 0 0 20px #ff243c69, inset 0 0 12px #ff243c38;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] .ev-chip {
+  color: var(--text);
+  background: var(--surface);
+}
+:root[data-theme='light'] .ev-chip:hover:not(.is-activo):not([aria-pressed='true']) {
+  background-color: #f6e3e5;
+  color: var(--text);
+}
+:root[data-theme='light'] .ev-chip::after { background: linear-gradient(120deg, #a50d26, #c8102e 72%, #d8324a); }
+:root[data-theme='light'] .ev-chip.is-activo,
+:root[data-theme='light'] .ev-chip[aria-pressed='true'] { color: #fff; }
+:root[data-theme='light'] .ev-chip.is-activo::before,
+:root[data-theme='light'] .ev-chip[aria-pressed='true']::before { background: linear-gradient(180deg, #ffffff38, transparent); }
+:root[data-theme='light'] .ev-chip:focus-visible { outline-color: var(--foco); }
+:root[data-theme='light'] .ev-buscar__icono { color: var(--text-muted); }
+:root[data-theme='light'] .ev-buscar__input {
+  color: var(--text);
+  background: var(--campo);
+  border-color: var(--borde-campo);
+}
+:root[data-theme='light'] .ev-buscar__input::placeholder { color: var(--text-muted); }

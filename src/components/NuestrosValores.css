@@ -318,3 +318,19 @@
   .qv .qv-track { grid-template-columns: minmax(0, 1fr); width: min(89%, 385px); }
   .qv .qv-track .qv-panel { grid-column: 1; }
 }
+
+/* ── Tema claro ──
+   Solo cambian la sección y su título: las tarjetas metálicas y el diálogo
+   son islas oscuras y conservan sus --qv-* (por eso no se redefinen aquí).
+   La plataforma y la esfera se dibujan con VALORES.claro (--escena). */
+:root[data-theme='light'] .qv {
+  --escena: claro;
+  background: var(--fondo);
+  color-scheme: light;
+}
+:root[data-theme='light'] .qv #qv-title {
+  color: var(--text);
+  text-shadow: none;
+}
+:root[data-theme='light'] .qv #qv-title::after { box-shadow: none; }
+:root[data-theme='light'] .qv .qv-dialog { color-scheme: dark; }

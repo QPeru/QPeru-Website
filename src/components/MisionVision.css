@@ -227,3 +227,36 @@
 @media (prefers-reduced-motion: reduce) {
   .qmv .qmv-panel { transition: none; }
 }
+
+/* ── Tema claro ("Nazca de día") ──
+   Paneles de papel sobre crema: el neón pasa a filete fino de tinta roja y
+   dorada, sin resplandores. La esfera y la montaña se dibujan con MISION.claro
+   (la página declara --escena: claro). --qmv-black no cambia: lo usa la máscara. */
+:root[data-theme='light'] .qmv {
+  --qmv-fondo: var(--fondo);
+  --qmv-red: #c8102e;
+  --qmv-signal: #c8102e;
+  --qmv-gold: #a87a14;
+  --qmv-white: var(--text);
+}
+
+:root[data-theme='light'] .qmv .qmv-panel {
+  border-color: color-mix(in srgb, var(--rim) 70%, transparent);
+  background:
+    radial-gradient(ellipse at 51% 100%, color-mix(in srgb, var(--rim) 6%, transparent), transparent 66%),
+    var(--surface);
+  box-shadow: 0 14px 34px var(--sombra);
+}
+
+:root[data-theme='light'] .qmv .qmv-panel:hover {
+  box-shadow: 0 16px 38px color-mix(in srgb, var(--rim) 18%, var(--sombra));
+}
+
+:root[data-theme='light'] .qmv .qmv-panel::after { content: none; }
+:root[data-theme='light'] .qmv .qmv-kicker::after { background: var(--rim); box-shadow: none; }
+:root[data-theme='light'] .qmv .qmv-heading h2 { text-shadow: none; }
+:root[data-theme='light'] .qmv .qmv-heading h2::after { filter: none; }
+:root[data-theme='light'] .qmv .qmv-copy::before {
+  background: linear-gradient(transparent, var(--qmv-gold) 16% 84%, transparent);
+  box-shadow: none;
+}

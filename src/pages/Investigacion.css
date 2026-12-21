@@ -389,3 +389,37 @@
   .investigacion :is(a, a::after, a svg, button, details, img, summary svg) { transition: none; }
   .investigacion :is(.investigacion-cta, .investigacion-indice a, .investigacion-indice a::after, .investigacion-foto img) { transform: none; }
 }
+
+/* ── Tema claro ("Nazca de día") ──
+   Los --inv-* pasan a los tokens del sitio; el oro de texto se oscurece para
+   llegar al contraste sobre papel. Se mantienen el texto blanco del botón rojo
+   (sobre fondo rojo) y la costura blanca entre las dos fotos de la portada.
+   El explorador del Titicaca (.rex) es una isla oscura: hereda reglas de
+   .investigacion (títulos, foco) y por eso recupera los --inv-* oscuros. */
+:root[data-theme='light'] .investigacion {
+  --inv-fondo: var(--fondo);
+  --inv-superficie: var(--surface);
+  --inv-borde: var(--border);
+  --inv-oro: #8a6410;
+  --inv-ambar: #9d1d2d;
+  --inv-blanco: var(--text);
+  --inv-gris: color-mix(in srgb, var(--text) 76%, var(--fondo));
+  --inv-granate: #f2d3d7;
+  color-scheme: light;
+}
+:root[data-theme='light'] .investigacion-cta { color: #fff; }
+:root[data-theme='light'] .investigacion-union {
+  background: linear-gradient(#f8f6f5, #f8f6f5 46%, var(--inv-rojo-luz));
+}
+:root[data-theme='light'] .investigacion-bandas {
+  background: linear-gradient(133deg, transparent 5%, #e9c9bf 44%, #d9a79a 78%, transparent);
+}
+:root[data-theme='light'] .investigacion-foto { background: var(--superficie-alta); }
+:root[data-theme='light'] .investigacion .rex {
+  --inv-oro: #e8ae58;
+  --inv-ambar: #ffcf83;
+  --inv-blanco: #f8f6f5;
+  --inv-gris: #c6c0be;
+  --inv-granate: #510e18;
+  color-scheme: dark;
+}

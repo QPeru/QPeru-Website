@@ -1,6 +1,8 @@
 import { ambientScene, watchQuality } from '../performance/quality'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createValuesScene, drawValueIcon } from './valoresEscena'
+import { VALORES } from './paletasEscena'
+import { usePaletaEscena } from '../hooks/usePaletaEscena'
 import './NuestrosValores.css'
 
 const closeLabels = { es: 'Cerrar', en: 'Close', qu: 'Wichqay' }
@@ -28,6 +30,7 @@ export default function NuestrosValores({ title, items, lang }) {
   const dialog = useRef(null)
   const opener = useRef(null)
   const [selected, setSelected] = useState(null)
+  const { paleta, alCambiar } = usePaletaEscena(canvas, VALORES)
 
   useEffect(() => {
     const root = section.current
@@ -51,23 +54,31 @@ export default function NuestrosValores({ title, items, lang }) {
     const proximity = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return
       proximity.disconnect()
-      scene = createValuesScene(canvas.current, sphere.current)
+      scene = createValuesScene(canvas.current, sphere.current, paleta.current)
       if (scene) {
         dimensions.observe(root)
         dimensions.observe(anchor)
       }
     }, { rootMargin: '140px' })
+    // cambio de tema: repinta el fondo fijo y, si está a la vista, el cuadro actual
+    // (también sin bucle, con movimiento reducido)
+    alCambiar.current = (nueva) => {
+      if (!scene) return
+      scene.setPalette(nueva)
+      clock.invalidate()
+    }
     proximity.observe(root)
     const stop = watchQuality(resize)
     compact.addEventListener('change', resize)
     return () => {
+      alCambiar.current = null
       stop()
       clock.destroy()
       dimensions.disconnect()
       proximity.disconnect()
       compact.removeEventListener('change', resize)
     }
-  }, [])
+  }, [paleta, alCambiar])
 
   useLayoutEffect(() => {
     if (selected === null) return

@@ -402,3 +402,55 @@
 @media (max-width: 370px) {
   .nt { --nt-margen: 17px; }
 }
+
+/* ── Tema claro ("Nazca de día") ──
+   Mismo patrón que NoticiaDetalle.css: los --nt-* pasan a los tokens del sitio.
+   Las tarjetas cambian el velo oscuro sobre la foto por uno de papel, la foto
+   de la fachada se funde como grabado y el globo usa GLOBO.claro (--escena). */
+:root[data-theme='light'] .nt:not(.nt-articulo) {
+  --escena: claro;
+  --nt-fondo: var(--fondo);
+  --nt-texto: var(--text);
+  --nt-suave: color-mix(in srgb, var(--text) 76%, var(--fondo));
+  --nt-rojo: #c8102e;
+  --nt-borde: var(--border);
+  color-scheme: light;
+}
+:root[data-theme='light'] .nt > .nt-estrellas { opacity: 0.7; }
+:root[data-theme='light'] .nt :is(a, button, input, [tabindex]):focus-visible { outline-color: var(--foco); }
+:root[data-theme='light'] .nt-card__abrir:focus-visible::after { outline-color: var(--foco); }
+:root[data-theme='light'] .nt-enlace:hover { color: #9d1d2d; }
+:root[data-theme='light'] .nt-hero__sub { color: var(--nt-suave); }
+:root[data-theme='light'] .nt-hero__arco { border-top-color: #a87a14; }
+:root[data-theme='light'] .nt-hero__arquitectura {
+  filter: grayscale(1) sepia(0.25) contrast(1.05) brightness(1.08);
+  mix-blend-mode: multiply;
+}
+:root[data-theme='light'] .nt-planeta__vista::before {
+  background: radial-gradient(ellipse 23% 33% at 32% 29%, #d4a04a33, transparent 100%);
+}
+:root[data-theme='light'] .nt-planeta__vista::after { content: none; }
+:root[data-theme='light'] .nt-buscar input {
+  border-color: var(--borde-campo);
+  background: var(--campo);
+}
+:root[data-theme='light'] .nt-card {
+  background: var(--surface);
+  box-shadow: 0 10px 28px var(--sombra);
+}
+:root[data-theme='light'] .nt-card::before {
+  background: linear-gradient(90deg, var(--surface) 0%, var(--surface) 39%, #fbf9f4c4 55%, transparent 79%);
+}
+:root[data-theme='light'] .nt-card--con-portada::before {
+  background: linear-gradient(90deg, var(--surface) 48%, transparent 60%);
+}
+:root[data-theme='light'] .nt-card:nth-child(odd)::after { background: #a87a14; }
+:root[data-theme='light'] .nt-card:hover,
+:root[data-theme='light'] .nt-card:focus-within { border-color: #a87a14; }
+:root[data-theme='light'] :is(.nt-card__fecha, .nt-card__tipo) {
+  border-color: var(--border);
+  background: #fbf9f4e6;
+}
+:root[data-theme='light'] .nt-card__fecha svg { color: #8a6410; }
+:root[data-theme='light'] .nt-card__tipo { border-color: #c9a35a; color: #805b0d; }
+:root[data-theme='light'] .nt-vacio { border-color: var(--border); }

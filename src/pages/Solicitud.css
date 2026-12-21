@@ -576,3 +576,53 @@
   87% { opacity: .42; }
   100% { transform: translateX(395%); opacity: 0; }
 }
+
+/* ── Tema claro ("Nazca de día") ──
+   La página pasa a papel con tintes rojos muy suaves; los accesos (WhatsApp,
+   Discord) son fichas blancas. Los tres paneles de paisaje van sobre fotos y
+   son islas oscuras: recuperan sus --unete-* para los rótulos. */
+:root[data-theme='light'] #solicitud.unete-pagina {
+  --escena: claro;
+  --unete-negro: var(--fondo);
+  --unete-oro: #8a6410;
+  --unete-ambar: #9d1d2d;
+  --unete-blanco: var(--text);
+  --unete-gris: color-mix(in srgb, var(--text) 76%, var(--fondo));
+  --unete-metal: #b3a89c;
+  --unete-intenso: #c8102e;
+  color-scheme: light;
+}
+:root[data-theme='light'] #solicitud.unete-pagina::before {
+  background:
+    radial-gradient(ellipse 42% 47% at 20% 60%, #c8102e0f, transparent),
+    radial-gradient(ellipse 45% 47% at 54% 57%, #c8102e14, transparent),
+    radial-gradient(ellipse 50% 23% at 72% 100%, #c8102e12, transparent),
+    radial-gradient(ellipse 27% 54% at 100% 61%, #c8102e0d, transparent);
+}
+:root[data-theme='light'] .unete-paneles {
+  --unete-oro: #e8ae58;
+  --unete-ambar: #ffcf83;
+  --unete-blanco: #f8f6f5;
+  --unete-gris: #c6c0be;
+}
+:root[data-theme='light'] .unete-acceso {
+  border-color: var(--border);
+  background: #ffffff;
+  box-shadow: 0 10px 26px var(--sombra);
+}
+:root[data-theme='light'] .unete-acceso-icono:not(.unete-acceso-icono--qr) { background: var(--superficie-alta); }
+:root[data-theme='light'] .unete-cierre {
+  background:
+    radial-gradient(ellipse 53% 84% at 50% 100%, #c8102e12, transparent),
+    radial-gradient(ellipse 32% 73% at 2% 60%, #c8102e0d, transparent),
+    radial-gradient(ellipse 32% 73% at 98% 60%, #c8102e0d, transparent);
+}
+:root[data-theme='light'] .unete-beneficios li + li::before {
+  background: linear-gradient(transparent, #e3cfc6 16%, #c9a35a 50%, #e3cfc6 84%, transparent);
+  box-shadow: none;
+}
+:root[data-theme='light'] .unete-beneficios svg { filter: none; }
+@media (hover: hover) and (pointer: fine) {
+  :root[data-theme='light'] .unete-acceso:hover { background: #fdf8f7; }
+  :root[data-theme='light'] .unete-beneficios li:hover svg { filter: none; }
+}

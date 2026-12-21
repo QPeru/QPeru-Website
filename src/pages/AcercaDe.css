@@ -17,7 +17,9 @@
   opacity: 0.85;
 }
 
-:root[data-theme='light'] .acerca-pagina > .acerca-estrellas { opacity: 0.56; }
+/* Tema claro: las estrellas y átomos pasan a la paleta de tinta (--escena) */
+:root[data-theme='light'] .acerca-pagina { --escena: claro; }
+:root[data-theme='light'] .acerca-pagina > .acerca-estrellas { opacity: 0.8; }
 
 .acerca-pagina .acerca-ancho {
   position: relative;

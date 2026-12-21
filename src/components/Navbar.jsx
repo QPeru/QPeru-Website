@@ -162,7 +162,10 @@ export default function Navbar() {
       if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) closeAll()
     }}>
       <Link to="/" className="nav__logo" aria-label={nav.aria.inicio} onClick={closeAll}>
-        <img src={temaOscuro ? logo : logoClaro} width="2000" height="636" alt="QPerú" />
+        {/* Ambos logos van en el HTML y el CSS muestra uno según el tema: así el
+            HTML prerenderizado coincide con la hidratación en los dos temas */}
+        <img src={logo} className="solo-oscuro" width="2000" height="636" alt="QPerú" />
+        <img src={logoClaro} className="solo-claro" width="2000" height="636" alt="" />
       </Link>
 
       <div className="nav__actions">
@@ -244,16 +247,13 @@ export default function Navbar() {
             strokeWidth="1.7"
             strokeLinecap="round"
           >
-            {temaOscuro ? (
-              /* sol: al estar en oscuro, el clic pasa a claro */
-              <>
-                <circle cx="12" cy="12" r="4" />
-                <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77" />
-              </>
-            ) : (
-              /* luna: al estar en claro, el clic pasa a oscuro */
-              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
-            )}
+            {/* sol: al estar en oscuro, el clic pasa a claro */}
+            <g className="solo-oscuro">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77" />
+            </g>
+            {/* luna: al estar en claro, el clic pasa a oscuro */}
+            <path className="solo-claro" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
           </svg>
         </button>
       </div>

@@ -1,8 +1,11 @@
 import { pixelRatio } from '../performance/quality'
 import { paintBlochSphere } from './misionIlustraciones'
+import { VALORES } from './paletasEscena'
+
+// Las constantes son de los iconos (tarjetas: islas oscuras). La plataforma,
+// las chispas y el fondo usan la paleta de la escena (VALORES.oscuro / .claro).
 
 const RED = '#C91F32'
-const DARK_RED = '#510E18'
 const GOLD = '#E8AE58'
 const AMBER = '#FFCF83'
 const WHITE = '#F8F6F5'
@@ -31,12 +34,12 @@ function halo(ctx, x, y, rx, ry, color) {
   ctx.restore()
 }
 
-function spark(ctx, x, y, size, color) {
+function spark(ctx, x, y, size, color, nucleo = WHITE) {
   halo(ctx, x, y, size * 5, size * 5, color + 'ab')
   ctx.fillStyle = color
   ctx.fillRect(x - size * 3.5, y - 0.35, size * 7, 0.7)
   ctx.fillRect(x - 0.35, y - size * 2.7, 0.7, size * 5.4)
-  ctx.fillStyle = WHITE
+  ctx.fillStyle = nucleo
   ctx.fillRect(x - size / 2, y - size / 2, size, size)
 }
 
@@ -181,7 +184,8 @@ export function drawValueIcon(canvas, id) {
   ctx.restore()
 }
 
-function drawPlatform(ctx, x, y, rx, ry) {
+function drawPlatform(ctx, x, y, rx, ry, p) {
+  const { rojo: RED, vino: DARK_RED, oro: GOLD, ambar: AMBER } = p
   halo(ctx, x, y, rx * 1.12, ry * 1.9, DARK_RED + '5c')
   ctx.save()
   ctx.strokeStyle = GOLD + '19'
@@ -206,7 +210,7 @@ function drawPlatform(ctx, x, y, rx, ry) {
     ring.addColorStop(1, near)
     ctx.strokeStyle = ring
     ctx.shadowColor = near
-    ctx.shadowBlur = weight * 4
+    ctx.shadowBlur = weight * 4 * p.sombra
     ctx.lineWidth = weight
     ellipse(ctx, x, y, rx * scale, ry * scale)
     ctx.stroke()
@@ -214,21 +218,22 @@ function drawPlatform(ctx, x, y, rx, ry) {
   ctx.restore()
 }
 
-function drawRingSparks(ctx, x, y, rx, ry, time) {
+function drawRingSparks(ctx, x, y, rx, ry, time, p) {
   for (let i = 0; i < 12; i++) {
     const angle = i * 2.39 + time * (i % 2 ? 0.31 : -0.22)
     const scale = [0.92, 0.69, 0.56, 0.4][i % 4]
     const sx = x + Math.cos(angle) * rx * scale
     const sy = y + Math.sin(angle) * ry * scale
-    const color = i % 2 ? AMBER : RED
+    const color = i % 2 ? p.ambar : p.rojo
     ctx.globalAlpha = 0.52 + (Math.sin(angle) + 1) * 0.24
     halo(ctx, sx, sy, rx * 0.038, 4, color + 'a0')
-    spark(ctx, sx, sy, i % 3 ? 1 : 1.6, color)
+    spark(ctx, sx, sy, i % 3 ? 1 : 1.6, color, p.nucleo)
   }
   ctx.globalAlpha = 1
 }
 
-export function createValuesScene(canvas, sphere) {
+export function createValuesScene(canvas, sphere, paletaInicial = VALORES.oscuro) {
+  let p = paletaInicial
   const ctx = canvas.getContext('2d', { alpha: false })
   const sphereContext = sphere.getContext('2d')
   if (!ctx || !sphereContext) return null
@@ -241,6 +246,7 @@ export function createValuesScene(canvas, sphere) {
   let platformRadius = 0
   let platformHeight = 0
   let platformY = 0
+  let ratio = 1
   let band
 
   function resize(width, height, mobile, coreY, coreRadius) {
@@ -252,7 +258,7 @@ export function createValuesScene(canvas, sphere) {
     platformRadius = w * (mobile ? 0.44 : 0.326)
     platformHeight = platformRadius * (mobile ? 0.127 : 0.134)
     platformY = coreY + radius * 0.98
-    const ratio = Math.min(pixelRatio(1.7), 2350 / Math.max(w, h))
+    ratio = Math.min(pixelRatio(1.7), 2350 / Math.max(w, h))
     for (const layer of [canvas, backdrop]) {
       layer.width = Math.round(w * ratio)
       layer.height = Math.round(h * ratio)
@@ -263,13 +269,19 @@ export function createValuesScene(canvas, sphere) {
     sphere.width = sphere.height = Math.ceil(sphereSize * ratio)
     const sphereRatio = sphere.width / sphereSize
     sphereContext.setTransform(sphereRatio, 0, 0, sphereRatio, 0, 0)
-    background.fillStyle = '#0e0e0f'
+    paintBackdrop()
+  }
+
+  // Fondo fijo (se pinta una vez en una capa aparte y se copia en cada cuadro)
+  function paintBackdrop() {
+    if (!w) return
+    background.fillStyle = p.fondo
     background.fillRect(0, 0, w, h)
-    halo(background, w * 0.5, platformY, w * 0.39, platformHeight * 2.4, DARK_RED + '6b')
-    halo(background, w * 0.08, h * 0.81, w * 0.17, h * 0.19, DARK_RED + '67')
-    halo(background, w * 0.92, h * 0.77, w * 0.15, h * 0.19, DARK_RED + '62')
-    halo(background, w * 0.83, h * 0.14, w * 0.23, h * 0.18, DARK_RED + '64')
-    drawPlatform(background, w / 2, platformY, platformRadius, platformHeight)
+    halo(background, w * 0.5, platformY, w * 0.39, platformHeight * 2.4, p.vino + '6b')
+    halo(background, w * 0.08, h * 0.81, w * 0.17, h * 0.19, p.vino + '67')
+    halo(background, w * 0.92, h * 0.77, w * 0.15, h * 0.19, p.vino + '62')
+    halo(background, w * 0.83, h * 0.14, w * 0.23, h * 0.18, p.vino + '64')
+    drawPlatform(background, w / 2, platformY, platformRadius, platformHeight, p)
     ctx.drawImage(backdrop, 0, 0, w, h)
     // Restaurar solo la banda que contiene las doce chispas animadas.
     const top = Math.max(0, platformY - platformHeight - 10)
@@ -277,13 +289,18 @@ export function createValuesScene(canvas, sphere) {
     band = [0, top * ratio, backdrop.width, bandHeight * ratio, 0, top, w, bandHeight]
   }
 
+  function setPalette(nueva) {
+    p = nueva
+    paintBackdrop()
+  }
+
   function draw(time) {
     if (!w) return
     ctx.drawImage(backdrop, ...band)
-    drawRingSparks(ctx, w / 2, platformY, platformRadius, platformHeight, time)
+    drawRingSparks(ctx, w / 2, platformY, platformRadius, platformHeight, time, p)
     sphereContext.clearRect(0, 0, sphereSize, sphereSize)
-    paintBlochSphere(sphereContext, sphereSize / 2, sphereSize / 2, radius, time, { geometricRotation: true })
+    paintBlochSphere(sphereContext, sphereSize / 2, sphereSize / 2, radius, time, { geometricRotation: true, paleta: p.esfera })
   }
 
-  return { resize, draw }
+  return { resize, draw, setPalette }
 }

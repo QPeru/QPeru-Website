@@ -16,3 +16,12 @@
   mix-blend-mode: screen;
   opacity: 0.78;
 }
+
+/* Tema claro: escenas en tinta (--escena), cabecera sobre el velo crema del
+   video y estrellas que se multiplican sobre el papel en vez de sumar luz */
+:root[data-theme='light'] .mvv-pagina { --escena: claro; }
+:root[data-theme='light'] .mvv-pagina > .ev-hero--video { --ev-fondo: var(--fondo); }
+:root[data-theme='light'] .mvv-pagina > .mvv-estrellas {
+  mix-blend-mode: multiply;
+  opacity: 0.6;
+}

@@ -70,6 +70,11 @@
 :root[data-theme='light'] .qi-footer {
   --qi-acento: #9d1d2d;
 }
+:root[data-theme='light'] .qi-footer .social-row-btn { border-color: var(--borde-suave); }
+:root[data-theme='light'] .qi-footer :where(.social-row-btn):hover {
+  background: var(--superficie-hover);
+  border-color: var(--tinta);
+}
 :root[data-theme='light'] .qi-footer .qi-logo-claro { display: none; }
 :root[data-theme='light'] .qi-footer .qi-logo-oscuro { display: block; }
 

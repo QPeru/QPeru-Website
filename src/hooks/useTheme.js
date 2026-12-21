@@ -1,28 +1,57 @@
-import { useEffect, useLayoutEffect, useState } from 'react'
+import { useCallback, useSyncExternalStore } from 'react'
 
-const STORAGE_KEY = 'qperu-theme'
-const useClientEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
+// El tema vive en el atributo data-theme de <html>. El script en línea de
+// index.html lo aplica antes del primer pintado; aquí solo se lee y se cambia, así
+// el DOM es siempre la fuente de verdad. Todo lo que no sea 'light' es oscuro.
+//
+// No hay un Provider de React a propósito: si el tema viajara por contexto, su
+// cambio durante la hidratación alcanzaría las rutas lazy aún sin hidratar dentro
+// de <Suspense> (error #421) y React las volvería a renderizar desde cero. Cada
+// componente que muestra el tema se suscribe por su cuenta, y las escenas animadas
+// solo escuchan el cambio para repintarse (suscribirTema), sin estado de React.
+const CLAVE = 'qperu-theme'
+const COLOR_BARRA = { dark: '#0E0E0F', light: '#F5F1E8' }
+const oyentes = new Set()
+
+export function leerTema() {
+  return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'
+}
+
+function alGuardarEnOtraPestana(evento) {
+  if (evento.key === CLAVE) aplicarTema(evento.newValue === 'light' ? 'light' : 'dark', false)
+}
+
+// Avisa a `oyente` cada vez que cambia el tema; devuelve la función para dejar de escuchar.
+export function suscribirTema(oyente) {
+  if (oyentes.size === 0) window.addEventListener('storage', alGuardarEnOtraPestana)
+  oyentes.add(oyente)
+  return () => {
+    oyentes.delete(oyente)
+    if (oyentes.size === 0) window.removeEventListener('storage', alGuardarEnOtraPestana)
+  }
+}
+
+export function aplicarTema(tema, guardar = true) {
+  const raiz = document.documentElement
+  // Sin transiciones durante el cambio: si no, decenas de colores y sombras
+  // se animarían a la vez. Se reactivan dos cuadros después (ver index.css).
+  raiz.classList.add('tema-cambiando')
+  requestAnimationFrame(() => requestAnimationFrame(() => raiz.classList.remove('tema-cambiando')))
+  raiz.setAttribute('data-theme', tema === 'light' ? 'light' : 'dark')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', COLOR_BARRA[tema])
+  if (guardar) {
+    try { localStorage.setItem(CLAVE, tema) } catch { /* almacenamiento bloqueado */ }
+  }
+  oyentes.forEach((oyente) => oyente(tema))
+}
+
+// En el servidor y durante la hidratación el tema es 'dark' (igual que el HTML
+// prerenderizado); justo después React vuelve a renderizar con el valor real del DOM.
+const temaDelServidor = () => 'dark'
 
 export function useTheme() {
-  const [theme, setTheme] = useState('dark')
-  useClientEffect(() => {
-    function apply(value) {
-      const mode = value === 'light' ? 'light' : 'dark'
-      document.documentElement.dataset.theme = mode
-      setTheme(mode)
-    }
-    apply(document.documentElement.dataset.theme)
-    function sync(event) {
-      if (event.key === STORAGE_KEY) apply(event.newValue)
-    }
-    window.addEventListener('storage', sync)
-    return () => window.removeEventListener('storage', sync)
-  }, [])
-  function toggleTheme() {
-    const mode = theme === 'dark' ? 'light' : 'dark'
-    document.documentElement.dataset.theme = mode
-    setTheme(mode)
-    try { localStorage.setItem(STORAGE_KEY, mode) } catch { /* Preferencia de sesión. */ }
-  }
-  return { theme, toggleTheme }
+  const theme = useSyncExternalStore(suscribirTema, leerTema, temaDelServidor)
+  const setTheme = useCallback((tema) => aplicarTema(tema), [])
+  const toggleTheme = useCallback(() => aplicarTema(leerTema() === 'dark' ? 'light' : 'dark'), [])
+  return { theme, setTheme, toggleTheme }
 }

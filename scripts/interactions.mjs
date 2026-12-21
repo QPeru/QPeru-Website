@@ -1,0 +1,299 @@
+import assert from 'node:assert/strict'
+import { writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import { address, launch, out, routes, serve, wait } from './lab.mjs'
+
+const server = await serve(4350)
+const browser = await launch()
+const page = await browser.newPage()
+const cdp = await page.createCDPSession()
+const errors = []
+const evidence = { memory: [], errors }
+page.on('pageerror', error => errors.push(error.message))
+page.on('console', msg => { if (msg.type() === 'error') errors.push(msg.text()) })
+// Las referencias remotas de DevTools retienen el árbol de React aun tras
+// desmontarlo. Liberar cada elemento evita contaminar el muestreo de memoria.
+const visible = async selector => {
+  const element = await page.waitForSelector(selector, { visible: true, timeout: 8000 })
+  await element.dispose()
+}
+const press = key => page.keyboard.press(key)
+const count = selector => page.$$eval(selector, elements => elements.length)
+const center = async selector => {
+  await visible(selector)
+  await page.$eval(selector, el => el.scrollIntoView({behavior:'instant', block:'center'}))
+  await wait(350)
+}
+const click = async selector => {
+  await visible(selector)
+  await page.click(selector)
+}
+async function visit(path) {
+  await page.goto(address(path, server.base), { waitUntil: 'domcontentloaded' })
+  await visible('#root[data-q-ready] main h1')
+  await page.evaluate(() => document.fonts.ready)
+}
+async function season(option) {
+  await page.focus('.nav__theme-btn')
+  await press('ArrowDown')
+  await click('.season-settings[open] button:nth-of-type(' + option + ')')
+  await page.waitForFunction(enable => {
+    const snow = document.querySelectorAll('.solstice-snow')
+    const stars = document.querySelectorAll('canvas.campo-estelar')
+    return !document.querySelector('.season-settings[open]') &&
+      (enable ? snow.length === 1 && !stars.length : !snow.length && stars.length > 0)
+  }, { timeout: 6000 }, option === 2)
+}
+async function collect(label) {
+  await cdp.send('HeapProfiler.collectGarbage')
+  await cdp.send('HeapProfiler.collectGarbage')
+  const { JSHeapUsedSize, Nodes, JSEventListeners } = await page.metrics()
+  evidence.memory.push({ label, JSHeapUsedSize, Nodes, JSEventListeners })
+}
+async function reduced(value) {
+  await page.emulateMediaFeatures([{name:'prefers-reduced-motion', value: value ? 'reduce' : 'no-preference'}])
+  await wait(180)
+}
+
+async function checkCalendar() {
+  // Una fecha controlada solo en esta prueba funcional. Lighthouse se
+  // ejecuta en otra sesión y siempre usa el reloj real del navegador.
+  const context = await browser.createBrowserContext()
+  try {
+    const clock = await context.newPage()
+    await clock.emulateTimezone('Pacific/Auckland')
+    for (const [iso, before, after] of [
+      ['2026-12-20T04:59:58Z', false, true],
+      ['2027-01-02T04:59:58Z', true, false],
+    ]) {
+      const fixture = await clock.evaluateOnNewDocument(start => {
+        const NativeDate = Date
+        const then = NativeDate.now()
+        const target = NativeDate.parse(start)
+        window.Date = class extends NativeDate {
+          static now() { return target + NativeDate.now() - then }
+          constructor(...args) { super(...(args.length ? args : [Date.now()])) }
+        }
+        if (location.protocol === 'http:') localStorage.setItem('qperu-theme','light')
+      }, iso)
+      const response = clock.waitForResponse(r => r.url().endsWith('/seasons.json'))
+      await clock.goto(address('/articulos', server.base), { waitUntil: 'load' })
+      await response
+      const check = active => clock.waitForFunction(enabled =>
+        document.documentElement.dataset.theme === 'light' &&
+        !!document.querySelector('.solstice-snow') === enabled, { timeout: 5500 }, active)
+      await check(before)
+      await check(after)
+      await clock.removeScriptToEvaluateOnNewDocument(fixture.identifier)
+    }
+    evidence.calendar = 'AUTO America/Lima'
+  } finally { await context.close() }
+}
+
+async function checkSeasons() {
+  await visit('/mision')
+  await season(3)
+  await click('.nav__theme-btn')
+  assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'light')
+  await page.reload({ waitUntil: 'load' })
+  await visible('.campo-estelar')
+  assert.equal(await page.evaluate(() => performance.getEntriesByType('resource')
+    .filter(r => /Christmas-|seasons\.json/.test(r.name)).length), 0)
+  await season(2)
+  await page.waitForFunction(() => !document.querySelector('.video-bg video').paused)
+  const tab = await browser.newPage()
+  await tab.bringToFront()
+  await wait(450)
+  evidence.background = await page.evaluate(() => ({
+    hidden: document.hidden,
+    paused: document.querySelector('.video-bg video').paused,
+    trimStopped: !document.querySelector('.solstice[data-playing]'),
+  }))
+  await page.bringToFront()
+  await tab.close()
+  await page.waitForFunction(() => !document.hidden && !document.querySelector('.video-bg video').paused)
+  assert.ok(Object.values(evidence.background).every(Boolean), JSON.stringify(evidence.background))
+  await center('#valores')
+  await page.waitForFunction(() => document.querySelector('.video-bg video').paused)
+  await click('.qv-card-trigger')
+  await visible('.qv-dialog[open] h3')
+  await press('Escape')
+  await page.waitForFunction(() => document.activeElement.matches('.qv-card-trigger'))
+  await season(3)
+  assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'light')
+  await click('.nav__theme-btn')
+  await season(2)
+  await visit('/')
+  await visible('.qi-futuro .solstice-tree')
+  assert.equal(await count('.solstice-snow, .qi-futuro .solstice-deer'), 2)
+  assert.equal(await count('.qhero .solstice-tree, .qhero .solstice-deer, .campo-estelar'), 0)
+  await visible('.achievement-modal[open]').catch(() => {})
+  if (await count('dialog[open]')) await press('Escape')
+  await wait(400)
+  await reduced(true)
+  assert.ok(await page.evaluate(() => !document.querySelector('[data-q-wait],[data-q-split]') &&
+    !document.getAnimations().some(a => a.id.startsWith('qperu-')) && document.querySelector('.qhero-media__video').paused))
+  await reduced(false)
+  await center('#galeria')
+  await page.focus('.qcc-card[tabindex="0"]')
+  await press('ArrowRight')
+  await press('Enter')
+  await visible('.qcc-zoom[open]')
+  await press('Escape')
+  await page.waitForSelector('.qcc-zoom[open]', { hidden: true })
+}
+
+async function checkMotion() {
+  await visit('/acerca-de')
+  const progress = () => page.$eval('.acerca-foto img', el => el.getAnimations()
+    .find(a => a.id.startsWith('qperu-depth'))?.effect.getComputedTiming().progress)
+  await page.waitForFunction(() => document.querySelector('.acerca-foto img').getAnimations().some(a => a.id.startsWith('qperu-depth')))
+  const initial = await progress()
+  await page.evaluate(() => scrollTo({ top: 230, behavior: 'instant' }))
+  await wait(180)
+  const early = await progress()
+  await wait(2800)
+  const settled = await progress()
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }))
+  await wait(3200)
+  const back = await progress()
+  evidence.parallax = { initial, early, settled, back }
+  assert.ok(initial < early && early < settled && Math.abs(back - initial) < .002)
+  await page.evaluate(() => {
+    const section = document.createElement('section')
+    section.id = 'motion-sample'
+    section.innerHTML = '<h1>Área Ñ 🇵🇪</h1><h2>Dos palabras</h2><h4>Subtítulo</h4>' +
+      '<p style="max-width:170px">Estudiamos la computación cuántica y su impacto en la comunidad científica.</p>' +
+      '<div data-reveal="stagger"><div>Uno</div><div>Dos</div><div>Tres</div></div>' +
+      '<div data-animation-disabled="true"><h3>Sin animación</h3></div>'
+    document.querySelector('main').prepend(section)
+  })
+  await page.waitForSelector('#motion-sample h1 [data-glyph]')
+  const motion = await page.$eval('#motion-sample', el => ({
+    letters: [...el.querySelectorAll('h1 [data-glyph]')].map(piece => piece.dataset.glyph),
+    words: el.querySelectorAll('h2 [data-glyph]').length,
+    lines: el.querySelectorAll('p [data-glyph]').length,
+    subtitle: el.querySelector('h4').getAnimations().some(a => a.id === 'qperu-reveal-subtitle'),
+    stagger: [...el.querySelector('[data-reveal=stagger]').children].map(c => c.getAnimations()[0]?.effect.getTiming().delay),
+    hiddenCopies: !!el.querySelector('h1 .q-motion-copy[aria-hidden=true][inert]'),
+    disabled: el.querySelector('h3').getAnimations().length === 0,
+  }))
+  assert.deepEqual(motion.letters, ['Á','r','e','a','Ñ','🇵🇪'])
+  assert.ok(motion.words === 2 && motion.lines > 1 && motion.subtitle && motion.hiddenCopies && motion.disabled)
+  assert.ok(motion.stagger[2] > motion.stagger[1])
+  await reduced(true)
+  assert.equal(await count('.q-motion-copy,[data-q-wait]'), 0)
+  await reduced(false)
+  assert.equal(await count('#motion-sample h1 [data-glyph]'), 0)
+  evidence.motion = motion
+}
+
+async function checkNavigation() {
+  await visit('/noticias')
+  await visible('.nt-planeta__vista[data-disponible] canvas')
+  const planet = await page.$('.nt-planeta__vista')
+  const box = await planet.boundingBox()
+  await planet.dispose()
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(box.x + box.width / 2 + 55, box.y + box.height / 2 + 15, {steps: 5})
+  assert.equal(await count('.nt-planeta__vista[data-arrastrando]'), 1)
+  await page.mouse.up()
+  await page.focus('.nt-planeta__vista')
+  await press('Space')
+  await press('ArrowRight')
+  await page.type('input[type=search]', 'zzzznotfound')
+  await visible('.nt-vacio')
+  await page.keyboard.down('Control')
+  await press('a')
+  await page.keyboard.up('Control')
+  await press('Backspace')
+  await visible('.nt-card')
+  for (let i = 0; i < 6; i++) {
+    await center('.nt-card__abrir')
+    const saved = await page.evaluate(() => scrollY)
+    await click('.nt-card__abrir')
+    await visible('.nt-articulo h1')
+    assert.equal(await count('.nt-planeta__vista canvas'), 0)
+    await page.goBack()
+    await visible('.nt-hero')
+    await visible('.nt-planeta__vista[data-disponible] canvas')
+    await wait(450)
+    assert.equal(await count('.nt-planeta__vista canvas'), 1)
+    assert.ok(Math.abs(saved - await page.evaluate(() => scrollY)) < 4, 'El historial no restauró la posición')
+    await season(3)
+    await season(2)
+    await wait(1800)
+    await collect('ciclo ' + (i + 1))
+  }
+  await page.focus('[aria-controls=nav-grupo-acercaDe]')
+  await press('ArrowDown')
+  await click('#nav-grupo-acercaDe a[href="/mision"]')
+  await visible('.qmv')
+  await click('.nav__lang-btn')
+  await click('#nav-idiomas li:nth-child(2) button')
+  await page.waitForFunction(() => document.querySelector('h1').textContent.includes('Mission'))
+  await click('.nav__lang-btn')
+  await click('#nav-idiomas li:nth-child(1) button')
+  await visit('/sobre-nosotros#area-investigacion')
+  await center('#explorador-investigacion')
+  await visible('.rex-visor')
+  await page.focus('.rex-visor')
+  const transform = () => page.$eval('.rex-mundo', el => el.style.transform)
+  const before = await transform()
+  await press('ArrowRight')
+  await wait(250)
+  assert.notEqual(await transform(), before)
+  await press('0')
+  await center('.rex-isla--research-area')
+  await click('.rex-isla--research-area')
+  await visible('.rex-inspector')
+  await click('.rex-vistas button:nth-child(2)')
+  await visible('.rex-listado')
+  await visit('/eventos')
+  await center('.ev-card__flecha')
+  await click('.ev-card__flecha')
+  await visible('.ev-card__desc.is-abierto')
+  await click('.ev-card__flecha')
+  assert.equal(await count('.ev-card__desc.is-abierto'), 0)
+  await page.goto(server.base + '/actividades')
+  await visible('.ev-card')
+  assert.match(page.url(), /\/eventos\/?$/)
+  await visit('/proximos-eventos')
+  await page.focus('.agenda-marco')
+  await press('ArrowRight')
+  await visible('.agenda-indicadores button:nth-child(2)[aria-current=true]')
+  await visit('/reglamento')
+  await center('.regla-btn')
+  await click('.regla-btn')
+  await visible('.regla-mas.open')
+  await page.setViewport({width:390,height:844,hasTouch:true,isMobile:true})
+  await click('.nav__toggle')
+  await visible('.nav__menu.is-open')
+  await click('.nav__menu a[href="/solicitud"]')
+  await visible('.unete-pagina')
+  assert.equal(await count('.nav__menu.is-open'), 0)
+}
+
+try {
+  await page.setViewport({ width: 1366, height: 840 })
+  for (const check of [checkCalendar, checkSeasons, checkMotion, checkNavigation]) {
+    await check()
+    console.log('OK', check.name)
+  }
+  await page.setJavaScriptEnabled(false)
+  for (const path of [...routes.filter(route => !route.includes('#')), '/404.html']) {
+    await page.goto(address(path, server.base), { waitUntil:'domcontentloaded' })
+    assert.ok(await page.evaluate(() => document.querySelector('main h1') &&
+      [...document.querySelectorAll('main h1, main h2, main p, footer p')]
+        .filter(el => !el.closest('dialog,[aria-hidden="true"],.solo-lectores') && el.getBoundingClientRect().height)
+        .every(el => getComputedStyle(el).opacity !== '0' && !el.closest('[data-q-wait],[data-q-split]'))), path)
+  }
+  console.log('OK HTML sin JavaScript')
+  assert.deepEqual(errors, [])
+  evidence.complete = true
+} finally {
+  await writeFile(join(out, 'interactions.json'), JSON.stringify(evidence, null, 2))
+  await browser.close()
+  await server.close()
+}

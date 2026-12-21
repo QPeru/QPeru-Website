@@ -41,7 +41,7 @@ function TarjetaNoticia({ noticia, textos, formatoFecha }) {
     <article className={noticia.portada ? 'nt-card nt-card--con-portada' : 'nt-card'}>
       {noticia.imagen === 'fachada' && <div className="nt-card__foto nt-fachada" aria-hidden="true" />}
       {noticia.imagen && noticia.imagen !== 'fachada' && (
-        <FotoCercana className="nt-card__foto" src={noticia.portada || foto?.miniatura || noticia.imagen} alt=""
+        <FotoCercana className="nt-card__foto" src={noticia.portadaCompacta || noticia.portada || foto?.miniatura || noticia.imagen} alt=""
           style={{ objectPosition: foto?.posicion }} />
       )}
       <header className="nt-card__meta">

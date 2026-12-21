@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
+import SeasonMenu from '../seasons/SeasonMenu'
 import { useTheme } from '../hooks/useTheme'
 import { navegacion } from '../data/navegacion'
 import logo from '../assets/LOGO2 FINAL nav.svg'
@@ -18,12 +19,17 @@ export default function Navbar() {
   const [openKey, setOpenKey] = useState(null)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [langOpen, setLangOpen] = useState(false)
+  const [seasonMenu, setSeasonMenu] = useState(false)
+  const hold = useRef(null)
+  const held = useRef(false)
   const navRef = useRef(null)
+  useEffect(() => () => clearTimeout(hold.current), [])
   const cierre = useRef(null)
   const enfocarMenu = useRef(null)
   const { pathname, hash, key: locationKey } = useLocation()
   const { lang, setLang, t } = useLanguage()
   const { theme, toggleTheme } = useTheme()
+  const hint = lang === 'en' ? 'Hold or press ↓ for seasonal themes' : 'Mantén pulsado o usa ↓ para elegir temporada'
   const nav = t.nav
   const idiomaActual = IDIOMAS.find((i) => i.id === lang) || IDIOMAS[0]
   const nombreIdioma = nav.idiomas[idiomaActual.id] || idiomaActual.corto
@@ -158,8 +164,8 @@ export default function Navbar() {
       <Link to="/" className="nav__logo" aria-label={nav.aria.inicio} onClick={closeAll}>
         {/* Ambos logos van en el HTML y el CSS muestra uno según el tema: así el
             HTML prerenderizado coincide con la hidratación en los dos temas */}
-        <img src={logo} className="solo-oscuro" alt="QPerú" />
-        <img src={logoClaro} className="solo-claro" alt="" />
+        <img src={logo} className="solo-oscuro" width="2000" height="636" alt="QPerú" />
+        <img src={logoClaro} className="solo-claro" width="2000" height="636" alt="" />
       </Link>
 
       <div className="nav__actions">
@@ -209,8 +215,29 @@ export default function Navbar() {
           type="button"
           className="nav__theme-btn"
           aria-label={temaOscuro ? nav.aria.temaClaro : nav.aria.temaOscuro}
-          title={temaOscuro ? nav.aria.temaClaro : nav.aria.temaOscuro}
-          onClick={toggleTheme}
+          title={`${temaOscuro ? nav.aria.temaClaro : nav.aria.temaOscuro} · ${hint}`}
+          aria-description={hint}
+          aria-keyshortcuts="ArrowDown"
+          onKeyDown={event => {
+            if (event.key === 'ArrowDown') {
+              event.preventDefault()
+              event.stopPropagation()
+              setSeasonMenu(true)
+            }
+          }}
+          onContextMenu={event => {
+            event.preventDefault()
+            clearTimeout(hold.current)
+            setSeasonMenu(true)
+          }}
+          onPointerDown={() => {
+            held.current = false
+            hold.current = setTimeout(() => { held.current = true; setSeasonMenu(true) }, 550)
+          }}
+          onPointerLeave={() => clearTimeout(hold.current)}
+          onPointerUp={() => clearTimeout(hold.current)}
+          onPointerCancel={() => clearTimeout(hold.current)}
+          onClick={event => { if (!event.detail || !held.current) toggleTheme() }}
         >
           <svg
             viewBox="0 0 24 24"
@@ -277,6 +304,7 @@ export default function Navbar() {
           })}
         </ul>
       </nav>
+      {seasonMenu && <SeasonMenu lang={lang} close={() => setSeasonMenu(false)} />}
     </header>
   )
 }

@@ -17,6 +17,10 @@
 /* ═══ 1. TOKENS, RESET Y BASE ═══════════════════════ */
 
 :root {
+  --motion-out: cubic-bezier(.22, 1, .36, 1);
+  --motion-smooth: cubic-bezier(.16, 1, .3, 1);
+  --motion-feedback: 150ms;
+  --motion-control: 240ms;
   /* Paleta base (negro neutro) */
   --fondo-oscuro: #0E0E0F;
   --bg: var(--fondo-oscuro);
@@ -348,6 +352,14 @@ p + p { margin-top: 1rem; }
   z-index: -1;
   pointer-events: none;
   background: var(--bg);
+}
+
+.video-bg :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* ── Portada (hero) ── */
@@ -721,9 +733,8 @@ p + p { margin-top: 1rem; }
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
-a.colab-card:hover {
-  border-color: var(--rojo);
-  transform: translateY(-3px);
+@media (hover: hover) and (pointer: fine) {
+  a.colab-card:hover { border-color: var(--rojo); }
 }
 
 /* Recuadro de la foto: 4:3, la imagen cubre sin deformarse */
@@ -1034,3 +1045,6 @@ a.colab-card:hover {
   .sol-burbuja, .sol-burbuja::after { animation: none; }
   .sol-mascota-img { transition: none; }
 }
+
+.interior-articulos .btn-linea:not(:hover) { color: var(--text); }
+:root[data-theme="light"] .interior-articulos .btn-linea:not(:hover) { color: #C91F32; }

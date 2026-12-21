@@ -12,12 +12,13 @@ export const LANGS = ['es', 'en', 'qu']
 
 export function LanguageProvider({ children }) {
   const [lang, setLang] = useState(() => {
-    const saved = typeof window === 'undefined' ? 'es' : localStorage.getItem(STORAGE_KEY)
+    let saved
+    try { if (typeof window !== 'undefined') saved = localStorage.getItem(STORAGE_KEY) } catch { /* Sin almacenamiento. */ }
     return LANGS.includes(saved) ? saved : 'es'
   })
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, lang)
+    try { localStorage.setItem(STORAGE_KEY, lang) } catch { /* Mantener el idioma de la sesión. */ }
     document.documentElement.setAttribute('lang', lang)
   }, [lang])
 

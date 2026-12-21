@@ -30,16 +30,6 @@
 
 .q-motion-copy [data-glyph]::before { content: attr(data-glyph); }
 
-/* Evitar el destello durante la hidratación sin scripts inline. Con JS
-   desactivado no se aplica, y si el módulo no carga caduca por sí sola. */
-@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  #root[data-prerendered]:not([data-q-ready]) :where(main, footer)
-    :where(h1, h2, h3, h4, p, .qhero-scroll, .ev-card, .nt-card, .tm-card, .qmv-art, .btn):not(:focus-within) {
-    animation: q-wait-for-hydration 800ms step-end;
-  }
-  @keyframes q-wait-for-hydration { from { opacity: 0; } }
-}
-
 @media screen and (prefers-reduced-motion: no-preference) {
   [data-q-wait]:not(:focus-within) { opacity: 0; }
 }
@@ -47,3 +37,29 @@
   [data-q-split] { -webkit-text-fill-color: currentColor; }
   .q-motion-copy { display: none; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root { view-transition-name: none; }
+  main { view-transition-name: q-page; }
+  ::view-transition { pointer-events: none; }
+  ::view-transition-group(q-page) { animation: none; }
+  ::view-transition-old(q-page) { animation: q-exit .18s ease-out both; }
+  ::view-transition-new(q-page) { animation: q-enter .32s cubic-bezier(.22,1,.36,1) both; }
+  .nt-card, .ev-card, .tm-card, .colab-card, .qi-publicacion {
+    transition: translate .26s ease-out, scale .18s ease-out, border-color .25s ease-out;
+  }
+  :is(.nt-card,.ev-card,.tm-card,.colab-card,.qi-publicacion):has(a:active,button:active),
+  a.colab-card:active,
+  :is(.btn,.qi-enlace,.ev-propuesta__btn,.unete-acceso):active { scale: .98; }
+  details[open] > :not(summary) { animation: q-enter .24s ease-out both; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  a.colab-card:hover, :is(.nt-card,.ev-card,.tm-card,.colab-card,.qi-publicacion):has(a,button):hover {
+    translate: 0 -4px;
+    border-color: color-mix(in srgb, currentColor 35%, transparent);
+  }
+  :is(.nt-card__foto,.qi-publicacion-foto img,.ev-card__foto-fondo img) { transition: scale .28s ease-out; }
+  :is(.nt-card,.qi-publicacion,.ev-card):hover :is(.nt-card__foto,.qi-publicacion-foto img,.ev-card__foto-fondo img) { scale: 1.035; }
+}
+@keyframes q-exit { to { opacity: 0; } }
+@keyframes q-enter { from { opacity: 0; translate: 0 5px; } }

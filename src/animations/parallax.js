@@ -1,3 +1,4 @@
+import { quality, watchQuality } from '../performance/quality'
 import { layers, motionProfile, sceneSelector } from './animationConfig'
 
 // Las fotos a sangre se amplían únicamente dentro de sus máscaras. Al pasar
@@ -6,7 +7,7 @@ function keyframes(element, layer) {
   const { limit, ratio, speed } = layers[layer]
   const override = Number(element.dataset.parallaxSpeed)
   const velocity = Number.isFinite(override) ? Math.min(1, Math.max(0, override)) : speed
-  const { depth } = motionProfile(innerWidth)
+  const depth = motionProfile(innerWidth).depth * quality().depth
   const travel = Math.min(limit, 56 * (1 - velocity)) * depth
   const fraction = Math.min(ratio, .11 * (1 - velocity)) * depth
   const cropped = (layer === 'background' && !element.matches('.unete-panel-imagen img'))
@@ -134,6 +135,10 @@ export function createParallax() {
     }
     measure()
   }
+  const stopWatching = watchQuality(() => {
+    width = 0
+    resize()
+  })
   window.addEventListener('resize', resize)
 
   return {
@@ -163,6 +168,7 @@ export function createParallax() {
       }
     },
     destroy() {
+      stopWatching()
       proximity.disconnect()
       dimensions.disconnect()
       window.removeEventListener('scroll', schedule)

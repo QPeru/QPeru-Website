@@ -1,3 +1,4 @@
+import { pixelRatio } from '../performance/quality'
 import { paintBlochSphere } from './misionIlustraciones'
 import { VALORES } from './paletasEscena'
 
@@ -245,6 +246,8 @@ export function createValuesScene(canvas, sphere, paletaInicial = VALORES.oscuro
   let platformRadius = 0
   let platformHeight = 0
   let platformY = 0
+  let ratio = 1
+  let band
 
   function resize(width, height, mobile, coreY, coreRadius) {
     if (!(width && height)) return
@@ -255,7 +258,7 @@ export function createValuesScene(canvas, sphere, paletaInicial = VALORES.oscuro
     platformRadius = w * (mobile ? 0.44 : 0.326)
     platformHeight = platformRadius * (mobile ? 0.127 : 0.134)
     platformY = coreY + radius * 0.98
-    const ratio = Math.min(devicePixelRatio || 1, 1.7, 2350 / Math.max(w, h))
+    ratio = Math.min(pixelRatio(1.7), 2350 / Math.max(w, h))
     for (const layer of [canvas, backdrop]) {
       layer.width = Math.round(w * ratio)
       layer.height = Math.round(h * ratio)
@@ -279,6 +282,11 @@ export function createValuesScene(canvas, sphere, paletaInicial = VALORES.oscuro
     halo(background, w * 0.92, h * 0.77, w * 0.15, h * 0.19, p.vino + '62')
     halo(background, w * 0.83, h * 0.14, w * 0.23, h * 0.18, p.vino + '64')
     drawPlatform(background, w / 2, platformY, platformRadius, platformHeight, p)
+    ctx.drawImage(backdrop, 0, 0, w, h)
+    // Restaurar solo la banda que contiene las doce chispas animadas.
+    const top = Math.max(0, platformY - platformHeight - 10)
+    const bandHeight = Math.min(h - top, 2 * platformHeight + 20)
+    band = [0, top * ratio, backdrop.width, bandHeight * ratio, 0, top, w, bandHeight]
   }
 
   function setPalette(nueva) {
@@ -288,7 +296,7 @@ export function createValuesScene(canvas, sphere, paletaInicial = VALORES.oscuro
 
   function draw(time) {
     if (!w) return
-    ctx.drawImage(backdrop, 0, 0, w, h)
+    ctx.drawImage(backdrop, ...band)
     drawRingSparks(ctx, w / 2, platformY, platformRadius, platformHeight, time, p)
     sphereContext.clearRect(0, 0, sphereSize, sphereSize)
     paintBlochSphere(sphereContext, sphereSize / 2, sphereSize / 2, radius, time, { geometricRotation: true, paleta: p.esfera })

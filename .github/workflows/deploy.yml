@@ -25,8 +25,14 @@ jobs:
       - name: Install dependencies
         run: npm ci --legacy-peer-deps
 
+      - name: Verify motion and season logic
+        run: npm test
+
       - name: Build QPeru Website
         run: npm run build
+
+      - name: Check prerendered pages and asset budgets
+        run: npm run analyze
 
       - name: Deploy via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.4

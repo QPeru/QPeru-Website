@@ -1,3 +1,4 @@
+import { quality } from '../performance/quality'
 import { cards, ease, maxStagger, motionProfile, reveals, sceneSelector } from './animationConfig'
 import { measureText } from './textReveal'
 
@@ -8,7 +9,7 @@ function frames(type, travel, split) {
   else if (split) {
     const distance = percent ? `${percent * travel}%` : `${y * travel}px`
     from.transform = `translateY(${distance})${type === 'characters' ? ' rotateX(12deg)' : ''}`
-  } else if (type === 'card') from.transform = `translateY(${y * travel}px)`
+  } else if (type === 'card') from.transform = `translateY(${y * travel}px) scale(.985)`
   else if (type !== 'graphic') {
     from.translate = `0 ${(y ?? 20) * travel}px`
     if (type === 'button') from.scale = '.98'
@@ -62,8 +63,11 @@ export function createReveals(seen) {
   }
 
   function prepare(element, entry, profile) {
-    const type = entry === 'characters' && profile.compact && element.textContent.length > 10 ? 'words' : entry
-    const split = ['characters', 'words', 'lines'].includes(type) ? measureText(element, type) : null
+    const type = entry === 'characters' && (profile.compact || quality().name === 'low') && element.textContent.length > 10 ? 'words' : entry
+    let split
+    if (['characters', 'words', 'lines'].includes(type) && element.textContent.length < 1000) {
+      try { split = measureText(element, type) } catch { /* Entrada del bloque completo. */ }
+    }
     return { element, entry, type, split }
   }
 
@@ -75,7 +79,19 @@ export function createReveals(seen) {
     const now = performance.now()
     for (const { target: element, isIntersecting, boundingClientRect } of entries) {
       const info = pending.get(element)
-      if (!info || !isIntersecting) continue
+      if (!info) continue
+      // El HTML prerenderizado ya ha pintado el primer viewport. No volver
+      // a ocultarlo al hidratar. Las entradas siguientes mantienen la secuencia.
+      if (info.initial) {
+        info.initial = false
+        if (isIntersecting || (boundingClientRect.top < innerHeight && boundingClientRect.bottom > 0)) {
+          seen.add(element)
+          finish(element)
+          continue
+        }
+        element.dataset.qWait = ''
+      }
+      if (!isIntersecting) continue
       if (!element.isConnected || !boundingClientRect.height) {
         finish(element)
         continue
@@ -160,11 +176,11 @@ export function createReveals(seen) {
   document.addEventListener('pointerdown', interrupt)
 
   return {
-    observe(element, info) {
+    observe(element, info, initial) {
       if (!Object.hasOwn(reveals, info.entry) || seen.has(element) || pending.has(element)) return
       if (element.matches(':focus-within') || element.closest('[inert], [hidden]')) return
-      pending.set(element, info)
-      element.dataset.qWait = ''
+      pending.set(element, { ...info, initial })
+      if (!initial) element.dataset.qWait = ''
       watch(element)
     },
     remove: finish,

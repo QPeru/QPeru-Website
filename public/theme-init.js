@@ -1,12 +1,12 @@
-// Aplica el tema guardado antes del primer pintado (evita el destello oscuro → claro).
-// Es un script clásico y bloqueante en <head>: la CSP (script-src 'self') no permite
-// scripts en línea. Sin preferencia guardada no hace nada: el oscuro es el predeterminado.
+// Ajusta el color de la barra del navegador (meta theme-color) al tema guardado
+// antes del primer pintado. El atributo data-theme ya lo pone el script en línea
+// de index.html (permitido en la CSP por su hash); este archivo es externo para no
+// tener que cambiar ese hash. Sin preferencia clara se queda el color oscuro.
 (function () {
   try {
-    if (localStorage.getItem('qperu-theme') === 'light') {
-      document.documentElement.setAttribute('data-theme', 'light')
+    if (document.documentElement.getAttribute('data-theme') === 'light') {
       var meta = document.querySelector('meta[name="theme-color"]')
       if (meta) meta.setAttribute('content', '#F5F1E8')
     }
-  } catch (e) { /* almacenamiento bloqueado: se queda el oscuro */ }
+  } catch (e) { /* sin acceso al DOM: se queda el color oscuro */ }
 })()

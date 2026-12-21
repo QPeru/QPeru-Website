@@ -1,3 +1,4 @@
+import { pixelRatio } from '../performance/quality'
 import { useEffect, useRef } from 'react'
 import CampoEstelar from './CampoEstelar'
 import { drawMachuPicchu } from './misionIlustraciones'
@@ -51,7 +52,7 @@ export function PaisajeCuantico() {
     const dibujar = () => {
       if (!cerca || !medidas?.width || !medidas.height) return
       const { width, height } = medidas
-      const ratio = Math.min(devicePixelRatio || 1, 1.8)
+      const ratio = pixelRatio(1.8)
       // la paleta forma parte de la clave: un cambio de tema obliga a redibujar
       const escala = [width, height, ratio, paleta.current === MISION.claro ? 'claro' : 'oscuro'].join(':')
       if (escala === escalaAnterior) return

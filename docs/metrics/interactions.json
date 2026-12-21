@@ -1,0 +1,74 @@
+{
+  "memory": [
+    {
+      "label": "ciclo 1",
+      "JSHeapUsedSize": 9803064,
+      "Nodes": 5058,
+      "JSEventListeners": 2328
+    },
+    {
+      "label": "ciclo 2",
+      "JSHeapUsedSize": 10054236,
+      "Nodes": 5058,
+      "JSEventListeners": 2328
+    },
+    {
+      "label": "ciclo 3",
+      "JSHeapUsedSize": 10163512,
+      "Nodes": 5058,
+      "JSEventListeners": 2328
+    },
+    {
+      "label": "ciclo 4",
+      "JSHeapUsedSize": 10453888,
+      "Nodes": 5058,
+      "JSEventListeners": 2328
+    },
+    {
+      "label": "ciclo 5",
+      "JSHeapUsedSize": 10507064,
+      "Nodes": 5058,
+      "JSEventListeners": 2328
+    },
+    {
+      "label": "ciclo 6",
+      "JSHeapUsedSize": 10601408,
+      "Nodes": 5058,
+      "JSEventListeners": 2328
+    }
+  ],
+  "errors": [],
+  "calendar": "AUTO America/Lima",
+  "background": {
+    "hidden": true,
+    "paused": true,
+    "trimStopped": true
+  },
+  "parallax": {
+    "initial": 0.44678362573099417,
+    "early": 0.49403809485917544,
+    "settled": 0.5812865497076023,
+    "back": 0.44678362573099417
+  },
+  "motion": {
+    "letters": [
+      "Á",
+      "r",
+      "e",
+      "a",
+      "Ñ",
+      "🇵🇪"
+    ],
+    "words": 2,
+    "lines": 4,
+    "subtitle": true,
+    "stagger": [
+      480,
+      545,
+      610
+    ],
+    "hiddenCopies": true,
+    "disabled": true
+  },
+  "complete": true
+}

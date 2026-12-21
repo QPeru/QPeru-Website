@@ -91,16 +91,16 @@ function Orbita({ frontal = false }) {
 function MascotaRegional({ paisaje, lang }) {
   const esCondor = paisaje.mascota === 'condor'
   const imagen = esCondor
-    ? { src: '/imagenes/mascotas/condor_capucha.png', width: 1122, height: 1402 }
+    ? { src: '/imagenes/mascotas/condor_capucha-780.webp', small: '/imagenes/mascotas/condor_capucha-480.webp', width: 1122, height: 1402 }
     : mascotas.find(({ id }) => id === paisaje.mascota)
 
   return (
     <div className={`unete-personaje unete-personaje--${paisaje.id}`}>
       <Orbita />
       <picture>
-        {esCondor && <source srcSet="/imagenes/mascotas/condor_capucha.webp" type="image/webp" />}
+        <source media="(max-width: 900px)" srcSet={imagen.small} />
         <img src={imagen.src} width={imagen.width} height={imagen.height}
-          alt={lang === 'en' ? paisaje.nombreEn : paisaje.nombre} fetchPriority={esCondor ? 'high' : 'auto'} />
+          alt={lang === 'en' ? paisaje.nombreEn : paisaje.nombre} fetchpriority={esCondor ? 'high' : 'auto'} />
       </picture>
       <Orbita frontal />
     </div>
@@ -114,7 +114,8 @@ function Paisajes({ regiones, lang }) {
         {cultura.map((paisaje, i) => (
           <div className={`unete-panel unete-panel--${paisaje.id}`} key={paisaje.id} style={{ '--unete-orden': i }}>
             <div className="unete-panel-imagen" aria-hidden="true">
-              <img src={paisaje.origen} alt="" decoding="async" fetchPriority={paisaje.id === 'sierra' ? 'high' : 'auto'} />
+              <img src={paisaje.origen} srcSet={`${paisaje.origen.replace('.webp', '-440.webp')} 440w, ${paisaje.origen} ${paisaje.id === 'sierra' ? 900 : 800}w`}
+                sizes="(max-width: 700px) 40vw, 24vw" alt="" decoding="async" fetchpriority={paisaje.id === 'sierra' ? 'high' : 'auto'} />
             </div>
             <figure className="unete-panel-figura">
               <figcaption>

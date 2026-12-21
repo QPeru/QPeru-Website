@@ -1,4 +1,5 @@
-﻿import { useEffect, useRef } from 'react'
+import { ambientScene, pixelRatio, quality, watchQuality } from '../performance/quality'
+import { useEffect, useRef } from 'react'
 import { REGLAMENTO } from './paletasEscena'
 import { usePaletaEscena } from '../hooks/usePaletaEscena'
 
@@ -23,7 +24,7 @@ function puntoCurva(curva, t) {
 function ajustarLienzo(lienzo, ctx, limite) {
   const { width, height } = lienzo.getBoundingClientRect()
   if (!width || !height) return null
-  const escala = Math.min(window.devicePixelRatio || 1, width < 680 ? 1.25 : 1.65, Math.sqrt(limite / (width * height)))
+  const escala = Math.min(pixelRatio(1.65), Math.sqrt(limite / (width * height)))
   lienzo.width = Math.ceil(width * escala)
   lienzo.height = Math.ceil(height * escala)
   ctx.setTransform(escala, 0, 0, escala, 0, 0)
@@ -37,7 +38,7 @@ function crearCampo(campo) {
   const radio = Math.min(width * (compacto ? .46 : .15), height * .68)
   const cupula = []
   const filas = compacto ? 17 : 27
-  const columnas = compacto ? 40 : 79
+  const columnas = Math.round((compacto ? 40 : 79) * (.45 + quality().density * .55))
   for (let fila = 1; fila <= filas; fila++) {
     const latitud = fila / (filas + 1) * (Math.PI * .55)
     const anillo = Math.sin(latitud)
@@ -183,75 +184,29 @@ export default function ReglamentoEnergia() {
     const ctxOnda = onda.getContext('2d')
     if (!ctxCampo || !ctxOnda) return
 
-    const preferencia = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const eventos = new AbortController()
-    let visible = false
-    let escena
-    let malla
-    let inicio = null
-    let transcurrido = 0
-    let cuadro = 0
-
-    function dibujar(tiempo) {
-      if (escena) pintarCampo(escena, tiempo, paleta.current)
-      if (malla) pintarOnda(malla, tiempo, paleta.current)
-    }
-
-    function animar(ahora) {
-      dibujar((transcurrido + ahora - inicio) % CICLO)
-      cuadro = requestAnimationFrame(animar)
-    }
-
-    function detener() {
-      cancelAnimationFrame(cuadro)
-      if (inicio !== null) {
-        transcurrido = (transcurrido + performance.now() - inicio) % CICLO
-        inicio = null
-      }
-    }
-
-    function sincronizar() {
-      if (!visible || document.hidden || preferencia.matches) {
-        detener()
-        if (visible && !document.hidden && preferencia.matches) dibujar(0)
-        return
-      }
-      if (inicio === null) {
-        dibujar(transcurrido)
-        inicio = performance.now()
-        cuadro = requestAnimationFrame(animar)
-      }
-    }
+    let escena, malla
+    const reloj = ambientScene(hero, elapsed => {
+      if (escena) pintarCampo(escena, elapsed % CICLO, paleta.current)
+      if (malla) pintarOnda(malla, elapsed % CICLO, paleta.current)
+    }, 30)
 
     function redimensionar() {
       const medidasCampo = ajustarLienzo(campo, ctxCampo, 1_200_000)
       escena = medidasCampo && crearCampo(medidasCampo)
       malla = ajustarLienzo(onda, ctxOnda, 310_000)
-      if (visible && !document.hidden && inicio === null) dibujar(preferencia.matches ? 0 : transcurrido)
+      reloj.invalidate()
     }
-
     const tamano = new ResizeObserver(redimensionar)
-    const presencia = new IntersectionObserver(([entrada]) => {
-      visible = entrada.isIntersecting
-      sincronizar()
-    })
-    const opciones = { signal: eventos.signal }
-    preferencia.addEventListener('change', sincronizar, opciones)
-    document.addEventListener('visibilitychange', sincronizar, opciones)
-    // cambio de tema: con el bucle activo el próximo cuadro ya usa la paleta;
-    // si está detenido (movimiento reducido), se repinta el cuadro fijo
-    alCambiar.current = () => {
-      if (inicio === null && visible && !document.hidden) dibujar(preferencia.matches ? 0 : transcurrido)
-    }
+    // cambio de tema: repinta el cuadro actual si está a la vista (también sin
+    // bucle, con movimiento reducido); fuera de vista se pinta al volver
+    alCambiar.current = () => reloj.invalidate()
     tamano.observe(hero)
-    presencia.observe(hero)
-
+    const stop = watchQuality(redimensionar)
     return () => {
       alCambiar.current = null
-      eventos.abort()
+      stop()
       tamano.disconnect()
-      presencia.disconnect()
-      detener()
+      reloj.destroy()
     }
   }, [paleta, alCambiar])
 

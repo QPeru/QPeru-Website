@@ -350,7 +350,7 @@ export const content = {
       correo: 'Correo',
       privacidad: 'Política de privacidad',
       derechos: 'Todos los derechos reservados.',
-      creditoWeb: 'Diseñador y Desarrollador Web'
+      creditoWeb: 'Diseñador y Desarrollador Web: '
     }
   },
   en: {

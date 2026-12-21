@@ -16,11 +16,24 @@ function Icono({ d }) {
   )
 }
 
-function FotoNoticia({ foto, idioma, loading }) {
+function compactSource(foto) {
+  return foto?.compacto || (foto?.width === 1280 && foto.miniatura)
+}
+
+// Cuando la portada y la foto usan el mismo original, comparten el
+// candidato responsive para que el navegador reutilice una sola descarga.
+function photoSet(foto) {
+  const small = compactSource(foto)
+  if (!small) return undefined
+  return `${small} ${foto.compacto ? 800 : 907}w, ${foto.src} ${foto.width}w`
+}
+
+function FotoNoticia({ foto, idioma, loading, coversHeader }) {
   return (
     <figure className="nt-articulo__foto">
       <div className="nt-articulo__mascara">
-        <img src={foto.src} alt={foto.alt[idioma] || foto.alt.es} width={foto.width}
+        <img src={foto.src} srcSet={photoSet(foto)}
+          sizes={coversHeader ? '100vw' : '(max-width: 850px) 90vw, 800px'} alt={foto.alt[idioma] || foto.alt.es} width={foto.width}
           height={foto.height} loading={loading} decoding="async" />
       </div>
       <figcaption>{foto.titulo[idioma] || foto.titulo.es}</figcaption>
@@ -31,12 +44,15 @@ function FotoNoticia({ foto, idioma, loading }) {
 export default function NoticiaDetalle({ noticia }) {
   const { lang, t } = useLanguage()
   const textos = t.noticiasSeccion
-  const { titulo, resumen, cuerpo, autor, cargo, area, idioma, categoria, fecha, foto, fotos, imagen, portada } = localizarNoticia(noticia, lang)
+  const { titulo, resumen, cuerpo, autor, cargo, area, idioma, categoria, fecha, foto, fotos, imagen, portada, portadaCompacta } = localizarNoticia(noticia, lang)
   const formatoFecha = fecha && crearFormatoFecha(lang, {
     day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Lima',
   }).format(new Date(fecha))
   const [principal, ...galeria] = fotos ?? (foto ? [foto] : [])
   const fondo = portada || principal?.src || (imagen !== 'fachada' ? imagen : null)
+  const headerSet = portada
+    ? (portadaCompacta ? `${portadaCompacta} 640w, ${portada} 1200w` : undefined)
+    : photoSet(principal)
   const parrafos = [cuerpo].flat().filter(Boolean)
   const cargoAutor = cargo || area
   const palabras = [resumen, ...parrafos].join(' ').trim().split(/\s+/u).filter(Boolean).length
@@ -48,7 +64,8 @@ export default function NoticiaDetalle({ noticia }) {
       <header className="nt-articulo__cabecera" data-foto={fondo ? '' : undefined} data-portada={portada ? '' : undefined}>
         {fondo && (
           <div className="nt-articulo__fondo" aria-hidden="true">
-            <img src={fondo} alt="" style={{ objectPosition: portada ? undefined : principal?.posicion }} fetchPriority="high" />
+            <img src={fondo} srcSet={headerSet}
+              sizes={portada ? '(max-width: 720px) 100vw, 60vw' : '100vw'} alt="" style={{ objectPosition: portada ? undefined : principal?.posicion }} fetchpriority="high" />
           </div>
         )}
         <div className="nt-articulo__cabecera-interior">
@@ -62,7 +79,7 @@ export default function NoticiaDetalle({ noticia }) {
         <div className="nt-articulo__meta">
           {autor && (
             <div className="nt-articulo__autor" lang={idioma}>
-              <img src="/favicon.png" width="40" height="40" alt="" />
+              <img src="/favicon-96.webp" width="40" height="40" alt="" />
               <div><strong>{autor}</strong>{cargoAutor && <span>{cargoAutor}</span>}</div>
             </div>
           )}
@@ -77,7 +94,7 @@ export default function NoticiaDetalle({ noticia }) {
             {parrafos.map((parrafo) => <p key={parrafo}>{parrafo}</p>)}
           </div>
         )}
-        {principal && <FotoNoticia foto={principal} idioma={idioma} loading="lazy" />}
+        {principal && <FotoNoticia coversHeader={!portada} foto={principal} idioma={idioma} loading="lazy" />}
         {galeria.length > 0 && (
           <div className="nt-articulo__galeria">
             {galeria.map((item) => <FotoNoticia key={item.id} foto={item} idioma={idioma} loading="lazy" />)}

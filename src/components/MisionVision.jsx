@@ -1,3 +1,4 @@
+import { ambientScene, pixelRatio, watchQuality } from '../performance/quality'
 import { useEffect, useRef } from 'react'
 import { usePaletaEscena } from '../hooks/usePaletaEscena'
 import { drawBlochSphere, drawMachuPicchu } from './misionIlustraciones'
@@ -22,57 +23,34 @@ function useIllustration(draw, animated = false) {
     const ctx = canvas.getContext('2d')
     if (!ctx) return
 
-    const motion = matchMedia('(prefers-reduced-motion: reduce)')
-    let frame = 0
-    let elapsed = 0
-    let last = null
-    let visible = false
-    let width = 0
-    let height = 0
+    let width = 0, height = 0, ratio = 0
+    const scene = ambientScene(canvas, elapsed => {
+      if (width && height) draw(ctx, width, height, elapsed / 1000, paleta.current)
+    }, animated ? 40 : 0)
 
-    function render(now) {
-      frame = 0
-      if (last !== null) elapsed += Math.min(now - last, 64) / 1000
-      last = now
-      if (width && height) draw(ctx, width, height, elapsed, paleta.current)
-      if (animated && visible && !document.hidden && !motion.matches) frame = requestAnimationFrame(render)
+    function size() {
+      if (!width || !height) return
+      ratio = pixelRatio()
+      canvas.width = Math.ceil(width * ratio)
+      canvas.height = Math.ceil(height * ratio)
+      ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0)
+      scene.invalidate()
     }
-
-    function sync() {
-      cancelAnimationFrame(frame)
-      last = null
-      if (visible && !document.hidden) render(performance.now())
-    }
-
     const dimensions = new ResizeObserver(([entry]) => {
       width = entry.contentRect.width
       height = entry.contentRect.height
-      if (!width || !height) return
-      const scale = Math.min(devicePixelRatio || 1, 2)
-      canvas.width = Math.ceil(width * scale)
-      canvas.height = Math.ceil(height * scale)
-      ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0)
-      sync()
+      size()
     })
     dimensions.observe(canvas)
-    // cambio de tema: repinta el cuadro actual (aunque no haya bucle)
-    alCambiar.current = () => { if (width && height) draw(ctx, width, height, elapsed, paleta.current) }
-
-    const intersection = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting
-      sync()
-    })
-    intersection.observe(canvas)
-    if (animated) motion.addEventListener('change', sync)
-    document.addEventListener('visibilitychange', sync)
-
+    // cambio de tema: repinta el cuadro actual si está a la vista (también sin
+    // bucle); fuera de vista se pinta con la paleta nueva al volver
+    alCambiar.current = () => scene.invalidate()
+    const stop = watchQuality(() => { if (ratio !== pixelRatio()) size() })
     return () => {
       alCambiar.current = null
-      cancelAnimationFrame(frame)
+      stop()
       dimensions.disconnect()
-      intersection.disconnect()
-      motion.removeEventListener('change', sync)
-      document.removeEventListener('visibilitychange', sync)
+      scene.destroy()
     }
   }, [draw, animated, paleta, alCambiar])
 

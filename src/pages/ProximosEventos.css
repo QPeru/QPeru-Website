@@ -504,6 +504,8 @@
   to { transform: scale(1.08); }
 }
 
+.agenda-fondo picture { display: contents; }
+
 /* Tema claro: solo el fondo exterior pasa a papel. El pase de diapositivas
    (.agenda-marco) va sobre fotos y es una isla oscura: conserva sus --agenda-*
    (--agenda-fondo también rellena el botón de archivo, por eso no se toca). */

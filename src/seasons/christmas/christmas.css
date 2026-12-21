@@ -1,0 +1,85 @@
+.solstice-overlay, .solstice, .solstice svg {
+  pointer-events: none;
+  user-select: none;
+}
+.solstice-overlay { --header: 72px; }
+.solstice-snow {
+  position: fixed;
+  inset: var(--header) 0 0;
+  width: 100%;
+  height: calc(100% - var(--header));
+  z-index: 7;
+  pointer-events: none;
+}
+:root[data-theme='light'] .solstice-snow { opacity: .78; }
+.solstice { position: absolute; z-index: 3; inset-inline: 0; }
+.solstice-lights { top: var(--header); z-index: 8; overflow: clip; }
+.solstice-garland { display: block; width: 100%; height: 32px; }
+.solstice-stocking {
+  position: absolute;
+  top: .4vw;
+  width: clamp(18px,2.75vw,46px);
+  transform-origin: 34% top;
+}
+.solstice-stocking.left { left: min(13vw,225px); }
+.solstice-stocking.right { right: min(13vw,225px); transform: scaleX(-1); }
+.solstice-landscape { bottom: 3%; height: 0; }
+.solstice-tree, .solstice-deer { position: absolute; bottom: 0; }
+.solstice-tree { right: 15%; width: clamp(74px,10vw,160px); }
+.solstice-deer { right: 4%; width: clamp(65px,9vw,144px); }
+.solstice-head { transform-origin: 75px 92px; }
+.qi-footer:has(.solstice-footer) { position: relative; }
+.solstice-footer { inset-block: 0; overflow: clip; }
+.solstice-footer .solstice-tree { left: auto; right: .4vw; top: 7%; width: min(5vw,95px); }
+.solstice-footer .solstice-deer { right: auto; left: .3vw; bottom: 17%; width: min(4.8vw,82px); }
+@media (max-width: 800px) {
+  .solstice-footer .solstice-tree { width: 46px; right: 7%; top: 56%; }
+  .solstice-footer .solstice-deer { display: none; }
+  .solstice-landscape .solstice-tree { left: 5%; right: auto; }
+  .solstice-landscape .solstice-deer { right: 5%; }
+}
+@media (max-width: 590px) {
+  .solstice-footer .solstice-tree { top: 1.1rem; width: 46px; right: 6%; }
+  .solstice-footer .solstice-deer { display: block; width: 63px; left: auto; right: 8%; bottom: 47%; }
+  .solstice-garland { height: 23px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .solstice-lights, .solstice-landscape, .solstice-snow { animation: solstice-in .65s ease-out both; }
+  .solstice-stocking { animation: solstice-sway 5.6s ease-in-out infinite alternate; }
+  .solstice-stocking.right { animation-delay: -3s; }
+  .solstice-head { animation: solstice-nod 8s ease-in-out infinite; }
+  .solstice-garland { animation: solstice-light 3.8s ease-in-out infinite alternate; }
+  .solstice:not([data-playing]) :is(.solstice-stocking,.solstice-head,.solstice-garland) { animation-play-state: paused; }
+}
+@keyframes solstice-sway { from { rotate: -5deg; } to { rotate: 6deg; } }
+@keyframes solstice-nod { 0%, 35%, 80%, 100% { rotate: 0deg; } 55% { rotate: -10deg; } 69% { rotate: 2deg; } }
+@keyframes solstice-light { from { opacity: .68; } to { opacity: 1; } }
+@keyframes solstice-in { from { opacity: 0; } }
+@media print { .solstice, .solstice-overlay { display: none; } }
+
+/* La nevada sustituye los campos estelares en todas las rutas. */
+html[data-season="christmas"] main:has(> .qi-presentacion) { --inicio-estrellas: none; }
+html[data-season="christmas"] :is(.agenda-estrellas,.nt-articulo-cielo,.achievement-estrellas,.qi-cielo) {
+  display: none;
+  animation: none;
+}
+.solstice-festoon {
+  position: absolute;
+  inset-block-start: 0;
+  width: clamp(134px, 17vw, 295px);
+}
+.solstice-festoon.left { left: 0; }
+.solstice-festoon.right { right: 0; transform: scaleX(-1); }
+.solstice-lights, .solstice-notice { height: clamp(89px,10vw,164px); }
+.solstice-notice { top: 0; }
+.solstice-notice .solstice-festoon { width: min(21%,160px); }
+html[data-season="christmas"]:not(:has(.qhero)) .solstice-lights .solstice-festoon { width: min(9vw,145px); }
+html[data-season="christmas"]:not(:has(.qhero)) .solstice-stocking { width: min(1.8vw,28px); left: 1%; top: 2.7vw; }
+html[data-season="christmas"]:not(:has(.qhero)) .solstice-stocking.right { left: auto; right: 1%; }
+@media (max-width: 800px) {
+  .solstice-lights .solstice-festoon { width: 26vw; }
+  .solstice-stocking.left { left: 20%; }
+  .solstice-stocking.right { right: 20%; }
+  html[data-season="christmas"]:not(:has(.qhero)) .solstice-lights .solstice-festoon { width: 16vw; }
+  html[data-season="christmas"]:not(:has(.qhero)) .solstice-stocking { display: none; }
+}

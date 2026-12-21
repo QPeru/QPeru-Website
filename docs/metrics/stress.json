@@ -1,0 +1,452 @@
+[
+  {
+    "label": "init",
+    "Nodes": 1086,
+    "JSEventListeners": 495,
+    "JSHeapUsedSize": 4344500,
+    "activeListeners": [
+      10,
+      10
+    ],
+    "dom": [
+      606,
+      20,
+      1
+    ]
+  },
+  {
+    "label": "toggle1",
+    "Nodes": 1086,
+    "JSEventListeners": 495,
+    "JSHeapUsedSize": 4425960,
+    "activeListeners": [
+      10,
+      10
+    ],
+    "dom": [
+      606,
+      20,
+      1
+    ]
+  },
+  {
+    "label": "toggle2",
+    "Nodes": 1086,
+    "JSEventListeners": 495,
+    "JSHeapUsedSize": 4569128,
+    "activeListeners": [
+      10,
+      10
+    ],
+    "dom": [
+      606,
+      20,
+      1
+    ]
+  },
+  {
+    "label": "toggle3",
+    "Nodes": 1086,
+    "JSEventListeners": 495,
+    "JSHeapUsedSize": 4636788,
+    "activeListeners": [
+      10,
+      10
+    ],
+    "dom": [
+      606,
+      20,
+      1
+    ]
+  },
+  {
+    "label": "toggle4",
+    "Nodes": 1086,
+    "JSEventListeners": 495,
+    "JSHeapUsedSize": 4730540,
+    "activeListeners": [
+      10,
+      10
+    ],
+    "dom": [
+      606,
+      20,
+      1
+    ]
+  },
+  {
+    "label": "toggle5",
+    "Nodes": 1086,
+    "JSEventListeners": 495,
+    "JSHeapUsedSize": 4751016,
+    "activeListeners": [
+      10,
+      10
+    ],
+    "dom": [
+      606,
+      20,
+      1
+    ]
+  },
+  {
+    "label": "toggle6",
+    "Nodes": 1086,
+    "JSEventListeners": 495,
+    "JSHeapUsedSize": 4761296,
+    "activeListeners": [
+      10,
+      10
+    ],
+    "dom": [
+      606,
+      20,
+      1
+    ]
+  },
+  {
+    "label": "route1",
+    "Nodes": 1075,
+    "JSEventListeners": 497,
+    "JSHeapUsedSize": 5219704,
+    "activeListeners": [
+      10,
+      10
+    ],
+    "dom": [
+      608,
+      20,
+      1
+    ]
+  },
+  {
+    "label": "route2",
+    "Nodes": 1075,
+    "JSEventListeners": 497,
+    "JSHeapUsedSize": 5416056,
+    "activeListeners": [
+      10,
+      10
+    ],
+    "dom": [
+      608,
+      20,
+      1
+    ]
+  },
+  {
+    "label": "route3",
+    "Nodes": 1075,
+    "JSEventListeners": 497,
+    "JSHeapUsedSize": 5513052,
+    "activeListeners": [
+      10,
+      10
+    ],
+    "dom": [
+      608,
+      20,
+      1
+    ]
+  },
+  {
+    "label": "route4",
+    "Nodes": 1075,
+    "JSEventListeners": 497,
+    "JSHeapUsedSize": 5684360,
+    "activeListeners": [
+      10,
+      10
+    ],
+    "dom": [
+      608,
+      20,
+      1
+    ]
+  },
+  {
+    "label": "route5",
+    "Nodes": 1075,
+    "JSEventListeners": 497,
+    "JSHeapUsedSize": 5737364,
+    "activeListeners": [
+      10,
+      10
+    ],
+    "dom": [
+      608,
+      20,
+      1
+    ]
+  },
+  {
+    "label": "route6",
+    "Nodes": 1075,
+    "JSEventListeners": 497,
+    "JSHeapUsedSize": 5762900,
+    "activeListeners": [
+      10,
+      10
+    ],
+    "dom": [
+      608,
+      20,
+      1
+    ]
+  },
+  {
+    "label": "route7",
+    "Nodes": 1075,
+    "JSEventListeners": 497,
+    "JSHeapUsedSize": 5803608,
+    "activeListeners": [
+      10,
+      10
+    ],
+    "dom": [
+      608,
+      20,
+      1
+    ]
+  },
+  {
+    "label": "route8",
+    "Nodes": 1075,
+    "JSEventListeners": 497,
+    "JSHeapUsedSize": 6108272,
+    "activeListeners": [
+      10,
+      10
+    ],
+    "dom": [
+      608,
+      20,
+      1
+    ]
+  },
+  {
+    "label": "route9",
+    "Nodes": 1075,
+    "JSEventListeners": 497,
+    "JSHeapUsedSize": 6215988,
+    "activeListeners": [
+      10,
+      10
+    ],
+    "dom": [
+      608,
+      20,
+      1
+    ]
+  },
+  {
+    "label": "route10",
+    "Nodes": 1075,
+    "JSEventListeners": 497,
+    "JSHeapUsedSize": 6231644,
+    "activeListeners": [
+      10,
+      10
+    ],
+    "dom": [
+      608,
+      20,
+      1
+    ]
+  },
+  {
+    "label": "route11",
+    "Nodes": 1075,
+    "JSEventListeners": 497,
+    "JSHeapUsedSize": 6234592,
+    "activeListeners": [
+      10,
+      10
+    ],
+    "dom": [
+      608,
+      20,
+      1
+    ]
+  },
+  {
+    "label": "route12",
+    "Nodes": 1075,
+    "JSEventListeners": 497,
+    "JSHeapUsedSize": 6195336,
+    "activeListeners": [
+      10,
+      10
+    ],
+    "dom": [
+      608,
+      20,
+      1
+    ]
+  },
+  {
+    "label": "route13",
+    "Nodes": 1075,
+    "JSEventListeners": 497,
+    "JSHeapUsedSize": 6236684,
+    "activeListeners": [
+      10,
+      10
+    ],
+    "dom": [
+      608,
+      20,
+      1
+    ]
+  },
+  {
+    "label": "route14",
+    "Nodes": 1075,
+    "JSEventListeners": 497,
+    "JSHeapUsedSize": 6236900,
+    "activeListeners": [
+      10,
+      10
+    ],
+    "dom": [
+      608,
+      20,
+      1
+    ]
+  },
+  {
+    "label": "route15",
+    "Nodes": 1075,
+    "JSEventListeners": 497,
+    "JSHeapUsedSize": 6222284,
+    "activeListeners": [
+      10,
+      10
+    ],
+    "dom": [
+      608,
+      20,
+      1
+    ]
+  },
+  {
+    "label": "route16",
+    "Nodes": 1075,
+    "JSEventListeners": 497,
+    "JSHeapUsedSize": 6226924,
+    "activeListeners": [
+      10,
+      10
+    ],
+    "dom": [
+      608,
+      20,
+      1
+    ]
+  },
+  {
+    "label": "route17",
+    "Nodes": 1075,
+    "JSEventListeners": 497,
+    "JSHeapUsedSize": 6276328,
+    "activeListeners": [
+      10,
+      10
+    ],
+    "dom": [
+      608,
+      20,
+      1
+    ]
+  },
+  {
+    "label": "route18",
+    "Nodes": 1075,
+    "JSEventListeners": 497,
+    "JSHeapUsedSize": 6304116,
+    "activeListeners": [
+      10,
+      10
+    ],
+    "dom": [
+      608,
+      20,
+      1
+    ]
+  },
+  {
+    "label": "route19",
+    "Nodes": 1075,
+    "JSEventListeners": 497,
+    "JSHeapUsedSize": 6339108,
+    "activeListeners": [
+      10,
+      10
+    ],
+    "dom": [
+      608,
+      20,
+      1
+    ]
+  },
+  {
+    "label": "route20",
+    "Nodes": 1075,
+    "JSEventListeners": 497,
+    "JSHeapUsedSize": 6343880,
+    "activeListeners": [
+      10,
+      10
+    ],
+    "dom": [
+      608,
+      20,
+      1
+    ]
+  },
+  {
+    "label": "route21",
+    "Nodes": 1075,
+    "JSEventListeners": 497,
+    "JSHeapUsedSize": 6334920,
+    "activeListeners": [
+      10,
+      10
+    ],
+    "dom": [
+      608,
+      20,
+      1
+    ]
+  },
+  {
+    "label": "route22",
+    "Nodes": 1075,
+    "JSEventListeners": 497,
+    "JSHeapUsedSize": 6351076,
+    "activeListeners": [
+      10,
+      10
+    ],
+    "dom": [
+      608,
+      20,
+      1
+    ]
+  },
+  {
+    "label": "rest",
+    "Nodes": 1075,
+    "JSEventListeners": 497,
+    "JSHeapUsedSize": 6376852,
+    "activeListeners": [
+      10,
+      10
+    ],
+    "dom": [
+      608,
+      20,
+      1
+    ]
+  }
+]

@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef } from 'react'
 import { Routes, Route, useLocation, Navigate } from 'react-router-dom'
+import SeasonController from './seasons/SeasonController'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import VideoBackground from './components/VideoBackground'
@@ -7,6 +8,7 @@ import { useLanguage } from './context/LanguageContext'
 import { normalizePath, pageMetadata } from './data/seo'
 import { localizarNoticia, NOTICIAS, rutaNoticia } from './data/noticias'
 import { esHashInvestigacion } from './data/navegacionInvestigacion'
+import { useRouteMotion } from './animations/useRouteMotion'
 import { usePageMotion } from './animations/usePageMotion'
 import './paginasInternas.css'
 
@@ -33,22 +35,9 @@ const interfaceCopy = {
 }
 
 function ScrollManager() {
-  const { pathname, hash } = useLocation()
+  const { pathname } = useLocation()
+  useRouteMotion()
   usePageMotion(normalizePath(pathname))
-
-  useEffect(() => {
-    if (hash) {
-      const el = document.getElementById(hash.slice(1))
-      if (el) {
-        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
-        el.scrollIntoView({ behavior: reduce ? 'instant' : 'smooth', block: 'start' })
-        return
-      }
-    }
-    const esNoticia = normalizePath(pathname).startsWith('/noticias/')
-    window.scrollTo({ top: 0, behavior: esNoticia ? 'instant' : 'auto' })
-  }, [pathname, hash])
-
   return null
 }
 
@@ -101,6 +90,7 @@ export default function App() {
             <Route path="*" element={noEncontrada} />
           </Routes>
           <ScrollManager />
+          <SeasonController />
         </Suspense>
       </main>
       <Footer />

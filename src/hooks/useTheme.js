@@ -1,8 +1,8 @@
 import { useCallback, useSyncExternalStore } from 'react'
 
-// El tema vive en el atributo data-theme de <html>. public/theme-init.js lo aplica
-// antes del primer pintado; aquí solo se lee y se cambia, así el DOM es siempre la
-// fuente de verdad. Sin atributo = oscuro (el predeterminado del sitio).
+// El tema vive en el atributo data-theme de <html>. El script en línea de
+// index.html lo aplica antes del primer pintado; aquí solo se lee y se cambia, así
+// el DOM es siempre la fuente de verdad. Todo lo que no sea 'light' es oscuro.
 //
 // No hay un Provider de React a propósito: si el tema viajara por contexto, su
 // cambio durante la hidratación alcanzaría las rutas lazy aún sin hidratar dentro
@@ -37,8 +37,7 @@ export function aplicarTema(tema, guardar = true) {
   // se animarían a la vez. Se reactivan dos cuadros después (ver index.css).
   raiz.classList.add('tema-cambiando')
   requestAnimationFrame(() => requestAnimationFrame(() => raiz.classList.remove('tema-cambiando')))
-  if (tema === 'light') raiz.setAttribute('data-theme', 'light')
-  else raiz.removeAttribute('data-theme')
+  raiz.setAttribute('data-theme', tema === 'light' ? 'light' : 'dark')
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', COLOR_BARRA[tema])
   if (guardar) {
     try { localStorage.setItem(CLAVE, tema) } catch { /* almacenamiento bloqueado */ }

@@ -377,7 +377,7 @@
   inset-block: 0 70px;
   width: min(32vw, 470px);
   pointer-events: none;
-  background: url('/imagenes/unete/unete-sierra.webp') 50% 40% / cover no-repeat;
+  background: url('/imagenes/unete/unete-sierra-440.webp') 50% 40% / cover no-repeat;
   mask-image: radial-gradient(ellipse 98% 53% at 0% 52%, #000 12%, transparent 94%);
   opacity: .14;
   filter: saturate(.65);

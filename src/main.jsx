@@ -21,13 +21,15 @@ const application = (
 
 const currentPath = normalizePath(location.pathname)
 const matchingPage = root.dataset.prerendered === currentPath
-const savedLanguage = localStorage.getItem('qperu-lang')
+let savedLanguage
+try { savedLanguage = localStorage.getItem('qperu-lang') } catch { /* Navegación sin almacenamiento. */ }
 const routeVariant = (currentPath === '/noticias' && location.search)
   || (currentPath === '/sobre-nosotros' && (location.hash.startsWith('#area-') || esHashInvestigacion(location.hash)))
 
-// The build renders the default language. A saved language and URL-driven routes
-// can render different tree structures on the client. The theme does not matter:
-// public/theme-init.js applies it before paint and useTheme hydrates as 'dark'.
+// The build renders the default language. Saved language preferences and
+// URL-driven routes can render different tree structures on the client. The
+// theme does not matter: index.html applies it before paint and useTheme
+// hydrates as 'dark'.
 if (matchingPage && (!savedLanguage || savedLanguage === 'es') && !routeVariant) {
   ReactDOM.hydrateRoot(root, application)
 } else {

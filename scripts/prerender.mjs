@@ -59,7 +59,10 @@ for (const path of [...publicPaths, '/404']) {
     `<link rel="preload" as="image" href="/imagenes/portada/quantum-poster-mobile.webp" media="${mobilePortrait}" fetchpriority="high">`,
     '<link rel="preload" as="image" href="/imagenes/portada/quantum-poster.webp" media="(width > 600px), (aspect-ratio > 3/4)" fetchpriority="high">',
   )
-  if (path === '/proximos-eventos') preload.unshift('<link rel="preload" as="image" href="/imagenes/eventos/proximos/agenda-costa.webp" fetchpriority="high">')
+  if (path === '/proximos-eventos') preload.unshift(
+    '<link rel="preload" as="image" href="/imagenes/eventos/proximos/agenda-costa-900.webp" media="(max-width: 700px)" fetchpriority="high">',
+    '<link rel="preload" as="image" href="/imagenes/eventos/proximos/agenda-costa.webp" media="(width > 700px)" fetchpriority="high">',
+  )
   if (path === '/noticias') preload.unshift('<link rel="preload" as="image" href="/imagenes/noticias/noticias-planeta.webp" fetchpriority="high">')
   const head = template
     .replace(/<title>.*?<\/title>/, `<title>${escape(metadata.title)}</title>`)

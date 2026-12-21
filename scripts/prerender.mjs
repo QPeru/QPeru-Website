@@ -34,7 +34,14 @@ function routeAssets(path) {
     if (!template.includes(`"/${entry.file}"`)) assets.add(`<link rel="modulepreload" href="/${entry.file}">`)
   }
   const page = articles.has(path) ? 'NoticiaDetalle' : routeFiles[path]
-  if (page) collect(`src/pages/${page}.jsx`)
+  if (page) {
+    // Al compartir módulos entre entradas dinámicas, Vite puede generar
+    // una clave con hash y conservar el nombre de página en la entrada.
+    const source = `src/pages/${page}.jsx`
+    const key = manifest[source] ? source : Object.keys(manifest).find(key =>
+      manifest[key].isDynamicEntry && manifest[key].name === page)
+    collect(key ?? source)
+  }
   return [...assets]
 }
 

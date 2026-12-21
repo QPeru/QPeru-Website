@@ -35,32 +35,32 @@ export const reveals = {
 
 export const sceneSelector = [
   'section', 'footer', '[data-scene]', '.ev-hero', '.ev-propuesta', '.nt-articulo__cabecera',
-  '.investigacion-portada', '.acerca-cabecera', '.nt-articulo__lectura', '.nt-cuerpo', '.unete-cierre',
+  '.portada-area', '.acerca-cabecera', '.nt-articulo__lectura', '.nt-cuerpo', '.unete-cierre',
 ].join(', ')
 const excluded = [
   '[data-animation-disabled="true"]', 'dialog', '[role="dialog"]', '[role="status"]', '.solo-lectores',
   '.qcc-card', '.rex-herramientas', '.rex-recorrido', '.rex-lateral', '.rex-listado', '.rex-mundo', '.rex-camara',
-  '.area-toc', '.regla-mas', '.agenda-controles', '.ev-filtros', '.nt-planeta__vista',
+  '.regla-mas', '.agenda-controles', '.ev-filtros', '.nt-planeta__vista',
 ].join(', ')
 
 // Elementos internos de una composición que ya se desplaza como una unidad.
 const internal = [
   '.qi-footer-logo img', '.agenda-mascota img', '.unete-personaje img', '.qi-mapa img', '.reglamento-hero__palacio img',
   '.ev-hero__plano img', '.agenda-fondo img', '.nt-articulo__autor img', '.unete-acceso img', '.acerca-presentacion h1 img',
-  '.qi-evento-meta time', '.nt-articulo__meta time', '.investigacion-foto img', '.unete-acceso small',
+  '.qi-evento-meta time', '.nt-articulo__meta time', '.portada-area__foto img', '.unete-acceso small',
 ].join(', ')
 
 export const cards = [
   'article:not(.nt-articulo, .agenda-lamina)', '.card', '.colab-card', '.acerca-panel', '.acerca-atributos > div',
-  '.interior-organizacion li', '.area-lista > li', '.qi-bento > li', '.qi-retratos > li', '.qi-red-confirmada > li',
-  '.reglas > li', '.unete-beneficios > li', '.investigacion-equipo > li', '.investigacion-lineas > li',
-  '.investigacion-metodo > li', '.investigacion-reclutamiento', '.investigacion-indice li',
+  '.interior-organizacion li', '.detalle-area__lista > li', '.qi-bento > li', '.qi-retratos > li', '.qi-red-confirmada > li',
+  '.reglas > li', '.unete-beneficios > li', '.detalle-area__equipo > li', '.detalle-area__lineas > li',
+  '.detalle-area__metodo > li', '.investigacion-reclutamiento', '.detalle-area__indice li',
 ].join(', ')
 
 const labels = [
-  '.eyebrow', '.qi-etiqueta', '.unete-etiqueta', '.rex-etiqueta', '.investigacion-marca', '.reglamento-hero__ceja',
+  '.eyebrow', '.qi-etiqueta', '.unete-etiqueta', '.rex-etiqueta', '.reglamento-hero__ceja',
   '.qmv-kicker', '.nt-articulo__categoria', '.agenda-categoria', '.ev-badge', '.nt-card__tipo', '.qi-evento-meta',
-  '.regla-n', '.tm-rol', '.tm-uni', '.investigacion-cargo', '.qi-retratos li > span', '.nt-articulo__meta',
+  '.regla-n', '.tm-rol', '.tm-uni', '.detalle-area__cargo', '.qi-retratos li > span', '.nt-articulo__meta',
   '.qi-footer li', '.qi-footer .social-row', '.qi-footer-rejilla > div > a[href^="mailto:"]',
   'small', 'label', 'figcaption', 'time', 'dt',
 ].join(', ')
@@ -78,13 +78,13 @@ const defaults = [
   ['h2', 'words'],
   ['h3, h4, .acerca-panel-titulo', 'subtitle'],
   ['p, dd', 'lines'],
-  ['.interior-articulos .btn, .investigacion-cta, .investigacion-enlace', 'button', 'card'],
+  ['.interior-articulos .btn, .detalle-area__cta, .detalle-area__enlace', 'button', 'card'],
   [actions, 'button'],
   ['.qi-footer-logo', 'graphic', 'decoration'],
   ['.campo-estelar, .agenda-estrellas, .reglamento-energia--campo, .nt-articulo-cielo > div', null, 'stars'],
   ['.qhero-media__poster, .qhero-media__video, .agenda-fondo, .nt-articulo__fondo img, .unete-panel-imagen img, .ev-hero__plano', null, 'background'],
-  ['.qi-grafico, .nt-hero__arquitectura, .reglamento-hero__palacio, .agenda-escena, .unete-personaje, .qi-mapa, .investigacion-separador', 'graphic', 'decoration'],
-  ['.investigacion-atomo, .investigacion-chacana-lateral, .tm-nivel__bar, .ev-hero__barra, .area-h__num', null, 'decoration'],
+  ['.qi-grafico, .nt-hero__arquitectura, .reglamento-hero__palacio, .agenda-escena, .unete-personaje, .qi-mapa, .detalle-area__separador', 'graphic', 'decoration'],
+  ['.portada-area__atomo, .portada-area__chacana-lateral, .tm-nivel__bar, .ev-hero__barra', null, 'decoration'],
   ['.nt-hero__planeta, .qmv-art, .qcc-stage, .rex-escenario', 'graphic', 'object'],
   ['.nt-card__foto, img', 'image', 'image'],
 ]

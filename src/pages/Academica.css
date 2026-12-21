@@ -1,0 +1,5 @@
+#area-academica {
+  --boton-borde: var(--area-color);
+  --boton-fondo: linear-gradient(#89630b, #684904);
+  --boton-hover: linear-gradient(#926b0e, #785308);
+}

@@ -1,9 +1,28 @@
+import { lazy } from 'react'
 import { useLocation } from 'react-router-dom'
+import { useLanguage } from '../context/LanguageContext'
+import { areaPorHash } from '../data/navegacion'
 import Equipo from '../components/Equipo'
-import Investigacion from './Investigacion'
-import { esHashInvestigacion } from '../data/navegacionInvestigacion'
+import PortadaArea from '../components/PortadaArea'
+
+const paginas = {
+  academica: lazy(() => import('./Academica')),
+  investigacion: lazy(() => import('./Investigacion')),
+  relaciones: lazy(() => import('./Relaciones')),
+  operaciones: lazy(() => import('./Operaciones')),
+}
 
 export default function SobreNosotros() {
   const { hash } = useLocation()
-  return esHashInvestigacion(hash) ? <Investigacion /> : <Equipo />
+  const { lang } = useLanguage()
+  const area = areaPorHash(hash)
+  if (!area) return <Equipo />
+
+  const Contenido = paginas[area.id] || Equipo
+  return (
+    <div key={area.id} id={`area-${area.id}`} style={{ '--area-color': area.color }}>
+      <PortadaArea area={area} idioma={lang} />
+      <Contenido area={area} />
+    </div>
+  )
 }

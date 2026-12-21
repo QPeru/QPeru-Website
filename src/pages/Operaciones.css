@@ -1,0 +1,5 @@
+#area-operaciones {
+  --boton-borde: var(--area-color);
+  --boton-fondo: linear-gradient(#117964, #0d6151);
+  --boton-hover: linear-gradient(#12816c, #0e6958);
+}

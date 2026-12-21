@@ -1,0 +1,7 @@
+#area-relaciones {
+  --boton-borde: var(--area-color);
+  --boton-fondo: linear-gradient(#7344d2, #5930ac);
+  --boton-hover: linear-gradient(#794ada, #6739bb);
+}
+
+#area-relaciones .detalle-area__lineas { grid-template-columns: minmax(0, 1fr); }

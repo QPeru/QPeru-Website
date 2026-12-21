@@ -7,7 +7,7 @@ import VideoBackground from './components/VideoBackground'
 import { useLanguage } from './context/LanguageContext'
 import { normalizePath, pageMetadata } from './data/seo'
 import { localizarNoticia, NOTICIAS, rutaNoticia } from './data/noticias'
-import { esHashInvestigacion } from './data/navegacionInvestigacion'
+import { areaPorHash } from './data/navegacion'
 import { useRouteMotion } from './animations/useRouteMotion'
 import { usePageMotion } from './animations/usePageMotion'
 import './paginasInternas.css'
@@ -44,6 +44,7 @@ function ScrollManager() {
 export default function App() {
   const { pathname, hash } = useLocation()
   const path = normalizePath(pathname)
+  const portadaDeArea = path === '/sobre-nosotros' && areaPorHash(hash)
   const { t, lang } = useLanguage()
   const [skipLink, missing, back] = interfaceCopy[lang]
   const main = useRef(null)
@@ -74,7 +75,7 @@ export default function App() {
 
   return (
     <>
-      {rutasConVideo.has(path) && !(path === '/sobre-nosotros' && esHashInvestigacion(hash)) && <VideoBackground />}
+      {rutasConVideo.has(path) && !portadaDeArea && <VideoBackground />}
       <a className="skip-link" href="#contenido-principal" onClick={(event) => {
         event.preventDefault()
         main.current.focus()

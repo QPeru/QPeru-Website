@@ -18,3 +18,85 @@
   --detalle-seleccion: #510e18;
   color-scheme: dark;
 }
+
+/* Las piezas se limitan a la guarda y a las dos primeras secciones.
+   La escena del Titicaca conserva su propia composición y controles. */
+#area-investigacion .detalle-area__separador { --ancho-emblema: clamp(4.6rem, 7.8vw, 7.2rem); }
+#area-investigacion .chavin-guarda { font-size: clamp(1.95rem, 3.45vw, 3.5rem); }
+.chavin-cabeza {
+  position: relative;
+  z-index: 1;
+  width: var(--ancho-emblema);
+}
+.chavin-cabeza, .chavin-piezas { pointer-events: none; user-select: none; }
+.chavin-piezas {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-evenly;
+  width: min(100%, 21rem);
+  margin-top: clamp(1.3rem, 2.3vw, 2rem);
+  view-timeline-name: --piezas-chavin;
+}
+
+.chavin-pieza { position: relative; }
+.chavin-pieza--botella { width: 42%; }
+.chavin-pieza--vaso { width: 31%; }
+.chavin-piezas--individual { width: min(72%, 16rem); }
+.chavin-pieza--figura { width: 58%; }
+.chavin-pieza::before {
+  content: '';
+  position: absolute;
+  inset: auto -8% -3.5%;
+  height: 8%;
+  background: radial-gradient(ellipse, #170a0766, transparent 68%);
+}
+
+@media (max-width: 570px) {
+  .chavin-piezas { width: min(76%, 15rem); margin: 1.4rem auto .45rem; }
+  #areas-investigacion .detalle-area__titulo-ilustrado {
+    display: flex;
+    align-items: center;
+    gap: clamp(.6rem, 3vw, 1rem);
+  }
+  #areas-investigacion .detalle-area__titulo-ilustrado h2 { overflow-wrap: normal; }
+  .chavin-piezas--individual { flex: 0 1 auto; min-width: 0; width: min(23vw, 6.25rem); margin: 0; }
+  .chavin-pieza--figura { width: 100%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .chavin-guarda > svg {
+      animation: chavin-tejido linear both;
+      animation-timeline: --guarda;
+      animation-range: entry 0% cover 30%;
+    }
+    .chavin-cabeza {
+      animation: chavin-piedra linear both;
+      animation-timeline: --guarda;
+      animation-range: entry 0% cover 42%;
+    }
+    .chavin-relieve::after {
+      position: absolute;
+      inset: 0;
+      content: '';
+      background: linear-gradient(112deg, transparent 28%, #ffcf8330 46%, transparent 66%);
+      animation: chavin-luz linear both;
+      animation-timeline: --piezas-chavin;
+    }
+    .chavin-cabeza .chavin-relieve::after { animation-timeline: --guarda; }
+    .chavin-pieza--vaso .chavin-relieve::after { animation-range: 8% 100%; }
+  }
+}
+
+@keyframes chavin-piedra {
+  from { opacity: .5; transform: translateY(8px) scale(.94); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes chavin-tejido {
+  from { opacity: .4; transform: scaleY(.7); }
+  to { opacity: 1; transform: scaleY(1); }
+}
+@keyframes chavin-luz {
+  from { transform: translateX(-90%); }
+  to { transform: translateX(90%); }
+}

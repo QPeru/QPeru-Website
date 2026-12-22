@@ -4,7 +4,7 @@ import { ogImage, pageMetadata, pages, siteOrigin } from '../src/data/seo.js'
 import { mobilePortrait } from '../src/data/media.js'
 
 process.env.NODE_ENV = 'production'
-const { renderPage, NOTICIAS, rutaNoticia } = await import('../.vite/ssr/entry-server.js')
+const { renderPage, NOTICIAS, rutaNoticia, EVENTOS, rutaEvento } = await import('../.vite/ssr/entry-server.js')
 const output = process.argv[2] ?? 'dist'
 const template = await readFile(join(output, 'index.html'), 'utf8')
 const manifest = JSON.parse(await readFile(join(output, '.vite/manifest.json'), 'utf8'))
@@ -15,7 +15,8 @@ const routeFiles = {
   '/noticias': 'Noticias', '/articulos': 'Articulos', '/reglamento': 'Reglamento', '/solicitud': 'Solicitud',
 }
 const articles = new Map(NOTICIAS.map((noticia) => [rutaNoticia(noticia.slug), noticia]))
-const publicPaths = [...Object.keys(pages), ...articles.keys()]
+const events = new Map(EVENTOS.map(evento => [rutaEvento(evento.slug), evento]))
+const publicPaths = [...Object.keys(pages), ...articles.keys(), ...events.keys()]
 
 const escape = (value) => value.replace(/[&"<>]/g, (char) => ({ '&': '&amp;', '"': '&quot;', '<': '&lt;', '>': '&gt;' }[char]))
 
@@ -33,7 +34,7 @@ function routeAssets(path) {
     }
     if (!template.includes(`"/${entry.file}"`)) assets.add(`<link rel="modulepreload" href="/${entry.file}">`)
   }
-  const page = articles.has(path) ? 'NoticiaDetalle' : routeFiles[path]
+  const page = articles.has(path) ? 'NoticiaDetalle' : events.has(path) ? 'EventoDetalle' : routeFiles[path]
   if (page) {
     // Al compartir módulos entre entradas dinámicas, Vite puede generar
     // una clave con hash y conservar el nombre de página en la entrada.
@@ -53,14 +54,17 @@ function socialGraph(path, metadata) {
   } : {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'QPerú', item: siteOrigin },
-      { '@type': 'ListItem', position: 2, name: articles.get(path)?.titulo ?? pages[path][0], item: metadata.canonical },
+      ...(events.has(path) ? [
+        { '@type': 'ListItem', position: 2, name: pages['/eventos'][0], item: siteOrigin + '/eventos' },
+        { '@type': 'ListItem', position: 3, name: events.get(path).titulo, item: metadata.canonical },
+      ] : [{ '@type': 'ListItem', position: 2, name: articles.get(path)?.titulo ?? pages[path][0], item: metadata.canonical }]),
     ],
   }
   return `<script type="application/ld+json">${JSON.stringify(data).replaceAll('<', '\\u003c')}</script>`
 }
 
 for (const path of [...publicPaths, '/404']) {
-  const metadata = pageMetadata(path, 'es', undefined, articles.get(path))
+  const metadata = pageMetadata(path, 'es', undefined, articles.get(path) ?? events.get(path))
   const preload = routeAssets(path)
   if (path === '/') preload.unshift(
     `<link rel="preload" as="image" href="/imagenes/portada/quantum-poster-mobile.webp" media="${mobilePortrait}" fetchpriority="high">`,

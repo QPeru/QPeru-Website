@@ -5,6 +5,7 @@ import { StaticRouter } from 'react-router-dom'
 import App from './App'
 import { LanguageProvider } from './context/LanguageContext'
 export { NOTICIAS, rutaNoticia } from './data/noticias'
+export { EVENTOS, rutaEvento } from './data/eventos'
 
 export function renderPage(path) {
   return new Promise((resolve, reject) => {

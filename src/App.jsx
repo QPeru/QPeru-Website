@@ -1,11 +1,12 @@
-import { lazy, Suspense, useEffect, useRef } from 'react'
-import { Routes, Route, useLocation, Navigate } from 'react-router-dom'
+import { lazy, Suspense, useRef } from 'react'
+import { Routes, Route, useLocation, Navigate, matchPath } from 'react-router-dom'
 import SeasonController from './seasons/SeasonController'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import VideoBackground from './components/VideoBackground'
 import { useLanguage } from './context/LanguageContext'
-import { normalizePath, pageMetadata } from './data/seo'
+import { normalizePath } from './data/seo'
+import PageMetadata from './components/PageMetadata'
 import { localizarNoticia, NOTICIAS, rutaNoticia } from './data/noticias'
 import { areaPorHash } from './data/navegacion'
 import { useRouteMotion } from './animations/useRouteMotion'
@@ -27,6 +28,8 @@ const routes = {
 }
 const rutasConVideo = new Set(['/mision', '/organizacion', '/sobre-nosotros'])
 const NoticiaDetalle = lazy(() => import('./pages/NoticiaDetalle'))
+const EventoDetalle = lazy(() => import('./pages/EventoDetalle'))
+const eventRoute = '/eventos/:slug'
 
 const interfaceCopy = {
   es: ['Ir al contenido', 'Página no encontrada', 'Volver al inicio'],
@@ -45,36 +48,15 @@ export default function App() {
   const { pathname, hash } = useLocation()
   const path = normalizePath(pathname)
   const portadaDeArea = path === '/sobre-nosotros' && areaPorHash(hash)
-  const { t, lang } = useLanguage()
+  const { lang } = useLanguage()
   const [skipLink, missing, back] = interfaceCopy[lang]
   const main = useRef(null)
   const noticia = NOTICIAS.find(({ slug }) => rutaNoticia(slug) === path)
   const noEncontrada = <section className="section container"><h1>{missing}</h1><a href="/">{back}</a></section>
 
-  useEffect(() => {
-    const { title, description, canonical } = pageMetadata(path, lang, t, noticia && localizarNoticia(noticia, lang))
-    document.title = title
-    for (const [selector, value] of [
-      ['meta[name="description"]', description], ['meta[property="og:title"]', title],
-      ['meta[property="og:description"]', description], ['meta[property="og:url"]', canonical],
-      ['meta[property="og:locale"]', { es: 'es_PE', en: 'en_US', qu: 'qu_PE' }[lang]],
-      ['meta[name="robots"]', canonical ? 'index, follow' : 'noindex, follow'],
-    ]) document.querySelector(selector)?.setAttribute('content', value || '')
-    let link = document.querySelector('link[rel="canonical"]')
-    if (canonical) {
-      if (!link) {
-        link = document.createElement('link')
-        link.rel = 'canonical'
-        document.head.append(link)
-      }
-      link.href = canonical
-    } else {
-      link?.remove()
-    }
-  }, [lang, noticia, path, t])
-
   return (
     <>
+      {!matchPath(eventRoute, path) && <PageMetadata contenido={noticia && localizarNoticia(noticia, lang)} />}
       {rutasConVideo.has(path) && !portadaDeArea && <VideoBackground />}
       <a className="skip-link" href="#contenido-principal" onClick={(event) => {
         event.preventDefault()
@@ -87,6 +69,7 @@ export default function App() {
           <Routes>
             {Object.entries(routes).map(([url, Page]) => <Route key={url} path={url} element={<Page />} />)}
             <Route path="/noticias/:slug" element={noticia ? <NoticiaDetalle noticia={noticia} /> : noEncontrada} />
+            <Route path={eventRoute} element={<EventoDetalle noEncontrada={noEncontrada} />} />
             <Route path="/actividades" element={<Navigate to="/eventos" replace />} />
             <Route path="*" element={noEncontrada} />
           </Routes>

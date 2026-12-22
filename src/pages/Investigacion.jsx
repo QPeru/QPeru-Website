@@ -1,10 +1,11 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { seccionesParticipacion } from '../components/ParticipacionArea'
 import { useLanguage } from '../context/LanguageContext'
 import { lineasInvestigacion, textosInvestigacion } from '../data/investigacion'
 import { seccionesInvestigacion } from '../data/navegacionInvestigacion'
 import { socialLinks } from '../data/socialLinks'
-import DetalleArea, { Ancla, EquipoArea, Flecha, LineaArea } from '../components/DetalleArea'
+import DetalleArea, { EnlaceCorreo, EquipoArea, LineaArea } from '../components/DetalleArea'
+import { CabezaChavin, GuardaChavin, PiezasChavin } from '../components/ArteChavin'
 import './Investigacion.css'
 
 const correo = socialLinks.find(({ id }) => id === 'email').href
@@ -34,13 +35,14 @@ export default function Investigacion({ area }) {
   const idioma = lang === 'en' ? 'en' : 'es'
   const texto = textosInvestigacion[idioma]
 
+  const { participa } = seccionesParticipacion(area, idioma, {
+    invitacion: <p>{texto.colabora}</p>,
+  })
+
   const apartados = {
-    'nuestro-rol': <>
-      <div className="detalle-area__presentacion">
-        {texto.presentacion.map((parrafo) => <p key={parrafo}>{parrafo}</p>)}
-      </div>
-      <Ancla className="detalle-area__cta" id="contacto">{texto.botonContacto}</Ancla>
-    </>,
+    'nuestro-rol': <div className="detalle-area__presentacion">
+      {texto.presentacion.map((parrafo) => <p key={parrafo}>{parrafo}</p>)}
+    </div>,
     'areas-investigacion': <>
       <p>{texto.agenda}</p>
       <ul className="detalle-area__lineas">
@@ -54,28 +56,27 @@ export default function Investigacion({ area }) {
     'proyectos-avances': <p>{texto.proyectos}</p>,
     'como-investigamos': <ol className="detalle-area__metodo">{texto.metodo.map((paso) => <li key={paso}>{paso}</li>)}</ol>,
     'nuestro-equipo': <EquipoArea area={area} idioma={idioma} cargos={texto.cargos} />,
-    'participa-colabora': <>
-      <p>{texto.colabora}</p>
-      <Link className="detalle-area__enlace" to="/solicitud">{texto.unete}<Flecha /></Link>
-    </>,
+    'participa-colabora': participa.contenido,
     contacto: <>
       <p>{texto.contacto}</p>
-      <a className="detalle-area__enlace" href={correo}>{correo.replace('mailto:', '')}</a>
-      <div className="investigacion-reclutamiento">
-        <h3>{texto.reclutamiento}</h3>
-        <p>{texto.formularioPendiente}</p>
-      </div>
+      <EnlaceCorreo href={correo} />
     </>,
   }
 
+  const figuras = {
+    'nuestro-rol': <PiezasChavin />,
+    'areas-investigacion': <PiezasChavin individual />,
+  }
   const secciones = seccionesInvestigacion.map(([id, es, en, icono]) => ({
     id,
     titulo: idioma === 'en' ? en : es,
     icono,
     contenido: apartados[id],
+    figura: figuras[id],
     destino: id === 'areas-investigacion' ? 'explorador-investigacion' : id,
     antes: id === 'contacto' && <ExploradorDiferido idioma={idioma} />,
   }))
 
-  return <DetalleArea area={area} idioma={idioma} etiqueta={texto.indice} secciones={secciones} />
+  return <DetalleArea area={area} idioma={idioma} etiqueta={texto.indice} secciones={secciones}
+    emblema={<CabezaChavin />} ornamento={<GuardaChavin />} />
 }

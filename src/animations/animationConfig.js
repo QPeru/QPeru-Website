@@ -54,7 +54,7 @@ export const cards = [
   'article:not(.nt-articulo, .agenda-lamina)', '.card', '.colab-card', '.acerca-panel', '.acerca-atributos > div',
   '.interior-organizacion li', '.detalle-area__lista > li', '.qi-bento > li', '.qi-retratos > li', '.qi-red-confirmada > li',
   '.reglas > li', '.unete-beneficios > li', '.detalle-area__equipo > li', '.detalle-area__lineas > li',
-  '.detalle-area__metodo > li', '.investigacion-reclutamiento', '.detalle-area__indice li',
+  '.detalle-area__metodo > li', '.detalle-area__indice li',
 ].join(', ')
 
 const labels = [

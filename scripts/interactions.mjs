@@ -188,6 +188,122 @@ async function checkMotion() {
   evidence.motion = motion
 }
 
+async function checkEvents() {
+  await visit('/eventos')
+  const cards = await page.$$eval('a.ev-card', links => links.map(link => ({
+    path: link.pathname, title: link.querySelector('h2').textContent,
+  })))
+  assert.ok(cards.length > 0)
+  assert.deepEqual(cards.map(card => card.path).sort(), routes.filter(r => r.startsWith('/eventos/')).sort())
+  assert.equal(await count('.ev-card button, .ev-card a'), 0)
+  const portada = () => page.$eval('.ev-hero__escena', escena => {
+    const img = escena.querySelector('img')
+    const r = img.getBoundingClientRect()
+    return [img.currentSrc, r.left, r.top - escena.getBoundingClientRect().top,
+      r.width, r.height, escena.getAnimations({ subtree: true }).length]
+  })
+  await page.$eval('.ev-hero__escena img', img => img.decode())
+  const inicial = await portada()
+  assert.equal(inicial.at(-1), 0)
+  await page.mouse.move(1100, 200)
+  await page.evaluate(() => scrollTo({ top: 140, behavior: 'instant' }))
+  await wait(450)
+  assert.deepEqual(await portada(), inicial)
+  const fotos = await page.$$eval('.ev-card__arte img', images => images.map(img => img.src))
+  assert.equal(fotos.length, cards.length)
+  assert.equal(new Set(fotos).size, cards.length, 'Hay fotos repetidas en el archivo de eventos')
+
+  for (const [index, {path, title}] of cards.entries()) {
+    const card = `a.ev-card[href="${path}"]`
+    await center(card)
+    await page.$eval(card + ' .ev-card__arte img', img => img.decode())
+    const saved = await page.evaluate(() => scrollY)
+    if (index % 3 === 0) {
+      await page.focus(card)
+      await press('Enter')
+    } else if (index % 3 === 1) {
+      const point = await page.$eval(card, el => {
+        const box = el.getBoundingClientRect()
+        return [box.left + box.width * .88, box.top + box.height * .48]
+      })
+      await page.mouse.click(...point)
+    } else {
+      await click(card + ' h2')
+    }
+    await visible('.evento-detalle h1')
+    assert.equal(new URL(page.url()).pathname, path)
+    assert.equal(await page.$eval('.evento-detalle h1', h => h.textContent), title)
+    assert.equal(await count('.evento-detalle img[src*="/tarjetas/"]'), 0)
+    await wait(460) // La instantánea de la transición de ruta deja de cubrir el enlace.
+    if (index % 2) await page.goBack()
+    else await click('.evento-volver')
+    await visible(card)
+    await wait(350)
+    assert.ok(Math.abs(saved - await page.evaluate(() => scrollY)) < 4, path + ' perdió la posición del listado')
+  }
+
+  await center('.ev-filtros')
+  assert.equal(await count('.ev-filtros button'), 0)
+  await page.select('.ev-categoria', 'hackathons')
+  await page.type('.ev-buscar__input', 'final', { delay: 55 })
+  await page.waitForFunction(() => document.querySelectorAll('a.ev-card').length === 1)
+  const url = page.url()
+  await center('a.ev-card')
+  const saved = await page.evaluate(() => scrollY)
+  await click('a.ev-card')
+  await visible('.evento-detalle')
+  await wait(460)
+  await click('.evento-volver')
+  await visible('.ev-categoria')
+  assert.equal(await page.$eval('.ev-categoria', el => el.value), 'hackathons')
+  assert.equal(page.url(), url)
+  assert.equal(await page.$eval('.ev-buscar__input', el => el.value), 'final')
+  assert.equal(await count('a.ev-card'), 1)
+  assert.ok(Math.abs(saved - await page.evaluate(() => scrollY)) < 4)
+  await checkEventDates(cards.length)
+}
+
+async function checkEventDates(total) {
+  await visit('/eventos?mes=2026-10')
+  await center('.ev-cal__mes')
+  assert.ok(await page.$eval('.ev-cal', cal =>
+    cal.getBoundingClientRect().right < document.querySelector('.ev-card').getBoundingClientRect().left))
+  await click('.ev-cal__mes button:first-of-type')
+  await visible('.ev-cal__agenda a[href="/eventos/evento-al-extranjero"]')
+  await click('.ev-cal__mes button:last-of-type')
+  const final = '/eventos/qiskit-fall-fest-2026-hackathon-final'
+  const enlace = '.ev-cal__agenda a[href="' + final + '"]'
+  await visible(enlace)
+  const dia = '.ev-cal__dias button[aria-label^="25 "]'
+  await page.focus(dia)
+  await press('Enter')
+  await visible('.ev-cal__quitar')
+  assert.equal(await count('.ev-card'), 1)
+  assert.equal(await page.$eval('.ev-card', el => el.pathname), final)
+  const fecha = page.url()
+  await click(enlace)
+  await visible('.evento-detalle h1')
+  assert.equal(new URL(page.url()).pathname, final)
+  await wait(460)
+  await click('.evento-volver')
+  await visible(dia + '[aria-pressed=true]')
+  assert.equal(page.url(), fecha)
+  await wait(460)
+  await click('.ev-cal__quitar')
+  await page.waitForFunction(n => document.querySelectorAll('.ev-card').length === n, {}, total)
+
+  await page.setViewport({ width: 390, height: 844, hasTouch: true, isMobile: true })
+  await visit('/eventos?mes=2026-10')
+  await center('.ev-cal__abrir')
+  await page.tap('.ev-cal__abrir')
+  await visible(dia)
+  await page.tap(dia)
+  await visible('.ev-cal__abrir[aria-expanded=false]')
+  assert.equal(await page.$eval('.ev-card', el => el.pathname), final)
+  assert.ok(await page.$eval('.ev-cal__abrir', el => document.activeElement === el))
+  await page.setViewport({ width: 1366, height: 840 })
+}
+
 async function checkNavigation() {
   await visit('/noticias')
   await visible('.nt-planeta__vista[data-disponible] canvas')
@@ -250,12 +366,6 @@ async function checkNavigation() {
   await visible('.rex-inspector')
   await click('.rex-vistas button:nth-child(2)')
   await visible('.rex-listado')
-  await visit('/eventos')
-  await center('.ev-card__flecha')
-  await click('.ev-card__flecha')
-  await visible('.ev-card__desc.is-abierto')
-  await click('.ev-card__flecha')
-  assert.equal(await count('.ev-card__desc.is-abierto'), 0)
   await page.goto(server.base + '/actividades')
   await visible('.ev-card')
   assert.match(page.url(), /\/eventos\/?$/)
@@ -277,7 +387,7 @@ async function checkNavigation() {
 
 try {
   await page.setViewport({ width: 1366, height: 840 })
-  for (const check of [checkCalendar, checkSeasons, checkMotion, checkNavigation]) {
+  for (const check of [checkCalendar, checkSeasons, checkMotion, checkEvents, checkNavigation]) {
     await check()
     console.log('OK', check.name)
   }

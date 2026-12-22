@@ -3,7 +3,17 @@ import { stat } from 'node:fs/promises'
 
 // Se conservan las fuentes editoriales. Las variantes llevan sufijo propio,
 // lo que permite reducir el peso sin degradar el original en cada compilación.
-const files = [
+const tarjetas = [
+  ['src/assets/charla-1/01.jpg', [480, 800]],
+  ['src/assets/qiskit_fall_fest/hackathon_fases/grupal.jpg', [480]],
+  ['src/assets/qiskit_fall_fest/hackathon_fases/panarama.jpg', [480]],
+  ['src/assets/qiskit_fall_fest/hackathon_final/grupal.jpg', [480]],
+  ['src/assets/qiskit_fall_fest/utec/grupal_utec.png', [480]],
+  ['src/assets/qiskit_fall_fest/qcf/ganadores.png', [480]],
+  ['src/assets/qiskit_fall_fest/stage1/ignaguracion_ponentes.png', [480]],
+]
+const files = process.argv.includes('--eventos') ? tarjetas : [
+  ...tarjetas,
   ['public/favicon.png', [96]],
   ['public/imagenes/noticias/qhack-2026/qhack_logo.png', [640, 1200]],
   ['public/imagenes/mascotas/condor_capucha.png', [480, 780]],

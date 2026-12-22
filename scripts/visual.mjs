@@ -98,6 +98,13 @@ try {
             const title = hero?.querySelector('h1')
             if (!title || document.querySelectorAll('main h1').length !== 1) result.errors.push('Título de área ausente o duplicado')
             else if (title.scrollWidth > title.clientWidth + 1) result.errors.push('El título excede su columna')
+            const franja = document.querySelector('.detalle-area__franja')
+            if (franja) {
+              const banda = franja.getBoundingClientRect()
+              if (Math.abs(banda.left) > 1 || Math.abs(banda.right - document.documentElement.clientWidth) > 1) {
+                result.errors.push('La franja cultural no llega a ambos bordes de la pantalla')
+              }
+            }
             const photos = hero?.querySelectorAll('.portada-area__foto img')
             if (photos?.length !== 2 || [...photos].some(photo => !photo.alt || (photo.complete && !photo.naturalWidth))) {
               result.errors.push('Faltan imágenes o descripciones de la portada')

@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useId } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { fotos } from '../data/fotos'
+import { iconosContacto } from '../data/socialLinks'
 import { PEOPLE, UNIVERSIDADES, UNIVERSIDADES_EN } from '../data/team'
 import { Chacana } from './PortadaArea'
 import './DetalleArea.css'
@@ -61,9 +62,10 @@ function Indice({ etiqueta, secciones }) {
   )
 }
 
-function Separador() {
+function Separador({ children, emblema }) {
   const oro = useId()
-  return <div className="detalle-area__separador" aria-hidden="true">
+  const clase = children ? 'detalle-area__separador detalle-area__separador--extendido' : 'detalle-area__separador'
+  return <div className={clase} aria-hidden="true">
     <svg viewBox="0 0 800 34" preserveAspectRatio="none">
       <defs>
         <linearGradient id={oro} gradientUnits="userSpaceOnUse" x1="0" x2="800">
@@ -76,8 +78,9 @@ function Separador() {
       <path d="M0 17h354m92 0h354" stroke={`url(#${oro})`} strokeWidth="2" vectorEffect="non-scaling-stroke" />
     </svg>
     <span className="detalle-area__rombo" />
-    <Chacana className="detalle-area__chacana-separador" />
+    {emblema ?? <Chacana className="detalle-area__chacana-separador" />}
     <span className="detalle-area__rombo" />
+    {children}
   </div>
 }
 
@@ -103,6 +106,20 @@ export function ListaArea({ items }) {
   )
 }
 
+function IconoContacto({ path }) {
+  return <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" fillRule="evenodd" aria-hidden="true" focusable="false">
+    <path d={path} />
+  </svg>
+}
+
+export function EnlaceCorreo({ href, asunto }) {
+  const destino = asunto ? `${href}?subject=${encodeURIComponent(asunto)}` : href
+  return <a className="detalle-area__enlace detalle-area__correo" href={destino}>
+    <IconoContacto path={iconosContacto.email} />
+    <span>{href.replace('mailto:', '')}</span>
+  </a>
+}
+
 export function EquipoArea({ area, idioma, cargos }) {
   const equipo = [area.director, area.subdirector, ...(area.destacados || [])]
   const universidades = idioma === 'en' ? UNIVERSIDADES_EN : UNIVERSIDADES
@@ -119,7 +136,10 @@ export function EquipoArea({ area, idioma, cargos }) {
           {persona.universidad && <p>{universidades[persona.universidad] || persona.universidad}</p>}
           <div className="detalle-area__perfiles">
             {Object.entries({ LinkedIn: linkedin, GitHub: github, ORCID: orcid, 'Google Scholar': scholar }).map(([nombre, url]) => (
-              url && <a key={nombre} href={url} target="_blank" rel="noopener noreferrer" aria-label={`${nombre} · ${persona.nombre}`}>{nombre}</a>
+              url && <a key={nombre} href={url} target="_blank" rel="noopener noreferrer" aria-label={`${nombre} · ${persona.nombre}`}>
+                {nombre === 'LinkedIn' && <IconoContacto path={iconosContacto.linkedin} />}
+                {nombre}
+              </a>
             ))}
           </div>
         </div>
@@ -128,7 +148,7 @@ export function EquipoArea({ area, idioma, cargos }) {
   </ul>
 }
 
-export default function DetalleArea({ area, idioma, etiqueta, secciones }) {
+export default function DetalleArea({ area, idioma, etiqueta, secciones, ornamento, emblema }) {
   const { hash } = useLocation()
   const portada = `area-${area.id}`
 
@@ -141,17 +161,20 @@ export default function DetalleArea({ area, idioma, etiqueta, secciones }) {
   return (
     <div className="detalle-area" lang={idioma}>
       <Indice etiqueta={etiqueta} secciones={secciones} />
-      <Separador />
+      <Separador emblema={emblema}>{ornamento}</Separador>
       <div className="detalle-area__contenido detalle-area__ancho">
-        {secciones.map(({ id, titulo, antes, contenido }) => (
-          <Fragment key={id}>
-            {antes}
-            <section id={id} className="detalle-area__apartado" tabIndex={-1} aria-labelledby={`${id}-titulo`}>
-              <h2 id={`${id}-titulo`}>{titulo}</h2>
-              <div>{contenido}</div>
-            </section>
-          </Fragment>
-        ))}
+        {secciones.map(({ id, titulo, antes, figura, contenido }) => {
+          const encabezado = <h2 id={`${id}-titulo`}>{titulo}</h2>
+          return (
+            <Fragment key={id}>
+              {antes}
+              <section id={id} className="detalle-area__apartado" tabIndex={-1} aria-labelledby={`${id}-titulo`}>
+                {figura ? <div className="detalle-area__titulo-ilustrado">{encabezado}{figura}</div> : encabezado}
+                <div>{contenido}</div>
+              </section>
+            </Fragment>
+          )
+        })}
       </div>
     </div>
   )

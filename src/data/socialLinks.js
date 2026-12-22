@@ -7,6 +7,11 @@ export const DISCORD_COMUNIDAD = 'https://discord.gg/rwYmaHmYHq'
 // "Únete a la comunidad" no tiene destino.
 export const FORM_URL = ''
 
+export const iconosContacto = {
+  linkedin: 'M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1a3.7 3.7 0 0 1 3.3-1.8c3.6 0 4.3 2.4 4.3 5.4v6.3ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7.1 20.5H3.5V9h3.6v11.5ZM22.2 0H1.8A1.8 1.8 0 0 0 0 1.8v20.4A1.8 1.8 0 0 0 1.8 24h20.4a1.8 1.8 0 0 0 1.8-1.8V1.8A1.8 1.8 0 0 0 22.2 0Z',
+  email: 'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1.4 2 6.6 5.4L18.6 7H5.4ZM19 8.4l-6.7 5.5a1 1 0 0 1-1.2 0L5 8.4V17h14V8.4Z',
+}
+
 export const socialLinks = [
   {
     id: 'instagram',
@@ -42,7 +47,7 @@ export const socialLinks = [
     id: 'email',
     label: 'Email',
     href: 'mailto:info@qperu.net',
-    path: 'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1.4 2 6.6 5.4L18.6 7H5.4ZM19 8.4l-6.7 5.5a1 1 0 0 1-1.2 0L5 8.4V17h14V8.4Z'
+    path: iconosContacto.email
   }
 ]
 
@@ -67,7 +72,7 @@ export const redesFooter = [
   },
   ...socialLinks.filter(({ id }) => id === 'instagram'),
   { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/company/qperu/posts/?feedView=all',
-    path: 'M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1a3.7 3.7 0 0 1 3.3-1.8c3.6 0 4.3 2.4 4.3 5.4v6.3ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7.1 20.5H3.5V9h3.6v11.5ZM22.2 0H1.8A1.8 1.8 0 0 0 0 1.8v20.4A1.8 1.8 0 0 0 1.8 24h20.4a1.8 1.8 0 0 0 1.8-1.8V1.8A1.8 1.8 0 0 0 22.2 0Z'
+    path: iconosContacto.linkedin
   },
   ...socialLinks.filter(({ id }) => id !== 'instagram'),
 ]

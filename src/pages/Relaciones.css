@@ -5,3 +5,107 @@
 }
 
 #area-relaciones .detalle-area__lineas { grid-template-columns: minmax(0, 1fr); }
+
+#area-relaciones .detalle-area__separador { --ancho-emblema: clamp(7rem, 14vw, 13rem); }
+#area-relaciones .caral-guarda { font-size: clamp(1.8rem, 3.35vw, 3.5rem); }
+
+.caral-figuras, .caral-ciudad, .caral-tallas { pointer-events: none; user-select: none; }
+.caral-figuras {
+  position: relative;
+  z-index: 1;
+  width: var(--ancho-emblema);
+  background: var(--detalle-fondo);
+}
+.caral-retratos { mask-image: linear-gradient(#000 72%, transparent); }
+
+.caral-ciudad {
+  position: relative;
+  width: min(100%, 25rem);
+  aspect-ratio: 1.55;
+  margin-top: clamp(1.25rem, 2vw, 2rem);
+  view-timeline-name: --ciudad-caral;
+}
+.caral-plaza {
+  position: absolute;
+  inset: 0 5% auto 0;
+  mask-image: linear-gradient(#000 70%, transparent),
+    linear-gradient(90deg, transparent, #000 12%, #000 76%, transparent);
+  mask-composite: intersect;
+}
+.caral-vasija {
+  position: absolute;
+  right: 2%;
+  bottom: 1%;
+  width: 32%;
+}
+.caral-vasija::before {
+  position: absolute;
+  inset: auto 0 -3% 18%;
+  height: 11%;
+  content: '';
+  background: radial-gradient(ellipse, #331c1166, transparent 70%);
+}
+
+.caral-tallas {
+  display: grid;
+  grid-template-columns: 139fr 173fr 155fr 159fr;
+  align-items: center;
+  gap: 5%;
+  width: min(85%, 15rem);
+  margin: clamp(1.2rem, 2vw, 1.9rem) 0 0 4%;
+  view-timeline-name: --tallas-caral;
+}
+
+@media (max-width: 570px) {
+  .caral-ciudad { width: min(95%, 20rem); margin: 1.3rem auto .45rem; }
+  #area-relaciones-consultas .detalle-area__titulo-ilustrado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+  }
+  .caral-tallas { flex: none; width: min(35%, 7rem); margin: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .caral-guarda > svg {
+      animation: caral-tejido linear both;
+      animation-timeline: --guarda;
+      animation-range: entry 0% cover 32%;
+    }
+    .caral-retratos {
+      animation: caral-figuras linear both;
+      animation-timeline: --guarda;
+      animation-range: entry 0% cover 40%;
+    }
+    .caral-terrazas img {
+      transform-origin: 45% 72%;
+      animation: caral-acercamiento linear both;
+      animation-timeline: --ciudad-caral;
+    }
+    .caral-tallado {
+      transform-origin: 50% 95%;
+      animation: caral-inclinacion linear both;
+      animation-timeline: --tallas-caral;
+    }
+    .caral-talla:nth-child(even) .caral-tallado { animation-direction: reverse; }
+  }
+}
+
+@keyframes caral-tejido {
+  from { opacity: .4; transform: translateX(-4%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes caral-figuras {
+  from { opacity: .5; transform: translateY(6px) scale(.95); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes caral-acercamiento {
+  from { transform: scale(1); }
+  to { transform: scale(1.045); }
+}
+@keyframes caral-inclinacion {
+  from { transform: rotate(-2deg); }
+  to { transform: rotate(2deg); }
+}

@@ -1,14 +1,10 @@
 /* ═══════════════════════════════════════════════════════════
    SECCIÓN EVENTOS · diseño oscuro con acento rojo
    Solo se aplica dentro de .ev-* → no afecta a otras páginas.
-   Tipografía: Inter (400/500/600, ya cargada en index.html).
-   Paleta: fondo #0A0908 · tarjetas #141312 · bordes #2A2827
-           texto #FFFFFF / #A8A4A0 · acento #E8112B
    ═══════════════════════════════════════════════════════════ */
 
 .ev {
   --ev-fondo: var(--fondo-oscuro);
-  --ev-tarjeta: #141312;
   --ev-borde: #2a2827;
   --ev-texto: #ffffff;
   --ev-suave: #a8a4a0;
@@ -19,7 +15,6 @@
   --ev-boton-resplandor-activo: 0 0 20px #ff243c69, inset 0 0 12px #ff243c38;
   /* Fondo de la sección: el general (antes #000000) */
   background: var(--ev-fondo);
-  font-family: var(--f-display); /* tipografía League Spartan de todo el sitio */
   color: var(--ev-texto);
 }
 
@@ -34,8 +29,6 @@
 .ev-hero--archivo {
   --ev-texto: #ffffff;
   font-family: var(--f-display);
-  --ev-puntero-x: 0;
-  --ev-puntero-y: 0;
   --ev-cobre: #ffae56;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -43,10 +36,10 @@
   min-height: clamp(30rem, 43vw, 43rem);
   padding-block: clamp(5rem, 8vw, 8rem);
   isolation: isolate;
-  touch-action: pan-y pinch-zoom;
 }
 
 .ev > .ev-hero--archivo {
+  font-family: inherit;
   min-height: clamp(19rem, 27vw, 26rem);
   padding-block: clamp(2.5rem, 5vw, 4.5rem);
 }
@@ -79,10 +72,6 @@
 .ev-hero__plano {
   position: absolute;
   inset: -44px;
-  transform: perspective(1100px)
-    translate3d(calc(var(--ev-puntero-x) * -24px), calc(var(--ev-puntero-y) * -17px), 0)
-    rotateX(calc(var(--ev-puntero-y) * -2.5deg)) rotateY(calc(var(--ev-puntero-x) * 3deg));
-  transition: transform 850ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .ev-hero__plano img {
@@ -91,31 +80,6 @@
   height: 100%;
   object-fit: cover;
   object-position: 64% center;
-  animation: ev-enfoque 4.2s cubic-bezier(0.2, 0.65, 0.3, 1) both;
-}
-
-@keyframes ev-enfoque {
-  from { scale: 1.065; }
-  to { scale: 1; }
-}
-
-.ev-hero__reflejo {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse closest-side, #ffd79d 0%, #c76421 30%, transparent 100%);
-  mix-blend-mode: screen;
-  opacity: 0;
-  transform: translate3d(calc(var(--ev-puntero-x) * 50%), calc(var(--ev-puntero-y) * 50%), 0) scale(0.64);
-  transition: transform 760ms cubic-bezier(0.16, 1, 0.3, 1), opacity 650ms ease;
-}
-
-.ev-hero--archivo[data-interactivo] .ev-hero__plano {
-  transition-duration: 220ms;
-}
-
-.ev-hero--archivo[data-interactivo] .ev-hero__reflejo {
-  opacity: 0.24;
-  transition-duration: 290ms, 180ms;
 }
 
 .ev-hero__escena::after {
@@ -152,11 +116,6 @@
     padding-block: 3.5rem 2.5rem;
   }
 
-  .ev > .ev-hero--archivo {
-    min-height: clamp(17rem, 72vw, 22rem);
-    padding-block: 2.25rem 1.75rem;
-  }
-
   .ev-hero--video {
     min-height: clamp(15rem, 73vw, 21rem);
     padding-block: 2.65rem 2.1rem;
@@ -170,44 +129,6 @@
   }
 
   .ev-hero--archivo .ev-hero__barra { margin-bottom: 16px; }
-}
-
-/* ── Cabecera de "Próximos Eventos" ──
-   Mismos velos que .ev-hero, pero con /imagenes/eventos/proximos/proximos_eventos.png de fondo.
-   Altura según el formato de la foto (1672×941 ≈ 1,78) y `contain`:
-   así se ve COMPLETA —con `cover` se recortaba arriba y abajo. */
-.ev-hero--proximos {
-  /* Tanta altura como haga falta para que la foto ocupe todo el ancho,
-     con 120svh de tope (pantallas muy anchas) y 340px mínimo para que
-     quepan el título y la bajada en pantallas angostas. */
-  min-height: max(340px, min(calc(100vw / 1.777), 120svh));
-  background-image:
-    /* Oscurecido localizado solo detrás del texto */
-    linear-gradient(90deg, rgba(10, 9, 8, 0.9) 0%, rgba(10, 9, 8, 0.62) 32%, rgba(10, 9, 8, 0) 62%),
-    /* Fundido inferior suave: la foto llega casi al borde del héroe */
-    linear-gradient(180deg, transparent 88%, var(--ev-fondo) 100%),
-    var(--ev-fondo-proximos, url('/imagenes/eventos/proximos/proximos_eventos.webp'));
-  /* contain = la foto entera; las bandas que sobren las pinta el
-     background-color de .ev-hero (#0E0E0F), igual que la sección */
-  background-size: auto, auto, contain;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-
-@media (max-width: 700px) {
-  .ev-hero--proximos { --ev-fondo-proximos: url('/imagenes/eventos/proximos/proximos-eventos-mobile.webp'); }
-}
-
-/* Pingüino bajo la bajada (solo en Próximos Eventos).
-   912×1146 → el alto sale solo (height: auto) */
-.ev-hero--proximos .ev-hero__pinguino {
-  display: block;
-  width: clamp(240px, 32vw, 480px);
-  height: auto;
-  /* Margen NEGATIVO: compensa los 82px de espacio transparente que trae
-     la PNG por arriba (43px a 480px de ancho), para que el pingüino
-     quede a ~16px visible del título en cualquier pantalla. */
-  margin-top: clamp(-27px, calc(16px - 2.87vw), -6px);
 }
 
 /* El texto se superpone a la escena */
@@ -270,11 +191,54 @@
     linear-gradient(90deg, #f5f1e8 0%, #f5f1e8e6 16%, #f5f1e8a6 38%, #f5f1e800 64%),
     linear-gradient(0deg, var(--ev-fondo), #f5f1e800 38%);
 }
-:root[data-theme='light'] .ev-hero__reflejo { mix-blend-mode: soft-light; }
 
 @media (max-width: 700px) {
   :root[data-theme='light'] .ev-hero__escena::after {
     background: linear-gradient(0deg, var(--ev-fondo) 0%, #f5f1e8f2 40%, #f5f1e87a 64%, transparent 84%);
+  }
+}
+
+/* La portada del archivo comparte la tipografía de los eventos.
+   Solo se aplica a esta instancia de la cabecera editorial. */
+.ev > .ev-hero--archivo .ev-hero__titulo {
+  max-width: 49%;
+  font: 700 clamp(3.5rem, 6.9vw, 7.1rem)/1.03 var(--evento-serif);
+  letter-spacing: -.032em;
+}
+
+.ev > .ev-hero--archivo .ev-hero__titulo > span {
+  display: block;
+  color: #ffcf83;
+}
+
+.ev > .ev-hero--archivo .ev-hero__titulo:lang(qu) { font-size: clamp(2.4rem, 5.2vw, 5rem); }
+.ev > .ev-hero--archivo .ev-hero__plano img { object-position: 74% 50%; }
+.ev > .ev-hero--archivo .ev-hero__escena::after {
+  background: linear-gradient(90deg, #0b080ae6, transparent 56%),
+    linear-gradient(0deg, var(--ev-fondo), transparent 21%);
+}
+
+:root[data-theme='light'] .ev > .ev-hero--archivo .ev-hero__titulo > span { color: #510e18; }
+:root[data-theme='light'] .ev > .ev-hero--archivo .ev-hero__escena::after {
+  background: linear-gradient(90deg, var(--ev-fondo) 4%, #f8f6f5de 27%, transparent 62%),
+    linear-gradient(0deg, var(--ev-fondo), transparent 21%);
+}
+
+@media (max-width: 700px) {
+  .ev > .ev-hero--archivo {
+    min-height: clamp(19rem, 78vw, 24rem);
+    padding-bottom: 1.25rem;
+  }
+  .ev > .ev-hero--archivo .ev-hero__titulo {
+    max-width: 100%;
+    font-size: clamp(2.75rem, 10vw, 3.75rem);
+  }
+  .ev > .ev-hero--archivo .ev-hero__plano { inset: -28px -30px 14%; }
+  .ev > .ev-hero--archivo .ev-hero__plano img { object-position: 84% center; }
+  .ev > .ev-hero--archivo .ev-hero__escena::after,
+  :root[data-theme='light'] .ev > .ev-hero--archivo .ev-hero__escena::after {
+    background: linear-gradient(0deg, var(--ev-fondo) 14%, transparent 52%),
+      linear-gradient(35deg, var(--ev-fondo) 14%, transparent 52%);
   }
 }
 
@@ -284,94 +248,32 @@
   background: var(--ev-fondo);
 }
 
+.ev-archivo {
+  display: grid;
+  scroll-margin-top: 22px;
+  grid-template-columns: clamp(17rem, 24vw, 22rem) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: 20px clamp(20px, 2vw, 32px);
+}
+
 .ev-filtros {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: clamp(24px, 3vw, 36px);
+  display: grid;
+  grid-template-columns: minmax(8rem, 11rem) minmax(0, 1fr);
+  gap: 12px;
 }
 
-.ev-chips {
-  display: flex;
-  /* Ocupa todo el hueco hasta el buscador, con chips de igual ancho */
-  flex: 1 1 auto;
-  flex-wrap: wrap;
-  gap: 10px;
+.ev-categoria {
   min-width: 0;
-}
-
-.ev-chip {
-  position: relative;
-  /* Crea contexto de apilamiento: los pseudos quedan sobre el fondo y
-     por debajo del texto */
-  z-index: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  /* Todos crecen de forma simétrica hasta "Buscar eventos" */
-  flex: 1 1 140px;
-  gap: 10px;
-  padding: 0.95rem 1.2rem;
-  font-size: 1rem;
-  font-weight: 500;
-  color: #e7e4e1;
-  background: #170e12;
-  border: 1px solid var(--ev-boton-borde);
-  border-radius: 999px;
-  box-shadow: var(--ev-boton-resplandor);
+  padding: 0 .8rem;
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease,
-    color 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Tinte del filtro activo bajo el texto y el borde iluminado. */
-.ev-chip::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  border-radius: inherit;
-  pointer-events: none;
-  background: linear-gradient(120deg, #310b13, #701421 72%, #9b1d2c);
-  opacity: 0;
-  transition: opacity 0.2s ease;
+.ev-categoria:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 3px;
 }
 
-.ev-chip svg { width: 18px; height: 18px; }
-
-.ev-chip:hover:not(.is-activo):not([aria-pressed='true']) {
-  background-color: #2c1118;
-  border-color: var(--ev-boton-borde-activo);
-  box-shadow: var(--ev-boton-resplandor-activo);
-  color: #fff;
-}
-
-.ev-chip.is-activo,
-.ev-chip[aria-pressed='true'] {
-  color: #fff;
-  border-color: var(--ev-boton-borde-activo);
-  box-shadow: var(--ev-boton-resplandor-activo);
-}
-
-.ev-chip.is-activo::after,
-.ev-chip[aria-pressed='true']::after { opacity: 1; }
-
-/* Brillo de cristal en la mitad superior (por encima del degradado) */
-.ev-chip.is-activo::before,
-.ev-chip[aria-pressed='true']::before {
-  content: "";
-  position: absolute;
-  inset: 2px 8px 50% 8px;
-  z-index: -1;
-  border-radius: 999px;
-  pointer-events: none;
-  background: linear-gradient(180deg, #ffb2bc24, transparent);
-}
-
-.ev-chip:focus-visible,
-.ev-card__flecha:focus-visible,
 .ev-propuesta__btn:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 3px;
@@ -380,8 +282,7 @@
 /* Buscador */
 .ev-buscar {
   position: relative;
-  flex: 0 1 320px;
-  min-width: 240px;
+  min-width: 0;
 }
 
 .ev-buscar__icono {
@@ -395,9 +296,12 @@
   pointer-events: none;
 }
 
+.ev-buscar__input { padding: 0 1rem 0 44px; }
+
+.ev-categoria,
 .ev-buscar__input {
   width: 100%;
-  padding: 0.9rem 1rem 0.9rem 44px;
+  min-height: 46px;
   font-family: inherit;
   font-size: 1rem;
   color: #fff;
@@ -417,385 +321,12 @@
   box-shadow: 0 0 0 3px rgba(232, 17, 43, 0.16);
 }
 
-/* ── Rejilla de tarjetas (sin foto) ── */
 .ev-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
+  overflow-anchor: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 1.5vw, 24px);
 }
-
-.ev-card {
-  --ev-card-pad: clamp(16px, 1.5vw, 28px);
-  --ev-corte: clamp(24px, 2.6vw, 44px); /* profundidad del corte diagonal */
-  --ev-radio: clamp(16px, 1.4vw, 26px);
-  /* Color de la temática: pinta el filete, el halo y la etiqueta.
-     El tramo rojo del filete (y la esquina inferior) NO cambia nunca. */
-  --ev-cat: #5a1fe0;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  padding: var(--ev-card-pad);
-  /* Filete de2px: color de la temática de principio a fin
-     (color → versión clara → color), sin rojo fijo */
-  background: linear-gradient(
-    150deg,
-    var(--ev-cat) 0%,
-    color-mix(in srgb, var(--ev-cat) 40%, #ffffff) 40%,
-    color-mix(in srgb, var(--ev-cat) 72%, #ffffff) 74%,
-    var(--ev-cat) 100%
-  );
-  border-radius: var(--ev-radio);
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--ev-corte)), calc(100% - var(--ev-corte)) 100%, 0 100%);
-  /* Nada rectangular fuera de la tarjeta: los hijos se recortan al mismo
-     radio y no hay sombra/halo exterior */
-  overflow: hidden;
-  transition: translate .25s ease, scale .18s ease;
-}
-
-/* Un color por temática (misma fuente que la etiqueta) */
-.ev-card--charla { --ev-cat: #5a1fe0; }
-
-.ev-card--taller { --ev-cat: #b45309; }
-
-.ev-card--concurso,
-.ev-card--hackathon { --ev-cat: #ff2a2a; } /* la temática roja conserva su rojo */
-
-.ev-card--internacional { --ev-cat: #2563eb; }
-
-/* Panel interior: el fondo de ondas. NO lleva clip-path: el corte
-   diagonal lo hace la propia tarjeta (recorta a los hijos), así sus
-   esquinas redondeadas quedan limpias sin cuñas. */
-.ev-card::before {
-  content: "";
-  position: absolute;
-  inset: 2px;
-  z-index: 0;
-  /* Mismo radio que la tarjeta: nada rectangular en las esquinas */
-  border-radius: inherit;
-  background-color: #0d0c0c;
-  background-image:
-    /*7· leve tinte del color de la temática hacia la esquina inferior derecha */
-    radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--ev-cat) 22%, transparent), transparent 42%),
-    linear-gradient(180deg, rgba(10, 9, 8, 0.78) 0%, rgba(10, 9, 8, 0.9) 45%, rgba(10, 9, 8, 0.96) 100%),
-    url('/imagenes/eventos/archivo/eventos_fondo2.webp');
-  background-size: auto, cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-
-/* Esquina inferior derecha: bandas rojas con brillo (dibujadas en SVG,
-   como en tarjeta-charla.html). Va recortada por el clip-path de la
-   tarjeta, por eso la línea del propio corte se ve como un filo rojo. */
-.ev-card__esquinas {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: calc(var(--ev-corte) * 2);
-  height: calc(var(--ev-corte) * 2);
-  pointer-events: none;
-  filter: drop-shadow(0 0 7px color-mix(in srgb, var(--ev-cat) 80%, transparent));
-}
-
-/* Colores de la esquina: los de la temática de esta tarjeta */
-.ev-card__esquinas .filo,
-.ev-card__esquinas .raya-gruesa,
-.ev-card__esquinas .raya-fina { stroke: var(--ev-cat); }
-
-.ev-card__esquinas .banda-oscuro {
-  stop-color: color-mix(in srgb, var(--ev-cat) 40%, #000000);
-}
-
-.ev-card__esquinas .banda-claro { stop-color: var(--ev-cat); }
-
-/* El contenido siempre por encima de las capas decorativas… */
-.ev-card > * { position: relative; z-index: 2; }
-
-/* …menos la esquina roja: debe seguir absoluta en la esquina inferior
-   derecha (gana a la regla anterior por especificidad, no por orden) */
-.ev-card > .ev-card__esquinas {
-  position: absolute;
-  z-index: 1;
-}
-
-
-/* ── Zona superior (foto) ──
-   Ocupa ~49% de la tarjeta (aspecto de la referencia), a sangre. El
-   recorte diagonal vive en el FONDO; fuera de él se pintan el triángulo
-   de cristal y la línea del corte, así que esta zona NO lleva clip-path. */
-.ev-card__foto {
-  position: relative;
-  /* Deja ver los2px del filete degradado alrededor */
-  margin: calc(2px - var(--ev-card-pad)) calc(2px - var(--ev-card-pad)) 0;
-  aspect-ratio: 1136 / 422;
-  display: grid;
-  place-items: center;
-}
-
-/*1· Fondo de la foto: esquina inferior derecha cortada a ~45° */
-.ev-card__foto-fondo {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  border-start-start-radius: inherit;
-  border-start-end-radius: inherit;
-  clip-path: polygon(0 0, 100% 0, 100% 80.3%, 91.5% 100%, 0 100%);
-  background:
-    linear-gradient(115deg, #110c13 4%, #110c13a8 34%, transparent 74%),
-    radial-gradient(ellipse at 82% 6%, color-mix(in srgb, var(--ev-cat) 40%, transparent), transparent 60%),
-    #141013 url('/imagenes/eventos/archivo/eventos_fondo2.webp') center 42% / cover;
-}
-
-/*1· Línea fina y clara en el borde inferior de la foto */
-.ev-card__foto-fondo::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    rgba(159, 176, 255, 0.8) 0%,
-    rgba(127, 140, 255, 0.35) 60%,
-    rgba(255, 255, 255, 0.75) 100%
-  );
-}
-
-.ev-card__foto-detalle {
-  display: block;
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  max-height: 22rem;
-  margin-top: 1rem;
-  border-radius: .5rem;
-}
-
-.ev-card__foto-fondo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 58%;
-}
-.ev-card__foto-fondo img:not([src]) { visibility: hidden; }
-
-/*1· Línea fina y clara que MARCA el corte diagonal (≈40.7° ≈45°),
-      de la derecha hacia abajo-izquierda; su longitud es la diagonal */
-.ev-card__linea-corte {
-  position: absolute;
-  top: calc(80.3% - 1px);
-  right: 0;
-  z-index: 2;
-  width: 11.4%;
-  height: 2px;
-  transform-origin: 100% 50%;
-  transform: rotate(-40.7deg);
-  background: linear-gradient(90deg, rgba(159, 176, 255, 0.7) 0%, rgba(255, 255, 255, 0.9) 100%);
-  pointer-events: none;
-}
-
-/*2· Triángulo de cristal gris semitransparente en el hueco del corte,
-      se desvanece hacia abajo */
-.ev-card__cristal {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  z-index: 1;
-  width: 8.5%;
-  height: 19.7%;
-  clip-path: polygon(100% 0, 100% 100%, 0 100%);
-  background: linear-gradient(
-    180deg,
-    rgba(214, 219, 228, 0.34) 0%,
-    rgba(214, 219, 228, 0.1) 65%,
-    rgba(214, 219, 228, 0) 100%
-  );
-  pointer-events: none;
-}
-
-/* Etiqueta de categoría: dentro de la zona de foto, alejada de la
-   esquina (ahora el vértice superior izquierdo queda limpio) */
-.ev-card__foto .ev-badge {
-  position: absolute;
-  z-index: 3;
-  top: clamp(18px, 2.6vw, 44px);
-  left: clamp(18px, 2.8vw, 46px);
-}
-
-/* Etiqueta de categoría: color sólido + texto blanco + brillo (ref.) */
-.ev-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: clamp(6px, 0.7vw, 9px);
-  padding: clamp(6px, 0.7vw, 11px) clamp(12px, 1.3vw, 20px);
-  font-size: clamp(0.8rem, 1.1vw, 1rem);
-  font-weight: 700;
-  color: #fff;
-  /* Mismo color que el filete de su tarjeta (hereda --ev-cat) */
-  background: var(--ev-cat, #5a1fe0);
-  border-radius: 999px;
-  box-shadow: 0 0 18px -5px var(--ev-cat, #5a1fe0);
-}
-
-.ev-badge svg {
-  width: clamp(14px, 1.2vw, 18px);
-  height: clamp(14px, 1.2vw, 18px);
-}
-
-/* ── Cuerpo de la tarjeta ── */
-.ev-card__cuerpo {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(14px, 1.6vw, 22px);
-  flex: 1;
-  padding-top: clamp(16px, 1.8vw, 26px);
-}
-
-/*4· Línea roja fina con brillo en el BORDE DERECHO: empieza bajo el
-      botón y baja hasta la esquina (el recorte de la tarjeta la corta) */
-.ev-card__cuerpo::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: 0;
-  right: calc(-1 * var(--ev-card-pad));
-  width: 2px;
-  height: 100%;
-  pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--ev-cat) 12%, transparent) 0%,
-    var(--ev-cat) 22%,
-    var(--ev-cat) 100%
-  );
-  box-shadow: 0 0 8px color-mix(in srgb, var(--ev-cat) 75%, transparent);
-}
-
-/* Fila: textos a la izquierda + botón circular arriba a la derecha
-   (debajo del corte, pegado al lado derecho) */
-.ev-card__fila {
-  display: flex;
-  align-items: flex-start;
-  gap: clamp(12px, 1.4vw, 20px);
-}
-
-.ev-card__textos { flex: 1 1 auto; min-width: 0; }
-
-.ev-card__titulo {
-  margin: 0 0 8px;
-  font-size: clamp(1.15rem, 1.6vw, 1.5rem);
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  color: var(--ev-texto);
-}
-
-.ev-card__mascota {
-  width: clamp(3.75rem, 6vw, 5.5rem);
-  height: clamp(3.75rem, 6vw, 5.5rem);
-  margin-block-end: .5rem;
-  object-fit: contain;
-  object-position: left center;
-}
-
-.ev-card__desc {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  overflow: hidden;
-  margin: 0;
-  font-size: clamp(0.92rem, 1.2vw, 1.05rem);
-  line-height: 1.55;
-  color: var(--ev-suave);
-  text-wrap: pretty;
-}
-
-.ev-card__desc.is-abierto { -webkit-line-clamp: unset; display: block; }
-
-/* Fecha, hora y lugar: una sola línea (sin línea superior) */
-.ev-card__meta {
-  display: flex;
-  flex-wrap: nowrap;
-  gap: 0;
-  margin: auto 0 0;
-  min-width: 0;
-  font-size: clamp(0.78rem, 0.95vw, 0.92rem);
-  color: #e6e3e0;
-}
-
-.ev-card__meta li {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  list-style: none;
-  white-space: nowrap;
-  flex: 0 0 auto; /* fecha y hora nunca se parten */
-}
-
-/* Solo el último (lugar) puede encoger y cortarse con puntos */
-.ev-card__meta li:last-child { flex: 0 1 auto; min-width: 0; }
-
-.ev-card__meta .ev-card__fecha-completa {
-  flex: 0 1 auto;
-  min-width: 0;
-  white-space: normal;
-}
-
-/* Solo el lugar se corta con puntos suspensivos si no cabe */
-.ev-card__meta-txt {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.ev-card__meta svg {
-  width: 15px;
-  height: 15px;
-  flex: 0 0 auto;
-  color: #8b8785;
-}
-
-/* Filetes verticales entre datos (como en tarjeta-charla.html) */
-.ev-card__meta li + li {
-  padding-left: 18px;
-  border-left: 1px solid rgba(255, 255, 255, 0.35);
-}
-
-/*3· Botón circular: centro oscuro, borde rojo fino y resplandor suave */
-.ev-card__flecha {
-  display: grid;
-  place-items: center;
-  flex: 0 0 auto;
-  width: clamp(42px, 3vw, 62px);
-  height: clamp(42px, 3vw, 62px);
-  padding: 0;
-  border: 1.5px solid var(--ev-boton-borde);
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #36151c, #13090d);
-  box-shadow: var(--ev-boton-resplandor);
-  color: #fff;
-  cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-}
-
-.ev-card__flecha svg {
-  width: 45%;
-  height: 45%;
-  transition: transform 0.2s ease;
-}
-
-.ev-card__flecha:hover,
-.ev-card__flecha[aria-expanded='true'] {
-  border-color: var(--ev-boton-borde-activo);
-  box-shadow: var(--ev-boton-resplandor-activo);
-}
-
-.ev-card__flecha:hover { transform: translateX(3px); }
-
-/* Al abrir la descripción, la flecha apunta hacia abajo */
-.ev-card__flecha[aria-expanded='true'] svg { transform: rotate(90deg); }
 
 /* Estado vacío */
 .ev-vacio {
@@ -849,7 +380,6 @@
 .ev-propuesta__titulo {
   margin: 0 0 6px;
   font-size: clamp(1.1rem, 1.6vw, 1.3rem);
-  font-weight: 600;
   color: var(--ev-texto);
 }
 
@@ -884,46 +414,41 @@
 .ev-propuesta__btn:hover svg { transform: translateX(4px); }
 
 /* ── Responsive ── */
-@media (max-width: 1024px) {
-  .ev-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 1023px) {
+  .ev-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
-@media (max-width: 900px) {
-  .ev-filtros { flex-direction: column; align-items: stretch; }
-
-  .ev-buscar { flex: 1 1 auto; min-width: 0; }
+@media (max-width: 759px) {
+  .ev-archivo { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; gap: 14px; }
+  .ev-filtros { grid-template-columns: minmax(8rem, 1fr) minmax(0, 2fr); }
 }
 
 @media (max-width: 680px) {
-  .ev-grid { grid-template-columns: minmax(0, 1fr); }
-
+  .ev-filtros { gap: 8px; }
+  .ev-categoria { padding-inline: .5rem; }
+  .ev-buscar__icono { left: 10px; }
+  .ev-buscar__input { padding-inline: 34px 6px; }
   .ev-propuesta { text-align: left; }
+}
+
+@media (max-width: 359px) {
+  .ev-filtros { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ── Movimiento reducido ── */
 @media (prefers-reduced-motion: reduce) {
   .ev-hero--video { background-color: var(--ev-fondo); }
-  .ev-hero__plano { transform: none; transition: none; }
-  .ev-hero__plano img { animation: none; }
-  .ev-hero__reflejo { display: none; }
 
-  .ev-chip,
-  .ev-card,
+  .ev-categoria,
   .ev-buscar__input,
-  .ev-card__flecha,
-  .ev-card__flecha svg,
   .ev-propuesta__btn,
   .ev-propuesta__btn svg { transition: none; }
 
-  .ev-card:hover,
-  .ev-propuesta__btn:hover,
-  .ev-card__flecha:hover { transform: none; }
+  .ev-propuesta__btn:hover { transform: none; }
 }
 
 /* ── Tema claro ("Nazca de día") ──
-   La sección, los filtros y el buscador pasan a papel; las tarjetas (arte e
-   imagen de fondo) y la caja de propuesta siguen siendo islas oscuras, por eso
-   recuperan aquí sus --ev-* originales. */
+   La caja de propuesta conserva sus colores oscuros. */
 :root[data-theme='light'] .ev {
   --ev-fondo: var(--fondo);
   --ev-borde: var(--border);
@@ -937,7 +462,7 @@
   color-scheme: light;
 }
 
-:root[data-theme='light'] .ev :is(.ev-card, .ev-propuesta) {
+:root[data-theme='light'] .ev .ev-propuesta {
   --ev-borde: #2a2827;
   --ev-texto: #ffffff;
   --ev-suave: #a8a4a0;
@@ -949,21 +474,8 @@
   color-scheme: dark;
 }
 
-:root[data-theme='light'] .ev-chip {
-  color: var(--text);
-  background: var(--surface);
-}
-:root[data-theme='light'] .ev-chip:hover:not(.is-activo):not([aria-pressed='true']) {
-  background-color: #f6e3e5;
-  color: var(--text);
-}
-:root[data-theme='light'] .ev-chip::after { background: linear-gradient(120deg, #a50d26, #c8102e 72%, #d8324a); }
-:root[data-theme='light'] .ev-chip.is-activo,
-:root[data-theme='light'] .ev-chip[aria-pressed='true'] { color: #fff; }
-:root[data-theme='light'] .ev-chip.is-activo::before,
-:root[data-theme='light'] .ev-chip[aria-pressed='true']::before { background: linear-gradient(180deg, #ffffff38, transparent); }
-:root[data-theme='light'] .ev-chip:focus-visible { outline-color: var(--foco); }
 :root[data-theme='light'] .ev-buscar__icono { color: var(--text-muted); }
+:root[data-theme='light'] .ev-categoria,
 :root[data-theme='light'] .ev-buscar__input {
   color: var(--text);
   background: var(--campo);

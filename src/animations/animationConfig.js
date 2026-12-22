@@ -46,7 +46,7 @@ const excluded = [
 // Elementos internos de una composición que ya se desplaza como una unidad.
 const internal = [
   '.qi-footer-logo img', '.agenda-mascota img', '.unete-personaje img', '.qi-mapa img', '.reglamento-hero__palacio img',
-  '.ev-hero__plano img', '.agenda-fondo img', '.nt-articulo__autor img', '.unete-acceso img', '.acerca-presentacion h1 img',
+  '.agenda-fondo img', '.nt-articulo__autor img', '.unete-acceso img', '.acerca-presentacion h1 img',
   '.qi-evento-meta time', '.nt-articulo__meta time', '.portada-area__foto img', '.unete-acceso small',
 ].join(', ')
 
@@ -82,7 +82,7 @@ const defaults = [
   [actions, 'button'],
   ['.qi-footer-logo', 'graphic', 'decoration'],
   ['.campo-estelar, .agenda-estrellas, .reglamento-energia--campo, .nt-articulo-cielo > div', null, 'stars'],
-  ['.qhero-media__poster, .qhero-media__video, .agenda-fondo, .nt-articulo__fondo img, .unete-panel-imagen img, .ev-hero__plano', null, 'background'],
+  ['.qhero-media__poster, .qhero-media__video, .agenda-fondo, .nt-articulo__fondo img, .unete-panel-imagen img', null, 'background'],
   ['.qi-grafico, .nt-hero__arquitectura, .reglamento-hero__palacio, .agenda-escena, .unete-personaje, .qi-mapa, .detalle-area__separador', 'graphic', 'decoration'],
   ['.portada-area__atomo, .portada-area__chacana-lateral, .tm-nivel__bar, .ev-hero__barra', null, 'decoration'],
   ['.nt-hero__planeta, .qmv-art, .qcc-stage, .rex-escenario', 'graphic', 'object'],

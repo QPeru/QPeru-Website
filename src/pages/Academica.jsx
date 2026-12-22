@@ -1,53 +1,82 @@
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { seccionesParticipacion } from '../components/ParticipacionArea'
 import { useLanguage } from '../context/LanguageContext'
 import { textosAcademica } from '../data/academica'
 import { socialLinks } from '../data/socialLinks'
-import DetalleArea, { Ancla, EquipoArea, Flecha, LineaArea } from '../components/DetalleArea'
+import DetalleArea, { EquipoArea, Flecha, LineaArea } from '../components/DetalleArea'
 import { cargosDeArea } from '../components/Miembrosequipo'
+import QuipuAcademico, { GuardaAndina, QuipuAbanico } from '../components/QuipuAcademico'
 import './Academica.css'
 
 const recursos = socialLinks.filter(({ id }) => id === 'youtube' || id === 'github')
-const correo = socialLinks.find(({ id }) => id === 'email').href
 
 export default function Academica({ area }) {
   const { lang } = useLanguage()
   const texto = textosAcademica[lang] || textosAcademica.es
   const lema = { es: area.lema, en: area.lemaEn, qu: area.lemaQu }[lang]
+  // Un solo observador pausa los cordones fuera de pantalla y al ocultar la pestaña.
+  useEffect(() => {
+    const quipus = document.querySelectorAll('#area-academica .academica-quipu')
+    if (!window.IntersectionObserver) {
+      quipus.forEach(quipu => quipu.setAttribute('data-activo', ''))
+      return
+    }
+    const visibles = new Set()
+    const sincronizar = () => {
+      for (const quipu of visibles) quipu.toggleAttribute('data-activo', !document.hidden)
+    }
+    const observador = new IntersectionObserver(entradas => {
+      for (const { target, isIntersecting } of entradas) {
+        if (isIntersecting) visibles.add(target)
+        else {
+          visibles.delete(target)
+          target.removeAttribute('data-activo')
+        }
+      }
+      sincronizar()
+    })
+    quipus.forEach(quipu => observador.observe(quipu))
+    document.addEventListener('visibilitychange', sincronizar)
+    return () => {
+      observador.disconnect()
+      document.removeEventListener('visibilitychange', sincronizar)
+    }
+  }, [])
+
+  const { participa, contacto } = seccionesParticipacion(area, lang, {
+    invitacion: <p>{texto.invitacion}</p>,
+  })
   const secciones = [
     {
       id: 'area-academica-rol', icono: 'rol', titulo: texto.rol,
+      contenido: <div className="detalle-area__presentacion">
+        <p>{lema}</p>
+        <p>{texto.presentacion}</p>
+      </div>,
+    },
+    {
+      id: 'area-academica-formacion', icono: 'formacion', titulo: texto.rutas,
       contenido: <>
-        <div className="detalle-area__presentacion">
-          <p>{lema}</p>
-          <p>{texto.presentacion}</p>
-        </div>
-        <Ancla className="detalle-area__cta" id="area-academica-contacto">{texto.contacto}</Ancla>
+        <QuipuAbanico />
+        <ul className="detalle-area__lineas">
+          {texto.lineas.map(([titulo, descripcion]) => (
+            <LineaArea key={titulo} titulo={<span>{titulo}</span>}><p>{descripcion}</p></LineaArea>
+          ))}
+        </ul>
+        <h3 id="area-academica-metodo" tabIndex={-1}>{texto.metodo}</h3>
+        <ol className="detalle-area__metodo">
+          {texto.pasos.map((paso) => <li key={paso}>{paso}</li>)}
+        </ol>
       </>,
     },
     {
-      id: 'area-academica-formacion', icono: 'formacion', titulo: texto.formacion,
-      contenido: <ul className="detalle-area__lineas">
-        {texto.lineas.map(([titulo, descripcion]) => (
-          <LineaArea key={titulo} titulo={<span>{titulo}</span>}><p>{descripcion}</p></LineaArea>
-        ))}
-      </ul>,
-    },
-    {
-      id: 'area-academica-metodo', icono: 'procesos', titulo: texto.metodo,
-      contenido: <ol className="detalle-area__metodo">
-        {texto.pasos.map((paso) => <li key={paso}>{paso}</li>)}
-      </ol>,
-    },
-    {
       id: 'area-academica-talleres', icono: 'talleres', titulo: texto.talleres,
+      antes: <GuardaAndina />,
       contenido: <ul className="detalle-area__lista">
         <li><Link className="detalle-area__enlace" to="/noticias/computacion-cuantica-utec">{texto.utec}<Flecha /></Link></li>
         <li><Link className="detalle-area__enlace" to="/noticias/qiskit-fall-fest-tres-stages">{texto.festival}<Flecha /></Link></li>
       </ul>,
-    },
-    {
-      id: 'area-academica-equipo', icono: 'equipo', titulo: texto.equipo,
-      contenido: <EquipoArea area={area} idioma={lang} cargos={cargosDeArea(lang)} />,
     },
     {
       id: 'area-academica-recursos', icono: 'recursos', titulo: texto.recursos,
@@ -61,20 +90,22 @@ export default function Academica({ area }) {
       </>,
     },
     {
-      id: 'area-academica-participa', icono: 'unete', titulo: texto.participa,
-      contenido: <>
-        <p>{texto.invitacion}</p>
-        <Link className="detalle-area__enlace" to="/solicitud">{texto.unete}<Flecha /></Link>
-      </>,
+      id: 'area-academica-proyectos', icono: 'procesos', titulo: texto.proyectos,
+      antes: <QuipuAcademico breve />,
+      contenido: <p>{texto.idea}</p>,
     },
     {
-      id: 'area-academica-contacto', icono: 'contacto', titulo: texto.contacto,
-      contenido: <>
-        <p>{texto.consultas}</p>
-        <a className="detalle-area__enlace" href={correo}>{correo.replace('mailto:', '')}</a>
-      </>,
+      id: 'area-academica-inclusion', icono: 'unete', titulo: texto.inclusion,
+      antes: <GuardaAndina />,
+      contenido: <p>{texto.acceso}</p>,
     },
+    {
+      id: 'area-academica-equipo', icono: 'equipo', titulo: texto.equipo,
+      contenido: <EquipoArea area={area} idioma={lang} cargos={cargosDeArea(lang)} />,
+    },
+    { ...participa, antes: <QuipuAcademico breve /> },
+    { ...contacto, titulo: texto.contacto, antes: <GuardaAndina /> },
   ]
 
-  return <DetalleArea area={area} idioma={lang} etiqueta={texto.indice} secciones={secciones} />
+  return <DetalleArea area={area} idioma={lang} etiqueta={texto.indice} secciones={secciones} ornamento={<QuipuAcademico />} />
 }

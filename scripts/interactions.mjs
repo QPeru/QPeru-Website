@@ -304,6 +304,44 @@ async function checkEventDates(total) {
   await page.setViewport({ width: 1366, height: 840 })
 }
 
+async function checkAcademicAffairs() {
+  await visit('/sobre-nosotros#area-academica')
+  await visible('.academica-quipu')
+  assert.equal(await count('.portada-area img[src*="quipu"]'), 0)
+  const indice = await page.$$eval('.detalle-area__indice a', enlaces => enlaces.map(enlace => enlace.hash))
+  const secciones = await page.$$eval('.detalle-area__apartado', items => items.map(item => '#' + item.id))
+  assert.equal(indice.length, 9)
+  assert.deepEqual(indice, secciones)
+  const abanico = '.academica-quipu--abanico'
+  await center(abanico)
+  await visible(abanico + '[data-activo]')
+  assert.equal(await count('.academica-quipu--guarda'), 3)
+  assert.equal(await page.$eval('.quipu-ramal', el => getComputedStyle(el).animationName), 'quipu-abrir')
+  await reduced(true)
+  assert.ok(await page.$$eval('.academica-quipu', elementos => elementos.every(el =>
+    el.getAttribute('aria-hidden') === 'true' && getComputedStyle(el).pointerEvents === 'none' &&
+    el.getAnimations({subtree: true}).length === 0)))
+  const distancia = () => page.$eval(abanico, el =>
+    el.getBoundingClientRect().top - document.querySelector('#area-academica-formacion h2').getBoundingClientRect().bottom)
+  const inicial = await distancia()
+  assert.ok(inicial > 0)
+  await click('#area-academica-formacion summary')
+  assert.equal(await distancia(), inicial)
+  await reduced(false)
+  const contacto = '.detalle-area__indice a[href$="#area-academica-contacto"]'
+  await center(contacto)
+  await page.focus(contacto)
+  await press('Enter')
+  await page.waitForFunction(() => document.activeElement.id === 'area-academica-contacto')
+  assert.equal(await count('#area-academica-contacto a[href*="forms"]'), 0)
+  const enlace = '#area-academica-participa a.detalle-area__postular'
+  assert.equal(await count(enlace), 1)
+  const formulario = await page.$eval(enlace, a => [a.hostname, a.pathname, a.target, a.relList.contains('noopener')])
+  assert.equal(formulario[0], 'docs.google.com')
+  assert.match(formulario[1], /^\/forms\/d\/(?:e\/)?[\w-]+\/viewform$/)
+  assert.deepEqual(formulario.slice(2), ['_blank', true])
+}
+
 async function checkNavigation() {
   await visit('/noticias')
   await visible('.nt-planeta__vista[data-disponible] canvas')
@@ -387,7 +425,7 @@ async function checkNavigation() {
 
 try {
   await page.setViewport({ width: 1366, height: 840 })
-  for (const check of [checkCalendar, checkSeasons, checkMotion, checkEvents, checkNavigation]) {
+  for (const check of [checkCalendar, checkSeasons, checkMotion, checkEvents, checkAcademicAffairs, checkNavigation]) {
     await check()
     console.log('OK', check.name)
   }

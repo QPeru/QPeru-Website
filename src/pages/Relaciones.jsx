@@ -1,20 +1,21 @@
+import { seccionesParticipacion } from '../components/ParticipacionArea'
 import { useLanguage } from '../context/LanguageContext'
-import DetalleArea, { Ancla, EquipoArea, LineaArea, ListaArea } from '../components/DetalleArea'
+import DetalleArea, { EquipoArea, LineaArea, ListaArea } from '../components/DetalleArea'
+import { CiudadCaral, FigurasCaral, GuardaCaral, TallasCaral } from '../components/ArteCaral'
 import './Relaciones.css'
 
 export default function Relaciones({ area }) {
   const { lang, t } = useLanguage()
   const texto = t.areaRelaciones
+  const { participa, contacto } = seccionesParticipacion(area, lang)
   const secciones = [
     {
       id: 'area-relaciones-rol', icono: 'rol', titulo: texto.kicker,
-      contenido: <>
-        <div className="detalle-area__presentacion"><p>{texto.intro}</p></div>
-        <Ancla className="detalle-area__cta" id="area-relaciones-consultas">{texto.cta}</Ancla>
-      </>,
+      contenido: <div className="detalle-area__presentacion"><p>{texto.intro}</p></div>,
     },
     {
       id: 'area-relaciones-funciones', icono: 'colabora', titulo: texto.funcionesTitulo,
+      figura: <CiudadCaral />,
       contenido: <ListaArea items={texto.funciones} />,
     },
     {
@@ -23,6 +24,7 @@ export default function Relaciones({ area }) {
     },
     {
       id: 'area-relaciones-consultas', icono: 'contacto', titulo: texto.consultasTitulo,
+      figura: <TallasCaral />,
       contenido: <>
         <p>{texto.consultasTexto}</p>
         <ul className="detalle-area__lineas">
@@ -32,7 +34,10 @@ export default function Relaciones({ area }) {
         </ul>
       </>,
     },
+    participa,
+    contacto,
   ]
 
-  return <DetalleArea area={area} idioma={lang} etiqueta={texto.tocTitulo} secciones={secciones} />
+  return <DetalleArea area={area} idioma={lang} etiqueta={texto.tocTitulo} secciones={secciones}
+    emblema={<FigurasCaral />} ornamento={<GuardaCaral />} />
 }

@@ -168,11 +168,10 @@ export const content = {
     areaRelaciones: {
       // Tabla de contenido lateral (columna izquierda)
       tocTitulo: 'Tabla de contenido',
-      // Cabecera: antetítulo, entradilla y acceso a las consultas
+      // Presentación del área
       kicker: 'Sobre nosotros',
       intro:
         'Somos el punto de contacto entre QPerú y quienes quieren conversar, informar o colaborar con la comunidad de computación cuántica en el Perú.',
-      cta: 'Orientar mi consulta',
       // 1. Qué hace el área
       funcionesTitulo: 'Qué hace el área',
       funciones: [
@@ -435,7 +434,6 @@ export const content = {
       kicker: 'About us',
       intro:
         'We are the point of contact between QPerú and those who want to talk, share news or collaborate with the quantum computing community in Peru.',
-      cta: 'Start your enquiry',
       funcionesTitulo: 'What the area does',
       funciones: [
         {
@@ -740,7 +738,6 @@ export const content = {
       tocTitulo: 'Kaq qillqakunapa sinrin',
       kicker: 'Ñuqanchikmanta',
       intro: 'QPerúwan, Piruwpa kuantika yupay llaqtanwan rimayta, willayta, ayninkuyta munaqkunata tinkichiyku.',
-      cta: 'Tapuyniyta wakichiy',
       funcionesTitulo: 'Imata kay sinami ruwan',
       funciones: [
         {

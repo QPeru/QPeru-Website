@@ -1,0 +1,59 @@
+/* Misma jerarquía de portada y lectura que en Investigación. */
+.ev, .evento-detalle, .agenda {
+  --evento-serif: Georgia, 'Times New Roman', serif;
+  font: 400 1.0625rem/1.55 'DM Sans', var(--f-body);
+}
+
+.ev h2, .evento-detalle h2, .agenda h2 {
+  font-family: var(--evento-serif);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -.025em;
+}
+
+.evento-categoria {
+  text-transform: uppercase;
+  letter-spacing: .27em;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--evento-acento);
+}
+
+.evento-titulo {
+  margin: 0;
+  color: inherit;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.evento-titulo span {
+  display: block;
+  color: var(--evento-acento);
+}
+
+.ev-card .evento-titulo span { font-style: italic; }
+
+.evento-datos {
+  display: grid;
+  gap: .55em;
+  list-style: none;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.evento-datos li {
+  display: flex;
+  align-items: flex-start;
+  gap: .7em;
+  overflow-wrap: anywhere;
+}
+
+.evento-datos svg {
+  color: var(--evento-acento);
+  flex: none;
+  width: 1.23em;
+  height: 1.23em;
+}
+
+.evento-hora { white-space: nowrap; }
+.evento-fecha-breve { display: none; }

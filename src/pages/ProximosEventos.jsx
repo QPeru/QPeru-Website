@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
-import { EVENTOS } from '../data/eventos'
+import { EVENTOS, rutaEvento, fechaLocal, eventoVigente } from '../data/eventos'
 import { mascotaDeEvento, mascotas } from '../data/mascotas'
 import { navegacion } from '../data/navegacion'
 import { crearFormatoFecha } from '../i18n/formatoFecha'
+import '../components/EventoFicha.css'
 import './ProximosEventos.css'
 
 const pasados = navegacion.find(({ key }) => key === 'eventos').children[0]
@@ -27,19 +28,14 @@ const mensajes = {
   },
 }
 const controles = {
-  es: { agenda: 'Agenda de QPerú', escena: 'Escena', ver: 'Ver evento', pausa: 'Pausar animación', reproducir: 'Reproducir animación' },
-  en: { agenda: 'QPerú schedule', escena: 'Scene', ver: 'View event', pausa: 'Pause animation', reproducir: 'Play animation' },
-  qu: { agenda: 'QPerúpa llamkanakuyninkuna', escena: 'Rikuchiy', ver: 'Llamkanakuyta rikuy', pausa: 'Samachiy', reproducir: 'Qallariy' },
-}
-
-function fechaLocal(iso, fin = false) {
-  if (!iso) return NaN
-  return Date.parse(iso.length === 10 ? iso + (fin ? 'T23:59:59.999-05:00' : 'T00:00:00-05:00') : iso)
+  es: { agenda: 'Agenda de QPerú', escena: 'Escena', pausa: 'Pausar animación', reproducir: 'Reproducir animación' },
+  en: { agenda: 'QPerú schedule', escena: 'Scene', pausa: 'Pause animation', reproducir: 'Play animation' },
+  qu: { agenda: 'QPerúpa llamkanakuyninkuna', escena: 'Rikuchiy', pausa: 'Samachiy', reproducir: 'Qallariy' },
 }
 
 function eventosVigentes(ahora) {
   return EVENTOS
-    .filter((evento) => Number.isFinite(fechaLocal(evento.fecha_inicio)) && fechaLocal(evento.fecha_fin || evento.fecha_inicio, true) >= ahora)
+    .filter(evento => eventoVigente(evento, ahora))
     .sort((a, b) => fechaLocal(a.fecha_inicio) - fechaLocal(b.fecha_inicio))
 }
 
@@ -75,7 +71,7 @@ function Flecha() {
   )
 }
 
-function Diapositiva({ evento, estado, region, lang, categorias, texto }) {
+function Diapositiva({ evento, estado, region, lang, categorias }) {
   const { titulo, descripcion, categoria, modalidad, lugar } = { ...evento, ...evento[lang] }
   const { fecha_inicio: inicio, fecha_fin: fin } = evento
   const fecha = crearFormatoFecha(lang, { dateStyle: 'long', timeZone: 'UTC' })
@@ -85,7 +81,8 @@ function Diapositiva({ evento, estado, region, lang, categorias, texto }) {
   const activo = estado === 'activa'
 
   return (
-    <article className="agenda-lamina" data-estado={estado} aria-hidden={!activo} inert={activo ? undefined : ''}>
+    <Link className="agenda-lamina" to={rutaEvento(evento.slug)} state={{ desdeEventos: '/proximos-eventos' }}
+      data-estado={estado} aria-hidden={!activo} inert={activo ? undefined : ''}>
       <p className="agenda-categoria">{categoria ? `${categorias[categoria] || categoria} · ${region}` : region}</p>
       <h2>{palabras.slice(0, corte).join(' ')} <span>{palabras.slice(corte).join(' ')}</span></h2>
       {descripcion && <p className="agenda-descripcion">{descripcion}</p>}
@@ -94,10 +91,7 @@ function Diapositiva({ evento, estado, region, lang, categorias, texto }) {
         {hora && <span>{hora}</span>}
         {(modalidad || lugar) && <span>{modalidad || lugar}</span>}
       </p>
-      <Link className="agenda-enlace" to={`${pasados.href}#${evento.slug}`}>
-        {texto.ver}<Flecha />
-      </Link>
-    </article>
+    </Link>
   )
 }
 
@@ -156,7 +150,7 @@ export default function ProximosEventos() {
     if (event.altKey || event.ctrlKey || event.metaKey) return
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
     event.preventDefault()
-    if (event.target.closest('.agenda-enlace')) marco.current.focus()
+    if (event.target.closest('a.agenda-lamina, .agenda-enlace')) marco.current.focus()
     navegar(event.key === 'ArrowLeft' ? -1 : 1)
   }
 
@@ -206,7 +200,7 @@ export default function ProximosEventos() {
               if (evento) {
                 return (
                   <Diapositiva key={`${evento.id}-${mascota}`} evento={evento} estado={estado} region={mensaje.region}
-                    lang={lang} categorias={t.eventosSeccion.categorias} texto={texto} />
+                    lang={lang} categorias={t.eventosSeccion.categorias} />
                 )
               }
               return (

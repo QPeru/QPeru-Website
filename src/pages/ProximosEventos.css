@@ -112,6 +112,16 @@
   display: grid;
 }
 
+a.agenda-lamina {
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+a.agenda-lamina:focus-visible {
+  outline: 2px solid #ffcf83;
+  outline-offset: 6px;
+}
+
 .agenda-lamina {
   grid-area: 1 / 1;
   align-self: center;
@@ -142,11 +152,7 @@
 
 .agenda-lamina h2 {
   max-width: 15ch;
-  font-family: var(--f-display);
   font-size: clamp(2.7rem, 5.9vw, 5.9rem);
-  font-weight: 650;
-  line-height: 1.08;
-  letter-spacing: normal;
   text-wrap: balance;
   overflow-wrap: anywhere;
   clip-path: inset(-.15em 0 100% 0);

@@ -30,7 +30,6 @@ const mensajes = {
   en: {
     etiqueta: 'Join QPerú',
     titulo: ['Be part of', 'Peru’s', 'quantum', 'community'],
-    descripcion: 'Connect, learn, and build the future of quantum computing, inspired by the diversity and heritage of our cultures.',
     regiones: ['Coast', 'Highlands', 'Rainforest'],
     beneficios: [
       ['Connect', 'With a passionate community.'],

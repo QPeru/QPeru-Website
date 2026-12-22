@@ -4,7 +4,7 @@ import { renderToPipeableStream } from 'react-dom/server'
 import { StaticRouter } from 'react-router-dom'
 import App from './App'
 import { LanguageProvider } from './context/LanguageContext'
-export { NOTICIAS, rutaNoticia } from './data/noticias'
+export { localizarNoticia, NOTICIAS, rutaNoticia } from './data/noticias'
 
 export function renderPage(path) {
   return new Promise((resolve, reject) => {

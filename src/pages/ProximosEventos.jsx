@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from '../i18n/Link'
 import { useLanguage } from '../context/LanguageContext'
 import { EVENTOS } from '../data/eventos'
 import { mascotaDeEvento, mascotas } from '../data/mascotas'

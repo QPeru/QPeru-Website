@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from '../i18n/Link'
 import logoClaros from '../assets/LOGO2 FINAL nav.svg'
 import logoOscuro from '../assets/LOGO2 FINAL.svg'
 import { useLanguage } from '../context/LanguageContext'

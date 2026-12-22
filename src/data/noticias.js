@@ -81,6 +81,16 @@ export const NOTICIAS = [
   {
     id: 1,
     slug: 'quantum-ctf-2026',
+    en: {
+      titulo: 'Registration opens for the QPerú Quantum CTF 2026',
+      resumen: 'The quantum security Capture the Flag returns in March, with post-quantum cryptography challenges, team play and a live scoreboard.',
+      cuerpo: [
+        'The Quantum CTF is how we bring quantum security to people who already have a classical background. The challenges cover post-quantum cryptography and cryptographic agility, and they are solved in teams.',
+        'This edition is played in person in Lima, with a live scoreboard throughout the day. You can sign up here or in our WhatsApp group.',
+        'If you want to compete or help as a mentor, write to us and we’ll tell you how to get your team ready.',
+      ],
+      autor: 'QPerú team',
+    },
     qu: {
       titulo: 'QPerú Quantum CTF 2026-man qillqachikunata kicharin',
       resumen: 'Kuantika amachaymanta Capture the Flag nisqa Marzupi kutimun. Huñukunapi criptografía poscuántica nisqamanta sasachakuykunata paskanku, chaskisqa yupaykunatapas chay pachallapi rikunku.',
@@ -108,6 +118,16 @@ export const NOTICIAS = [
   {
     id: 2,
     slug: 'convocatoria-voluntariado',
+    en: {
+      titulo: 'Open call: volunteers for the 2026 workshops',
+      resumen: 'We’re looking for people who want to lead workshops, help with logistics or translate materials. You don’t need to be an expert.',
+      cuerpo: [
+        'Volunteering is the way into the QPerú community: work alongside a facilitator, help with the day’s logistics, review exercises or translate materials into English and Quechua.',
+        'You don’t need any previous experience in quantum computing, just a wish to share what you learn. We run a preparation session before each cycle.',
+        'Leave your name and the area you’re interested in on the Join us page, and we’ll contact you when the next cohort starts.',
+      ],
+      autor: 'Community coordination',
+    },
     qu: {
       titulo: '2026 watapa tallerkunanpaq yanapaqkunata maskayku',
       resumen: 'Tallerkunata pusayta, llamkanakunata wakichiyta utaq qillqakunata huk simiman tikrayta munaq runakunata maskayku. Yachaysapapas mana kanaykichu kan.',
@@ -135,6 +155,16 @@ export const NOTICIAS = [
   {
     id: 3,
     slug: 'qiskit-fall-fest-tres-stages',
+    en: {
+      titulo: 'Recap: the Qiskit Fall Fest and its three stages',
+      resumen: 'Talks, hands-on workshops and demos running side by side, together with IEEE Computer Society PUCP and the Sociedad de Físicos de la PUCP.',
+      cuerpo: [
+        'The Fall Fest brought more than a hundred people to PUCP for a full day, with three stages running in parallel: a track of talks, hands-on Qiskit workshops and a demo area.',
+        'What set this edition apart was the joint work with IEEE Computer Society PUCP and the Sociedad de Físicos de la PUCP. Each group curated its own stage, and the schedules overlapped on purpose so there was always something to see.',
+        'The workshop materials are published in our repository for anyone who wants to run them again at their own university.',
+      ],
+      autor: 'Events team',
+    },
     qu: {
       titulo: 'Imayna karqan Qiskit Fall Festpa kimsa rakinkuna',
       resumen: 'IEEE Computer Society PUCP, Sociedad de Físicos de la PUCP ima yanapaptinku, huk pachallapi rimanakuykuna, tallerpi ruraykuna, rikuchiykuna ima karqan.',
@@ -162,6 +192,18 @@ export const NOTICIAS = [
   {
     id: 4,
     slug: 'comunidad-en-tres-idiomas',
+    en: {
+      titulo: 'QPerú in Quechua: why it matters to bring science to our language',
+      resumen: 'QPerú’s Southern Quechua version makes the community easier to reach and opens more room to talk about science and technology in this language.',
+      cuerpo: [
+        'The QPerú language selector lets you choose Qhichwa to browse the menu and read the community’s introduction in Southern Quechua. Several texts in this first version still need review by speakers of the language.',
+        'The Ministry of Culture’s Database of Indigenous or Original Peoples records more than 3.8 million people who learned to speak in Quechua. Several varieties are spoken in Peru, including those of Southern Quechua. Recognizing that diversity helps us choose expressions that are clear to the people who use the site.',
+        'For students and families who use Quechua, browsing in a familiar language can make the first contact with a scientific community easier and give them more confidence to explore, ask questions and take part. It also widens the spaces where Quechua is used to talk about current topics such as qubits and quantum computing.',
+        'Translating technical terms means caring for both scientific accuracy and the natural flow of the language. If you speak Quechua, try the Qhichwa version and tell the community which expressions read well and which could be clearer.',
+      ],
+      autor: 'Content team',
+      enlaceEtiqueta: 'Source: Ministry of Culture profile of the Quechua language',
+    },
     qu: {
       titulo: 'QPerú Qhichwapi. Imarayku siminchikpi yachayta asuykachinchik',
       resumen: 'QPerúpa urin Qhichwapi qillqaynin llaqtaman yaykuyta yanapan. Kay simipi yachaymanta, tecnologíamanta ima rimayta mirachin.',
@@ -181,8 +223,8 @@ export const NOTICIAS = [
       miniatura: valleMiniatura,
       width: 1280,
       height: 960,
-      alt: { es: 'Montañas y campos del Valle Sagrado vistos desde el Templo del Sol de Písac.', qu: 'Valle Sagradopa urqunkuna chakraqninkunawan, Písacpa Inti Wasinmanta qawasqa.' },
-      titulo: { es: 'Valle Sagrado, Písac, Cusco. Foto de Bcasterline, Wikimedia Commons.', qu: 'Valle Sagrado, Písac, Cusco. Bcasterlinepa foton, Wikimedia Commons.' },
+      alt: { es: 'Montañas y campos del Valle Sagrado vistos desde el Templo del Sol de Písac.', en: 'Mountains and fields of the Sacred Valley seen from the Temple of the Sun at Písac.', qu: 'Valle Sagradopa urqunkuna chakraqninkunawan, Písacpa Inti Wasinmanta qawasqa.' },
+      titulo: { es: 'Valle Sagrado, Písac, Cusco. Foto de Bcasterline, Wikimedia Commons.', en: 'Sacred Valley, Písac, Cusco. Photo by Bcasterline, Wikimedia Commons.', qu: 'Valle Sagrado, Písac, Cusco. Bcasterlinepa foton, Wikimedia Commons.' },
     },
     titulo: 'QPerú en quechua: por qué importa acercar la ciencia en nuestra lengua',
     resumen:
@@ -204,6 +246,16 @@ export const NOTICIAS = [
   {
     id: 5,
     slug: 'alianza-pucp',
+    en: {
+      titulo: 'New partnership with PUCP for training cycles',
+      resumen: 'We signed an agreement to run open training cycles on campus, with venues and support from its research groups.',
+      cuerpo: [
+        'The agreement lets us use university spaces for the open cycles and brings its research groups on board as content partners.',
+        'The first cycle is aimed at physics and computer science students, with sessions every two weeks and open materials.',
+        'Confirmed venues and dates will be posted in the Upcoming events section.',
+      ],
+      autor: 'Institutional relations',
+    },
     qu: {
       titulo: 'PUCPwan musuq ayninkuy, yachachiy mit’akunapaq',
       resumen: 'Yachay wasipi kichasqa yachachiy mit’akunata wakichinapaq rimanakuyta qillqarqayku. Yachay wasi kitikunata qunqa, yachay maskaq huñunkunapas yanapanqaku.',
@@ -222,8 +274,8 @@ export const NOTICIAS = [
       width: 1280,
       height: 960,
       posicion: 'center 76%',
-      alt: { es: 'Vista elevada de los edificios y áreas verdes del campus de la PUCP.', qu: 'PUCP yachay wasipa wasinkuna, qumir kitinkunapas hanaqmanta qawasqa.' },
-      titulo: { es: 'Campus de la PUCP, Lima.', qu: 'PUCP yachay wasipa kiti, Lima.' },
+      alt: { es: 'Vista elevada de los edificios y áreas verdes del campus de la PUCP.', en: 'Elevated view of the buildings and green areas of the PUCP campus.', qu: 'PUCP yachay wasipa wasinkuna, qumir kitinkunapas hanaqmanta qawasqa.' },
+      titulo: { es: 'Campus de la PUCP, Lima.', en: 'PUCP campus, Lima.', qu: 'PUCP yachay wasipa kiti, Lima.' },
     },
     titulo: 'Nueva alianza con la PUCP para ciclos de formación',
     resumen:
@@ -240,6 +292,11 @@ export const NOTICIAS = [
   {
     id: 6,
     slug: 'computacion-cuantica-utec',
+    en: {
+      titulo: 'Quantum computing at UTEC',
+      resumen: 'Photos from the presentation and of the participants gathered in UTEC’s auditorium.',
+      autor: 'QPerú team',
+    },
     qu: {
       titulo: 'UTECpi kuantika yupay',
       resumen: 'Rikuchiymanta fotokuna, UTECpa hatun huñunakuynin wasipi huñusqa runakunamantapas.',

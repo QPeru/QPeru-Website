@@ -29,6 +29,7 @@ export const EVENTOS = [
     id: 1,
     titulo: 'Evento Arequipa',
     slug: 'evento-arequipa',
+    en: { titulo: 'Arequipa event', descripcion: 'An in-person QPerú talk at the Universidad Católica de Santa María (UCSM): an introduction to quantum computing and to the community for students in Arequipa.' },
     qu: { titulo: 'Arequipapi llamkanakuy', descripcion: 'QPerúpa rimanakuynin Universidad Católica de Santa María (UCSM) nisqapi. Arequipamanta yachakuqkunaman kuantika yupaypa qallariyninta, QPerú llaqtatapas riqsichirqanku.' },
     descripcion:
       'Charla presencial de QPerú en la Universidad Católica de Santa María (UCSM): introducción a la computación cuántica y a la comunidad para estudiantes de Arequipa.',
@@ -41,6 +42,7 @@ export const EVENTOS = [
     id: 2,
     titulo: 'Qiskit Fall Fest con sus 3 stages',
     slug: 'qiskit-fall-fest-3-stages',
+    en: { titulo: 'Qiskit Fall Fest and its 3 stages', descripcion: 'A quantum computing festival with IEEE Computer Society PUCP and the Sociedad de Físicos de la PUCP, with three stages running in parallel: talks, hands-on workshops and demos.' },
     qu: { titulo: 'Qiskit Fall Fest kimsa rakiyuq', descripcion: 'IEEE Computer Society PUCP, Sociedad de Físicos de la PUCP ima QPerúwan kuska kuantika yupay raymita rurarqanku. Kimsa rakipim huk pachallapi rimanakuykuna, tallerpi ruraykuna, rikuchiykuna ima karqan.' },
     descripcion:
       'Festival de computación cuántica junto a IEEE Computer Society PUCP y la Sociedad de Físicos de la PUCP, con tres stages en paralelo: charlas, talleres prácticos y demos.',
@@ -53,6 +55,7 @@ export const EVENTOS = [
     id: 3,
     titulo: 'Quantum CTF',
     slug: 'quantum-ctf',
+    en: { titulo: 'Quantum CTF', descripcion: 'A quantum security Capture the Flag: post-quantum cryptography and cryptographic agility challenges, played in teams with a live scoreboard.' },
     qu: { titulo: 'Quantum CTF', descripcion: 'Kuantika amachaymanta Capture the Flag nisqa atipanakuy. Huñukunapi criptografía poscuántica, agilidad criptográfica nisqakunamanta sasachakuykunata paskarqanku. Chaskisqa yupaykunata chay pachallapi rikuchirqanku.' },
     foto: fotoQuantumCTF,
     descripcion:
@@ -66,6 +69,7 @@ export const EVENTOS = [
     id: 4,
     titulo: 'Evento al extranjero',
     slug: 'evento-al-extranjero',
+    en: { titulo: 'Event abroad', descripcion: 'QPerú at an international quantum computing event: talks and networking with communities from the region.' },
     qu: { titulo: 'Huk suyupi llamkanakuy', descripcion: 'QPerú huk suyupi kuantika yupay huñunakuyman rirqan. Chaypi rimanakuykuna karqan, qaylla suyukunamanta llaqtakunawan riqsinakuytapas rurarqanku.' },
     descripcion:
       'Participación de QPerú en un evento internacional de computación cuántica: charlas y networking con comunidades de la región.',
@@ -78,6 +82,7 @@ export const EVENTOS = [
     id: 5,
     titulo: 'Computación cuántica en UTEC',
     slug: 'computacion-cuantica-utec',
+    en: { titulo: 'Quantum computing at UTEC', descripcion: 'A quantum computing presentation in the UTEC auditorium, featuring a talk by SpinQ.' },
     qu: { titulo: 'UTECpi kuantika yupay', descripcion: 'UTECpa hatun huñunakuynin wasipi kuantika yupaymanta rimarqanku, SpinQtapas rikuchirqanku.' },
     descripcion: 'Exposición de computación cuántica en el auditorio de UTEC, con una presentación de SpinQ.',
     lugar: 'Universidad de Ingeniería y Tecnología (UTEC)',
@@ -95,7 +100,7 @@ export const EVENTOS = [
     categoria: 'charla',
     foto: fotoStage1,
     fotosDetalle: [fotoStage1],
-    en: { descripcion: 'Virtual opening and talks for Qiskit Fall Fest 2026.', lugar: 'Online' },
+    en: { titulo: 'Qiskit Fall Fest 2026 · Stage 1', descripcion: 'Virtual opening and talks for Qiskit Fall Fest 2026.', lugar: 'Online' },
     qu: { descripcion: 'Qiskit Fall Fest 2026-pa llikapi kichariynin, rimanakuyninkuna ima.', lugar: 'Llikapi' },
   },
   {

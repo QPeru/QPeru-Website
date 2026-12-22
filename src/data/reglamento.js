@@ -49,9 +49,7 @@ export const reglamento = {
     ],
   },
   en: {
-    eyebrow: 'regulations',
     title: ['Internal', 'area rules.'],
-    descripcion: 'Rules, responsibilities and guidelines for the structure, roles and coordination of QPerú’s teams.',
     credito: 'Government Palace photograph (cropped and color adjusted) by',
     verMas: 'Show more',
     verMenos: 'Show less',

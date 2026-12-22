@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from '../i18n/Link'
 import { useLanguage } from '../context/LanguageContext'
 import { textosAcademica } from '../data/academica'
 import { socialLinks } from '../data/socialLinks'

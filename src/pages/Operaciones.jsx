@@ -1,13 +1,12 @@
-import { Link } from 'react-router-dom'
+import { Link } from '../i18n/Link'
 import { useLanguage } from '../context/LanguageContext'
-import { content } from '../i18n/content'
 import { cargosDeArea } from '../components/Miembrosequipo'
 import DetalleArea, { Ancla, EquipoArea, Flecha, LineaArea, ListaArea } from '../components/DetalleArea'
 import './Operaciones.css'
 
 export default function Operaciones({ area }) {
   const { lang, t } = useLanguage()
-  const texto = t.areaOperaciones || content.es.areaOperaciones
+  const texto = t.areaOperaciones
   const secciones = [
     {
       id: 'area-operaciones-rol', icono: 'rol', titulo: texto.rolTitulo,
@@ -62,5 +61,5 @@ export default function Operaciones({ area }) {
     },
   ]
 
-  return <DetalleArea area={area} idioma={t.areaOperaciones ? lang : 'es'} etiqueta={texto.tocTitulo} secciones={secciones} />
+  return <DetalleArea area={area} idioma={lang} etiqueta={texto.tocTitulo} secciones={secciones} />
 }

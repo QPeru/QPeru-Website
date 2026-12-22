@@ -428,6 +428,77 @@ export const content = {
       internacionales: 'International collaborations'
     },
 
+    // "Operations" area page (same structure as the Spanish block).
+    areaOperaciones: {
+      tocTitulo: 'Table of contents',
+      rolTitulo: 'Our role',
+      rol: 'We make sure QPerú’s quantum education initiatives are planned, coordinated and carried out reliably across Peru.',
+      rolTexto:
+        'We are the team behind the operations of every workshop, talk and campaign: we set priorities, coordinate with QPerú’s other areas and make sure each activity reaches its date with everything it needs. Every initiative has one clear owner, so everyone always knows who to ask and what comes next.',
+      areasTitulo: 'Work areas',
+      areas: [
+        {
+          titulo: 'Programs and events',
+          desc: 'Schedules, venues and platforms. We set the dates, owners and logistics for each activity: we book the spaces, prepare the platform and follow up until the event closes.',
+          dato: null
+        },
+        {
+          titulo: 'Partnerships',
+          desc: 'Liaison with universities and research groups. We build and maintain relationships with the institutions that provide venues, speakers, outreach and technical support for our activities.',
+          dato: null
+        },
+        {
+          titulo: 'Resources and support',
+          desc: 'Materials, budget and technical support. We manage what each activity needs and support the organizers, from buying materials to on-the-day support at the event.',
+          dato: null
+        }
+      ],
+      comoTrabajamosTitulo: 'How we work',
+      comoTrabajamos:
+        'We work in cycles. First we agree on the goal, the schedule and the owner of the initiative; then we share out tasks with QPerú’s other areas and with our own team; finally we track each milestone until the end. Every activity starts with a named point of contact, so participants know who to ask at each stage and what is expected of them.',
+      logrosTitulo: 'What we have achieved',
+      logros: [
+        {
+          t: 'Planned activities',
+          d: 'Schedule, venues and platforms set for each of the area’s initiatives, with owners and dates agreed before work starts.'
+        },
+        {
+          t: 'Coordination across areas',
+          d: 'One clear point of contact per project to work with the rest of QPerú, avoiding duplicated tasks and delays.'
+        },
+        {
+          t: 'Support delivered on time',
+          d: 'Materials, budget and technical help available for each activity, with follow-up from planning through to the end.'
+        }
+      ], // REVIEW: replace with real achievements (as in the Spanish block)
+      equipoTitulo: 'Our team',
+      aliadosTitulo: 'Partners and collaborators',
+      aliados: [
+        {
+          t: 'Universities',
+          d: 'Venues, audiences and academic support for the area’s activities, plus speakers and practice spaces for the workshops.'
+        },
+        {
+          t: 'Research groups',
+          d: 'Technical collaboration and quantum computing experts who enrich the content of our talks and workshops.'
+        },
+        {
+          t: 'Communities',
+          d: 'Outreach and participation in QPerú’s workshops and talks, so the word reaches people who want to learn.'
+        }
+      ], // REVIEW: replace with real partners (as in the Spanish block)
+      uneteTitulo: 'Join the area',
+      unete: {
+        texto:
+          'Join the area as a volunteer or collaborate as an institution: we’re looking for people who want to organize, coordinate and make each activity happen, and partners who can offer venues, content or resources.',
+        voluntariado: 'Volunteer',
+        colaboracion: 'Collaborate'
+      },
+      contactoTitulo: 'Contact the area',
+      contacto:
+        'Write to us in the WhatsApp group or on Discord and we’ll put you in touch with the area’s coordinators. We answer questions about activities, partnerships and ways to take part, and we welcome proposals from institutions that want to partner with QPerú.'
+    },
+
     // "Public Relations" area page: structure taken from the reference file
     // (header + what the area does + team + enquiries).
     areaRelaciones: {
@@ -476,8 +547,7 @@ export const content = {
     sobreNosotros: {
       title: 'Organization',
       mvv: {
-        title: 'Mission, vision and values',
-        intro: 'What drives us, where we are headed and the principles we build QPerú on.'
+        title: 'Mission, vision and values'
       },
       mision: {
         title1: 'Spread and',
@@ -556,9 +626,7 @@ export const content = {
     noticiasSeccion: {
       hero: {
         ceja: 'UPDATES · QPERÚ',
-        titulo: 'News',
-        subtitulo:
-          'Community updates: calls, partnerships, events and everything happening at QPerú.'
+        titulo: 'News'
       },
       todas: 'All news',
       destacada: 'Featured',
@@ -599,7 +667,6 @@ export const content = {
       vacioTexto: 'We are putting the calendar together; come back soon to see them here.'
     },
     solicitud: {
-      title: 'QPeru Participants',
       // Messages shown in the speech bubble when you tap the bear
       burbujas: [
         'Join the community and take part with us!',

@@ -1,8 +1,11 @@
+import { normalizePath, rutaAlterna, separarRuta, tieneIngles } from '../i18n/rutas.js'
+
 export const siteOrigin = 'https://www.qperu.net'
 export const ogImage = `${siteOrigin}/imagenes/marca/og-image.jpg`
 
-// Textos estáticos de la versión indexable en español. Las otras lenguas
-// se seleccionan en la misma URL, por lo que comparten su canonical.
+// Textos estáticos de la versión indexable en español. Las secciones de
+// src/i18n/rutas.js tienen además una URL inglesa (/en/...); en el resto, y
+// para el quechua, las lenguas comparten la URL y el canonical español.
 export const pages = {
   '/': ['QPerú | Comunidad de computación cuántica del Perú', 'Comunidad peruana abierta de computación cuántica. Conoce sus talleres, charlas, equipo y actividades en español, inglés y quechua.'],
   '/acerca-de': ['Acerca de QPerú', 'Conoce el origen de QPerú, sus colaboraciones y su trabajo para acercar la computación cuántica al Perú.'],
@@ -30,18 +33,35 @@ const localized = {
   },
 }
 
-export const normalizePath = (path) => path.replace(/\/+$/, '').toLowerCase() || '/'
+// Descripciones de las secciones con URL propia en inglés (src/i18n/rutas.js).
+const descripcionesEn = {
+  '/mision': 'The mission, vision and values that guide QPerú as it opens up quantum computing knowledge and education in Peru.',
+  '/reglamento': 'Read QPerú’s internal regulations: its work areas, responsibilities and the principles for taking part.',
+  '/proximos-eventos': 'See QPerú’s upcoming quantum computing activities and browse the archive of past events.',
+  '/noticias': 'News from QPerú about events, open calls, partnerships and its quantum computing community.',
+  '/sobre-nosotros': 'Meet the co-founders, members and area coordinators who keep QPerú running.',
+  '/solicitud': 'Join QPerú’s quantum computing community on WhatsApp and Discord and find out how to take part.',
+}
 
+export { normalizePath }
+
+/** URLs de las dos versiones de una sección con gemela inglesa, para hreflang. */
+export function alternatesOf(base) {
+  if (!tieneIngles(base)) return null
+  return { es: `${siteOrigin}${base}`, en: `${siteOrigin}${rutaAlterna(base, 'en')}`, 'x-default': `${siteOrigin}${base}` }
+}
+
+// `path` puede llevar el prefijo /en; el quechua comparte la URL española.
 export function pageMetadata(path, lang = 'es', copy, noticia) {
-  const route = normalizePath(path)
-  if (noticia) return {
-    title: `${noticia.titulo} | QPerú`, description: noticia.resumen, canonical: `${siteOrigin}${route}`,
-  }
+  const { base: route } = separarRuta(path)
   const canonicalPath = route === '/actividades' ? '/eventos' : route
+  const alternates = alternatesOf(canonicalPath)
   const page = Object.hasOwn(pages, canonicalPath) ? pages[canonicalPath] : null
+  const canonical = alternates ? alternates[lang === 'en' ? 'en' : 'es'] : page ? `${siteOrigin}${canonicalPath}` : null
+  if (noticia) return { title: `${noticia.titulo} | QPerú`, description: noticia.resumen, canonical, alternates }
   const base = localized[lang]?.[canonicalPath] ?? page?.[0]
   const title = canonicalPath === '/' ? (lang === 'es' ? page[0] : copy?.meta.titulo)
     : base ? `${base} | QPerú` : 'QPerú'
-  const description = lang === 'es' ? page?.[1] : copy?.meta.descripcion
-  return { title, description, canonical: page ? `${siteOrigin}${canonicalPath}` : null }
+  const description = lang === 'es' ? page?.[1] : (lang === 'en' && descripcionesEn[canonicalPath]) || copy?.meta.descripcion
+  return { title, description, canonical: page ? canonical : null, alternates: page ? alternates : null }
 }

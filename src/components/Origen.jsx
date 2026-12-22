@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from '../i18n/Link'
 import { fotos } from '../data/fotos'
 import { FUNDADORES, PEOPLE } from '../data/team'
 import FotoCercana from './FotoCercana'

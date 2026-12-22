@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from '../i18n/Link'
 import { useLanguage } from '../context/LanguageContext'
 
 // Llamada a la acción final: "¿Quieres proponer un evento?".

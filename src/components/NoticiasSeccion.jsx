@@ -1,5 +1,5 @@
 ﻿import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from '../i18n/Link'
 import { useLanguage } from '../context/LanguageContext'
 import { localizarNoticia, NOTICIAS, rutaNoticia } from '../data/noticias'
 import { crearFormatoFecha } from '../i18n/formatoFecha'

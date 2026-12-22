@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from '../i18n/Link'
 import { useLanguage } from '../context/LanguageContext'
 import { colaboraciones, impactoConfirmado, obtenerActualidad, presentacion } from '../data/presentacion'
 import { AmbienteInstitucional, PaisajeCuantico, useVisibilidad } from './AmbienteInstitucional'

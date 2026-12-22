@@ -8,7 +8,7 @@
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir .vite/ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
     "lint": "eslint . --ext js,jsx",
-    "test": "node --test scripts/regression.test.mjs",
+    "test": "node --test scripts/*.test.mjs",
     "audit:routes": "node scripts/analyze.mjs --routes",
     "analyze": "node scripts/analyze.mjs",
     "performance": "node scripts/performance.mjs",

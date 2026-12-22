@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { useLocation } from 'react-router-dom'
+import { Link } from '../i18n/Link'
 import { useLanguage } from '../context/LanguageContext'
 import SeasonMenu from '../seasons/SeasonMenu'
 import { useTheme } from '../hooks/useTheme'
 import { areaPorHash, navegacion } from '../data/navegacion'
-import { normalizePath } from '../data/seo'
+import { separarRuta } from '../i18n/rutas'
 import logo from '../assets/LOGO2 FINAL nav.svg'
 import logoClaro from '../assets/LOGO2 FINAL.svg'
 import './Navbar.css'
@@ -28,7 +29,7 @@ export default function Navbar() {
   const cierre = useRef(null)
   const enfocarMenu = useRef(null)
   const { pathname: rutaActual, hash, key: locationKey } = useLocation()
-  const pathname = normalizePath(rutaActual)
+  const { base: pathname } = separarRuta(rutaActual)
   const { lang, setLang, t } = useLanguage()
   const { theme, toggleTheme } = useTheme()
   const hint = lang === 'en' ? 'Hold or press ↓ for seasonal themes' : 'Mantén pulsado o usa ↓ para elegir temporada'

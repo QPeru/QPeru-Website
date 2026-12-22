@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useId } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { useLocation } from 'react-router-dom'
+import { Link } from '../i18n/Link'
 import { fotos } from '../data/fotos'
 import { PEOPLE, UNIVERSIDADES, UNIVERSIDADES_EN } from '../data/team'
 import { Chacana } from './PortadaArea'

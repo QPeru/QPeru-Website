@@ -1,6 +1,14 @@
 {
-  "redirects": [{ "source": "/actividades", "destination": "/eventos", "permanent": true }],
+  "redirects": [
+    { "source": "/actividades", "destination": "/eventos", "permanent": true },
+    { "source": "/en", "destination": "/", "permanent": false }
+  ],
   "rewrites": [{ "source": "/noticias/:slug", "destination": "/noticias/:slug/index.html" }, {
+    "source": "/en/noticias/:slug", "destination": "/en/noticias/:slug/index.html"
+  }, {
+    "source": "/en/:page(mision|reglamento|proximos-eventos|noticias|sobre-nosotros|solicitud)",
+    "destination": "/en/:page/index.html"
+  }, {
     "source": "/:page(acerca-de|mision|organizacion|sobre-nosotros|eventos|proximos-eventos|noticias|articulos|reglamento|solicitud)",
     "destination": "/:page/index.html"
   }],

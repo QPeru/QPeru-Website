@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef } from 'react'
-import { Link, useLocation, useNavigationType } from 'react-router-dom'
+import { useLocation, useNavigationType } from 'react-router-dom'
+import { Link } from '../i18n/Link'
 import { useLanguage } from '../context/LanguageContext'
 import logo from '../assets/LOGO2 FINAL nav.svg'
 import './AchievementModal.css'

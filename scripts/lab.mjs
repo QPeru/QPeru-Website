@@ -9,7 +9,7 @@ export const dist = resolve(process.env.DIST || 'dist')
 export const out = resolve(process.env.RESULTS || '.audit')
 const map = await readFile(join(dist, 'sitemap.xml'), 'utf8')
 export const routes = [...map.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => new URL(m[1]).pathname)
-routes.push(...AREAS.map(({ id }) => '/sobre-nosotros#area-' + id))
+routes.push(...AREAS.flatMap(({ id }) => ['/sobre-nosotros#area-' + id, '/en/sobre-nosotros#area-' + id]))
 export const themes = (process.env.THEMES || 'dark,light,dark-xmas,light-xmas').split(',')
 export const devices = ['mobile','desktop'].filter(device =>
   !process.argv.some(arg => ['mobile','desktop'].includes(arg)) || process.argv.includes(device))
@@ -42,5 +42,8 @@ export function themeBeforeLoad(page, theme) {
     if (location.protocol !== 'http:') return
     localStorage.setItem('qperu-theme', t.split('-')[0])
     localStorage.setItem('qperu-season', t.endsWith('-xmas') ? 'MANUAL' : 'DISABLED')
+    // Cada carga empieza como visita nueva: una URL /en guarda el inglés y
+    // convertiría las rutas españolas siguientes en sus gemelas inglesas.
+    localStorage.setItem('qperu-lang', 'es')
   }, theme)
 }

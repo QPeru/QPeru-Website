@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link } from '../i18n/Link'
 import { useLanguage } from '../context/LanguageContext'
 import { lineasInvestigacion, textosInvestigacion } from '../data/investigacion'
 import { seccionesInvestigacion } from '../data/navegacionInvestigacion'

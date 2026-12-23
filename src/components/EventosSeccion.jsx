@@ -4,7 +4,6 @@ import { useLanguage } from '../context/LanguageContext'
 import { EVENTOS, localizarEvento } from '../data/eventos'
 import EventCard from './EventCard'
 import CalendarioEventos from './CalendarioEventos'
-import EventoPropuesta from './EventoPropuesta'
 import CabeceraEditorial from './CabeceraEditorial'
 
 // Iconos (SVG en línea, sin librerías)
@@ -119,8 +118,6 @@ export default function EventosSeccion() {
               </div>
             )}
           </div>
-
-          <EventoPropuesta />
         </div>
       </div>
     </section>

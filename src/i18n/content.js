@@ -248,8 +248,6 @@ export const content = {
     equipo: {
       title: 'EQUIPO DE TRABAJO'
     },
-    // Sección Eventos: cabecera, filtros con búsqueda, tarjetas sin foto
-    // y propuesta de evento. Ver src/components/EventosSeccion.jsx
     eventosSeccion: {
       hero: {
         titulo: 'Eventos Anteriores',
@@ -278,11 +276,6 @@ export const content = {
         concurso: 'Concurso',
         hackathon: 'Hackathon',
         internacional: 'Internacional'
-      },
-      propuesta: {
-        titulo: '¿Quieres proponer un evento?',
-        texto: 'Comparte tu idea y sé parte de nuestra comunidad.',
-        cta: 'Enviar propuesta'
       }
     },
 
@@ -508,8 +501,6 @@ export const content = {
     equipo: {
       title: 'Our team'
     },
-    // Events section: header, filters with search, cards without photo
-    // and proposal CTA. See src/components/EventosSeccion.jsx
     eventosSeccion: {
       hero: {
         titulo: 'Past events',
@@ -540,11 +531,6 @@ export const content = {
         concurso: 'Contest',
         hackathon: 'Hackathon',
         internacional: 'International'
-      },
-      propuesta: {
-        titulo: 'Want to propose an event?',
-        texto: 'Share your idea and be part of our community.',
-        cta: 'Send proposal'
       }
     },
 
@@ -811,8 +797,6 @@ export const content = {
     equipo: {
       title: 'LLAMKAKUNA'
     },
-    // Sección Llamkanakuykuna: cabecera, filtros maskhiwan, tarjetakuna
-    // (iman nisqa) y propuesta. Yaqay: src/components/EventosSeccion.jsx
     eventosSeccion: {
       hero: {
         titulo: 'Kanraq llamkanakuykuna', // REVISAR
@@ -843,11 +827,6 @@ export const content = {
         concurso: 'Yupaychanakuy', // REVISAR
         hackathon: 'Hackathon', // Préstamo técnico según docs/quechua/03-palabra.md.
         internacional: 'Huk suyu', // REVISAR
-      },
-      propuesta: {
-        titulo: '¿Huk llamkanakuyta yuyaychayta munankichu?', // REVISAR
-        texto: 'Yuyaykita rikuchiy, qamqa llaqtanchikmi.', // REVISAR
-        cta: 'Yuyaykita apachimuy', // REVISAR
       },
     },
 

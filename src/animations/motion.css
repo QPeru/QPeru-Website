@@ -50,7 +50,7 @@
   }
   :is(.nt-card,.ev-card,.tm-card,.colab-card,.qi-publicacion):has(a:active,button:active),
   a.colab-card:active,
-  :is(.btn,.qi-enlace,.ev-propuesta__btn,.unete-acceso):active { scale: .98; }
+  :is(.btn,.qi-enlace,.unete-acceso):active { scale: .98; }
   details[open] > :not(summary) { animation: q-enter .24s ease-out both; }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {

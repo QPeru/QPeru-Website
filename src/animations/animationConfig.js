@@ -34,7 +34,7 @@ export const reveals = {
 }
 
 export const sceneSelector = [
-  'section', 'footer', '[data-scene]', '.ev-hero', '.ev-propuesta', '.nt-articulo__cabecera',
+  'section', 'footer', '[data-scene]', '.ev-hero', '.nt-articulo__cabecera',
   '.portada-area', '.acerca-cabecera', '.nt-articulo__lectura', '.nt-cuerpo', '.unete-cierre',
 ].join(', ')
 const excluded = [
@@ -66,7 +66,7 @@ const labels = [
 ].join(', ')
 const actions = [
   'button:not([aria-pressed], [aria-expanded], [aria-controls], [aria-haspopup], .qhero-media-control)',
-  '.btn', '.qi-enlace', '.nt-enlace', '.ev-propuesta__btn', '.agenda-enlace', '.unete-acceso', '[role="button"]',
+  '.btn', '.qi-enlace', '.nt-enlace', '.agenda-enlace', '.unete-acceso', '[role="button"]',
 ].join(', ')
 
 // Integración con los componentes existentes. Las directivas explícitas tienen

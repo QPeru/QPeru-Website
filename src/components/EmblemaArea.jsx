@@ -30,9 +30,24 @@ function Articulo() {
   </>
 }
 
+function Balanza() {
+  return <>
+    <path d="M61 41v55l-8 6h22l-8-6V41M53 102h-5l-6 8h44l-6-8h-5M36 115h56" />
+    <path d="M64 10v11M57 27C43 19 33 39 17 30m54-3c14-8 24 12 40 3" />
+    <circle cx="64" cy="30" r="8" />
+    <circle cx="64" cy="30" r="3.2" fill="var(--portada-luz)" stroke="none" />
+    {[29, 99].map(x => <g key={x} transform={`translate(${x} 0)`}>
+      <path d="M-21 72 0 34l21 38M0 34v38" strokeWidth="1.6" />
+      <path d="M-22 72h44c-6 20-38 20-44 0Z" fill="var(--portada-luz)" fillOpacity=".14" />
+      <path d="M-15 77q15 13 30 0" stroke="var(--portada-luz)" strokeWidth="2.8" />
+    </g>)}
+  </>
+}
+
 const emblemas = {
   academica: Libro,
   investigacion: Articulo,
+  legal: Balanza,
 }
 
 export default function EmblemaArea({ id, children }) {

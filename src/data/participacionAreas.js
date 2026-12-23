@@ -3,9 +3,13 @@ export const formulariosArea = {
   academica: 'https://docs.google.com/forms/d/e/1FAIpQLSdwOvbT285DhdFYopCyo89lHxKY-P8YGeG6cCejQwURXYbZPQ/viewform',
   investigacion: 'https://forms.gle/yQUyrAzPUE1NrU1d6',
   relaciones: null,
+  legal: 'https://forms.gle/KWdy4Qu7ttgXuqfY9',
 }
 
 export const correosArea = {
+  legal: {
+    general: 'qperuarealegal@gmail.com',
+  },
 }
 
 // Orientación para preparar la postulación, independiente de los campos de cada formulario.
@@ -30,6 +34,10 @@ export const guiasPostulacion = {
         perfil: 'Ciclo o grado académico, con qué comunidades o medios te gustaría conectar a QPerú',
         interes: 'Relaciones institucionales, atención a medios o representación de QPerú en encuentros y paneles.',
       },
+      legal: {
+        perfil: 'Ciclo o grado académico (Derecho o afines)',
+        interes: 'Protección de datos e imagen, Convenios y alianzas o Ética y Código de conducta.',
+      },
     },
   },
   en: {
@@ -51,6 +59,10 @@ export const guiasPostulacion = {
       relaciones: {
         perfil: 'Semester or degree, communities or media outlets you would like to connect with QPerú',
         interes: 'Institutional relations, media inquiries or representing QPerú at meetings and panels.',
+      },
+      legal: {
+        perfil: 'Semester or degree (law or a related field)',
+        interes: 'Data protection and image rights, agreements and partnerships or ethics and the Code of Conduct.',
       },
     },
   },

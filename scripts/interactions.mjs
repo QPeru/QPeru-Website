@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
+import { AREAS } from '../src/data/team.js'
+import { formulariosArea, correosArea } from '../src/data/participacionAreas.js'
 import { address, launch, out, routes, serve, wait } from './lab.mjs'
 
 const server = await serve(4350)
@@ -342,6 +344,143 @@ async function checkAcademicAffairs() {
   assert.deepEqual(formulario.slice(2), ['_blank', true])
 }
 
+const artesAreas = {
+  academica: { motivos: [] },
+  investigacion: { nombre: 'chavin', cantidad: 4, motivos: ['.chavin-cabeza', '#nuestro-rol .chavin-piezas', '#areas-investigacion .chavin-piezas'] },
+  legal: { nombre: 'tiah', cantidad: 6, motivos: ['.tiah-emblema', '.tiah-puerta', '.tiah-figura', '.tiah-ceramicas', '.tiah-vaso'] },
+}
+
+async function checkAreaArt(id) {
+  const arte = artesAreas[id]
+  const franja = '#area-' + id + ' .detalle-area__franja'
+  assert.equal(await count(franja), arte ? 1 : 0, id)
+  for (const [otra, { nombre }] of Object.entries(artesAreas)) {
+    if (!nombre || otra === id) continue
+    assert.equal(await count(`img[src*="/${nombre}"], image[href*="/${nombre}"]`), 0, id)
+  }
+  if (!arte) return
+
+  for (const pieza of ['.detalle-area__separador', franja, ...arte.motivos]) {
+    await center(pieza)
+    await page.$$eval(pieza + ' :is(img, image)', fotos => Promise.all(fotos.map(img => img.decode())))
+    assert.ok(await page.$eval(pieza, el => el.getAnimations({subtree: true}).length === 0 &&
+      el.getAttribute('aria-hidden') === 'true' && getComputedStyle(el).pointerEvents === 'none'), pieza)
+  }
+  assert.ok(await page.$eval(franja, el => {
+    const [izquierda, derecha] = [...el.children].map(svg => svg.getBoundingClientRect())
+    return Math.abs(izquierda.left) <= 1 && Math.abs(derecha.right - document.documentElement.clientWidth) <= 1 &&
+      izquierda.width > 0 && derecha.width > 0
+  }), id)
+  if (arte.nombre) {
+    const archivos = await page.$$eval(`img[src*="/${arte.nombre}"], image[href*="/${arte.nombre}"]`, fotos =>
+      fotos.map(img => (img.getAttribute('src') || img.getAttribute('href')).split('/').pop()))
+    const esperados = Array.from({ length: arte.cantidad }, (_, i) => `${arte.nombre}${i + 1}.jpg`)
+    assert.deepEqual([...new Set(archivos)].sort(), esperados)
+  }
+}
+
+async function checkAreaLinks() {
+  await reduced(true)
+  const destinos = new Set()
+  const iconosParticipacion = new Set()
+  const perfiles = new Set()
+  const intereses = new Set()
+  const emblemas = new Set()
+  for (const path of routes.filter(route => Object.hasOwn(artesAreas, route.split('#area-')[1]))) {
+    await visit(path)
+    const area = path.slice(path.indexOf('#'))
+    await visible(area + ' :is(.detalle-area__equipo, .tm-area)')
+    const emblema = area + ' .portada-area__emblema'
+    assert.equal(await count(emblema), 1, path)
+    emblemas.add(await page.$eval(emblema, svg => {
+      const caja = svg.getBBox()
+      const marco = svg.viewBox.baseVal
+      if (caja.width <= 0 || caja.height <= 0 || caja.x < 0 || caja.y < 0 ||
+        caja.x + caja.width > marco.width || caja.y + caja.height > marco.height ||
+        svg.getAttribute('aria-hidden') !== 'true' || svg.getAnimations().length) return null
+      return svg.innerHTML
+    }))
+    assert.ok(!emblemas.has(null), path)
+    const { id, nombre } = AREAS.find(item => area === '#area-' + item.id)
+    const formulario = formulariosArea[id]
+    const apartado = await page.$eval(area + ' .detalle-area__postular', el => el.closest('section').id)
+    const tarjeta = area + ' .detalle-area__indice a[href$="#' + apartado + '"]'
+    iconosParticipacion.add(await page.$eval(tarjeta + ' svg path', el => el.getAttribute('d')))
+    const postular = area + ' .detalle-area__postular'
+    assert.equal(await count(area + ' section[id$="-rol"] :is(a, button)'), 0, path)
+    assert.equal(await count(postular), 1, path)
+    const accion = await page.$eval(postular, el => ({
+      seccion: el.closest('section').querySelector('h2').textContent,
+      texto: el.textContent.trim(), url: el.getAttribute('href'), destino: el.target,
+      seguro: el.relList?.contains('noopener'), deshabilitado: el.disabled,
+      aviso: document.getElementById(el.getAttribute('aria-describedby'))?.textContent,
+    }))
+    assert.equal(accion.seccion, 'Participa y colabora', path)
+    assert.equal(accion.texto, 'Postula a ' + nombre, path)
+    assert.equal(accion.url, formulario, path)
+    assert.equal(await count(area + ' .detalle-area__apartado a[href$="/solicitud"]'), 0, path)
+    if (formulario) {
+      assert.equal(new URL(formulario).protocol, 'https:')
+      assert.ok(accion.seguro && accion.destino === '_blank', path)
+      assert.ok(!destinos.has(formulario), path)
+      destinos.add(formulario)
+    } else {
+      assert.ok(accion.deshabilitado && accion.aviso?.includes('pendiente'), path)
+    }
+    const guide = '#' + apartado + ' .detalle-area__guia details'
+    assert.equal(await count(area + ' .detalle-area__guia'), 1, path)
+    assert.equal(await page.$eval(guide + ' summary', el => el.textContent.trim()), 'Guía breve para postular')
+    await page.focus(guide + ' summary')
+    await press('Enter')
+    const pasos = await page.$$eval(guide + '[open] ol li', items => items.map(item => item.textContent.trim()))
+    assert.equal(pasos.length, 3, path)
+    assert.match(pasos[0], /^Datos básicos\. Nombre completo, correo, ciudad o región y universidad o institución\.$/)
+    assert.ok(pasos[1].startsWith('Perfil y disponibilidad.') && pasos[1].includes('3–5 h'), path)
+    assert.ok(pasos[2].startsWith('Pilar de mayor interés.'), path)
+    assert.equal(pasos[1].includes('Derecho o afines'), id === 'legal', path)
+    assert.equal(pasos[2].includes('Protección de datos e imagen'), id === 'legal', path)
+    perfiles.add(pasos[1])
+    intereses.add(pasos[2])
+    await press('Enter')
+    assert.equal(await count(guide + '[open]'), 0, path)
+    const contacto = area + ' section:is([id$="-contacto"], #contacto)'
+    assert.equal(await count(contacto + ' .detalle-area__postular'), 0, path)
+    if (id === 'investigacion') {
+      assert.equal(await count('#contacto a[href^="mailto:"]'), 1)
+    } else if (correosArea[id]) {
+      const correos = await page.$$eval(contacto + ' a', items => items.map(a => a.href))
+      const asunto = id === 'legal' ? '?subject=' + encodeURIComponent('(Asuntos Legales)') : ''
+      assert.deepEqual(correos, Object.values(correosArea[id]).map(email => 'mailto:' + email + asunto))
+    } else {
+      assert.equal(await count(contacto + ' .detalle-area__pendiente'), 1, path)
+    }
+    const enlaces = area + ' :is(a[href*="linkedin.com"], a[href^="mailto:"])'
+    assert.ok(await page.$$eval(enlaces, links => links.every(a =>
+      a.querySelectorAll('svg').length === 1 && a.querySelector('svg[aria-hidden="true"]') &&
+      (a.getAttribute('aria-label') || a.textContent.trim()))), path)
+    await checkAreaArt(id)
+    if (id === 'legal') {
+      const index = await page.$$eval(area + ' .detalle-area__indice a', links => links.map(link => link.hash))
+      const sections = await page.$$eval(area + ' .detalle-area__apartado', els => els.map(el => '#' + el.id))
+      assert.deepEqual(index, ['rol', 'formacion', 'recursos', 'proyectos', 'equipo', 'participa', 'contacto']
+        .map(id => '#area-legal-' + id))
+      assert.deepEqual(index, sections)
+      assert.equal(await count('#area-legal .detalle-area__separador img[src$="/tiah1.jpg"]'), 1)
+      assert.equal(await count('#area-legal-formacion .tiah-puerta img[src$="/tiah6.jpg"]'), 1)
+      assert.equal(await count('#area-legal-formacion tbody th[scope="row"]'), 3)
+      assert.deepEqual(await page.$$eval('#area-legal-equipo h3', els => els.map(el => el.textContent)), ['Adriana Justo', 'Ariana Ticona'])
+      assert.equal(await count('#area-legal-equipo .detalle-area__cargo'), 2)
+      assert.equal(await count('#area-legal-equipo > div > p, #area-legal-equipo li em'), 0)
+    }
+    if (id === 'investigacion') assert.equal(await count('#explorador-investigacion [class*="chavin-"]'), 0)
+  }
+  assert.equal(perfiles.size, Object.keys(artesAreas).length)
+  assert.equal(intereses.size, Object.keys(artesAreas).length)
+  assert.equal(iconosParticipacion.size, 1)
+  assert.equal(emblemas.size, Object.keys(artesAreas).length)
+  await reduced(false)
+}
+
 async function checkNavigation() {
   await visit('/noticias')
   await visible('.nt-planeta__vista[data-disponible] canvas')
@@ -425,7 +564,7 @@ async function checkNavigation() {
 
 try {
   await page.setViewport({ width: 1366, height: 840 })
-  for (const check of [checkCalendar, checkSeasons, checkMotion, checkEvents, checkAcademicAffairs, checkNavigation]) {
+  for (const check of [checkCalendar, checkSeasons, checkMotion, checkEvents, checkAcademicAffairs, checkAreaLinks, checkNavigation]) {
     await check()
     console.log('OK', check.name)
   }

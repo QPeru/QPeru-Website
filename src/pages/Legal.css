@@ -1,0 +1,120 @@
+#area-legal {
+  --boton-fondo: var(--area-color);
+  --boton-borde: var(--area-color);
+  --boton-hover: #1d4ed8;
+}
+
+#area-legal p + .detalle-area__lista { margin-top: 1.5rem; }
+
+.legal-pilares {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  color: var(--detalle-gris);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.legal-pilares caption { text-align: left; padding-bottom: .6rem; }
+.legal-pilares :is(th, td) {
+  vertical-align: top;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--detalle-borde);
+}
+.legal-pilares th:first-child { width: 34%; padding-right: clamp(.8rem, 2vw, 2rem); }
+.legal-pilares th[scope="col"] { color: var(--detalle-oro); }
+.legal-pilares th[scope="row"] { color: var(--detalle-blanco); font-weight: 600; }
+.legal-pilares tr:last-child > :is(th[scope="row"], td) { border-bottom: 0; padding-bottom: 0; }
+
+#area-legal .detalle-area__separador { --ancho-emblema: clamp(4.75rem, 8.5vw, 9.5rem); }
+#area-legal .tiah-guarda { font-size: clamp(1.85rem, 3.5vw, 3.5rem); }
+.tiah-emblema {
+  position: relative;
+  z-index: 1;
+  width: var(--ancho-emblema);
+  background: var(--detalle-fondo);
+  pointer-events: none;
+  user-select: none;
+}
+#area-legal .detalle-area__titulo-ilustrado > div {
+  margin: clamp(1.4rem, 2.5vw, 2.5rem) auto 0;
+  pointer-events: none;
+  user-select: none;
+}
+.tiah-figura { width: min(41%, 8.75rem); }
+.tiah-puerta {
+  position: relative;
+  width: min(94%, 22rem);
+  aspect-ratio: 1.32;
+}
+.tiah-piedra { width: 83%; }
+.tiah-llama {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 31%;
+}
+.tiah-vaso { width: min(40%, 7rem); }
+.tiah-ceramicas {
+  position: relative;
+  width: min(86%, 17.5rem);
+  aspect-ratio: 1.18;
+  view-timeline-name: --ceramicas-tiah;
+}
+.tiah-ceramicas > div:first-child { width: 57%; }
+.tiah-ceramicas > div:last-child { position: absolute; right: 0; bottom: 0; width: 45%; }
+
+@media (570px < width < 1130px) {
+  #area-legal .detalle-area__indice ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #area-legal .detalle-area__indice a { padding-inline: .35rem; font-size: clamp(.94rem, 1.8vw, 1.08rem); }
+}
+@media (max-width: 800px) {
+  .legal-pilares { font-size: .96rem; line-height: 1.45; }
+  .legal-pilares th:first-child { width: 40%; padding-right: .65rem; }
+}
+@media (max-width: 570px) {
+  #area-legal .detalle-area__titulo-ilustrado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+  }
+  #area-legal .detalle-area__titulo-ilustrado h2 { overflow-wrap: break-word; }
+  #area-legal .detalle-area__titulo-ilustrado > div { min-width: min(3.25rem, 19%); margin: 0; }
+  .tiah-figura { width: 3.6rem; }
+  .tiah-puerta { width: min(34%, 8rem); }
+  .tiah-ceramicas { width: min(30%, 7rem); }
+  .tiah-vaso { width: 3.4rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .tiah-guarda > svg {
+      animation: tiah-tejido linear both;
+      animation-timeline: --guarda;
+      animation-range: entry 0% cover 36%;
+    }
+    .tiah-vasija {
+      animation: tiah-entrada linear both;
+      animation-timeline: --guarda;
+      animation-range: entry 0% cover 45%;
+    }
+    .tiah-ceramicas > div > div {
+      transform-origin: 50% 95%;
+      animation: tiah-balanceo linear both;
+      animation-timeline: --ceramicas-tiah;
+    }
+    .tiah-ceramicas > div:last-child > div { animation-direction: reverse; }
+  }
+}
+@keyframes tiah-tejido {
+  from { opacity: .45; transform: translateX(-4%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes tiah-entrada {
+  from { opacity: .6; transform: translateY(6px) scale(.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes tiah-balanceo {
+  from { transform: rotate(-2deg); }
+  to { transform: rotate(2deg); }
+}

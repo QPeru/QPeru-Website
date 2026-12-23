@@ -1,7 +1,7 @@
 // Cada formulario pertenece a una sola área. Un valor nulo mantiene la postulación pendiente.
 export const formulariosArea = {
   academica: 'https://docs.google.com/forms/d/e/1FAIpQLSdwOvbT285DhdFYopCyo89lHxKY-P8YGeG6cCejQwURXYbZPQ/viewform',
-  investigacion: null,
+  investigacion: 'https://forms.gle/yQUyrAzPUE1NrU1d6',
   relaciones: null,
 }
 

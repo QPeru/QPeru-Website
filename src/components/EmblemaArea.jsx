@@ -14,8 +14,25 @@ function Libro() {
   </>
 }
 
+function Articulo() {
+  return <>
+    <path d="M31 52V13h57l19 19v74H63M88 13v19h19M42 30h28M42 41h36M84 54h12M87 65h9M88 76h8M84 87h12" />
+    <path d="m25 92-15 15a5 5 0 0 0 7 7l15-15m-10 1 4 4" />
+    <circle cx="49" cy="75" r="29" />
+    <circle cx="49" cy="75" r="23.5" strokeWidth="1.2" />
+    <g stroke="var(--portada-luz)" strokeWidth="2.6">
+      <path d="m33 82 10-11 10 7 12-14" />
+      <g fill="var(--portada-luz)">
+        <circle cx="33" cy="82" r="1.6" /><circle cx="43" cy="71" r="1.6" />
+        <circle cx="53" cy="78" r="1.6" /><circle cx="65" cy="64" r="1.6" />
+      </g>
+    </g>
+  </>
+}
+
 const emblemas = {
   academica: Libro,
+  investigacion: Articulo,
 }
 
 export default function EmblemaArea({ id, children }) {

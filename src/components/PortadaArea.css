@@ -28,7 +28,7 @@
   color: var(--text);
 }
 
-:root[data-theme="light"] .portada-area__atomo { color: var(--oro); }
+:root[data-theme="light"] .portada-area__emblema { color: var(--oro); }
 
 .portada-area__interior {
   width: min(100% - 2 * clamp(1.25rem, 4.3vw, 4.65rem), 112rem);
@@ -139,14 +139,14 @@
   pointer-events: none;
 }
 
-.portada-area__atomo {
+.portada-area__emblema {
   position: absolute;
   z-index: 1;
   top: -.25rem;
   left: .3rem;
-  width: clamp(6.4rem, 10vw, 10.5rem);
+  width: min(21%, clamp(6.4rem, 10vw, 10.5rem));
   color: #e8ae58;
-  opacity: .73;
+  opacity: .9;
   pointer-events: none;
 }
 
@@ -161,7 +161,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .portada-area__fotos { animation: portada-area-revelar 830ms var(--portada-ease) 90ms both; }
-  .portada-area__atomo { animation: portada-area-giro 4.8s ease-out both; }
+  .portada-area__emblema { animation: portada-area-giro 4.8s ease-out both; }
 }
 
 @keyframes portada-area-revelar {
@@ -170,7 +170,7 @@
 }
 @keyframes portada-area-giro {
   from { transform: rotate(-4deg); opacity: .45; }
-  to { transform: rotate(0); opacity: .73; }
+  to { transform: rotate(0); opacity: .9; }
 }
 
 @media (max-width: 900px) {
@@ -186,7 +186,7 @@
 @media (max-width: 570px) {
   .portada-area__interior { padding-block: 1.85rem 1.6rem; }
   .portada-area__composicion { margin-inline: -.4rem; }
-  .portada-area__atomo { width: clamp(3.65rem, 17vw, 6.75rem); }
+  .portada-area__emblema { width: clamp(3.65rem, 17vw, 6.75rem); }
   .portada-area__chacana-lateral { width: clamp(2.5rem, 11vw, 4.15rem); }
 }
 

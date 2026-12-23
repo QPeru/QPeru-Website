@@ -1,4 +1,5 @@
 import { portadasAreas, tituloPortada } from '../data/portadasAreas'
+import EmblemaArea from './EmblemaArea'
 import './PortadaArea.css'
 
 const chacana = 'M35 4h30v15h16v16h15v30H81v16H65v15H35V81H19V65H4V35h15V19h16Z'
@@ -11,7 +12,7 @@ export function Chacana({ className }) {
 }
 
 function Atomo() {
-  return <svg className="portada-area__atomo" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+  return <svg className="portada-area__emblema" viewBox="0 0 160 160" fill="none" aria-hidden="true">
     <g stroke="currentColor" strokeWidth="1">
       {[0, 60, 120].map((giro) => <ellipse key={giro} cx="80" cy="80" rx="71" ry="23" transform={`rotate(${giro} 80 80)`} />)}
     </g>
@@ -20,7 +21,7 @@ function Atomo() {
   </svg>
 }
 
-function Composicion({ cuantica, referencia }) {
+function Composicion({ areaId, cuantica, referencia }) {
   function mover(event) {
     if (event.pointerType !== 'mouse' || !matchMedia('(prefers-reduced-motion: no-preference)').matches) return
     const marco = event.currentTarget
@@ -45,7 +46,7 @@ function Composicion({ cuantica, referencia }) {
           </div>
           <div className="portada-area__union" aria-hidden="true" />
         </div>
-        <Atomo />
+        <EmblemaArea id={areaId}><Atomo /></EmblemaArea>
         <Chacana className="portada-area__chacana-lateral" />
       </div>
     </figure>
@@ -64,6 +65,7 @@ export default function PortadaArea({ area, idioma }) {
           <h1>{titulo && `${titulo} `}<span>{destacado}</span></h1>
         </div>
         <Composicion
+          areaId={area.id}
           cuantica={<img {...fotos.cuantica} sizes="(max-width: 900px) 61vw, min(31vw, 608px)" alt={cuantica} fetchpriority="high" />}
           referencia={<img {...fotos.referencia} sizes="(max-width: 900px) 54vw, min(27.5vw, 535px)" alt={referencia} />}
         />

@@ -84,7 +84,7 @@ const defaults = [
   ['.campo-estelar, .agenda-estrellas, .reglamento-energia--campo, .nt-articulo-cielo > div', null, 'stars'],
   ['.qhero-media__poster, .qhero-media__video, .agenda-fondo, .nt-articulo__fondo img, .unete-panel-imagen img', null, 'background'],
   ['.qi-grafico, .nt-hero__arquitectura, .reglamento-hero__palacio, .agenda-escena, .unete-personaje, .qi-mapa, .detalle-area__separador', 'graphic', 'decoration'],
-  ['.portada-area__atomo, .portada-area__chacana-lateral, .tm-nivel__bar, .ev-hero__barra', null, 'decoration'],
+  ['.portada-area__emblema, .portada-area__chacana-lateral, .tm-nivel__bar, .ev-hero__barra', null, 'decoration'],
   ['.nt-hero__planeta, .qmv-art, .qcc-stage, .rex-escenario', 'graphic', 'object'],
   ['.nt-card__foto, img', 'image', 'image'],
 ]

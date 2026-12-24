@@ -4,6 +4,7 @@ import { useLanguage } from '../context/LanguageContext'
 import { colaboraciones, impactoConfirmado, obtenerActualidad, presentacion } from '../data/presentacion'
 import { AmbienteInstitucional, PaisajeCuantico, useVisibilidad } from './AmbienteInstitucional'
 import Origen from './Origen'
+import ConvocatoriaAreas from './ConvocatoriaAreas'
 import QuantumCurvedCarousel from './QuantumCurvedCarousel'
 import { galeria } from '../data/galeria'
 import { localizarNoticia } from '../data/noticias'
@@ -213,6 +214,7 @@ export default function PresentacionInstitucional() {
       <div className="qi-cielo" data-parallax="stars" aria-hidden="true" />
       <Futuro copy={copy.futuro} />
       <Origen copy={copy.origen} />
+      <ConvocatoriaAreas copy={copy.convocatoria} />
       <Actividades copy={copy.actividades} />
       <Impacto titulo={copy.impacto} datos={impactoConfirmado} idioma={idioma} />
       <Ecosistema titulo={copy.ecosistema} />

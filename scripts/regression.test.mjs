@@ -2,10 +2,20 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { seasonAt, untilMidnight } from '../src/seasons/calendar.js'
+import { tiempoParaConvocatoria } from '../src/data/participacionAreas.js'
 import { frameMonitor, initialLevel } from '../src/performance/quality.js'
 import { layers, motionProfile, reveals } from '../src/animations/animationConfig.js'
 
 const calendar = JSON.parse(await readFile(new URL('../public/seasons.json', import.meta.url), 'utf8'))
+
+test('La cuenta de áreas llega a cero el 1 de enero de 2027 a medianoche en Lima', () => {
+  const cuenta = fecha => tiempoParaConvocatoria(Date.parse(fecha))
+  assert.deepEqual(cuenta('2026-12-24T05:00:00Z'), [8, 0, 0, 0])
+  assert.deepEqual(cuenta('2026-12-31T04:00:01Z'), [1, 0, 59, 59])
+  assert.deepEqual(cuenta('2027-01-01T04:59:59.999Z'), [0, 0, 0, 1])
+  assert.equal(cuenta('2027-01-01T05:00:00Z'), null)
+  assert.equal(cuenta('2027-01-02T00:00:00Z'), null)
+})
 
 test('Navidad empieza y termina a medianoche de Lima, inclusive el 1 de enero', () => {
   const cases = [

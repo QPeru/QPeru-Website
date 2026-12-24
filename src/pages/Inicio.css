@@ -143,6 +143,58 @@ main:has(> .qi-presentacion) .qhero-stars {
 .qi-publicacion time { color: var(--qi-texto-sec); font-size: .9rem; font-variant-numeric: tabular-nums; }
 .qi-red-confirmada a { color: inherit; text-decoration-color: var(--qi-acento); text-underline-offset: .2em; }
 
+.qi-convocatoria {
+  margin-bottom: var(--qi-capitulo-espacio);
+  text-align: center;
+}
+.qi-convocatoria h2 {
+  max-width: none;
+  font-size: clamp(1.85rem, 4vw, 3.8rem);
+  line-height: 1.08;
+}
+.qi-convocatoria h2 span { white-space: nowrap; color: var(--qi-oro); }
+.qi-reloj {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 50rem;
+  margin: clamp(1.5rem, 3vw, 2.65rem) auto 0;
+}
+.qi-reloj > div {
+  position: relative;
+  display: grid;
+  gap: clamp(.45rem, 1.2vw, .95rem);
+  font-size: clamp(.66rem, 2.7vw, 1rem);
+  font-weight: 650;
+  text-transform: uppercase;
+  line-height: 1;
+  letter-spacing: .08em;
+  color: var(--qi-oro);
+}
+.qi-reloj span {
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(2.5rem, 13vw, 7.5rem);
+  font-weight: 700;
+  line-height: .86;
+  letter-spacing: -.035em;
+  color: var(--text);
+}
+.qi-reloj > div + div::before,
+.qi-reloj > div + div::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 22%;
+  width: .55em;
+  height: .55em;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: var(--oro);
+}
+.qi-reloj > div + div::after { top: 46%; }
+@media (max-width: 700px) {
+  .qi-convocatoria h2 span { display: block; }
+  .qi-reloj > div { letter-spacing: .035em; }
+}
+
 .qi-actividades { padding-block-start: 0; }
 .qi-bento {
   display: grid;

@@ -42,6 +42,11 @@ export const presentacion = {
       fundadores: 'Cofundadores',
       verFundadores: 'Conoce a los cofundadores',
     },
+    convocatoria: {
+      titulo: 'Convocatoria de áreas',
+      tiempo: 'Tiempo para la convocatoria',
+      unidades: [['día', 'días'], ['hora', 'horas'], ['minuto', 'minutos'], ['segundo', 'segundos']],
+    },
     actividades: {
       titulo: 'Transformamos el conocimiento en acción',
       bloques: [
@@ -72,6 +77,11 @@ export const presentacion = {
       texto: 'QPerú grew from a shared motivation: bring quantum computing closer to Peru and connect people who want to learn, research and teach together. The Nazca Lines inspire our identity.',
       fundadores: 'Co-founders',
       verFundadores: 'Meet the co-founders',
+    },
+    convocatoria: {
+      titulo: 'Team recruitment',
+      tiempo: 'Time until recruitment',
+      unidades: [['day', 'days'], ['hour', 'hours'], ['minute', 'minutes'], ['second', 'seconds']],
     },
     actividades: {
       titulo: 'Turning knowledge into action',
@@ -104,6 +114,11 @@ export const presentacion = {
       texto: 'Huk munaymantam QPerú qallariq: kuantika yupayta Piruwman asuykachiy, kuska yachakuyta, maskayta, yachachiyta munaq runakunatapas huñuy. Líneas de Nazca nisqakunaqa imayna kasqanchikta rikuchiwanchik.',
       fundadores: 'Qallariqkuna',
       verFundadores: 'Qallariqkunata riqsiy',
+    },
+    convocatoria: {
+      titulo: 'Sinamikunapaq waqyay',
+      tiempo: 'Waqyaypaq puchuq pacha',
+      unidades: [['punchaw', 'punchaw'], ['hora', 'hora'], ['min', 'min'], ['s', 's']],
     },
     actividades: {
       titulo: 'Yachasqanchikta llamkayman tikrachinchik',

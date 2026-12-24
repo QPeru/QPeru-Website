@@ -9,6 +9,7 @@ const paginas = {
   academica: lazy(() => import('./Academica')),
   investigacion: lazy(() => import('./Investigacion')),
   legal: lazy(() => import('./Legal')),
+  marketing: lazy(() => import('./Marketing')),
   relaciones: lazy(() => import('./Relaciones')),
   operaciones: lazy(() => import('./Operaciones')),
 }

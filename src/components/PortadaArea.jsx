@@ -11,16 +11,6 @@ export function Chacana({ className }) {
   </svg>
 }
 
-function Atomo() {
-  return <svg className="portada-area__emblema" viewBox="0 0 160 160" fill="none" aria-hidden="true">
-    <g stroke="currentColor" strokeWidth="1">
-      {[0, 60, 120].map((giro) => <ellipse key={giro} cx="80" cy="80" rx="71" ry="23" transform={`rotate(${giro} 80 80)`} />)}
-    </g>
-    <g fill="var(--portada-luz)"><circle cx="30" cy="64" r="3.5" /><circle cx="121" cy="30" r="3.5" /><circle cx="112" cy="129" r="3" /></g>
-    <circle cx="80" cy="80" r="4" fill="currentColor" />
-  </svg>
-}
-
 function Composicion({ areaId, cuantica, referencia }) {
   function mover(event) {
     if (event.pointerType !== 'mouse' || !matchMedia('(prefers-reduced-motion: no-preference)').matches) return
@@ -46,7 +36,7 @@ function Composicion({ areaId, cuantica, referencia }) {
           </div>
           <div className="portada-area__union" aria-hidden="true" />
         </div>
-        <EmblemaArea id={areaId}><Atomo /></EmblemaArea>
+        <EmblemaArea id={areaId} />
         <Chacana className="portada-area__chacana-lateral" />
       </div>
     </figure>

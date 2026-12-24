@@ -133,32 +133,10 @@ export const content = {
       ], // REVISAR: sustituir por logros reales
       // 5. Nuestro equipo: van las tarjetas que ya existen
       equipoTitulo: 'Nuestro equipo',
-      // 6. Aliados y colaboradores — CONTENIDO POR DEFINIR
-      aliadosTitulo: 'Aliados y colaboradores',
-      aliados: [
-        {
-          t: 'Universidades',
-          d: 'Sedes, audiencia y apoyo académico para las actividades del área; también ponentes y espacios de práctica para los talleres.'
-        },
-        {
-          t: 'Grupos de investigación',
-          d: 'Colaboración técnica y referentes en computación cuántica que enriquecen el contenido de las charlas y de los talleres.'
-        },
-        {
-          t: 'Comunidades',
-          d: 'Difusión y participación en los talleres y charlas de QPeru, para que la información llegue a quienes quieren aprender.'
-        }
-      ], // REVISAR: sustituir por aliados reales
-      // 7. Únete al área
-      uneteTitulo: 'Únete al área',
-      unete: {
-        texto:
-          'Súmate al área como voluntario/a o colabora como institución: buscamos personas que quieran organizar, coordinar y hacer posible cada actividad, y aliados que aporten sedes, contenidos o recursos.',
-        voluntariado: 'Voluntariado',
-        colaboracion: 'Colaboración'
-      },
-      // 8. Contacto del área — CONTENIDO POR DEFINIR
-      contactoTitulo: 'Contacto del área',
+      // 6. Participa y colabora
+      invitacion: '¿Te gustaría organizar el próximo taller de QPerú? Súmate a nuestra agrupación y trae tus ideas. En Operaciones y Logística aprenderás a coordinar eventos y a resolver retos en equipo para acercar la computación cuántica a más estudiantes.',
+      // 7. Contactos
+      contactoTitulo: 'Contactos',
       contacto:
         'Escríbenos por el grupo de WhatsApp o por Discord y te conectamos con la coordinación del área. Respondemos dudas sobre actividades, alianzas y formas de participar; también atendemos propuestas de instituciones que quieran aliarse con QPeru.' // REVISAR: dato real
     },
@@ -704,19 +682,8 @@ export const content = {
         { t: 'Pachanpi yanapay', d: 'Sapa llamkanakuyta wakichiymanta tukukuyninkama llamkanakuna, qullqi, yanapay ima kan.' },
       ],
       equipoTitulo: 'Ñuqaykupa llamkakuna',
-      aliadosTitulo: 'Ayninkuqkuna, yanapaqkuna',
-      aliados: [
-        { t: 'Hatun yachay wasikuna', d: 'Kitikunata, uyariqkunata, yachay yanapayta, rimaqkunata ima qunku. Tallerkunapaq llamkana kitikunatapas qunku.' },
-        { t: 'Yachay maskaq huñukuna', d: 'Kuantika yupayta yachaq runakuna yanapanku, rimanakuykunata, tallerkunata ima allinchanku.' },
-        { t: 'Llaqtakuna', d: 'QPerúpa tallerkunanta, rimanakuyninkunata chaninchanku, chaykunapipas llamkanku. Chaywanmi yachayqa yachakuy munaqkunaman chayan.' },
-      ],
-      uneteTitulo: 'Kay sinamiman ayninkuy',
-      unete: {
-        texto: 'Yanapaq hina ayninkuy, utaq yachay wasiykiwan yanapay. Llamkanakuykunata wakichiyta, kamachiyta munaqkunata maskayku. Kitikunata, qillqakunata, llamkanakunata quqkunatapas maskayku.',
-        voluntariado: 'Yanapay',
-        colaboracion: 'Ayninkuy',
-      },
-      contactoTitulo: 'Kay sinamiwan rimanakuy',
+      invitacion: '¿QPerúpa hamuq tallerninta wakichiyta munankichu? Huñuyman hamuy, yuyayniykikunata apamuy. Kuska llamkaspa llamkanakuykunata wakichiyta, sasachakuykunata allichayta yachanki, aswan achka yachaqkunaman kuantika yupayta asuyachinanchikpaq.',
+      contactoTitulo: 'Rimanakuy',
       contacto: 'WhatsApp huñunchikpi utaq Discordpi qillqamuwayku. Kay sinamipa kamachiqninwan tinkichisqaykiku. Llamkanakuykunamanta, ayninkuykunamanta, imayna yanapanamantapas tapuykunata kutichiyku. QPerúwan ayninkuyta munaq yachay wasikunapa yuyayninkunatapas chaskiyku.',
     },
     // REVISAR: redacción y términos de Relaciones Públicas.

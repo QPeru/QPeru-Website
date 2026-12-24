@@ -1,23 +1,27 @@
-import { Link } from 'react-router-dom'
+import { seccionesParticipacion } from '../components/ParticipacionArea'
 import { useLanguage } from '../context/LanguageContext'
 import { content } from '../i18n/content'
 import { cargosDeArea } from '../components/Miembrosequipo'
-import DetalleArea, { Ancla, EquipoArea, Flecha, LineaArea, ListaArea } from '../components/DetalleArea'
+import DetalleArea, { EquipoArea, LineaArea, ListaArea } from '../components/DetalleArea'
+import { CeramicaWari, GuardaWari, TextilWari, VasijaWari } from '../components/ArteWari'
 import './Operaciones.css'
 
 export default function Operaciones({ area }) {
   const { lang, t } = useLanguage()
   const texto = t.areaOperaciones || content.es.areaOperaciones
+  const idioma = t.areaOperaciones ? lang : 'es'
+  const { participa, contacto } = seccionesParticipacion(area, idioma, {
+    invitacion: <p>{texto.invitacion}</p>,
+    introduccion: <p>{texto.contacto}</p>,
+  })
   const secciones = [
     {
       id: 'area-operaciones-rol', icono: 'rol', titulo: texto.rolTitulo,
-      contenido: <>
-        <div className="detalle-area__presentacion">
-          <p>{texto.rol}</p>
-          <p>{texto.rolTexto}</p>
-        </div>
-        <Ancla id="area-operaciones-contacto" className="detalle-area__cta">{texto.contactoTitulo}</Ancla>
-      </>,
+      figura: <CeramicaWari />,
+      contenido: <div className="detalle-area__presentacion">
+        <p>{texto.rol}</p>
+        <p>{texto.rolTexto}</p>
+      </div>,
     },
     {
       id: 'area-operaciones-areas', icono: 'areas', titulo: texto.areasTitulo,
@@ -36,31 +40,17 @@ export default function Operaciones({ area }) {
     },
     {
       id: 'area-operaciones-logros', icono: 'avances', titulo: texto.logrosTitulo,
+      figura: <TextilWari />,
       contenido: <ListaArea items={texto.logros} />,
     },
     {
       id: 'area-operaciones-equipo', icono: 'equipo', titulo: texto.equipoTitulo,
       contenido: <EquipoArea area={area} idioma={lang} cargos={cargosDeArea(lang)} />,
     },
-    {
-      id: 'area-operaciones-aliados', icono: 'colabora', titulo: texto.aliadosTitulo,
-      contenido: <ListaArea items={texto.aliados} />,
-    },
-    {
-      id: 'area-operaciones-unete', icono: 'unete', titulo: texto.uneteTitulo,
-      contenido: <>
-        <p>{texto.unete.texto}</p>
-        <div className="detalle-area__enlaces">
-          <Link className="detalle-area__enlace" to="/solicitud">{texto.unete.voluntariado}<Flecha /></Link>
-          <Link className="detalle-area__enlace" to="/solicitud">{texto.unete.colaboracion}<Flecha /></Link>
-        </div>
-      </>,
-    },
-    {
-      id: 'area-operaciones-contacto', icono: 'contacto', titulo: texto.contactoTitulo,
-      contenido: <p>{texto.contacto}</p>,
-    },
+    { ...participa, id: 'area-operaciones-unete' },
+    { ...contacto, titulo: texto.contactoTitulo },
   ]
 
-  return <DetalleArea area={area} idioma={t.areaOperaciones ? lang : 'es'} etiqueta={texto.tocTitulo} secciones={secciones} />
+  return <DetalleArea area={area} idioma={idioma} etiqueta={texto.tocTitulo} secciones={secciones}
+    emblema={<VasijaWari />} ornamento={<GuardaWari />} />
 }

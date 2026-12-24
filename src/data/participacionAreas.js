@@ -12,6 +12,13 @@ export const correosArea = {
   legal: {
     general: 'qperuarealegal@gmail.com',
   },
+  operaciones: {
+    director: 'espinalpechodiredaniel@gmail.com',
+  },
+  marketing: {
+    director: 'ffffaaaabbbbsq@gmail.com',
+    subdirector: 'keisybarzolajacobin@gmail.com',
+  },
 }
 
 // Orientación para preparar la postulación, independiente de los campos de cada formulario.
@@ -40,6 +47,14 @@ export const guiasPostulacion = {
         perfil: 'Ciclo o grado académico (Derecho o afines)',
         interes: 'Protección de datos e imagen, Convenios y alianzas o Ética y Código de conducta.',
       },
+      marketing: {
+        perfil: 'Ciclo o grado académico, qué tipo de contenido te gustaría crear para divulgar la computación cuántica',
+        interes: 'Redacción y planificación de contenidos, diseño de piezas gráficas o gestión de redes y campañas.',
+      },
+      operaciones: {
+        perfil: 'Ciclo o grado académico, qué parte de un taller o evento te gustaría organizar',
+        interes: 'Coordinación de programas y eventos, alianzas para conseguir sedes y ponentes o gestión de recursos y soporte técnico.',
+      },
     },
   },
   en: {
@@ -66,6 +81,14 @@ export const guiasPostulacion = {
         perfil: 'Semester or degree (law or a related field)',
         interes: 'Data protection and image rights, agreements and partnerships or ethics and the Code of Conduct.',
       },
+      marketing: {
+        perfil: 'Semester or degree, the content you would like to create to explain quantum computing',
+        interes: 'Writing and content planning, graphic design or managing social media and campaigns.',
+      },
+      operaciones: {
+        perfil: 'Semester or degree, the part of a workshop or event you would like to organize',
+        interes: 'Coordinating events, finding venues and speakers through partnerships or managing resources and technical support.',
+      },
     },
   },
   qu: {
@@ -83,6 +106,10 @@ export const guiasPostulacion = {
       relaciones: {
         perfil: 'Mayk’aq yachaypi kachkanki, ima huñukunawan QPerúta tinkichiyta munanki,',
         interes: 'Kamachiykunawan rimanakuy, willakuqkunata yanapay utaq QPerúpa rantinpi llamkay.',
+      },
+      operaciones: {
+        perfil: 'Mayk’aq yachaypi kachkanki, ima llamkanakuyta wakichiyta munanki,',
+        interes: 'Wakichisqa llamkaykuna, ayninkuykuna utaq llamkanakuna, yanapay.',
       },
     },
   },

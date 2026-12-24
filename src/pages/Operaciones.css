@@ -3,3 +3,95 @@
   --boton-fondo: linear-gradient(#117964, #0d6151);
   --boton-hover: linear-gradient(#12816c, #0e6958);
 }
+
+#area-operaciones .detalle-area__separador { --ancho-emblema: clamp(5.8rem, 9vw, 8.8rem); }
+#area-operaciones .wari-guarda { font-size: clamp(1.7rem, 3.25vw, 3.3rem); }
+.wari-vasija, .wari-ceramicas, .wari-textil { pointer-events: none; user-select: none; }
+.wari-vasija { position: relative; z-index: 1; width: var(--ancho-emblema); }
+
+.wari-ceramicas {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  width: min(100%, 18rem);
+  margin-top: clamp(1.25rem, 2vw, 2rem);
+  view-timeline-name: --ceramicas-wari;
+}
+
+.wari-pieza { position: relative; }
+.wari-pieza--ave { width: 44%; }
+.wari-pieza--animal { width: 32%; }
+.wari-pieza::before {
+  position: absolute;
+  inset: auto -4% -3%;
+  height: 7%;
+  content: '';
+  background: radial-gradient(ellipse, #34170e66, transparent 68%);
+}
+.wari-pieza--ave::before { left: 31%; }
+
+/* Se presenta el tejido con la figura erguida, sin alterar la foto. */
+.wari-textil {
+  width: clamp(6.25rem, 8.25vw, 7.25rem);
+  aspect-ratio: 326 / 595;
+  margin: clamp(1.2rem, 2vw, 1.9rem) 0 0;
+  margin-left: min(25%, 5.5rem);
+  view-timeline-name: --tapiz-wari;
+}
+.wari-tapiz {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  height: 100%;
+  transform-origin: top center;
+}
+.wari-trama { width: calc(100% * 595 / 326); rotate: -90deg; }
+
+@media (max-width: 570px) {
+  .wari-ceramicas { width: min(86%, 15rem); margin: 1.5rem auto .4rem; }
+  #area-operaciones-logros .detalle-area__titulo-ilustrado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .85rem;
+  }
+  .wari-textil { flex: none; width: clamp(3.9rem, 19vw, 5.8rem); margin: 0 .35rem 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .wari-guarda > svg {
+      animation: wari-tejido linear both;
+      animation-timeline: --guarda;
+      animation-range: entry 0% cover 33%;
+    }
+    .wari-arcilla::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(112deg, transparent 29%, #ffcf8338 47%, transparent 68%);
+      animation: wari-reflejo linear both;
+      animation-timeline: --ceramicas-wari;
+    }
+    .wari-vasija .wari-arcilla::after { animation-timeline: --guarda; }
+    .wari-pieza--animal .wari-arcilla::after { animation-range: 12% 100%; }
+    .wari-tapiz {
+      animation: wari-balanceo linear both;
+      animation-timeline: --tapiz-wari;
+    }
+  }
+}
+
+@keyframes wari-tejido {
+  from { opacity: .45; transform: translateX(-4%); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes wari-reflejo {
+  from { transform: translateX(-85%); }
+  to { transform: translateX(85%); }
+}
+@keyframes wari-balanceo {
+  0% { transform: rotate(-2.5deg); }
+  46% { transform: rotate(1.5deg); }
+  100% { transform: rotate(-.8deg); }
+}

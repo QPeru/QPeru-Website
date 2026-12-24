@@ -351,8 +351,11 @@ async function checkAcademicAffairs() {
 
 const artesAreas = {
   academica: { motivos: [] },
+  marketing: { nombre: 'moche', cantidad: 5, motivos: ['.moche-vasija', '.moche-tapiz'] },
   investigacion: { nombre: 'chavin', cantidad: 4, motivos: ['.chavin-cabeza', '#nuestro-rol .chavin-piezas', '#areas-investigacion .chavin-piezas'] },
   legal: { nombre: 'tiah', cantidad: 6, motivos: ['.tiah-emblema', '.tiah-puerta', '.tiah-figura', '.tiah-ceramicas', '.tiah-vaso'] },
+  relaciones: { nombre: 'caral', cantidad: 5, motivos: ['.caral-figuras', '.caral-ciudad', '.caral-tallas'] },
+  operaciones: { nombre: 'wari', cantidad: 5, motivos: ['.wari-vasija', '.wari-ceramicas', '.wari-textil'] },
 }
 
 async function checkAreaArt(id) {
@@ -391,7 +394,7 @@ async function checkAreaLinks() {
   const perfiles = new Set()
   const intereses = new Set()
   const emblemas = new Set()
-  for (const path of routes.filter(route => Object.hasOwn(artesAreas, route.split('#area-')[1]))) {
+  for (const path of routes.filter(route => route.includes('#area-'))) {
     await visit(path)
     const area = path.slice(path.indexOf('#'))
     await visible(area + ' :is(.detalle-area__equipo, .tm-area)')
@@ -411,6 +414,13 @@ async function checkAreaLinks() {
     const apartado = await page.$eval(area + ' .detalle-area__postular', el => el.closest('section').id)
     const tarjeta = area + ' .detalle-area__indice a[href$="#' + apartado + '"]'
     iconosParticipacion.add(await page.$eval(tarjeta + ' svg path', el => el.getAttribute('d')))
+    if (id === 'operaciones') {
+      assert.equal(await count('#area-operaciones-aliados, a[href$="#area-operaciones-aliados"]'), 0)
+      assert.equal(await count('#area-operaciones-unete a'), formulario ? 1 : 0)
+      for (const selector of ['#area-operaciones-contacto h2', '.detalle-area__indice a[href$="#area-operaciones-contacto"]']) {
+        assert.equal(await page.$eval(selector, el => el.textContent.trim()), 'Contactos')
+      }
+    }
     const postular = area + ' .detalle-area__postular'
     assert.equal(await count(area + ' section[id$="-rol"] :is(a, button)'), 0, path)
     assert.equal(await count(postular), 1, path)
@@ -478,12 +488,26 @@ async function checkAreaLinks() {
       assert.equal(await count('#area-legal-equipo .detalle-area__cargo'), 2)
       assert.equal(await count('#area-legal-equipo > div > p, #area-legal-equipo li em'), 0)
     }
+    if (id === 'relaciones') {
+      const consulta = '#area-relaciones-consultas details'
+      assert.equal(await count(consulta), 3)
+      await page.focus(consulta + ' summary')
+      await press('Enter')
+      assert.equal(await count(consulta + '[open]'), 1)
+      await press('Enter')
+      assert.equal(await count(consulta + '[open]'), 0)
+    }
     if (id === 'investigacion') assert.equal(await count('#explorador-investigacion [class*="chavin-"]'), 0)
+    if (id === 'marketing') {
+      assert.equal(await count('#area-marketing-contacto a[href^="mailto:"]'), 2)
+      assert.equal(await count('#area-marketing-contacto a[href*="linkedin.com"]'), 0)
+      assert.equal(await count('#area-marketing img[src*="/marketing/moche"]'), 5)
+    }
   }
-  assert.equal(perfiles.size, Object.keys(artesAreas).length)
-  assert.equal(intereses.size, Object.keys(artesAreas).length)
+  assert.equal(perfiles.size, AREAS.length)
+  assert.equal(intereses.size, AREAS.length)
   assert.equal(iconosParticipacion.size, 1)
-  assert.equal(emblemas.size, Object.keys(artesAreas).length)
+  assert.equal(emblemas.size, AREAS.length)
   await reduced(false)
 }
 

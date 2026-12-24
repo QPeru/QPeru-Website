@@ -1,262 +1,97 @@
 .qmv {
-  --qmv-fondo: var(--fondo-oscuro);
-  --qmv-black: #080505;
-  --qmv-red: #c91f32;
-  --qmv-signal: #ed3442;
-  --qmv-gold: #e8ae58;
-  --qmv-amber: #ffcf83;
-  --qmv-white: #f8f6f5;
-  position: relative;
-  isolation: isolate;
   container-type: inline-size;
-  padding: max(24px, 2.2vw) 0 max(24px, 1.55vw);
-  background: var(--qmv-fondo);
-  color: var(--qmv-white);
+  display: grid;
+  gap: clamp(17px, 1.35vw, 28px);
+  padding-block: clamp(28px, 3vw, 52px) clamp(20px, 2vw, 36px);
   font-family: system-ui, sans-serif;
 }
 
 .qmv .qmv-panel {
-  --rim: var(--qmv-red);
-  --rim-light: color-mix(in srgb, var(--rim) 65%, var(--qmv-white));
-  position: relative;
-  isolation: isolate;
-  border: 1px solid var(--rim-light);
-  border-radius: clamp(17px, 1.38cqw, 31px);
-  background:
-    radial-gradient(ellipse at 51% 100%, color-mix(in srgb, var(--rim) 10%, transparent), transparent 66%),
-    var(--qmv-fondo);
-  box-shadow:
-    0 0 5px var(--rim),
-    0 0 clamp(10px, 1.5cqw, 27px) color-mix(in srgb, var(--rim) 57%, transparent),
-    inset 0 0 clamp(13px, 1.52cqw, 30px) color-mix(in srgb, var(--rim) 35%, transparent);
-  transition: box-shadow 260ms ease;
-}
-
-.qmv .qmv-panel::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 24% 3px at 2% 0, var(--qmv-white), var(--rim) 33%, transparent 100%),
-    radial-gradient(ellipse 29% 3px at 98% 0, var(--qmv-white), var(--rim) 38%, transparent 100%),
-    radial-gradient(ellipse 29% 3px at 86% 100%, var(--qmv-white), var(--rim) 40%, transparent 100%),
-    radial-gradient(ellipse 17% 3px at 23% 100%, var(--qmv-white), var(--rim) 35%, transparent 100%);
-}
-
-.qmv .qmv-panel:hover {
-  box-shadow: 0 0 7px var(--rim),
-    0 0 clamp(13px, 1.68cqw, 30px) color-mix(in srgb, var(--rim) 66%, transparent),
-    inset 0 0 clamp(13px, 1.5cqw, 30px) color-mix(in srgb, var(--rim) 42%, transparent);
-}
-
-.qmv .qmv-panel {
+  --rim: var(--rojo-claro);
+  --corner: 26px;
+  --space: clamp(18px, 2cqw, 38px);
   display: grid;
-  grid-template-columns: minmax(0, 24.5fr) minmax(0, 24.7fr) minmax(0, 50.8fr);
+  grid-template-columns: minmax(0, 30fr) minmax(0, 70fr);
   align-items: center;
-  min-height: max(145px, 10.45cqw);
-  margin: 0 2.85% 0 7.85%;
+  gap: var(--space);
+  width: min(87.1%, 1540px);
+  margin-inline: auto;
+  padding: clamp(21px, 1.8cqw, 32px) calc(var(--space) + 16px);
+  border: 1px solid color-mix(in srgb, var(--rim) 65%, transparent);
+  /* Repetir motivos completos evita deformar el tejido en recuadros anchos. */
+  border-radius: var(--corner);
+  border-image: url('../assets/marco-mision.svg') 26 / var(--corner) round;
+  background: var(--fondo);
 }
 
-.qmv .qmv-mision { min-height: max(156px, 11.5cqw); }
 .qmv .qmv-vision {
-  --rim: var(--qmv-gold);
-  margin-top: max(17px, 0.98cqw);
-}
-
-.qmv .qmv-heading {
-  position: relative;
-  z-index: 1;
-  grid-area: 1 / 1;
-  padding: clamp(13px, 0.96cqw, 26px) 0 clamp(14px, 1.05cqw, 26px) clamp(18px, 3.15cqw, 70px);
+  --rim: var(--accent);
+  border-image-source: url('../assets/marco-vision.svg');
 }
 
 .qmv .qmv-kicker {
   display: flex;
   align-items: center;
-  gap: clamp(8px, 0.88cqw, 20px);
-  margin-bottom: clamp(9px, 0.68cqw, 17px);
-  color: var(--qmv-white);
-  font-size: clamp(0.79rem, 1.17cqw, 1.8rem);
+  gap: clamp(8px, .88cqw, 20px);
+  margin-bottom: clamp(9px, .68cqw, 17px);
+  color: var(--rim);
+  font-size: clamp(.79rem, 1.17cqw, 1.35rem);
   font-weight: 730;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
+  letter-spacing: .14em;
   line-height: 1.1;
 }
 
 .qmv .qmv-kicker::after {
   content: '';
-  display: block;
   width: clamp(24px, 2.6cqw, 64px);
-  height: 2px;
-  border-radius: 2px;
-  background: var(--rim-light);
-  box-shadow: 0 0 6px var(--rim), 0 0 11px var(--rim);
+  height: 1px;
+  background: currentColor;
 }
 
 .qmv .qmv-heading h2 {
   margin: 0;
-  max-width: 88%;
-  color: var(--qmv-white);
-  font: 790 clamp(1.55rem, 2.52cqw, 3.9rem)/0.98 system-ui, sans-serif;
-  letter-spacing: -0.04em;
-  text-wrap: initial;
-  overflow-wrap: break-word;
-  text-shadow: 0 2px 7px var(--qmv-black), 0 0 13px var(--qmv-black);
-  scale: 1.135 1;
-  transform-origin: left center;
+  color: var(--text);
+  font: 790 clamp(1.4rem, 2.52cqw, 2.8rem)/1 system-ui, sans-serif;
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
 }
 
-.qmv .qmv-heading h2 span { color: var(--qmv-signal); }
-
-.qmv .qmv-heading h2::after {
-  content: '';
-  display: block;
-  width: clamp(73px, 7.9cqw, 185px);
-  height: 2px;
-  margin-top: clamp(14px, 1.2cqw, 30px);
-  background: linear-gradient(90deg, var(--qmv-white) 12%, var(--qmv-signal) 50%, var(--qmv-red) 76%, transparent);
-  filter: drop-shadow(0 0 4px var(--qmv-signal));
-}
+.qmv .qmv-heading h2 span { color: var(--rim); }
 
 .qmv .qmv-copy {
-  position: relative;
-  z-index: 1;
-  grid-area: 1 / 3;
-  padding: clamp(15px, 1.24cqw, 34px) clamp(15px, 2.35cqw, 50px) clamp(15px, 1.36cqw, 35px) clamp(16px, 2.22cqw, 54px);
-  font-size: clamp(0.86rem, 1.075cqw, 1.56rem);
-  line-height: 1.29;
-  letter-spacing: -0.024em;
-  font-weight: 430;
-}
-
-.qmv .qmv-copy::before {
-  content: '';
-  position: absolute;
-  inset: 16% auto 16% 0;
-  width: 2px;
-  background: linear-gradient(transparent, var(--qmv-gold) 16% 39%, var(--qmv-white) 50%, var(--qmv-gold) 61% 84%, transparent);
-  box-shadow: 0 0 9px var(--qmv-gold);
+  padding-inline-start: var(--space);
+  border-inline-start: 1px solid color-mix(in srgb, var(--rim) 60%, transparent);
+  font-size: clamp(.94rem, 1.1cqw, 1.2rem);
+  line-height: 1.45;
+  letter-spacing: -.015em;
+  color: var(--mvv-copy);
+  overflow-wrap: anywhere;
 }
 
 .qmv .qmv-copy p { margin: 0; }
 .qmv .qmv-copy .qmv-lede {
-  margin-bottom: clamp(9px, 0.85cqw, 22px);
-  font-size: clamp(1rem, 1.31cqw, 1.95rem);
-  line-height: 1.18;
+  margin-bottom: clamp(9px, .85cqw, 16px);
+  color: var(--text);
+  font-size: clamp(1rem, 1.31cqw, 1.5rem);
+  line-height: 1.26;
   font-weight: 740;
-  letter-spacing: -0.031em;
+  letter-spacing: -.025em;
 }
 
-.qmv .qmv-art {
-  position: absolute;
-  display: block;
-  pointer-events: none;
-}
-
-.qmv .qmv-sphere {
-  left: 24.5%;
-  top: -1.48cqw;
-  width: 24.7%;
-  height: calc(100% + 2.06cqw);
-}
-
-.qmv .qmv-landscape {
-  left: 17.6%;
-  bottom: 1px;
-  width: 31.5%;
-  height: calc(100% - 3px);
-}
-
-.qmv .qmv-art canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.qmv .qmv-landscape canvas {
-  mask-image: linear-gradient(90deg, transparent, var(--qmv-black) 11%, var(--qmv-black) 95%, transparent);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .qmv .qmv-vision .qmv-landscape canvas {
-    animation: qmv-gild 8s ease-in-out infinite alternate;
-  }
-  @keyframes qmv-gild {
-    from { opacity: 0.84; }
-    to { opacity: 1; }
-  }
-}
-
-@media (max-width: 1150px) {
-  .qmv .qmv-heading h2 { max-width: none; scale: none; }
-}
-
-@media (max-width: 850px) {
+@media (max-width: 760px) {
   .qmv .qmv-panel {
+    --corner: 19px;
     grid-template-columns: minmax(0, 1fr);
-    margin-inline: 4.5%;
-    overflow: hidden;
+    width: 91%;
+    padding: 23px 26px;
   }
-  .qmv .qmv-heading { grid-area: 1 / 1; padding: 22px clamp(20px, 5cqw, 42px) 0; }
-  .qmv .qmv-heading h2 { font-size: clamp(1.95rem, 6.05cqw, 3.2rem); }
-  .qmv .qmv-kicker { font-size: clamp(0.8rem, 2.05cqw, 1.1rem); }
+  .qmv .qmv-heading h2 { font-size: clamp(1.85rem, 4.7cqw, 2.6rem); }
   .qmv .qmv-copy {
-    grid-area: 3 / 1;
-    padding: 19px clamp(20px, 5cqw, 42px) 26px;
-    font-size: clamp(0.94rem, 2.12cqw, 1.12rem);
+    padding: var(--space) 0 0;
+    border-inline-start: 0;
+    border-top: 1px solid color-mix(in srgb, var(--rim) 60%, transparent);
+    font-size: 1rem;
   }
-  .qmv .qmv-copy .qmv-lede { font-size: clamp(1.065rem, 2.8cqw, 1.38rem); }
-  .qmv .qmv-copy::before {
-    inset: 0 clamp(20px, 5cqw, 42px) auto;
-    width: auto;
-    height: 1px;
-  }
-  .qmv .qmv-art {
-    grid-area: 2 / 1;
-    position: relative;
-    inset: auto;
-    justify-self: center;
-  }
-  .qmv .qmv-sphere { width: min(100%, 450px); height: clamp(208px, 45cqw, 278px); }
-  .qmv .qmv-landscape { width: min(100%, 520px); height: clamp(176px, 39cqw, 245px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .qmv .qmv-panel { transition: none; }
-}
-
-/* ── Tema claro ("Nazca de día") ──
-   Paneles de papel sobre crema: el neón pasa a filete fino de tinta roja y
-   dorada, sin resplandores. La esfera y la montaña se dibujan con MISION.claro
-   (la página declara --escena: claro). --qmv-black no cambia: lo usa la máscara. */
-:root[data-theme='light'] .qmv {
-  --qmv-fondo: var(--fondo);
-  --qmv-red: #c8102e;
-  --qmv-signal: #c8102e;
-  --qmv-gold: #a87a14;
-  --qmv-white: var(--text);
-}
-
-:root[data-theme='light'] .qmv .qmv-panel {
-  border-color: color-mix(in srgb, var(--rim) 70%, transparent);
-  background:
-    radial-gradient(ellipse at 51% 100%, color-mix(in srgb, var(--rim) 6%, transparent), transparent 66%),
-    var(--surface);
-  box-shadow: 0 14px 34px var(--sombra);
-}
-
-:root[data-theme='light'] .qmv .qmv-panel:hover {
-  box-shadow: 0 16px 38px color-mix(in srgb, var(--rim) 18%, var(--sombra));
-}
-
-:root[data-theme='light'] .qmv .qmv-panel::after { content: none; }
-:root[data-theme='light'] .qmv .qmv-kicker::after { background: var(--rim); box-shadow: none; }
-:root[data-theme='light'] .qmv .qmv-heading h2 { text-shadow: none; }
-:root[data-theme='light'] .qmv .qmv-heading h2::after { filter: none; }
-:root[data-theme='light'] .qmv .qmv-copy::before {
-  background: linear-gradient(transparent, var(--qmv-gold) 16% 84%, transparent);
-  box-shadow: none;
+  .qmv .qmv-copy .qmv-lede { font-size: 1.12rem; }
 }

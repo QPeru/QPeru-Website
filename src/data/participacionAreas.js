@@ -1,9 +1,11 @@
-// Cada formulario pertenece a una sola área. Un valor nulo mantiene la postulación pendiente.
+// Cada convocatoria se reactiva al reemplazar null por el enlace de su área.
 export const formulariosArea = {
-  academica: 'https://docs.google.com/forms/d/e/1FAIpQLSdwOvbT285DhdFYopCyo89lHxKY-P8YGeG6cCejQwURXYbZPQ/viewform',
-  investigacion: 'https://forms.gle/yQUyrAzPUE1NrU1d6',
+  academica: null,
+  investigacion: null,
   relaciones: null,
-  legal: 'https://forms.gle/KWdy4Qu7ttgXuqfY9',
+  legal: null,
+  marketing: null,
+  operaciones: null,
 }
 
 export const correosArea = {

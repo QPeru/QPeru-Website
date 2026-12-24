@@ -26,7 +26,8 @@ export default function Legal({ area }) {
   const idioma = textosLegal[lang] ? lang : 'es'
   const texto = textosLegal[idioma]
   const { participa, contacto } = seccionesParticipacion(area, idioma, {
-    invitacion: <p><strong>{texto.invitacion}</strong> {texto.postula}</p>,
+    invitacion: <p><strong>{texto.invitacion}</strong></p>,
+    postula: texto.postula,
     introduccion: <p><strong>{texto.consultas}.</strong> {texto.escribir} <strong>{asunto}</strong>.</p>,
     asunto,
   })

@@ -78,13 +78,14 @@ function Correos({ area, texto, asunto }) {
   </address>
 }
 
-export function seccionesParticipacion(area, idioma, { invitacion, introduccion, asunto } = {}) {
+export function seccionesParticipacion(area, idioma, { invitacion, postula, introduccion, asunto } = {}) {
   const texto = etiquetas[idioma] || etiquetas.es
   return {
     participa: {
       id: `area-${area.id}-participa`, icono: 'colabora', titulo: texto.participa,
       contenido: <>
         {invitacion}
+        {formulariosArea[area.id] && postula && <p>{postula}</p>}
         <Postulacion area={area} texto={texto} />
         <GuiaPostulacion area={area} idioma={idioma} />
       </>,

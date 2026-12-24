@@ -337,11 +337,16 @@ async function checkAcademicAffairs() {
   await page.waitForFunction(() => document.activeElement.id === 'area-academica-contacto')
   assert.equal(await count('#area-academica-contacto a[href*="forms"]'), 0)
   const enlace = '#area-academica-participa a.detalle-area__postular'
-  assert.equal(await count(enlace), 1)
-  const formulario = await page.$eval(enlace, a => [a.hostname, a.pathname, a.target, a.relList.contains('noopener')])
-  assert.equal(formulario[0], 'docs.google.com')
-  assert.match(formulario[1], /^\/forms\/d\/(?:e\/)?[\w-]+\/viewform$/)
-  assert.deepEqual(formulario.slice(2), ['_blank', true])
+  if (formulariosArea.academica) {
+    assert.equal(await count(enlace), 1)
+    const formulario = await page.$eval(enlace, a => [a.hostname, a.pathname, a.target, a.relList.contains('noopener')])
+    assert.equal(formulario[0], 'docs.google.com')
+    assert.match(formulario[1], /^\/forms\/d\/(?:e\/)?[\w-]+\/viewform$/)
+    assert.deepEqual(formulario.slice(2), ['_blank', true])
+  } else {
+    assert.equal(await count(enlace), 0)
+    assert.equal(await count('#area-academica-participa button.detalle-area__postular:disabled'), 1)
+  }
 }
 
 const artesAreas = {
@@ -426,6 +431,7 @@ async function checkAreaLinks() {
       destinos.add(formulario)
     } else {
       assert.ok(accion.deshabilitado && accion.aviso?.includes('pendiente'), path)
+      assert.equal(await count(area + ' a:is([href*="forms.gle"], [href*="docs.google.com/forms"], [href*="opnform.com"])'), 0, path)
     }
     const guide = '#' + apartado + ' .detalle-area__guia details'
     assert.equal(await count(area + ' .detalle-area__guia'), 1, path)

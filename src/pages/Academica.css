@@ -69,13 +69,6 @@
   height: auto;
   aspect-ratio: 312 / 178;
 }
-.academica-quipu--guarda {
-  inset: auto auto auto 0;
-  width: clamp(6.5rem, 11vw, 11rem);
-  height: auto;
-  aspect-ratio: 158 / 24;
-  transform: translateY(-50%);
-}
 
 @media (max-width: 570px) {
   .academica-quipu--abanico {
@@ -91,8 +84,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .quipu-ramal { animation: quipu-abrir 1.6s var(--detalle-ease) backwards paused; }
-  .quipu-tejido { animation: quipu-tejer 700ms var(--detalle-ease) backwards paused; }
-  .academica-quipu[data-activo] :is(.quipu-ramal, .quipu-tejido) { animation-play-state: running; }
+  .academica-quipu[data-activo] .quipu-ramal { animation-play-state: running; }
 
   @supports (animation-timeline: view()) {
     .academica-quipu--abanico svg {
@@ -107,11 +99,101 @@
   from { opacity: 0; transform: rotate(var(--apertura)); }
   to { opacity: 1; transform: rotate(0); }
 }
-@keyframes quipu-tejer {
-  from { opacity: 0; transform: translateY(4px) scale(.95); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
 @keyframes quipu-acompanar {
   from { transform: rotate(-3deg); }
   to { transform: rotate(3deg); }
+}
+
+/* Piezas de Paracas en el separador y la columna de títulos. */
+#area-academica .detalle-area__separador { --ancho-emblema: clamp(5rem, 8.5vw, 7.5rem); }
+.paracas-emblema, .paracas-paisaje, .paracas-figura, .paracas-ilustracion, .paracas-manto {
+  pointer-events: none;
+  user-select: none;
+}
+.paracas-emblema {
+  position: relative;
+  z-index: 1;
+  width: var(--ancho-emblema);
+  background: var(--detalle-fondo);
+}
+.paracas-paisaje, .paracas-manto {
+  margin-top: clamp(1.15rem, 2vw, 2rem);
+}
+.paracas-paisaje {
+  width: min(100%, 19rem);
+  mask-image: linear-gradient(transparent, #000 18% 62%, transparent 98%),
+    linear-gradient(90deg, transparent, #000 20% 80%, transparent);
+  mask-composite: intersect;
+}
+.paracas-figura {
+  position: relative;
+  flex: none;
+  width: min(29%, 8rem);
+}
+.paracas-figura::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 -3% 8%;
+  height: 14%;
+  background: radial-gradient(ellipse, #34170e70, transparent 70%);
+}
+.paracas-paisaje img, .paracas-manto img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+:is(#area-academica-recursos, #area-academica-inclusion) .detalle-area__titulo-ilustrado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .65rem;
+}
+#area-academica .detalle-area__titulo-ilustrado h2 {
+  flex: 1 1 min-content;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+.paracas-ilustracion { flex: none; width: min(24%, 6.75rem); }
+.paracas-manto {
+  width: min(96%, 19rem);
+  view-timeline-name: --manto-paracas;
+}
+.paracas-manto img { clip-path: inset(2% 2%); }
+
+@media (max-width: 570px) {
+  :is(#area-academica-rol, #area-academica-participa) .detalle-area__titulo-ilustrado {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+  }
+  #area-academica .detalle-area__titulo-ilustrado > div { flex: none; margin: 0; }
+  .paracas-paisaje, .paracas-manto { width: min(36%, 9rem); }
+  .paracas-ilustracion { width: min(23%, 5.25rem); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .paracas-vasija {
+      animation: paracas-entrada linear both;
+      animation-timeline: --guarda;
+      animation-range: entry 0% cover 32%;
+    }
+    .paracas-manto img {
+      transform-origin: center top;
+      animation: paracas-suspension linear both;
+      animation-timeline: --manto-paracas;
+    }
+  }
+}
+@keyframes paracas-entrada {
+  from { opacity: .5; transform: translateY(6px) scale(.95); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes paracas-suspension {
+  0% { transform: rotate(-2deg); }
+  50% { transform: rotate(1deg); }
+  100% { transform: rotate(-.5deg); }
 }

@@ -4,7 +4,7 @@
   --boton-hover: #ffcf83;
 }
 
-#area-marketing .detalle-area__cta {
+#area-marketing .detalle-area__cta:not(:disabled) {
   color: #0b080a;
   text-align: center;
 }
@@ -21,7 +21,9 @@
   --ancho-emblema: clamp(5.5rem, 11vw, 10.25rem);
 }
 
-.moche-guarda, .moche-vasija, .moche-tapiz, .moche-relieve {
+#area-marketing .moche-guarda { font-size: clamp(2.5rem, 5vw, 4.5rem); }
+
+.moche-guarda, .moche-pieza, .moche-relieve, .moche-escena {
   pointer-events: none;
   user-select: none;
 }
@@ -33,17 +35,15 @@
   clip-path: polygon(40% 0, 60% 0, 100% 54%, 66% 100%, 34% 100%, 0 52%);
 }
 
-.moche-vasija {
+.moche-pieza {
   position: relative;
-  width: min(100%, 23.5rem);
-  aspect-ratio: 1.68;
+  flex: none;
   view-timeline-name: --vasija;
 }
 
-.moche-pieza { position: absolute; }
-.moche-pieza--retrato { width: 37%; left: 30.5%; bottom: 8%; }
-.moche-pieza--ave { width: 45%; left: -5%; bottom: -8%; }
-.moche-pieza--felino { width: 38%; right: -.5%; bottom: 0; }
+.moche-pieza--retrato { width: min(62%, 11rem); margin-left: 6%; }
+.moche-pieza--ave { width: min(73%, 12rem); }
+.moche-pieza--felino { width: min(75%, 14rem); margin-left: 6%; }
 
 .moche-pieza::before {
   content: '';
@@ -54,30 +54,42 @@
 }
 .moche-pieza--ave::before { bottom: 13%; }
 
-.moche-tapiz {
-  width: min(78%, 12.5rem);
-  margin-left: clamp(.75rem, 3vw, 3rem);
-  view-timeline-name: --tapiz;
+/* El recorte escalonado sigue la altura de los tres tocados de la fotografía. */
+.moche-escena {
+  position: relative;
+  width: min(100%, 19rem);
+  aspect-ratio: 1.5;
+  mask-image: linear-gradient(#000 72%, transparent);
 }
-
-.moche-vasija img, .moche-tapiz img, .moche-flecos {
+.moche-escena img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+  clip-path: polygon(0 38%, 10% 38%, 10% 23%, 24% 23%, 24% 10%, 36% 10%, 36% 0,
+    64% 0, 64% 10%, 76% 10%, 76% 23%, 90% 23%, 90% 38%, 100% 38%, 100% 100%, 0 100%);
 }
 
-.moche-flecos { margin-top: -1%; overflow: visible; }
-
 @media (max-width: 570px) {
-  #area-marketing-participa .detalle-area__titulo-ilustrado {
+  #area-marketing .detalle-area__titulo-ilustrado {
     flex-direction: row;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: .8rem;
   }
-  #area-marketing .detalle-area__titulo-ilustrado h2 { text-wrap: balance; }
-  .moche-vasija { align-self: center; width: min(94%, 19rem); }
-  .moche-tapiz { flex: none; width: clamp(5rem, 24vw, 7rem); margin: 0 .5rem 0 0; }
+  #area-marketing .detalle-area__titulo-ilustrado h2 {
+    flex: 1 1 min-content;
+    max-width: 100%;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  .moche-pieza { width: min(30%, 7rem); margin: 0; }
+  .moche-pieza--retrato { width: min(26%, 5.75rem); }
+  .moche-escena { flex: none; width: min(38%, 9rem); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -107,7 +119,7 @@
     .moche-hebra {
       transform-origin: 0 0;
       animation: moche-balanceo linear both;
-      animation-timeline: --tapiz;
+      animation-timeline: --guarda;
     }
     .moche-flecos > g:nth-child(3n) .moche-hebra { animation-range: 5% 96%; }
     .moche-flecos > g:nth-child(3n + 1) .moche-hebra { animation-range: 12% 100%; }

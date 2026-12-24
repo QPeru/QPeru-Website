@@ -3,7 +3,7 @@ import { useLanguage } from '../context/LanguageContext'
 import { textosMarketing } from '../data/marketing'
 import DetalleArea, { EquipoArea } from '../components/DetalleArea'
 import { cargosDeArea } from '../components/Miembrosequipo'
-import { CeramicaMoche, GuardaMoche, RelieveMoche, TextilMoche } from '../components/ArteMoche'
+import { CeramicaMoche, EscenaMoche, GuardaMoche, RelieveMoche } from '../components/ArteMoche'
 import './Marketing.css'
 
 function Parrafos({ textos }) {
@@ -24,15 +24,16 @@ export default function Marketing({ area }) {
   const secciones = [
     {
       id: 'area-marketing-rol', icono: 'rol', titulo: texto.rol,
-      figura: <CeramicaMoche />,
+      figura: <CeramicaMoche figura="retrato" />,
       contenido: <Parrafos textos={texto.presentacion} />,
     },
     {
       id: 'area-marketing-equipo', icono: 'equipo', titulo: texto.equipo,
+      figura: <EscenaMoche />,
       contenido: <EquipoArea area={area} idioma={idioma} cargos={cargosDeArea(idioma)} />,
     },
-    { ...participa, figura: <TextilMoche /> },
-    contacto,
+    { ...participa, figura: <CeramicaMoche figura="felino" /> },
+    { ...contacto, figura: <CeramicaMoche figura="ave" /> },
   ]
 
   return (

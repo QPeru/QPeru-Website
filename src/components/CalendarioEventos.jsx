@@ -35,11 +35,10 @@ export default function CalendarioEventos({ eventos, fecha, params, actualizar }
   const abierto = params.get('calendario') === '1'
   const botonAbrir = useRef(null)
   const fechaCorta = fecha?.split('-').reverse().join('/')
-  // El archivo empieza en el último mes con actividad. Las fechas ISO
-  // conservan el día de la sede aunque el visitante esté en otro huso.
+  // La agenda conserva el orden de las tarjetas. Solo los meses se ordenan
+  // de forma ascendente para navegar con las flechas anterior y siguiente.
   const fechados = eventos.filter(ev => ev.fecha_inicio)
-    .sort((a, b) => a.fecha_inicio.localeCompare(b.fecha_inicio))
-  const meses = [...new Set(fechados.map(ev => ev.fecha_inicio.slice(0, 7)))]
+  const meses = [...new Set(fechados.map(ev => ev.fecha_inicio.slice(0, 7)))].sort()
   const solicitado = fecha?.slice(0, 7) || params.get('mes')
   const mes = meses.includes(solicitado) ? solicitado : meses.at(-1)
   const indice = meses.indexOf(mes)

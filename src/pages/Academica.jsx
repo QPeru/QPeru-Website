@@ -6,7 +6,8 @@ import { textosAcademica } from '../data/academica'
 import { socialLinks } from '../data/socialLinks'
 import DetalleArea, { EquipoArea, Flecha, LineaArea } from '../components/DetalleArea'
 import { cargosDeArea } from '../components/Miembrosequipo'
-import QuipuAcademico, { GuardaAndina, QuipuAbanico } from '../components/QuipuAcademico'
+import QuipuAcademico, { QuipuAbanico } from '../components/QuipuAcademico'
+import { FiguraParacas, IlustracionParacas, MantoParacas, PaisajeParacas, VasijaParacas } from '../components/ArteParacas'
 import './Academica.css'
 
 const recursos = socialLinks.filter(({ id }) => id === 'youtube' || id === 'github')
@@ -50,6 +51,7 @@ export default function Academica({ area }) {
   const secciones = [
     {
       id: 'area-academica-rol', icono: 'rol', titulo: texto.rol,
+      figura: <PaisajeParacas />,
       contenido: <div className="detalle-area__presentacion">
         <p>{lema}</p>
         <p>{texto.presentacion}</p>
@@ -72,7 +74,6 @@ export default function Academica({ area }) {
     },
     {
       id: 'area-academica-talleres', icono: 'talleres', titulo: texto.talleres,
-      antes: <GuardaAndina />,
       contenido: <ul className="detalle-area__lista">
         <li><Link className="detalle-area__enlace" to="/noticias/computacion-cuantica-utec">{texto.utec}<Flecha /></Link></li>
         <li><Link className="detalle-area__enlace" to="/noticias/qiskit-fall-fest-tres-stages">{texto.festival}<Flecha /></Link></li>
@@ -80,6 +81,7 @@ export default function Academica({ area }) {
     },
     {
       id: 'area-academica-recursos', icono: 'recursos', titulo: texto.recursos,
+      figura: <IlustracionParacas />,
       contenido: <>
         <p>{texto.materiales}</p>
         <div className="detalle-area__enlaces">
@@ -96,16 +98,17 @@ export default function Academica({ area }) {
     },
     {
       id: 'area-academica-inclusion', icono: 'unete', titulo: texto.inclusion,
-      antes: <GuardaAndina />,
+      figura: <FiguraParacas />,
       contenido: <p>{texto.acceso}</p>,
     },
     {
       id: 'area-academica-equipo', icono: 'equipo', titulo: texto.equipo,
       contenido: <EquipoArea area={area} idioma={lang} cargos={cargosDeArea(lang)} />,
     },
-    { ...participa, antes: <QuipuAcademico breve /> },
-    { ...contacto, titulo: texto.contacto, antes: <GuardaAndina /> },
+    { ...participa, antes: <QuipuAcademico breve />, figura: <MantoParacas /> },
+    { ...contacto, titulo: texto.contacto },
   ]
 
-  return <DetalleArea area={area} idioma={lang} etiqueta={texto.indice} secciones={secciones} ornamento={<QuipuAcademico />} />
+  return <DetalleArea area={area} idioma={lang} etiqueta={texto.indice} secciones={secciones}
+    emblema={<VasijaParacas />} ornamento={<QuipuAcademico />} />
 }

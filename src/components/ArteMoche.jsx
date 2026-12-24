@@ -5,10 +5,9 @@ const tejido = '/imagenes/marketing/moche1.jpg'
 
 // Los contornos se expresan en píxeles de cada foto original. El segundo
 // trazado deja ver el fondo de la página a través del asa de la vasija.
-const piezas = [
-  {
-    nombre: 'retrato', archivo: 'moche2', ancho: 420, alto: 600,
-    velocidad: .42, demora: .12,
+const piezas = {
+  retrato: {
+    archivo: 'moche2', ancho: 420, alto: 600, velocidad: .42,
     contorno: `M113 340C101 289 96 243 128 214
       C108 166 110 76 119 48C96 12 134-9 158 15
       C228-1 252 63 256 195C282 202 309 256 315 299
@@ -18,9 +17,8 @@ const piezas = [
       Q108 434 111 389L108 378Z
       M152 201C142 150 126 57 162 36C201 9 209 147 191 192Q170 195 152 201Z`,
   },
-  {
-    nombre: 'ave', archivo: 'moche3', ancho: 519, alto: 385,
-    velocidad: .74, demora: .32,
+  ave: {
+    archivo: 'moche3', ancho: 519, alto: 385, velocidad: .74,
     contorno: `M67 298Q69 290 76 280L135 221L126 211L142 197Q156 182 181 168
       L172 148L102 75L113 61L198 121C220 52 295 45 335 100
       Q386 87 419 135C465 167 460 244 399 254L389 249
@@ -30,9 +28,8 @@ const piezas = [
       Q206 270 184 265L76 305Q68 308 67 298Z
       M220 135C241 76 291 72 314 112L301 123Q260 120 220 135Z`,
   },
-  {
-    nombre: 'felino', archivo: 'moche4', ancho: 554, alto: 554,
-    velocidad: .64, demora: .5,
+  felino: {
+    archivo: 'moche4', ancho: 554, alto: 554, velocidad: .64,
     contorno: `M43 288Q39 273 68 259Q64 227 90 220L113 215
       Q111 190 127 169Q141 168 149 213L170 214Q198 99 298 88L302 6
       Q328 1 356 6L352 91Q470 125 449 259C507 280 546 366 509 431
@@ -43,44 +40,37 @@ const piezas = [
       C345 269 318 281 283 307L270 311L257 283L269 265L255 255
       C302 174 285 153 227 195Z`,
   },
-]
+}
 
-function Pieza({ pieza }) {
-  const { nombre, archivo, ancho, alto, contorno, velocidad, demora } = pieza
+export function CeramicaMoche({ figura }) {
+  const { archivo, ancho, alto, contorno, velocidad } = piezas[figura]
   return (
-    <div className={`moche-pieza moche-pieza--${nombre}`} data-parallax="object"
-      data-parallax-speed={velocidad} data-reveal="graphic" data-reveal-delay={demora}>
+    <div className={`moche-pieza moche-pieza--${figura}`} aria-hidden="true"
+      data-parallax="object" data-parallax-speed={velocidad} data-reveal="graphic">
       <RecorteCultural className="moche-arcilla" src={`/imagenes/marketing/${archivo}.jpg`}
         ancho={ancho} alto={alto} contorno={contorno} />
     </div>
   )
 }
 
-export function CeramicaMoche() {
-  return <div className="moche-vasija" aria-hidden="true">
-    {piezas.map(pieza => <Pieza key={pieza.nombre} pieza={pieza} />)}
-  </div>
-}
-
 const hilos = ['#a52719', '#dca253', '#28212a', '#efd5a6']
 
-export function TextilMoche() {
-  return (
-    <div className="moche-tapiz" aria-hidden="true" data-reveal="image" data-parallax="decoration">
-      <img src={tejido} width="467" height="657" alt="" loading="lazy" decoding="async" data-animation-disabled="true" />
-      <svg className="moche-flecos" viewBox="0 0 352 45" fill="none" strokeLinecap="round">
-        {Array.from({ length: 21 }, (_, i) => (
-          <g key={i} transform={`translate(${16 + 16 * i} 2)`} stroke={hilos[i % hilos.length]}>
-            <g className="moche-hebra">
-              <path strokeWidth="2.2" d="M-6 0Q-5 6 0 7Q6 6 6 0M0 7Q-6 12-6 28T0 39Q6 39 6 28T0 7Z" />
-              <path strokeWidth="1.6" d="M-2 12Q-5 21-2 35M2 12Q5 22 2 35M0 13v22" />
-              <path stroke="#d49a5e" strokeWidth="2.5" d="M-3 7h6m-6 3h6" />
-            </g>
+// El tejido completo, orientado en horizontal, ocupa la franja del índice.
+export function GuardaMoche() {
+  return <FranjaArea className="moche-guarda" ancho={657} alto={548}>
+    <image href={tejido} width="467" height="657" transform="translate(657 0) rotate(90)" />
+    <g className="moche-flecos">
+      {Array.from({ length: 12 }, (_, i) => (
+        <g key={i} transform={`translate(${27 + 54.75 * i} 466) scale(2)`} stroke={hilos[i % hilos.length]}>
+          <g className="moche-hebra">
+            <path strokeWidth="2.2" d="M-6 0Q-5 6 0 7Q6 6 6 0M0 7Q-6 12-6 28T0 39Q6 39 6 28T0 7Z" />
+            <path strokeWidth="1.6" d="M-2 12Q-5 21-2 35M2 12Q5 22 2 35M0 13v22" />
+            <path stroke="#d49a5e" strokeWidth="2.5" d="M-3 7h6m-6 3h6" />
           </g>
-        ))}
-      </svg>
-    </div>
-  )
+        </g>
+      ))}
+    </g>
+  </FranjaArea>
 }
 
 export function RelieveMoche() {
@@ -88,8 +78,9 @@ export function RelieveMoche() {
     alt="" loading="lazy" decoding="async" data-animation-disabled="true" />
 }
 
-export function GuardaMoche() {
-  return <FranjaArea className="moche-guarda" ancho={467} alto={94}>
-    <image href={tejido} width="467" height="657" transform="translate(542 -3) rotate(90)" />
-  </FranjaArea>
+export function EscenaMoche() {
+  return <div className="moche-escena" aria-hidden="true" data-reveal="image" data-parallax="image">
+    <img src="/imagenes/marketing/moche6.jpg" width="480" height="640" alt=""
+      loading="lazy" decoding="async" data-animation-disabled="true" />
+  </div>
 }

@@ -17,6 +17,11 @@ const ICONO_BUSCAR = 'M16.5 16.5 21 21M18.5 11a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 
 
 const etiquetaCategoria = { es: 'Categoría', en: 'Category', qu: 'Niraq' }
 
+// La fecha ISO conserva el día y la hora de la sede. Los eventos sin fecha van al final.
+const archivoPorFecha = [...EVENTOS].sort((a, b) =>
+  (b.fecha_inicio ?? '').localeCompare(a.fecha_inicio ?? '')
+)
+
 // Filtro por categoría. "Otros" = todo lo que no esté en las nombradas.
 const FILTROS = [
   { id: 'todos', categorias: null },
@@ -55,7 +60,7 @@ export default function EventosSeccion() {
     const regla = FILTROS.find((f) => f.id === filtro) || FILTROS[0]
     const q = busqueda.trim().toLowerCase()
 
-    return EVENTOS.map(ev => localizarEvento(ev, lang)).filter((ev) => {
+    return archivoPorFecha.map(ev => localizarEvento(ev, lang)).filter((ev) => {
       const okCat = regla.categorias
         ? regla.categorias.includes(ev.categoria)
         : regla.excluir

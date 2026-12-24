@@ -190,12 +190,20 @@ async function checkMotion() {
   evidence.motion = motion
 }
 
+async function checkNewestFirst(selector) {
+  const dates = await page.$$eval(selector, links =>
+    links.map(link => link.querySelector('time')?.dateTime ?? ''))
+  assert.ok(dates.some(Boolean), selector + ' no muestra fechas')
+  assert.deepEqual(dates, [...dates].sort().reverse(), selector + ' debe mostrar primero los eventos más recientes')
+}
+
 async function checkEvents() {
   await visit('/eventos')
   const cards = await page.$$eval('a.ev-card', links => links.map(link => ({
     path: link.pathname, title: link.querySelector('h2').textContent,
   })))
   assert.ok(cards.length > 0)
+  await checkNewestFirst('a.ev-card')
   assert.deepEqual(cards.map(card => card.path).sort(), routes.filter(r => r.startsWith('/eventos/')).sort())
   assert.equal(await count('.ev-card button, .ev-card a'), 0)
   const portada = () => page.$eval('.ev-hero__escena', escena => {
@@ -247,6 +255,7 @@ async function checkEvents() {
   await center('.ev-filtros')
   assert.equal(await count('.ev-filtros button'), 0)
   await page.select('.ev-categoria', 'hackathons')
+  await checkNewestFirst('a.ev-card')
   await page.type('.ev-buscar__input', 'final', { delay: 55 })
   await page.waitForFunction(() => document.querySelectorAll('a.ev-card').length === 1)
   const url = page.url()
@@ -268,6 +277,7 @@ async function checkEvents() {
 async function checkEventDates(total) {
   await visit('/eventos?mes=2026-10')
   await center('.ev-cal__mes')
+  await checkNewestFirst('.ev-cal__agenda a')
   assert.ok(await page.$eval('.ev-cal', cal =>
     cal.getBoundingClientRect().right < document.querySelector('.ev-card').getBoundingClientRect().left))
   await click('.ev-cal__mes button:first-of-type')
@@ -293,12 +303,14 @@ async function checkEventDates(total) {
   await wait(460)
   await click('.ev-cal__quitar')
   await page.waitForFunction(n => document.querySelectorAll('.ev-card').length === n, {}, total)
+  await checkNewestFirst('a.ev-card')
 
   await page.setViewport({ width: 390, height: 844, hasTouch: true, isMobile: true })
   await visit('/eventos?mes=2026-10')
   await center('.ev-cal__abrir')
   await page.tap('.ev-cal__abrir')
   await visible(dia)
+  await checkNewestFirst('.ev-cal__agenda a')
   await page.tap(dia)
   await visible('.ev-cal__abrir[aria-expanded=false]')
   assert.equal(await page.$eval('.ev-card', el => el.pathname), final)
@@ -317,7 +329,8 @@ async function checkAcademicAffairs() {
   const abanico = '.academica-quipu--abanico'
   await center(abanico)
   await visible(abanico + '[data-activo]')
-  assert.equal(await count('.academica-quipu--guarda'), 3)
+  assert.equal(await count('#area-academica .academica-quipu--guarda'), 0)
+  assert.equal(await count('#area-academica .academica-quipu--breve'), 2)
   assert.equal(await page.$eval('.quipu-ramal', el => getComputedStyle(el).animationName), 'quipu-abrir')
   await reduced(true)
   assert.ok(await page.$$eval('.academica-quipu', elementos => elementos.every(el =>
@@ -350,8 +363,8 @@ async function checkAcademicAffairs() {
 }
 
 const artesAreas = {
-  academica: { motivos: [] },
-  marketing: { nombre: 'moche', cantidad: 5, motivos: ['.moche-vasija', '.moche-tapiz'] },
+  academica: { nombre: 'paracas', cantidad: 5, motivos: ['.paracas-emblema', '.paracas-paisaje', '.paracas-ilustracion', '.paracas-figura', '.paracas-manto'] },
+  marketing: { nombre: 'moche', cantidad: 6, motivos: ['.moche-pieza--retrato', '.moche-escena', '.moche-pieza--felino', '.moche-pieza--ave'] },
   investigacion: { nombre: 'chavin', cantidad: 4, motivos: ['.chavin-cabeza', '#nuestro-rol .chavin-piezas', '#areas-investigacion .chavin-piezas'] },
   legal: { nombre: 'tiah', cantidad: 6, motivos: ['.tiah-emblema', '.tiah-puerta', '.tiah-figura', '.tiah-ceramicas', '.tiah-vaso'] },
   relaciones: { nombre: 'caral', cantidad: 5, motivos: ['.caral-figuras', '.caral-ciudad', '.caral-tallas'] },
@@ -384,6 +397,12 @@ async function checkAreaArt(id) {
       fotos.map(img => (img.getAttribute('src') || img.getAttribute('href')).split('/').pop()))
     const esperados = Array.from({ length: arte.cantidad }, (_, i) => `${arte.nombre}${i + 1}.jpg`)
     assert.deepEqual([...new Set(archivos)].sort(), esperados)
+    if (id === 'academica' || id === 'marketing') {
+      const apartados = await page.$$eval(`.detalle-area__apartado img[src*="/${arte.nombre}"]`, fotos =>
+        fotos.map(img => img.closest('section').id))
+      assert.equal(apartados.length, 4, id)
+      assert.equal(new Set(apartados).size, apartados.length, 'Hay piezas culturales juntas en ' + id)
+    }
   }
 }
 
@@ -501,7 +520,6 @@ async function checkAreaLinks() {
     if (id === 'marketing') {
       assert.equal(await count('#area-marketing-contacto a[href^="mailto:"]'), 2)
       assert.equal(await count('#area-marketing-contacto a[href*="linkedin.com"]'), 0)
-      assert.equal(await count('#area-marketing img[src*="/marketing/moche"]'), 5)
     }
   }
   assert.equal(perfiles.size, AREAS.length)

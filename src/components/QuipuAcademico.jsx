@@ -78,25 +78,3 @@ export function QuipuAbanico() {
     </div>
   )
 }
-
-// Franja de rombos escalonados inspirada en el tejido andino.
-export function GuardaAndina() {
-  return (
-    <div className="academica-quipu academica-quipu--guarda" aria-hidden="true" data-animation-disabled="true">
-      <svg viewBox="0 0 158 24" strokeLinejoin="round" fill="var(--detalle-fondo)">
-        {[0, 1, 2, 3, 4, 5, 6].map(i => (
-          <g key={i} transform={`translate(${13 + i * 22} 12)`}>
-            <g className="quipu-tejido" style={{ animationDelay: `${i * 65}ms` }}>
-              {i % 2 === 1
-                ? <path d="M-9 0-4-5 1 0-4 5ZM1 0l5-5 5 5-5 5Z" fill="var(--detalle-oro)" />
-                : <>
-                  <path d="M-11-2h5v-5h4v-4h4v4h4v5h5v4H6v5H2v4h-4V7h-4V2h-5Z" stroke="var(--detalle-oro)" strokeWidth="1.4" />
-                  <path d="M0-5 5 0 0 5-5 0Z" fill="#c91f32" />
-                </>}
-            </g>
-          </g>
-        ))}
-      </svg>
-    </div>
-  )
-}

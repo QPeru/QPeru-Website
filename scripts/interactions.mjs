@@ -95,6 +95,7 @@ async function checkCalendar() {
 async function checkSeasons() {
   await visit('/mision')
   await season(3)
+  await checkMissionBackground()
   await click('.nav__theme-btn')
   assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'light')
   await page.reload({ waitUntil: 'load' })
@@ -102,7 +103,12 @@ async function checkSeasons() {
   assert.equal(await page.evaluate(() => performance.getEntriesByType('resource')
     .filter(r => /Christmas-|seasons\.json/.test(r.name)).length), 0)
   await season(2)
-  await page.waitForFunction(() => !document.querySelector('.video-bg video').paused)
+  await checkMissionBackground()
+  // La cabecera de Misión usa una ilustración. La de Equipo conserva
+  // el vídeo institucional para comprobar su pausa y reanudación.
+  await visit('/sobre-nosotros')
+  await visible('.solstice-snow')
+  await page.waitForFunction(() => document.querySelector('.video-bg video')?.paused === false)
   const tab = await browser.newPage()
   await tab.bringToFront()
   await wait(450)
@@ -115,12 +121,27 @@ async function checkSeasons() {
   await tab.close()
   await page.waitForFunction(() => !document.hidden && !document.querySelector('.video-bg video').paused)
   assert.ok(Object.values(evidence.background).every(Boolean), JSON.stringify(evidence.background))
-  await center('#valores')
+  await center('#equipo-area')
   await page.waitForFunction(() => document.querySelector('.video-bg video').paused)
-  await click('.qv-card-trigger')
-  await visible('.qv-dialog[open] h3')
-  await press('Escape')
-  await page.waitForFunction(() => document.activeElement.matches('.qv-card-trigger'))
+  await visit('/mision')
+  await center('#valores')
+  assert.equal(await count('.qv-card-trigger'), 5)
+  for (let i = 1; i <= 5; i++) {
+    const trigger = '.qv-panel:nth-child(' + i + ') .qv-card-trigger'
+    await page.focus(trigger)
+    if (i % 2) await press('Enter')
+    else await click(trigger)
+    await visible('.qv-dialog[open] h3')
+    assert.equal(await page.$eval('#qv-detail-title', el => el.textContent),
+      await page.$eval('#qv-value-' + i, el => el.textContent))
+    assert.ok(await page.$eval('#qv-detail-description', el => el.textContent.trim().length))
+    if (i % 2) await press('Escape')
+    else {
+      await page.$eval('.qv-dialog-panel', el => Promise.all(el.getAnimations().map(a => a.finished)))
+      await click('.qv-close')
+    }
+    await page.waitForFunction(s => !document.querySelector('.qv-dialog[open]') && document.activeElement.matches(s), {}, trigger)
+  }
   await season(3)
   assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'light')
   await click('.nav__theme-btn')
@@ -143,6 +164,18 @@ async function checkSeasons() {
   await visible('.qcc-zoom[open]')
   await press('Escape')
   await page.waitForSelector('.qcc-zoom[open]', { hidden: true })
+}
+
+async function checkMissionBackground() {
+  assert.equal(await count('.video-bg'), 0)
+  assert.equal(await count('.qmv-panel'), 2)
+  assert.equal(await count('.qmv-panel img'), 0)
+  assert.equal(await count('.mvv-amanecer img'), 1)
+  assert.ok(await page.evaluate(() => {
+    const background = getComputedStyle(document.querySelector('.qi-footer')).backgroundColor
+    return ['.mvv-pagina', '.mvv-portada', '#mision', '#vision', '#valores'].every(selector =>
+      getComputedStyle(document.querySelector(selector)).backgroundColor === background)
+  }), 'El fondo de Misión, Visión y Valores debe coincidir con el pie de página')
 }
 
 async function checkMotion() {

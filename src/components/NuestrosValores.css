@@ -1,77 +1,27 @@
 .qv {
-  --qv-black: #0B080A;
-  --qv-red: #C91F32;
-  --qv-wine: #510E18;
-  --qv-gold: #E8AE58;
-  --qv-amber: #FFCF83;
-  --qv-gray: #746968;
-  --qv-white: #F8F6F5;
-  --qv-copy: #C6C0BE;
-  --qv-rim: var(--qv-red);
-  --qv-surface: var(--qv-wine);
+  --qv-rim: var(--brand);
   container-type: inline-size;
   position: relative;
   isolation: isolate;
   overflow: hidden;
   width: 100%;
-  padding-block-start: clamp(32px, 4.4cqw, 84px);
-  background: var(--fondo-oscuro);
-  color: var(--qv-white);
-  color-scheme: dark;
+  padding-block-start: clamp(32px, 4.4vw, 84px);
+  background: var(--fondo);
+  color: var(--text);
   font-family: system-ui, sans-serif;
-}
-
-.qv .qv-scene, .qv .qv-scene canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
 }
 
 .qv #qv-title {
   position: relative;
-  z-index: 2;
   margin: 0 0 0 6.45%;
   max-width: 78%;
-  color: var(--qv-white);
+  color: var(--text);
   font-family: var(--f-display);
   font-size: clamp(2.3rem, 3.65cqw, 4.8rem);
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 0.96;
-  text-shadow: 0 3px 9px var(--qv-black);
-}
-
-.qv #qv-title::after {
-  content: '';
-  display: block;
-  width: 23%;
-  height: clamp(3px, 0.33cqw, 7px);
-  margin-top: 0.13em;
-  border-radius: 3px;
-  background: linear-gradient(90deg, var(--qv-red) 4%, var(--qv-amber) 45%, var(--qv-red) 91%);
-  box-shadow: 0 0 9px var(--qv-red), 0 0 20px var(--qv-red);
-}
-
-.qv .qv-panel {
-  --qv-edge: 11%;
-  --qv-notch: 8%;
-  --qv-cut: polygon(
-    var(--qv-edge) 0,
-    calc(100% - var(--qv-edge)) 0,
-    100% var(--qv-notch),
-    100% calc(100% - var(--qv-notch)),
-    calc(100% - var(--qv-edge)) 100%,
-    var(--qv-edge) 100%,
-    0 calc(100% - var(--qv-notch)),
-    0 var(--qv-notch)
-  );
-  position: relative;
-  display: grid;
-  min-width: 0;
-  filter: drop-shadow(0 0 3px var(--qv-rim))
-    drop-shadow(0 0 clamp(5px, 1cqw, 19px) color-mix(in srgb, var(--qv-rim) 59%, transparent));
+  overflow-wrap: anywhere;
 }
 
 .qv .qv-track {
@@ -88,185 +38,199 @@
   .qv .qv-panel:is(:nth-child(2), :nth-last-child(2)) { translate: 0 calc(var(--qv-curva) * .39); }
 }
 
-.qv .qv-metal {
-  --qv-rim: var(--qv-gold);
-  --qv-surface: var(--qv-gray);
+.qv .qv-panel {
+  container-type: inline-size;
+  position: relative;
+  display: grid;
+  min-width: 0;
 }
-
 .qv .qv-card {
   position: relative;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
   align-items: center;
-  min-height: clamp(192px, 17cqw, 285px);
-  padding: clamp(14px, 1.65cqw, 31px) clamp(10px, 1.12cqw, 23px) clamp(18px, 1.45cqw, 29px);
-  clip-path: var(--qv-cut);
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 5 / 7;
+  padding: max(14px, 9cqw);
+  overflow: hidden;
+  background: var(--fondo-oscuro);
   isolation: isolate;
-  text-align: center;
-  background:
-    radial-gradient(ellipse at 25% 1%, var(--qv-white), var(--qv-amber) 9%, transparent 36%),
-    radial-gradient(ellipse at 62% 99%, var(--qv-white), var(--qv-amber) 10%, transparent 38%),
-    linear-gradient(127deg, var(--qv-white) 1%, var(--qv-rim) 24% 64%, var(--qv-amber) 94%);
 }
-
-.qv .qv-card::before,
+.qv .qv-card .qv-icon,
+.qv .qv-card::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  z-index: -1;
+}
 .qv .qv-card::after {
   content: '';
+  background: linear-gradient(rgb(0 0 0 / 18%), rgb(0 0 0 / 60%) 50%, rgb(0 0 0 / 18%));
+}
+.qv .qv-frame {
+  --qv-highlight: color-mix(in srgb, var(--accent) 40%, white);
   position: absolute;
-  clip-path: var(--qv-cut);
-  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
   pointer-events: none;
 }
-
-.qv .qv-card::before {
-  inset: clamp(1px, 0.17cqw, 3px);
-  background:
-    radial-gradient(ellipse at 15% 1%, color-mix(in srgb, var(--qv-rim) 86%, transparent), transparent 37%),
-    radial-gradient(ellipse at 77% 105%, color-mix(in srgb, var(--qv-rim) 75%, transparent), transparent 37%),
-    linear-gradient(160deg, var(--qv-surface), color-mix(in srgb, var(--qv-surface) 40%, var(--qv-black)) 31% 72%, var(--qv-surface));
+/* El recorte deja visible solo la mitad interior del trazo. */
+.qv .qv-band {
+  stroke: color-mix(in srgb, var(--qv-rim) 12%, var(--fondo-oscuro));
+  stroke-width: 12;
+  stroke-opacity: .82;
 }
-
-.qv .qv-card::after {
-  inset: clamp(7px, 0.9cqw, 18px);
-  padding: 1px;
-  background: linear-gradient(138deg, var(--qv-amber), transparent 36% 58%, var(--qv-rim) 77%, var(--qv-amber));
-  opacity: 0.59;
-  mask-image: linear-gradient(var(--qv-white), var(--qv-white)), linear-gradient(var(--qv-white), var(--qv-white));
-  mask-clip: content-box, border-box;
-  mask-composite: exclude;
+.qv .qv-outline { stroke-width: 4.6; }
+.qv .qv-frame g { filter: drop-shadow(0 1px 1px rgb(0 0 0 / 80%)); }
+.qv .qv-engraving {
+  stroke: var(--qv-highlight);
+  stroke-width: 1.25;
+}
+.qv .qv-inlay { fill: var(--qv-highlight); }
+.qv .qv-card .qv-name {
+  color: white;
+  font-size: clamp(.875rem, 10.2cqw, 1.9rem);
+  text-align: center;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 70%);
+  text-wrap: balance;
 }
 
 .qv .qv-card-trigger {
   position: absolute;
   inset: 0;
   width: 100%;
+  height: 100%;
   border: 0;
-  clip-path: var(--qv-cut);
+  border-radius: 8px;
   background: transparent;
   cursor: pointer;
 }
 
-.qv .qv-panel:focus-within .qv-card::after,
-.qv .qv-panel:hover .qv-card::after {
-  padding: 2px;
-  opacity: 1;
-}
-
-.qv .qv-panel:focus-within .qv-card,
-.qv .qv-panel:hover .qv-card {
-  --qv-rim: var(--qv-amber);
-}
-
-.qv .qv-icon {
-  display: block;
-  width: clamp(49px, 5.35cqw, 105px);
-  height: auto;
-  flex: 0 0 auto;
+.qv .qv-card-trigger:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
 }
 
 .qv .qv-name {
   margin: 0;
-  color: var(--qv-white);
   font: 740 clamp(1rem, 1.67cqw, 2.1rem)/1.1 system-ui, sans-serif;
   letter-spacing: -0.025em;
-  text-shadow: 0 2px 4px var(--qv-black);
+  overflow-wrap: anywhere;
 }
 
-.qv .qv-name::after {
+.qv .qv-icon {
   display: block;
-  content: '';
-  width: clamp(32px, 3.7cqw, 78px);
-  height: clamp(2px, 0.17cqw, 4px);
-  margin: clamp(6px, 0.72cqw, 15px) auto;
-  border-radius: 3px;
-  background: linear-gradient(90deg, var(--qv-red) 40%, var(--qv-amber) 79%, var(--qv-red));
-  box-shadow: 0 0 6px var(--qv-wine);
+  width: clamp(81px, 7.85cqw, 140px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  flex: 0 0 auto;
+  border-radius: 50%;
 }
-
-.qv .qv-core-space { height: clamp(218px, 22cqw, 390px); }
-
-.qv .qv-sphere-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
+.qv .qv-core-space {
+  position: relative;
+  height: clamp(218px, 22cqw, 390px);
   pointer-events: none;
 }
-
-.qv .qv-sphere {
+.qv .qv-orbitas, .qv .qv-sphere-layer {
   position: absolute;
   left: 50%;
-  translate: -50% -50%;
-  z-index: 1;
-  pointer-events: none;
+  transform: translate(-50%, -50%);
 }
+.qv .qv-orbitas {
+  width: min(65.2%, 1160px);
+  top: 64%;
+  color: var(--accent);
+  opacity: .76;
+}
+.qv .qv-sphere-layer { top: 43%; width: min(16.1%, 285px); }
+.qv .qv-sphere { display: block; width: 100%; aspect-ratio: 1; }
 
 .qv .qv-dialog {
-  --qv-dialog-corner: clamp(12px, 2vw, 24px);
   position: fixed;
   inset: 0;
   margin: auto;
   width: calc(100% - clamp(16px, 4vw, 64px));
   height: calc(100dvh - clamp(16px, 5dvh, 56px));
-  max-width: none;
-  max-height: none;
+  max-width: 1040px;
+  max-height: 620px;
   padding: 0;
   border: 0;
   overflow: visible;
   background: transparent;
-  color: var(--qv-white);
-  text-align: center;
+  color: var(--text);
+  text-align: left;
 }
-
-.qv .qv-dialog-panel {
-  width: 100%;
-  height: 100%;
-  position: relative;
-}
-
+.qv .qv-dialog-panel { width: 100%; height: 100%; position: relative; }
 .qv .qv-dialog-face {
   position: absolute;
   inset: 0;
-  border: 2px solid var(--qv-rim);
-  border-radius: var(--qv-dialog-corner);
-  box-shadow: 0 0 26px color-mix(in srgb, var(--qv-rim) 50%, transparent),
-    inset 0 0 36px color-mix(in srgb, var(--qv-rim) 26%, transparent);
-  background: radial-gradient(ellipse at 50% 0, var(--qv-surface), var(--qv-black) 72%);
+  border: 1px solid var(--qv-rim);
+  border-radius: clamp(12px, 2vw, 24px);
+  background: var(--fondo);
+  overflow: hidden;
 }
-
 .qv .qv-dialog-content {
+  display: grid;
+  grid-template-columns: 42% minmax(0, 1fr);
+  grid-template-rows: 100%;
+  height: 100%;
+}
+.qv .qv-dialog::backdrop { background: color-mix(in srgb, var(--fondo-oscuro) 74%, transparent); }
+.qv .qv-dialog .qv-icon {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  border-radius: 0;
+  aspect-ratio: auto;
+}
+.qv .qv-detail-copy {
   display: flex;
   flex-direction: column;
   justify-content: safe center;
-  align-items: center;
-  height: 100%;
   overflow: auto;
-  padding: clamp(58px, 8vh, 84px) clamp(18px, 7vw, 96px) clamp(30px, 6vh, 72px);
+  overscroll-behavior: contain;
+  padding: 60px clamp(24px, 3.5vw, 48px) 40px;
 }
-
-.qv .qv-dialog::backdrop { background: #0B080Ad9; }
-.qv .qv-dialog .qv-icon { margin: 0 auto; width: clamp(90px, min(23vw, 30dvh), 224px); }
-.qv .qv-dialog .qv-name { font-size: clamp(1.75rem, min(7vw, 10dvh), 5rem); }
+.qv .qv-detail-copy:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: -4px;
+}
+.qv .qv-dialog .qv-name { font-size: clamp(1.8rem, 4vw, 3.4rem); }
+.qv .qv-credit {
+  margin-top: 1.25rem;
+  font-size: .8125rem;
+  line-height: 1.55;
+  color: var(--mvv-copy);
+}
+.qv .qv-credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+@media (max-width: 650px) {
+  .qv .qv-dialog { max-height: 760px; }
+  .qv .qv-dialog-content {
+    grid-template-columns: 100%;
+    grid-template-rows: 28% minmax(0, 1fr);
+  }
+  .qv .qv-detail-copy { padding: 22px clamp(18px, 5vw, 28px) 26px; }
+}
 .qv .qv-dialog .qv-description {
-  max-width: 42ch;
-  margin: clamp(0.6rem, 2dvh, 1.1rem) 0 0;
-  color: var(--qv-copy);
-  font-size: clamp(1rem, 2.4vw, 1.85rem);
+  margin-top: 1rem;
+  color: var(--mvv-copy);
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
   font-weight: 430;
-  line-height: 1.5;
-  overflow-wrap: break-word;
-  text-shadow: 0 2px 4px var(--qv-black);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .qv .qv-dialog[open]::backdrop { animation: qv-backdrop-in 320ms ease both; }
-}
-
-@keyframes qv-backdrop-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
+.qv .qv-description p { margin: 0; }
+.qv .qv-description p + p { margin-top: 1em; }
 .qv .qv-close {
   position: absolute;
   top: 0.6rem;
@@ -276,61 +240,43 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 1px solid var(--qv-gold);
+  border: 1px solid var(--qv-rim);
   border-radius: 50%;
-  background: var(--qv-black);
-  color: var(--qv-amber);
+  background: var(--fondo);
+  color: var(--text);
   font: 1.7rem/1 system-ui, sans-serif;
   cursor: pointer;
 }
-
-.qv .qv-close:focus-visible { outline-color: var(--qv-amber); }
+.qv .qv-close:focus-visible { outline-color: var(--foco); }
+@media (prefers-reduced-motion: no-preference) {
+  .qv .qv-dialog[open]::backdrop { animation: qv-backdrop-in 320ms ease both; }
+  .qv .qv-icon { transition: transform 350ms var(--motion-out); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .qv .qv-close:hover { color: var(--rojo-claro); }
+  @media (prefers-reduced-motion: no-preference) {
+    .qv .qv-panel:hover .qv-icon { transform: scale(1.04); }
+  }
+}
+@keyframes qv-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
 
 @media (max-width: 960px) {
   .qv { padding-block: 32px 16px; }
-  .qv #qv-title {
-    font-size: clamp(1.65rem, 5.4cqw, 2.65rem);
-  }
+  .qv #qv-title { font-size: clamp(1.65rem, 5.4cqw, 2.65rem); }
   .qv .qv-track {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     grid-auto-rows: 1fr;
-    width: min(87.1%, 690px);
+    width: min(89%, 760px);
   }
-  .qv .qv-panel {
-    --qv-edge: 20px;
-    --qv-notch: 20px;
-    grid-column: span 2;
-  }
+  .qv .qv-panel { grid-column: span 2; }
   .qv .qv-core-space { height: clamp(218px, 31cqw, 250px); }
-  .qv .qv-card {
-    min-height: 194px;
-    padding: 12px 20px 24px;
-  }
-  .qv .qv-name { font-size: clamp(1.26rem, 3.25cqw, 1.65rem); }
-  .qv .qv-panel .qv-icon { width: 65px; }
+  .qv .qv-sphere-layer { width: min(48.65%, 245px); }
+  .qv .qv-orbitas { width: 88%; top: 68%; }
 }
-
-@media (min-width: 551px) and (max-width: 960px) {
+@media (min-width: 601px) and (max-width: 960px) {
+  .qv .qv-panel:nth-child(4) { grid-column: 2 / span 2; }
+}
+@media (max-width: 600px) {
+  .qv .qv-track { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .qv .qv-panel:last-child:nth-child(odd) { grid-column: 2 / span 2; }
 }
-
-@media (max-width: 550px) {
-  .qv .qv-track { grid-template-columns: minmax(0, 1fr); width: min(89%, 385px); }
-  .qv .qv-track .qv-panel { grid-column: 1; }
-}
-
-/* ── Tema claro ──
-   Solo cambian la sección y su título: las tarjetas metálicas y el diálogo
-   son islas oscuras y conservan sus --qv-* (por eso no se redefinen aquí).
-   La plataforma y la esfera se dibujan con VALORES.claro (--escena). */
-:root[data-theme='light'] .qv {
-  --escena: claro;
-  background: var(--fondo);
-  color-scheme: light;
-}
-:root[data-theme='light'] .qv #qv-title {
-  color: var(--text);
-  text-shadow: none;
-}
-:root[data-theme='light'] .qv #qv-title::after { box-shadow: none; }
-:root[data-theme='light'] .qv .qv-dialog { color-scheme: dark; }

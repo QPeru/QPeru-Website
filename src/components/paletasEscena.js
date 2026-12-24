@@ -67,31 +67,6 @@ export const MISION = {
   },
 }
 
-// Plataforma, chispas y fondo de la escena de valores (valoresEscena.js).
-// Los iconos de las tarjetas no cambian: las tarjetas son islas oscuras.
-export const VALORES = {
-  oscuro: {
-    fondo: '#0e0e0f',
-    rojo: '#C91F32',
-    vino: '#510E18',
-    oro: '#E8AE58',
-    ambar: '#FFCF83',
-    nucleo: '#F8F6F5',
-    sombra: 1,
-    esfera: MISION.oscuro,
-  },
-  claro: {
-    fondo: '#f5f1e8',
-    rojo: '#c8102e',
-    vino: '#dcc29c',
-    oro: '#a87a14',
-    ambar: '#b9862a',
-    nucleo: '#1c1b19',
-    sombra: 0,
-    esfera: MISION.claro,
-  },
-}
-
 // Globo de noticias (noticiasGlobo.js, WebGL). El sombreador tiene dos ramas:
 // la oscura suma luz sobre carbón (original) y la clara entinta sobre pergamino.
 // La órbita suma luz en oscuro y se pinta con mezcla normal en claro.

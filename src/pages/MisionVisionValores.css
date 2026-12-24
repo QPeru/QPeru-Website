@@ -1,27 +1,72 @@
 .mvv-pagina {
+  --mvv-copy: color-mix(in srgb, var(--text) 75%, var(--text-muted));
   position: relative;
+  background: var(--fondo);
+  color: var(--text);
 }
 
-.mvv-pagina > .ev-hero--video {
-  --ev-fondo: var(--fondo-oscuro);
+:root[data-theme='light'] .mvv-pagina {
+  --escena: claro;
 }
 
-.mvv-pagina > .ev-hero--video.hero-blend::before,
-.mvv-pagina > .ev-hero--video.hero-blend::after {
-  height: clamp(10rem, 72%, 18rem);
+.mvv-portada {
+  position: relative;
+  background: var(--fondo);
+  isolation: isolate;
 }
-
-.mvv-pagina > .mvv-estrellas {
-  z-index: 2;
-  mix-blend-mode: screen;
-  opacity: 0.78;
+.mvv-portada .ev-hero--archivo {
+  --ev-texto: var(--text);
+  min-height: clamp(19rem, 26vw, 26rem);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  background: transparent;
 }
-
-/* Tema claro: escenas en tinta (--escena), cabecera sobre el velo crema del
-   video y estrellas que se multiplican sobre el papel en vez de sumar luz */
-:root[data-theme='light'] .mvv-pagina { --escena: claro; }
-:root[data-theme='light'] .mvv-pagina > .ev-hero--video { --ev-fondo: var(--fondo); }
-:root[data-theme='light'] .mvv-pagina > .mvv-estrellas {
-  mix-blend-mode: multiply;
-  opacity: 0.6;
+.mvv-portada .container {
+  width: min(87.1%, 1540px);
+  padding-inline: 0;
+}
+.mvv-portada .ev-hero__titulo {
+  max-width: none;
+  line-height: .98;
+  text-shadow: none;
+}
+.mvv-titulo-final { display: block; }
+.mvv-titulo-final > span { color: var(--brand); }
+.mvv-portada .ev-hero__titulo:lang(qu) {
+  font-size: clamp(2rem, 5vw, 4.6rem);
+}
+.mvv-portada .ev-hero__sub { color: var(--mvv-copy); max-width: min(42vw, 38ch); }
+.mvv-portada .ev-hero__barra { display: none; }
+.mvv-amanecer {
+  position: absolute;
+  right: max(0px, (100% - var(--maxw)) / 2);
+  top: 0;
+  width: min(48%, 51rem);
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 51% 52% at 50% 50%, #000 50%, #000e 65%, transparent 99%);
+}
+.mvv-amanecer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 92% 50%;
+}
+.mvv-amanecer .mvv-luces { opacity: .68; }
+@media (max-width: 760px) {
+  .mvv-portada .container { width: 91%; }
+}
+@media (max-width: 700px) {
+  .mvv-portada { --alto-foto: clamp(10rem, 47vw, 15rem); }
+  .mvv-portada .ev-hero--archivo {
+    min-height: clamp(15rem, 73vw, 21rem);
+    padding-block: calc(var(--alto-foto) + .5rem) 2.1rem;
+  }
+  .mvv-portada .ev-hero__sub { max-width: 38ch; }
+  .mvv-portada .ev-hero__titulo { font-size: clamp(2.4rem, 13vw, 4.75rem); }
+  .mvv-portada .ev-hero__titulo:lang(qu) { font-size: clamp(1.9rem, 9.6vw, 3.6rem); }
+  .mvv-amanecer {
+    width: 100%;
+    height: var(--alto-foto);
+  }
 }

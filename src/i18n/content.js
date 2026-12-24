@@ -193,7 +193,7 @@ export const content = {
     sobreNosotros: {
       title: 'Organización',
       mvv: {
-        title: 'Misión, visión y valores',
+        title: { firstLine: 'Misión, visión', connector: 'y', emphasis: 'valores' },
       },
       mision: {
         title1: 'Divulgar y',
@@ -215,11 +215,41 @@ export const content = {
       valores: {
         title: 'Nuestros valores',
         items: [
-          { id: 1, title: 'Comunidad', description: 'Unir a las comunidades cuánticas del Perú mediante la colaboración y el conocimiento compartido.' },
-          { id: 2, title: 'Identidad', description: 'Dar a las comunidades cuánticas del Perú una voz más fuerte y visibilidad internacional.' },
-          { id: 3, title: 'Innovación', description: 'Fomentar la creatividad y la exploración científica.' },
-          { id: 4, title: 'Accesibilidad', description: 'Hacer que la educación cuántica sea abierta e inclusiva.' },
-          { id: 5, title: 'Rigor científico', description: 'Promover el aprendizaje basado en evidencia, la integridad en la investigación y la excelencia científica.' }
+          {
+            id: 1, title: 'Comunidad',
+            description: [
+              'Una pregunta que haces en tu primer taller puede ser la misma que alguien en otra universidad lleva semanas intentando resolver. En QPerú queremos que esas dos personas se encuentren y puedan aprender juntas, sin importar en qué parte del Perú estén.',
+              'Imagina que un circuito cuántico te da un resultado inesperado. Al compartir el código y explicar qué esperabas ver, das a otros la oportunidad de probarlo contigo. La explicación que construyan puede servirle al siguiente grupo que se enfrente a la misma duda.',
+            ],
+          },
+          {
+            id: 2, title: 'Identidad',
+            description: [
+              'Las líneas de Nazca inspiran la identidad visual de QPerú. Nuestra identidad también se expresa en las preguntas que nacen en las aulas del país, en las lenguas que usamos para enseñar y en las historias de quienes se acercan a la computación cuántica.',
+              'Cuando compartimos un proyecto con otras comunidades, nos importa contar dónde surgió la idea, quiénes la desarrollaron y qué aprendieron. Así, quienes descubren el trabajo desde otro lugar pueden conocer a sus autores y abrir nuevas colaboraciones con el Perú.',
+            ],
+          },
+          {
+            id: 3, title: 'Innovación',
+            description: [
+              '¿Qué cambiaría si invirtieras el orden de dos operaciones en un circuito cuántico? Una pregunta pequeña puede dar lugar a un experimento. En QPerú alentamos a quienes participan en los talleres a proponer sus propias variantes y poner a prueba sus intuiciones.',
+              'Puedes dibujar dos circuitos, anticipar qué resultados dará cada uno y compararlos en un simulador. Si ocurre algo que no esperabas, intenta encontrar la explicación y compártela. Esa sorpresa puede convertirse en la próxima pregunta de investigación del equipo.',
+            ],
+          },
+          {
+            id: 4, title: 'Accesibilidad',
+            description: [
+              'Si hoy escuchas por primera vez la palabra «cúbit», también hay un lugar para ti en QPerú. Queremos que puedas empezar con lo que ya sabes y encontrar una explicación que te permita dar el siguiente paso.',
+              'En un taller, una misma idea puede explorarse con un dibujo, una explicación en palabras cotidianas y un ejercicio de programación. Mostrar cómo se relacionan esas tres formas de aprender permite que personas con experiencias distintas participen en la misma conversación y se ayuden entre sí.',
+            ],
+          },
+          {
+            id: 5, title: 'Rigor científico',
+            description: [
+              '¿Basta con ejecutar una vez un circuito cuántico para saber cómo se comporta? En muchos casos, cada ejecución puede dar un resultado distinto. Para entender qué ocurre, necesitamos repetir el experimento y observar con qué frecuencia aparece cada resultado.',
+              'En QPerú valoramos que quien comparte un hallazgo explique cómo lo obtuvo, cite sus fuentes y reconozca los límites de sus conclusiones. Dejar el circuito, los datos y el procedimiento al alcance de otras personas les permite comprobar el trabajo y señalar posibles errores.',
+            ],
+          },
         ]
       }
     },
@@ -445,7 +475,7 @@ export const content = {
     sobreNosotros: {
       title: 'Organization',
       mvv: {
-        title: 'Mission, vision and values',
+        title: { firstLine: 'Mission, vision', connector: 'and', emphasis: 'values' },
         intro: 'What drives us, where we are headed and the principles we build QPerú on.'
       },
       mision: {
@@ -468,11 +498,41 @@ export const content = {
       valores: {
         title: 'Our core values',
         items: [
-          { id: 1, title: 'Community', description: 'Uniting quantum communities across Peru through collaboration and shared knowledge.' },
-          { id: 2, title: 'Identity', description: "Giving Peru's quantum communities a stronger voice and international visibility." },
-          { id: 3, title: 'Innovation', description: 'Encouraging creativity and scientific exploration.' },
-          { id: 4, title: 'Accessibility', description: 'Making quantum education open and inclusive.' },
-          { id: 5, title: 'Scientific Rigor', description: 'Promoting evidence-based learning, research integrity, and scientific excellence.' }
+          {
+            id: 1, title: 'Community',
+            description: [
+              'A question you ask at your first workshop might be the same one someone at another university has been working on for weeks. At QPerú, we want you to find each other and learn together, wherever you are in Peru.',
+              'Imagine that a quantum circuit gives you an unexpected result. Sharing your code and explaining what you expected gives others a chance to test it with you. The explanation you develop together might help the next group that runs into the same problem.',
+            ],
+          },
+          {
+            id: 2, title: 'Identity',
+            description: [
+              'The Nazca Lines inspire QPerú’s visual identity. Our identity also comes from the questions that arise in classrooms across Peru, the languages we teach in and the stories of the people who discover quantum computing here.',
+              'When we share a project with other communities, we want people to know where the idea came from, who developed it and what they learned. Someone discovering the work abroad can then reach out to the people behind it and start a new collaboration in Peru.',
+            ],
+          },
+          {
+            id: 3, title: 'Innovation',
+            description: [
+              'What would happen if you reversed the order of two operations in a quantum circuit? A small question can lead to an experiment. At QPerú, we encourage workshop participants to try their own variations and put their intuition to the test.',
+              'Draw two circuits, predict what each one will do and compare their results in a simulator. If something surprises you, look for an explanation and share it. That surprise might lead to your team’s next research question.',
+            ],
+          },
+          {
+            id: 4, title: 'Accessibility',
+            description: [
+              'If today is the first time you have heard the word “qubit,” you belong at QPerú too. We want you to build on what you already know and find an explanation that helps you take the next step.',
+              'In a workshop, you might explore the same idea through a drawing, a plain-language explanation and a coding exercise. Showing how these approaches connect helps people with different backgrounds join the same conversation and learn from one another.',
+            ],
+          },
+          {
+            id: 5, title: 'Scientific Rigor',
+            description: [
+              'Can a single run tell us how a quantum circuit behaves? In many cases, the outcome can vary from one run to the next. To understand what is happening, we need to repeat the experiment and see how often each outcome occurs.',
+              'At QPerú, we value researchers who explain their methods, cite their sources and acknowledge the limits of their conclusions. Sharing the circuit, data and procedure lets others check the work and point out possible errors.',
+            ],
+          },
         ]
       }
     },
@@ -730,7 +790,7 @@ export const content = {
     sobreNosotros: {
       title: 'Kamachiy',
       mvv: {
-        title: 'Kamachiy, ñawpaq, yupaychaykuna', // REVISAR
+        title: { firstLine: 'Kamachiy, ñawpaq,', connector: '', emphasis: 'yupaychaykuna' }, // REVISAR
         intro: 'Ñuqanchikta makisqan, maykaman risunchik, QPerúta rurasunpaq yuyaykuna.' // REVISAR
       },
       mision: {
@@ -753,11 +813,41 @@ export const content = {
       valores: {
         title: 'Ñuqanchik yupaychaykuna', // REVISAR
         items: [
-          { id: 1, title: 'Llaqta', description: 'Piruwpa kuantika llaqtakunata ayninkuywan yupanchasqan yachaywan huñuy.' }, // REVISAR
-          { id: 2, title: 'Kikin', description: 'Piruwpa kuantika llaqtakunaman hatun siminta churay, tukuy suyukunapi rikuchiykunawan.' }, // REVISAR
-          { id: 3, title: 'Musuqyachiy', description: 'Musuq yuyaykunata, yachay qhawaykunata kallpachay.' }, // REVISAR
-          { id: 4, title: 'Kichasqay', description: 'Kuantika yachachiyta kichasqay, tukuykunaman llapanchiywan.' }, // REVISAR
-          { id: 5, title: 'Yachay chiqap', description: 'Chiqapmanta yachakuyta, yachaypi chiqapkanata, yachay sumakta kallpachay.' } // REVISAR
+          {
+            id: 1, title: 'Llaqta',
+            description: [
+              'Ñawpaq kaq tallerpi tapusqaykitaqa huk yachay wasipi yachakuqpas unayña tapukuchkanman. QPerúpiqa Piruwpa mayqin llaqtanmantapas yachakuqkuna riqsinakuspa kuska yachakunankutam munayku.',
+              'Huk kuantika circuitota llamkachispa mana suyasqaykita tarispaykiqa, imayna rurasqaykita, imata suyasqaykitapas masiykikunaman willay. Kuska yapamanta ruraychik. Tarimusqaykichikta qillqaspaykichikqa huk yachakuqkunatapas yanapawaqchikmi.',
+            ],
+          }, // REVISAR
+          {
+            id: 2, title: 'Kikin',
+            description: [
+              'Nazcapi siqikuna QPerúpa unancha rurayninpaq yuyayta quwanku. Piruwpa yachay wasinkunapi tapukuyninchikpas, yachachinanchikpaq rimasqanchik simikunapas, kuantika yupayta yachakuqkunapa kawsayninpas pim kasqanchikta rikuchin.',
+              'Huk llaqtakunaman llamkasqanchikta riqsichispaqa maypi yuyay paqarisqanta, pikuna llamkasqankuta, imata yachakusqankutapas willayta munayku. Chayhinam karu llaqtapi kaqkunapas ruraqkunata riqsispa kuska llamkayta atinku.',
+            ],
+          }, // REVISAR
+          {
+            id: 3, title: 'Musuqyachiy',
+            description: [
+              '¿Imataq kanman huk kuantika circuitopi iskay ruraykunapa ñiqinta tikraspa? Huk tapukuymantam musuq yachayta maskayta qallariwaq. QPerúpa tallerkunapiqa yachakuqkuna kikin yuyayninkuta ruraspa qhawanankutam munayku.',
+              'Iskay circuitokunata siqiy. Sapa hukpi imata tarinaykita yuyay, hinaspa simuladorpi iskayninta tupachiy. Mana suyasqaykita tarispaykiqa imaraykum chayhina karqan chayta maskay, hinaspa masiykikunaman willay. Chaymantam musuq tapukuy paqarinman.',
+            ],
+          }, // REVISAR
+          {
+            id: 4, title: 'Kichasqay',
+            description: [
+              'Kunanraq «cúbit» nisqa simita uyarispaykipas QPerúpiqa yachakuwaqmi. Yachasqaykimanta qallarispa aswan yachakunaykipaq sutinta yachachiyta munayku.',
+              'Huk tallerpiqa huk yuyayllata siqiwan, sapa punchaw rimasqanchik simiwan, hinallataq programata ruraspa yachakuwaqmi. Kay kimsa ñankunata tupachispaqa sapa hukpa yachasqanmanta kuska rimanakuspa yanapanakuyta atinchik.',
+            ],
+          }, // REVISAR
+          {
+            id: 5, title: 'Yachay chiqap',
+            description: [
+              '¿Huk kutilla kuantika circuitota llamkachispa imayna llamkasqanta yachayta atinchikchu? Sapa kuti huknirayta tariwaqmi. Chayraykum achka kuti rurana, hinaspa sapa hukta hayka kuti tarisqanchikta yupana.',
+              'QPerúpiqa imayna tarisqanchikta, maymanta yachasqanchikta, imatachus manaraq yachanchik chaytapas sutinta willayta chaninchayku. Circuitota, tarisqanchikta, imayna rurasqanchiktapas qillqaspa saqiptinchikqa hukkunapas yapamanta ruraspa pantasqanchikta rikuchiwanchikman.',
+            ],
+          }, // REVISAR
         ]
       }
     },

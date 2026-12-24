@@ -26,7 +26,7 @@ const routes = {
   '/noticias': lazy(() => import('./pages/Noticias')),
   '/articulos': lazy(() => import('./pages/Articulos')),
 }
-const rutasConVideo = new Set(['/mision', '/organizacion', '/sobre-nosotros'])
+const rutasConVideo = new Set(['/organizacion', '/sobre-nosotros'])
 const NoticiaDetalle = lazy(() => import('./pages/NoticiaDetalle'))
 const EventoDetalle = lazy(() => import('./pages/EventoDetalle'))
 const eventRoute = '/eventos/:slug'

@@ -73,7 +73,12 @@ export const PEOPLE = {
   marco: {
     nombre: 'Marco Fidel Mayta Quispe',
     universidad: 'ICMC-USP',
-    cv: { resumen: '', formacion: [], experiencia: [], habilidades: [], linkedin: 'https://www.linkedin.com/in/marco-mayta-835781170/', github: '' },
+    cv: {
+      resumen: '', formacion: [], experiencia: [], habilidades: [],
+      linkedin: 'https://www.linkedin.com/in/marco-mayta-835781170/',
+      github: '',
+      orcid: 'https://orcid.org/0009-0009-6019-2925',
+    },
   },
   marino: {
     nombre: 'Marino Chuquilín',

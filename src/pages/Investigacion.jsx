@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { seccionesParticipacion } from '../components/ParticipacionArea'
 import { useLanguage } from '../context/LanguageContext'
 import { lineasInvestigacion, textosInvestigacion } from '../data/investigacion'
+import { publicaciones } from '../data/publicaciones'
 import { seccionesInvestigacion } from '../data/navegacionInvestigacion'
 import { socialLinks } from '../data/socialLinks'
 import DetalleArea, { EnlaceCorreo, EquipoArea, LineaArea } from '../components/DetalleArea'
@@ -52,7 +53,21 @@ export default function Investigacion({ area }) {
         ))}
       </ul>
     </>,
-    'proyectos-avances': <p>{texto.proyectos}</p>,
+    'proyectos-avances': <>
+      <h3>{texto.proyectos}</h3>
+      <ol className="investigacion-publicaciones">
+        {publicaciones.map(({ title, metadata }) => (
+          <li key={metadata.doi}>
+            <p className="investigacion-publicacion-fuente">{metadata.year} · {metadata.shortVenue}</p>
+            <h4 lang="en"><a href={metadata.url} target="_blank" rel="noopener noreferrer">{title}</a></h4>
+            <p>{metadata.authors.join(', ')}</p>
+            <a className="detalle-area__enlace" href={`https://doi.org/${metadata.doi}`} target="_blank" rel="noopener noreferrer">
+              DOI {metadata.doi} <span aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </>,
     'como-investigamos': <ol className="detalle-area__metodo">{texto.metodo.map((paso) => <li key={paso}>{paso}</li>)}</ol>,
     'nuestro-equipo': <EquipoArea area={area} idioma={idioma} cargos={texto.cargos} />,
     'participa-colabora': participa.contenido,

@@ -100,7 +100,8 @@ function Isla({ nodo, seleccionado, atenuado, elegir, etiqueta }) {
       {nodo.type === 'root' && <span className="rex-mastil"><img src={`${asset}pabellon-peru.svg`} width="54" height="36" alt="" draggable="false" /></span>}
     </span>
     <span className="rex-isla-etiqueta" lang={nodo.lang}>
-      <span><IconoExplorador nombre={nodo.icon} /></span>{nodo.title}
+      <span><IconoExplorador nombre={nodo.icon} /></span>
+      {nodo.type === 'article' ? `${nodo.metadata.shortVenue} ${nodo.metadata.year}` : nodo.title}
     </span>
   </button>
 }

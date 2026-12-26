@@ -78,8 +78,9 @@ function Leyenda({ texto }) {
 const normalizar = (valor) => String(valor).normalize('NFD').replace(/[\p{Diacritic}’'ʼ]/gu, '').toLowerCase()
 
 function coincide(nodo, consulta) {
-  const { authors, year, keywords } = nodo.metadata || {}
-  return normalizar([nodo.title, authors, year, keywords].flat().join(' ')).includes(normalizar(consulta))
+  const { authors, year, keywords, doi, shortVenue, venue } = nodo.metadata || {}
+  const campos = [nodo.title, authors, year, keywords, shortVenue, venue, doi && `https://doi.org/${doi}`]
+  return normalizar(campos.flat().join(' ')).includes(normalizar(consulta))
 }
 
 function ListaNodos({ nodos, elegir, seleccionado }) {
@@ -178,16 +179,16 @@ export default function ExploradorInvestigacion({ idioma, lineas }) {
     return nodo.parentIds.flatMap((id) => grafo.nodos.get(id)?.type === 'research-area' ? [id] : grafo.nodos.get(id)?.parentIds || [])
   }
 
-  const filtroCoincide = ({ metadata }) => {
-    if (!filtroArticulo) return true
-    const separador = filtroArticulo.indexOf(':')
-    return String(metadata?.[filtroArticulo.slice(0, separador)]) === filtroArticulo.slice(separador + 1)
+  const filtroCoincide = ({ metadata }, filtro = filtroArticulo) => {
+    if (!filtro) return true
+    const separador = filtro.indexOf(':')
+    return String(metadata?.[filtro.slice(0, separador)]) === filtro.slice(separador + 1)
   }
   const areasDisponibles = grafo.areas.filter(({ id }) => !filtroArea || id === filtroArea)
   const documentosRelacionados = grafo.articulos.filter((articulo) => seleccionado.type === 'subarea'
     ? articulo.parentIds.includes(seleccion)
     : rama && padresDeArea(articulo).includes(rama))
-  const documentos = documentosRelacionados.filter(filtroCoincide)
+  const documentos = documentosRelacionados.filter(nodo => filtroCoincide(nodo))
   const resultados = consulta.trim() ? [...grafo.nodos.values()].filter((nodo) => nodo.type !== 'root'
     && (!filtroArea || padresDeArea(nodo).includes(filtroArea))
     && (nodo.type !== 'article' || filtroCoincide(nodo))
@@ -230,6 +231,19 @@ export default function ExploradorInvestigacion({ idioma, lineas }) {
     elegir(nodo)
     setConsulta('')
     buscador.current.focus()
+  }
+
+  function filtrarArticulos(filtro) {
+    pausar()
+    setFiltroArticulo(filtro)
+    if (!filtro) return
+    const resultados = grafo.articulos.filter(nodo => filtroCoincide(nodo, filtro)
+      && (!filtroArea || padresDeArea(nodo).includes(filtroArea)))
+    if (resultados.length === 1) elegir(resultados[0])
+    else if (area) {
+      setSeleccion(area.id)
+      setMostrarArticulos(true)
+    }
   }
 
   function seleccionarPaso(indice) {
@@ -317,7 +331,7 @@ export default function ExploradorInvestigacion({ idioma, lineas }) {
         {grafo.areas.map(({ id, title, lang }) => <option key={id} value={id} lang={lang}>{title}</option>)}
       </select>
       <select aria-label={texto.todos} value={filtroArticulo} disabled={opcionesArticulo.length === 0}
-        onChange={(event) => { pausar(); setFiltroArticulo(event.target.value) }}>
+        onChange={(event) => filtrarArticulos(event.target.value)}>
         <option value="">{texto.todos}</option>
         {opcionesArticulo.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
       </select>

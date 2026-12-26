@@ -1,3 +1,5 @@
+import { publicaciones, citaPublicacion } from './publicaciones.js'
+
 const descripciones = {
   'machine-learning': {
     qu: 'Khipurakunata kuantika kaykunawan imayna rikuchinata, tupunkuna t’ikrakuq rikch’anakunata, ukhunchasqa yachakuyta, QGNN llikakunata, kernel nisqawan llamk’ayta, musuq khipurakunata paqarichiyta, kumputarurap kallpanta mana usuchispa llamk’aytapas k’uskiyku.',
@@ -31,12 +33,6 @@ const descripciones = {
   },
 }
 
-// Each verified record has a single id and lists documented connections in
-// relations: [{ source: subareaId, relationType, evidence }].
-// Metadata can hold authors, year, venue, category, type, keywords, methods,
-// doi, arxiv, url, pdf and citation when the source documents them.
-const publicaciones = []
-
 export function crearGrafoInvestigacion(lineasInvestigacion, idioma) {
   const raiz = { id: 'qperu-research', type: 'root', title: idioma === 'qu' ? 'QPerú K’uskiy ∇' : 'QPerú Research ∇', parentIds: [], icon: 'network' }
   const areas = lineasInvestigacion.map((linea) => ({
@@ -58,7 +54,8 @@ export function crearGrafoInvestigacion(lineasInvestigacion, idioma) {
   const ramas = areas.flatMap((area) => [area, ...area.subareas])
   const ids = new Set(ramas.map(({ id }) => id))
   const articulos = publicaciones.map(({ id, title, description, metadata, relations }) => ({
-    id, title, description, metadata, type: 'article', icon: 'article',
+    id, title, lang: 'en', description: description[idioma], type: 'article', icon: 'article',
+    metadata: { ...metadata, citation: citaPublicacion({ title, metadata }) },
     relaciones: relations.filter(({ source, evidence }) => ids.has(source) && evidence),
   })).map((articulo) => ({
     ...articulo,

@@ -5,8 +5,56 @@ import { seasonAt, untilMidnight } from '../src/seasons/calendar.js'
 import { tiempoParaConvocatoria } from '../src/data/convocatoria.js'
 import { frameMonitor, initialLevel } from '../src/performance/quality.js'
 import { layers, motionProfile, reveals } from '../src/animations/animationConfig.js'
+import { content } from '../src/i18n/content.js'
+import { crearFormatoFecha } from '../src/i18n/formatoFecha.js'
+import { valores } from '../src/data/valores.js'
+import { reglamento } from '../src/data/reglamento.js'
+import { cronicas } from '../src/data/cronicas.js'
+import { textosAcademica } from '../src/data/academica.js'
+import { textosInvestigacion, lineasInvestigacion } from '../src/data/investigacion.js'
+import { textosLegal } from '../src/data/legal.js'
+import { textosMarketing } from '../src/data/marketing.js'
+import { textosOperaciones } from '../src/data/operaciones.js'
+import { guiasPostulacion } from '../src/data/participacionAreas.js'
 
 const calendar = JSON.parse(await readFile(new URL('../public/seasons.json', import.meta.url), 'utf8'))
+
+test('QU conserva los textos y las listas de la interfaz, áreas, valores y reglamento', () => {
+  function comprobar(es, qu, ruta) {
+    if (typeof es === 'string') {
+      // En la enumeración quechua «ima» va al final del título, tras el último nombre.
+      if (ruta === 'content.sobreNosotros.mvv.title.connector') {
+        assert.match(content.qu.sobreNosotros.mvv.title.emphasis, / ima$/)
+        return
+      }
+      if (es.trim()) assert.ok(typeof qu === 'string' && qu.trim(), ruta)
+      return
+    }
+    if (!es || typeof es !== 'object') return
+    if (Array.isArray(es)) assert.equal(qu?.length, es.length, ruta)
+    for (const [clave, valor] of Object.entries(es)) comprobar(valor, qu?.[clave], ruta + '.' + clave)
+  }
+  const fuentes = { content, valores, reglamento, textosAcademica, textosInvestigacion, textosLegal,
+    textosMarketing, textosOperaciones, guiasPostulacion }
+  for (const [nombre, fuente] of Object.entries(fuentes)) comprobar(fuente.es, fuente.qu, nombre)
+  for (const linea of lineasInvestigacion) {
+    assert.ok(linea.nombreQu, linea.id)
+    comprobar(linea.es, linea.qu, linea.id)
+  }
+  for (const [slug, { qu, ...es }] of Object.entries(cronicas)) comprobar(es, qu, slug)
+  assert.equal(content.qu.noticiasSeccion.tarjeta.leerMas, 'Aswan ñawinchay')
+})
+
+test('Las fechas en QU respetan los días de la semana, los meses y la medianoche de Lima', () => {
+  const semana = crearFormatoFecha('qu', { weekday: 'short', timeZone: 'UTC' })
+  assert.deepEqual(Array.from({ length: 7 }, (_, i) => semana.format(Date.UTC(2024, 0, i + 1))),
+    ['Kil', 'Ati', 'Quy', 'Ill', 'Ch’a', 'K’u', 'Int'])
+  const mes = crearFormatoFecha('qu', { month: 'long', timeZone: 'UTC' })
+  assert.equal(mes.format(Date.UTC(2026, 9, 25)), 'Kantaray')
+  const fecha = crearFormatoFecha('qu', { dateStyle: 'long', timeZone: 'America/Lima' })
+  assert.equal(fecha.format(Date.parse('2027-01-01T04:59:59Z')), '31 Qhapaq Raymi 2026')
+  assert.equal(fecha.format(Date.parse('2027-01-01T05:00:00Z')), '1 Qhulla Puquy 2027')
+})
 
 test('La cuenta de áreas llega a cero el 1 de enero de 2027 a medianoche en Lima', () => {
   const cuenta = fecha => tiempoParaConvocatoria(Date.parse(fecha))

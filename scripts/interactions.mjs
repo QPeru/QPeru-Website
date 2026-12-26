@@ -154,8 +154,9 @@ async function checkSeasons() {
   if (await count('dialog[open]')) await press('Escape')
   await wait(400)
   await reduced(true)
-  assert.ok(await page.evaluate(() => !document.querySelector('[data-q-wait],[data-q-split]') &&
-    !document.getAnimations().some(a => a.id.startsWith('qperu-')) && document.querySelector('.qhero-media__video').paused))
+  await page.waitForFunction(() => !document.querySelector('[data-q-wait],[data-q-split]') &&
+    !document.getAnimations().some(a => a.id.startsWith('qperu-')) && document.querySelector('.qhero-media__video').paused,
+  { timeout: 3000 })
   await reduced(false)
   await center('#galeria')
   await page.focus('.qcc-card[tabindex="0"]')
@@ -357,8 +358,13 @@ async function checkAcademicAffairs() {
   assert.equal(await count('.portada-area img[src*="quipu"]'), 0)
   const indice = await page.$$eval('.detalle-area__indice a', enlaces => enlaces.map(enlace => enlace.hash))
   const secciones = await page.$$eval('.detalle-area__apartado', items => items.map(item => '#' + item.id))
-  assert.equal(indice.length, 9)
+  assert.equal(indice.length, 8)
   assert.deepEqual(indice, secciones)
+  assert.ok(!indice.includes('#area-academica-talleres'))
+  const recursos = await page.$$eval('#area-academica-recursos a', enlaces => enlaces.map(enlace => [
+    enlace.textContent.trim(), enlace.hostname, enlace.querySelectorAll('svg[aria-hidden="true"]').length,
+  ]))
+  assert.deepEqual(recursos, [['YouTube', 'www.youtube.com', 1], ['GitHub', 'github.com', 1]])
   const abanico = '.academica-quipu--abanico'
   await center(abanico)
   await visible(abanico + '[data-activo]')
@@ -467,6 +473,7 @@ async function checkAreaLinks() {
     const tarjeta = area + ' .detalle-area__indice a[href$="#' + apartado + '"]'
     iconosParticipacion.add(await page.$eval(tarjeta + ' svg path', el => el.getAttribute('d')))
     if (id === 'operaciones') {
+      assert.equal(await count('#area-operaciones-areas, a[href$="#area-operaciones-areas"]'), 0)
       assert.equal(await count('#area-operaciones-aliados, a[href$="#area-operaciones-aliados"]'), 0)
       assert.equal(await count('#area-operaciones-unete a'), formulario ? 1 : 0)
       for (const selector of ['#area-operaciones-contacto h2', '.detalle-area__indice a[href$="#area-operaciones-contacto"]']) {
@@ -608,7 +615,19 @@ async function checkNavigation() {
   await click('#nav-idiomas li:nth-child(2) button')
   await page.waitForFunction(() => document.querySelector('h1').textContent.includes('Mission'))
   await click('.nav__lang-btn')
+  await click('#nav-idiomas li:nth-child(3) button')
+  await visible('html[lang="qu"] .qmv')
+  assert.match(await page.$eval('h1', el => el.textContent), /Rurayninchik/)
+  assert.equal(await count('.qv-card-trigger'), 5)
+  await visit('/noticias/qoders-qhack-2026')
+  await visible('.nt-articulo__texto[lang="qu"]')
+  assert.ok(await count('.nt-articulo__texto p') > 1, 'Falta el cuerpo de la noticia en QU')
+  await visit('/eventos/quantum-ctf')
+  await visible('.evento-resumen[lang="qu"]')
+  assert.match(await page.$eval('.evento-volver', el => el.textContent), /Huñunakuykunaman/)
+  await click('.nav__lang-btn')
   await click('#nav-idiomas li:nth-child(1) button')
+  await visible('.evento-resumen[lang="es"]')
   await visit('/sobre-nosotros#area-investigacion')
   await center('#explorador-investigacion')
   await visible('.rex-visor')

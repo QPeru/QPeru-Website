@@ -7,25 +7,6 @@ main[data-interior] {
   --interior-dorado: var(--oro);
 }
 
-.interior-articulos {
-  min-height: 48vh;
-  background: var(--fondo);
-}
-
-.interior-articulos h1 {
-  margin-bottom: var(--interior-espacio);
-}
-
-.interior-articulos h1::after {
-  content: '';
-  display: block;
-  width: 68px;
-  height: 2px;
-  margin-top: 0.32em;
-  background: linear-gradient(90deg, var(--interior-acento), var(--interior-dorado));
-}
-
-.interior-articulos .btn,
 .interior-estado .btn {
   display: inline-block;
   margin-top: 1.25rem;
@@ -39,8 +20,6 @@ main[data-interior] {
 .interior-estado .btn {
   color: inherit;
 }
-
-:root:not([data-theme='light']) .interior-articulos .btn-linea { color: var(--tinta); }
 
 .interior-organizacion ul {
   display: grid;

@@ -11,20 +11,17 @@ const fotoFallFest = galeria.find((foto) => foto.id === 'qiskit-fases-grupal')
 export const impactoConfirmado = null
 export const colaboraciones = [...nacionales, ...internacionales]
 
-// Artículos todavía no tiene entradas en la fuente de publicaciones del proyecto.
-const articulosDestacados = []
 export const noticiaDestacada = NOTICIAS.find((noticia) => noticia.destacadaEnInicio)
 
 export function obtenerActualidad(ahora = Date.now()) {
   // El catálogo actual de Noticias está marcado como contenido de ejemplo.
   const noticia = NOTICIAS.filter((item) => item !== noticiaDestacada && item.verificada === true && Date.parse(item.fecha) <= ahora)
     .sort((a, b) => Date.parse(b.fecha) - Date.parse(a.fecha))[0]
-  const articulo = articulosDestacados.find((item) => item.verificado === true && item.href)
 
   return [
     { fecha: fallFest?.fecha_inicio, lugar: fallFest?.lugar, ruta: '/eventos#qiskit-fall-fest-3-stages', imagen: fotoFallFest.miniatura, alt: fotoFallFest.alt },
     { tipo: 'noticia', registro: noticia, fecha: noticia?.fecha, ruta: noticia ? `/noticias?noticia=${encodeURIComponent(noticia.slug)}` : '/noticias', imagen: '/imagenes/noticias/noticias-comunidad.webp' },
-    { tipo: 'articulo', registro: articulo, fecha: articulo?.fecha, ruta: articulo?.href || '/articulos', imagen: '/imagenes/noticias/noticias-criostato.webp' },
+    { tipo: 'articulo', ruta: '/articulos', imagen: '/imagenes/noticias/noticias-criostato.webp' },
   ]
 }
 
@@ -62,7 +59,7 @@ export const presentacion = {
       titulo: 'Último evento',
       evento: { titulo: 'Qiskit Fall Fest 2025', resumen: 'Charlas, talleres prácticos y demostraciones de computación cuántica en la PUCP.', enlace: 'Ver evento' },
       noticia: ['Noticias', 'Noticias de QPerú', 'Consulta las publicaciones del blog de QPerú.', 'Ver noticias'],
-      articulo: ['Artículos', 'Artículos', 'El espacio de artículos del blog de QPerú.', 'Ver artículos'],
+      articulo: ['Artículos', 'Artículos', 'Explora las publicaciones científicas de integrantes de QPerú.', 'Ver artículos'],
     },
   },
   en: {
@@ -98,7 +95,7 @@ export const presentacion = {
       titulo: 'Latest event',
       evento: { titulo: 'Qiskit Fall Fest 2025', resumen: 'Quantum computing talks, hands-on workshops and demonstrations at PUCP.', enlace: 'View event' },
       noticia: ['News', 'QPerú news', 'Read the posts on the QPerú blog.', 'See the news'],
-      articulo: ['Articles', 'Articles', 'The article section of the QPerú blog.', 'See articles'],
+      articulo: ['Articles', 'Articles', 'Explore research papers by QPerú members.', 'See articles'],
     },
   },
   qu: {
@@ -134,7 +131,7 @@ export const presentacion = {
       titulo: 'Qhipa kaq huñunakuy',
       evento: { titulo: 'Qiskit Fall Fest 2025', resumen: 'PUCP nisqapi kuantika kumputasyunmanta rimaykuna, kuska yachakunapaq huñunakuykuna, rikuchiykuna ima.', enlace: 'Huñunakuyta qhaway' },
       noticia: ['Musuq willakuykuna', 'QPerúp musuq willakuyninkuna', 'QPerúp llika qillqananpi lluqsichisqakunata ñawinchay.', 'Musuq willakuykunata qhaway'],
-      articulo: ['Qillqasqakuna', 'Qillqasqakuna', 'QPerúp llika qillqananpi qillqasqakunapaq t’aqa.', 'Qillqasqakunata qhaway'],
+      articulo: ['Qillqasqakuna', 'Qillqasqakuna', 'QPerúpi llamk’aq masiykup k’uskiyninkumanta qillqasqankuta ñawinchay.', 'Qillqasqakunata qhaway'],
     },
   },
 }

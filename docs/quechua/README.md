@@ -60,7 +60,8 @@ distingue los términos documentados de las adaptaciones del sitio.
 
 Los textos de las tarjetas de valores están en `src/data/valores.js`. Los párrafos
 de noticias están en `src/data/cuerposNoticias.js` y las crónicas de eventos en
-`src/data/cronicas.js`. El boceto de Artículos solo aparece en desarrollo.
+`src/data/cronicas.js`. Artículos y Proyectos y avances comparten los resúmenes de
+`src/data/publicaciones.js`. Los títulos conservan el idioma de publicación.
 
 Las pruebas comprueban la cobertura y el comportamiento de la interfaz. Sigue
 pendiente la revisión de naturalidad por hablantes de quechua sureño y la

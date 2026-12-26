@@ -1,8 +1,8 @@
-import './EventosSeccion.css'
+import './CabeceraEditorial.css'
 
-export default function CabeceraEditorial({ titulo, subtitulo, imagen, imagenMovil, fondoVideo = false }) {
+export default function CabeceraEditorial({ titulo, subtitulo, imagen, imagenMovil }) {
   return (
-    <div className={`ev-hero ev-hero--archivo${fondoVideo ? ' ev-hero--video hero-blend' : ''}`}>
+    <div className="ev-hero ev-hero--archivo">
       {imagen && (
         <div className="ev-hero__escena" aria-hidden="true" data-animation-disabled="true">
           <div className="ev-hero__plano">

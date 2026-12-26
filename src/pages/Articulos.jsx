@@ -1,28 +1,47 @@
-import { lazy } from 'react'
-import { Link } from 'react-router-dom'
+import CabeceraEditorial from '../components/CabeceraEditorial'
 import { useLanguage } from '../context/LanguageContext'
-import { articulosTitulo } from '../data/navegacion'
+import { publicaciones } from '../data/publicaciones'
+import portada from '../assets/nazca/portada.avif'
+import seleccion from '../assets/articulos/seleccion-qubo.avif'
+import deteccion from '../assets/articulos/deteccion-ransomware.avif'
+import creditos from '../assets/articulos/creditos.txt?url&no-inline'
+import './Articulos.css'
 
-// El boceto solo existe en desarrollo. La web pública mantiene el estado vacío.
-const Boceto = import.meta.env.DEV && lazy(() => import('./BocetoArticulos'))
+const ilustraciones = { 'qubo-stability': seleccion, 'qubo-ransomware': deteccion }
 
-const estados = {
-  es: ['Aún no hay artículos publicados.', 'Ver noticias'],
-  en: ['No articles have been published yet.', 'See the news'],
-  qu: ['Manaraqmi qillqasqakunata lluqsichiykuchu.', 'Musuq willakuykunata qhaway'],
+const textos = {
+  es: { titulo: <>Artículos <span>de QPerú</span></>, fotos: 'Créditos de imágenes' },
+  en: { titulo: <>QPerú <span>Articles</span></>, fotos: 'Image credits' },
+  qu: { titulo: <>QPerúp <span>qillqasqankuna</span></>, fotos: 'Rikch’ay hurquqkuna' },
 }
 
 export default function Articulos() {
   const { lang } = useLanguage()
-  const [estado, noticias] = estados[lang] || estados.es
-  if (Boceto && lang !== 'en') return <Boceto lang={lang} />
+  const texto = textos[lang]
 
   return (
-    <section className="section interior-articulos" aria-labelledby="articulos-titulo">
-      <div className="container">
-        <h1 id="articulos-titulo">{articulosTitulo[lang] || articulosTitulo.es}</h1>
-        <p>{estado}</p>
-        <Link className="btn btn-linea" to="/noticias">{noticias}</Link>
+    <section className="articulos" lang={lang} data-animation-disabled="true">
+      <header className="ev">
+        <CabeceraEditorial titulo={texto.titulo} imagen={portada} />
+        <a className="articulos-creditos" href={creditos} target="_blank" rel="noopener noreferrer">{texto.fotos}</a>
+      </header>
+      <div className="articulos-lista">
+        {publicaciones.map(({ id, title, description, metadata }) => (
+          <article className="articulos-tarjeta" key={id} aria-labelledby={id}>
+            {ilustraciones[id] && <img src={ilustraciones[id]} alt="" width="780" height="300" />}
+            <div className="articulos-cuerpo">
+              <p className="articulos-fuente">{metadata.shortVenue} · {metadata.year}</p>
+              <h2 id={id} lang="en">
+                <a href={metadata.url} target="_blank" rel="noopener noreferrer">{title}</a>
+              </h2>
+              <p className="articulos-autores">{metadata.authors.join(', ')}</p>
+              <p>{description[lang]}</p>
+              <a className="articulos-doi" href={`https://doi.org/${metadata.doi}`} target="_blank" rel="noopener noreferrer">
+                DOI {metadata.doi.slice(0, metadata.doi.lastIndexOf('.') + 1)}<wbr />{metadata.doi.split('.').at(-1)}
+              </a>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   )

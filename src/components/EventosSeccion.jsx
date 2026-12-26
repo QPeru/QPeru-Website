@@ -5,6 +5,7 @@ import { EVENTOS, localizarEvento } from '../data/eventos'
 import EventCard from './EventCard'
 import CalendarioEventos from './CalendarioEventos'
 import CabeceraEditorial from './CabeceraEditorial'
+import './EventosSeccion.css'
 
 // Iconos (SVG en línea, sin librerías)
 const Icono = ({ d, ...props }) => (

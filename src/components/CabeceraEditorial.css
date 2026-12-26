@@ -1,0 +1,165 @@
+.ev {
+  --ev-fondo: var(--fondo-oscuro);
+  --ev-borde: #2a2827;
+  --ev-texto: #ffffff;
+  --ev-suave: #a8a4a0;
+  --ev-rojo: #e8112b;
+  /* Fondo de la sección: el general (antes #000000) */
+  background: var(--ev-fondo);
+  color: var(--ev-texto);
+}
+
+/* Cabecera compartida por Eventos, Artículos y Misión. */
+.ev-hero {
+  position: relative;
+  z-index: 1;
+  background-color: var(--ev-fondo);
+  --ev-texto: #ffffff;
+  font-family: var(--f-display);
+  --ev-cobre: #ffae56;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  min-height: clamp(30rem, 43vw, 43rem);
+  padding-block: clamp(5rem, 8vw, 8rem);
+  isolation: isolate;
+}
+
+.ev > .ev-hero--archivo {
+  font-family: inherit;
+  min-height: clamp(19rem, 27vw, 26rem);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.ev-hero__escena {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.ev-hero__plano {
+  position: absolute;
+  inset: -44px;
+}
+
+.ev-hero__plano img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ev-hero__escena::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+}
+
+.ev-hero__barra {
+  display: block;
+  width: 72px;
+  height: 2px;
+  margin-bottom: 26px;
+  background: linear-gradient(90deg, var(--ev-cobre), #ffae5600);
+}
+
+@media (max-width: 700px) {
+  .ev-hero--archivo {
+    align-items: end;
+    min-height: clamp(29rem, 115vw, 35rem);
+    padding-block: 3.5rem 2.5rem;
+  }
+
+  .ev-hero--archivo .ev-hero__barra { margin-bottom: 16px; }
+}
+
+/* El texto se superpone a la escena */
+.ev-hero > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.ev-hero__titulo {
+  margin: 0;
+  max-width: 12ch;
+  overflow-wrap: anywhere;
+  font-size: clamp(2.8rem, 7vw, 6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.96;
+  text-wrap: initial;
+  text-shadow: 0 6px 40px rgba(0, 0, 0, 0.55);
+  color: var(--ev-texto);
+}
+
+.ev-hero__sub {
+  max-width: 38ch;
+  margin-block: 20px 0;
+  font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+  line-height: 1.6;
+  color: #f0e5d8;
+  text-wrap: pretty;
+}
+
+:root[data-theme='light'] .ev-hero--archivo {
+  --ev-texto: var(--text);
+  --ev-cobre: #a5601c;
+}
+:root[data-theme='light'] .ev-hero__titulo { text-shadow: none; }
+:root[data-theme='light'] .ev-hero--archivo .ev-hero__sub {
+  color: color-mix(in srgb, var(--text) 80%, var(--fondo));
+}
+/* Portadas de Eventos y Artículos */
+.ev > .ev-hero--archivo .ev-hero__titulo {
+  max-width: 49%;
+  font: 700 clamp(3.5rem, 6.9vw, 7.1rem)/1.03 var(--evento-serif);
+  letter-spacing: -.032em;
+}
+
+.ev > .ev-hero--archivo .ev-hero__titulo > span {
+  display: block;
+  color: #ffcf83;
+}
+
+.ev > .ev-hero--archivo .ev-hero__titulo:lang(qu) { font-size: clamp(2.4rem, 5.2vw, 5rem); }
+.ev > .ev-hero--archivo .ev-hero__plano img { object-position: 74% 50%; }
+.ev > .ev-hero--archivo .ev-hero__escena::after {
+  background: linear-gradient(90deg, #0b080ae6, transparent 56%),
+    linear-gradient(0deg, var(--ev-fondo), transparent 21%);
+}
+
+:root[data-theme='light'] .ev > .ev-hero--archivo .ev-hero__titulo > span { color: #510e18; }
+:root[data-theme='light'] .ev > .ev-hero--archivo .ev-hero__escena::after {
+  background: linear-gradient(90deg, var(--ev-fondo) 4%, #f8f6f5de 27%, transparent 62%),
+    linear-gradient(0deg, var(--ev-fondo), transparent 21%);
+}
+
+@media (max-width: 700px) {
+  .ev > .ev-hero--archivo {
+    min-height: clamp(19rem, 78vw, 24rem);
+    padding-bottom: 1.25rem;
+  }
+  .ev > .ev-hero--archivo .ev-hero__titulo {
+    max-width: 100%;
+    font-size: clamp(2.75rem, 10vw, 3.75rem);
+  }
+  .ev > .ev-hero--archivo .ev-hero__titulo:lang(qu) { font-size: min(10.5vw, 3.75rem); }
+  .ev > .ev-hero--archivo .ev-hero__plano { inset: -28px -30px 14%; }
+  .ev > .ev-hero--archivo .ev-hero__plano img { object-position: 84% center; }
+  .ev > .ev-hero--archivo .ev-hero__escena::after,
+  :root[data-theme='light'] .ev > .ev-hero--archivo .ev-hero__escena::after {
+    background: linear-gradient(0deg, var(--ev-fondo) 14%, transparent 52%),
+      linear-gradient(35deg, var(--ev-fondo) 14%, transparent 52%);
+  }
+}
+
+:root[data-theme='light'] .ev {
+  --ev-fondo: var(--fondo);
+  --ev-borde: var(--border);
+  --ev-texto: var(--text);
+  --ev-suave: color-mix(in srgb, var(--text) 74%, var(--fondo));
+  --ev-rojo: #c8102e;
+  color-scheme: light;
+}

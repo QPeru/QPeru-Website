@@ -1,0 +1,101 @@
+.articulos {
+  --tenue: color-mix(in srgb, var(--text) 74%, var(--fondo));
+  --ancho-articulos: min(100% - 2.5rem, 70rem);
+  font: 400 1rem/1.55 'DM Sans', var(--f-body);
+  color: var(--text);
+}
+
+.articulos header {
+  position: relative;
+  --evento-serif: Georgia, 'Times New Roman', serif;
+}
+
+.articulos:lang(qu) .ev > .ev-hero--archivo .ev-hero__titulo {
+  font-size: clamp(1.95rem, 5.2vw, 5rem);
+  max-width: 100%;
+}
+
+.articulos .ev > .ev-hero--archivo .ev-hero__plano img {
+  object-position: 86% 57%;
+  filter: sepia(.62) saturate(1.45) contrast(1.24);
+}
+
+.articulos .ev-hero__escena::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 57% 0 0;
+  background: linear-gradient(transparent, var(--ev-fondo) 98%);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  mask-image: linear-gradient(transparent, #000 80%);
+}
+
+.articulos-creditos {
+  position: absolute;
+  z-index: 2;
+  right: calc((100% - var(--ancho-articulos)) / 2);
+  bottom: 0;
+  padding-block: .4rem;
+  font-size: .75rem;
+  color: var(--tenue);
+}
+
+.articulos-lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.3rem, 2.5vw, 2rem);
+  width: var(--ancho-articulos);
+  margin: clamp(1.25rem, 2.5vw, 2.2rem) auto clamp(4rem, 8vw, 7rem);
+}
+
+.articulos-tarjeta {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--linea);
+  border-radius: .5rem;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.articulos-tarjeta img {
+  width: 100%;
+  height: auto;
+}
+
+.articulos-cuerpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: start;
+  gap: 1rem;
+  padding: clamp(1.25rem, 2.4vw, 2rem);
+}
+
+.articulos-cuerpo > :is(h2, p) { margin: 0; }
+.articulos-cuerpo h2 {
+  font: 700 clamp(1.45rem, 2.1vw, 1.85rem)/1.12 var(--f-display);
+  letter-spacing: -.02em;
+  text-wrap: pretty;
+}
+
+.articulos-cuerpo a { color: inherit; }
+.articulos-cuerpo h2 a { text-decoration: none; }
+.articulos a { text-underline-offset: .2em; }
+.articulos a:hover { text-decoration: underline; }
+.articulos-fuente, .articulos-doi { font-size: .86rem; font-weight: 700; }
+.articulos-fuente { letter-spacing: .08em; }
+.articulos-autores { color: var(--tenue); font-size: .9rem; }
+.articulos-doi {
+  margin-top: auto;
+  padding-top: 1rem;
+  width: 100%;
+  border-top: 1px solid var(--linea);
+  text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+  .articulos-lista { grid-template-columns: 1fr; max-width: 34rem; }
+  .articulos .ev > .ev-hero--archivo { padding-bottom: 2.75rem; }
+}

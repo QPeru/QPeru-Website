@@ -1016,6 +1016,3 @@ p + p { margin-top: 1rem; }
   .sol-burbuja, .sol-burbuja::after { animation: none; }
   .sol-mascota-img { transition: none; }
 }
-
-.interior-articulos .btn-linea:not(:hover) { color: var(--text); }
-:root[data-theme="light"] .interior-articulos .btn-linea:not(:hover) { color: #C91F32; }

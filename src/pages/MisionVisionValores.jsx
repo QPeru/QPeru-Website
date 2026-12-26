@@ -1,4 +1,5 @@
 import { useLanguage } from '../context/LanguageContext'
+import { valores } from '../data/valores'
 import CabeceraEditorial from '../components/CabeceraEditorial'
 import CampoEstelar from '../components/CampoEstelar'
 import MisionVision from '../components/MisionVision'
@@ -7,7 +8,8 @@ import './MisionVisionValores.css'
 
 export default function MisionVisionValores() {
   const { t, lang } = useLanguage()
-  const { mvv, mision, vision, valores } = t.sobreNosotros
+  const { mvv, mision, vision } = t.sobreNosotros
+  const { title, items } = valores[lang]
   const { firstLine, connector, emphasis } = mvv.title
 
   return (
@@ -25,7 +27,7 @@ export default function MisionVisionValores() {
         </div>
       </div>
       <MisionVision mision={mision} vision={vision} lang={lang} />
-      <NuestrosValores title={valores.title} items={valores.items} lang={lang} />
+      <NuestrosValores title={title} items={items} lang={lang} />
     </div>
   )
 }

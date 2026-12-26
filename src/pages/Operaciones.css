@@ -4,6 +4,10 @@
   --boton-hover: linear-gradient(#12816c, #0e6958);
 }
 
+@media (570px < width <= 900px) {
+  #area-operaciones .detalle-area__indice ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 #area-operaciones .detalle-area__separador { --ancho-emblema: clamp(5.8rem, 9vw, 8.8rem); }
 #area-operaciones .wari-guarda { font-size: clamp(1.7rem, 3.25vw, 3.3rem); }
 .wari-vasija, .wari-ceramicas, .wari-textil { pointer-events: none; user-select: none; }

@@ -4,7 +4,7 @@ import { modes, readPreference, selectSeason } from './calendar'
 const copy = {
   es: ['Tema estacional', 'Automático', 'Navidad', 'Desactivado', 'Cerrar'],
   en: ['Seasonal theme', 'Automatic', 'Christmas', 'Disabled', 'Close'],
-  qu: ['Raymi', 'Kikinmanta', 'Navidad', 'Wañuchisqa', 'Wichqay'],
+  qu: ['Raymip rikch’aynin', 'Kikinmanta', 'Niñuchap paqariynin', 'Mana rayminiyuq', 'Wichq’ay'],
 }
 
 export default function SeasonMenu({ lang, close }) {

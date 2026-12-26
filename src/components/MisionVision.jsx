@@ -3,7 +3,7 @@ import './MisionVision.css'
 const labels = {
   es: ['Misión', 'Visión'],
   en: ['Mission', 'Vision'],
-  qu: ['Kamachiy', 'Qhaway'],
+  qu: ['Rurayninchik', 'Aypananchik'],
 }
 
 function NarrativePanel({ id, label, content }) {

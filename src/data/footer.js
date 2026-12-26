@@ -3,10 +3,10 @@ import { navegacion } from './navegacion'
 const grupos = Object.fromEntries(navegacion.map((grupo) => [grupo.key, grupo]))
 
 export const enlacesFooter = [
-  { href: grupos.acercaDe.href, es: 'Acerca de', en: 'About us', qu: 'Ñuqanchikmanta' },
+  { href: grupos.acercaDe.href, es: 'Acerca de', en: 'About us', qu: 'Ñuqaykumanta' },
   grupos.eventos.children.find(({ href }) => href === grupos.eventos.href),
   grupos.publicaciones.children.find(({ href }) => href === '/noticias'),
-  { href: grupos.solicitud.href, es: 'Únete', en: 'Join us', qu: 'Ayninkuy' },
+  { href: grupos.solicitud.href, es: 'Únete', en: 'Join us', qu: 'Huñukuy' },
   grupos.acercaDe.children.find(({ href }) => href === '/reglamento'),
 ]
 
@@ -22,8 +22,8 @@ export const pieInstitucional = {
     contacto: 'Contact and social media',
   },
   qu: {
-    texto: 'Piruw llaqta, yachasqanta qunakuq, kuantika yupayta yachakunapaq kitikunata kichariq.',
+    texto: 'Piruwpi huk ayllum kayku. Yachasqaykuta willayku, kuantika kumputasyunta kuska yachakunapaq huñunakuykunata wakichiyku.',
     navegacion: 'QPerúta riqsiy',
-    contacto: 'Rimanakuy, llika rimanakuykuna',
+    contacto: 'Rimanakuna llikakuna',
   },
 }

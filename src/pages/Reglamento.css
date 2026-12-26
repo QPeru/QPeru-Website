@@ -103,6 +103,13 @@
 }
 
 .reglamento-hero h1 span { display: block; }
+.reglamento-hero h1:lang(qu) {
+  font-size: clamp(1.75rem, 4.5vw, 4.7rem);
+  line-height: 1.04;
+  overflow-wrap: anywhere;
+}
+.reglamento-pagina:lang(qu) .regla-body { overflow-wrap: anywhere; }
+.reglamento-pagina:lang(qu) .regla-btn { max-width: 100%; }
 
 .reglamento-hero__descripcion {
   max-width: min(590px, 48%);
@@ -263,6 +270,7 @@
   .reglamento-hero__texto { padding: 29px 0 clamp(166px, 51vw, 230px); }
   .reglamento-hero h1 { font-size: clamp(2.4rem, 11.48vw, 3.8rem); text-wrap: balance; }
   .reglamento-hero h1 span { display: inline; }
+  .reglamento-hero h1:lang(qu) { font-size: clamp(1.65rem, 8vw, 3rem); }
   .reglamento-hero__descripcion { max-width: 39ch; }
   .reglamento-hero__palacio {
     inset: auto -12% 0 8%;

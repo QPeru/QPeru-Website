@@ -1,4 +1,4 @@
-// Reglamento interno de áreas, en español e inglés.
+// Reglamento interno de áreas en castellano, inglés y quechua sureño.
 // La página (src/pages/Reglamento.jsx) elige el idioma con `lang`.
 export const reglamento = {
   es: {
@@ -99,52 +99,52 @@ export const reglamento = {
     ],
   },
   qu: {
-    eyebrow: 'kamachiykuna', // REVISAR (glosario: "reglamento")
-    title: ['Kamachiykuna', 'sinamikunapa.'], // REVISAR ("área" = sinami, sin consenso)
-    descripcion: 'QPerúpa sinamikunapa kamachiykuna, ruwaykuna, rakinakuykuna ima.', // REVISAR
-    credito: 'Palacio de Gobierno nisqapa rikchayninta hurquq', // REVISAR
-    verMas: 'Aswan rikuy',
-    verMenos: 'Aswan pakay', // REVISAR (no hay par registrado en el glosario)
+    eyebrow: 'Kamachikuykuna',
+    title: ['Llamk’ay t’aqakunap', 'ukhu kamachikuyninkuna.'],
+    descripcion: 'QPerúp llamk’ay t’aqankuna imayna huñusqa kanankupaq, sapa masi rurayninta hunt’ananpaq, kuska llamk’anankupaq ima kamachikuykuna.',
+    credito: 'Palacio de Gobierno nisqap rikch’ayninta hurquq (kuchusqa, llimp’inkunapas allichasqa)',
+    verMas: 'Aswan qhaway',
+    verMenos: 'Pakay',
     items: [
       {
-        t: 'Huk huk sinamikuna kamachiq huknyuq kanqa, kamachiq hukniyuq pas kanqa, akllasqa ayninkuykunanwanmi kanqa.', // REVISAR (sinami, akllasqa, ayninkuy)
-        mas: 'Huk huk sinamikan kamachiqniyuqkasqanmi: ima rikuchisqanpaq hukllatan kamachin, hina pas llamkaykunata hukllatan kamachiyta. Kamachiq hukqa kanqachun kanqa: mana kamachiq chaypi kasqanchu p\'unchawpi hukllatan kawsachin, hina pas llamkaykunata kikinpi huñuyta yanapaway. Akllasqa ayninkuykunaqa imayna ruraykunata ruraykuna, ichaqa kay kamachiykunaqa huk siqta rimanakuy sutiwanmi kikinta rikuchin.', // REVISAR (kamachiy = "estructura/coordinación")
+        t: 'Sapa llamk’ay t’aqam huk umalliqniyuq kanqa. Umalliqpa yanapayninpas kanmanmi. Kikin munayninkumanta llamk’aqkunapas yanapaqkunapas chay t’aqapi kanqaku.',
+        mas: 'Sapa t’aqapi huk umalliq kaptinqa, llapanku yachanku pim llamk’asqankumanta kutichinqa, pim masikunap llamk’ayninta tinkunachinqa chayta. Umalliqpa yanapayninqa mana kananpunichu. Yanapaq kaptinqa, umalliq mana kachkaptin paypa rantinpi llamk’ayta purichin, ruraykunata rakiytapas yanapan. Kikin munayninkumanta llamk’aqkunapas yanapaqkunapas ruraykunata hunt’anku. Chayhinam piwan rimanankuta yachanku.',
       },
       {
-        t: 'Kamachiqkunaqa QPeru Directiva akllakusqan kanqa, huk qillqasqa ruraypi.', // REVISAR (Directiva = préstamo de origen)
-        mas: 'Directivami kamachiqkunata akllan, chaymi QPeru yachaynintin kanqan, mana kikin runa kikinnallachu. Rurayniyta qillqasqanmi: sutiwan, yupaychakunawan, yuyaykuykunawan; chaymi rurayniyta mana pakasqachu rikuchin, hina pas kutiyta. Chayraykuqa huk huk runaqa ima raykutaq akllakusqantachu yachachin.', // REVISAR ("convocatoria, criterios y decisión")
+        t: 'QPerúp umalliq huñunmi ñawpaqmanta qillqasqa ñanta qatispa sapa t’aqap umalliqninta akllanqa.',
+        mas: 'Umalliq huñu akllaptinqa QPerúp rimanakusqantam qatinku, manam huk runallap munaynintachu. Imayna waqyasqankuta, imamanhina akllasqankuta, imata taripasqankutapas qillqaptinkuqa, llapankum chay ñanta riqsiyta, yapamanta qatiytapas atinku. Sapa runata imarayku akllasqankutapas sut’ichiyta atinku.',
       },
       {
-        t: 'Kamachiykunaqa huk watawan kanqa, musuqtiypaq yupaychayniyuqwan.', // REVISAR ("cargos de dirección")
-        mas: 'Huk watapi kamachiyta rurasqanmi yuyaykuyta, kanraq rikuchisqakunata, ima runapas hukllataq kanqachu. Musuqtiypaqman yupaychasqanmi allin rurayniyta, hina pas musuq runakunata chaypi sayayta; chaymi kamachiyta kawsachin, kichasqallapas.', // REVISAR ("evaluación para renovación")
+        t: 'Umalliqkunaqa huk watapaqmi akllasqa kanqaku. Wata tukukuptin, llamk’asqankuta chaninchaspaña, yapamanta umallinankuta utaq mana umallinankuta taripanqaku.',
+        mas: 'Huk watapiqa ruraykunata wakichiyta, ima aypasqankutapas rikuyta atinku. Manam pipas wiñaypaqchu umalliq hina qhipakun. Yapamanta akllanapaq ñawpaqta chaninchaspaqa allin llamk’asqankuta riqsinku, huk masi kanan kaptintaq musuq masikunaman ñanta kichanku. Chayhinam huñunchikqa kawsachkan, musuq runakunatapas chaskin.',
       },
       {
-        t: 'Huk huk kamachiqqa huk llamkay plan ruwasun, hina pas llamkaykunata kikinpi kallpaynintin, kanqanintinpas churun.', // REVISAR (plan = préstamo; "funciones")
-        mas: 'Llamkay planmi sinamikunap yuyaykuykunata kikin ruwaqniyuqpi churay. Kallpaynintin, kanqanintin churayqa mana akllasqakunata aswan llamkanakuyta, hina pas utlla p\'unchawniyntin yanapawayta; chaymi rurasqanmi allinchayn.', // REVISAR ("capacidades y disponibilidad")
+        t: 'Sapa umalliqmi llamk’aypi pusakuqta wakichinqa. Sapa masip imata ruray atisqanmanhina, ima pacha llamk’ay atisqanmanhinataq ruraykunata rakinqa.',
+        mas: 'Llamk’aypi pusakuqpim sut’ita rikukun t’aqap aypananta taripanapaq sapa masi ima rurananpas. Sapa masip atiyninmanhina, hawka pachanmanhina ruraykunata rakispaqa, samana pachankupi yanapakuqkunaman mana llumpayta q’ipichinkuchu. Chayhinam aswan allinta llamk’aspa qunku.',
       },
       {
-        t: 'Huk huk sinamiqa killa killapi willakuy huk rikuchin, kimsa killapi rikuchisqanpaq yupaychaypas huk rikuchin.', // REVISAR ("resumen mensual", "trimestral")
-        mas: 'Killa killapi willakuykunaqa Directivata willakun, hina pas punchawpi kutiyta yanapaway. Kimsa killapi yupaychayqa tukuy qhawayta rikuchin: ima rurasqan, ima waqaq, ima kutiyta. Chaynintinmi huk huk sinamin llamkayta rikuchiyta yupaychasqata.', // REVISAR ("avances", "panorama")
+        t: 'Sapa llamk’ay t’aqam sapa killa ñawparisqanta pisiyachispa willanqa. Sapa kimsa killataq ima aypasqanta chaninchaspa riqsichinqa.',
+        mas: 'Sapa killa pisiyachisqa willakuywanqa umalliq huñum imayna llamk’achkasqankuta yachan, pantaykunatapas pachanpi allichayta atin. Sapa kimsa killa chaninchaspaqa tukuyta qhawanku. ¿Imatataq aypanku? ¿Imataq pisichkan? ¿Imatataq allichana? Iskayninwanmi sapa t’aqap llamk’ayninta rikuyta, tupuytapas atinchik.',
       },
       {
-        t: 'Sinamikuna hukkunapi kanqan llamkaykunapaqqa huk kuraq kamachiq kanqa, hina pas huk huk sinamin llamkayniy qillqasqa yuyaykuykunapas.', // REVISAR ("proyecto", "responsable principal")
-        mas: 'Sinamikuna ayninkuykunapi, mana kamachiqchasqachu kanqa, llamkaykunaqa iskay kanqa, hina pas mana rurasqachu kawsan. Huk kuraq kamachiqmi huklla rikuchiy; huk huk sinamin rurayniyta qillqasqanmi mana yuyaykuykuna chinkachisqan, hina pas llamkayniyqa kutiyta.', // REVISAR ("acuerdos documentados")
+        t: 'Achka t’aqa kuska llamk’aptinqa huk runam tukuy llamk’ayta pusanan. Sapa t’aqa ima rurananmanta rimanakusqankuta qillqanankum.',
+        mas: 'Achka t’aqa kuska llamk’aptin, pi pusananta mana yachaspankuqa kikin rurayta iskay kuti ruranku utaq mana rurayllapi saqinku. Huklla pusaptinqa llapankum piman asuykunankuta yachanku. Sapa t’aqap rurananta qillqaptinkuqa mana pantanakunkuchu. Llamk’aqkuna hukmanyaptinpas musuq masikunaqa ñawpa llamk’ayta mana sasachakuspa qatiyta atinku.',
       },
       {
-        t: 'Tukuy kikinqa yupaychanqa yachay chiqapta, mana rikuyta, llapanraykuyta, hina pas QPeru kamachisqan políticakunata.', // REVISAR ("integridad científica", "inclusión")
-        mas: 'QPeruqa yachayniyuqwan ayninkuymin, hina pas hukkunallan llaqtakunawan. Yachay chiqapta yupaychasqanmi yachay willakuykuna allin kanantanchu. Mana rikuy llapanraykuykunapas tukuy runakuna allinpi kanman. QPeru políticakunapas huklla kamachiy hukllatan kanqa.', // REVISAR ("marco común de conducta")
+        t: 'Llapan masikunam yachayta t’aqwispa chiqapta rurananku, sapa runap sapallanpaq willayninta waqaychananku, llapanman ñanta kichananku, QPerúp tupaq kamachikuyninkunatapas hunt’ananku.',
+        mas: 'QPerúpiqa ñawra runakunawanmi ñiqichasqa yachayta llamk’anchik. T’aqwispa chiqapta ruraptinchikqa riqsichisqanchik willanata runakuna iñiyta atinku. Sapa runap sapallanpaq willayninta waqaychaspa, llapanta chaskispaqa llapankum mana manchakuspa yanapakuyta atinku. QPerúp kamachikuyninkunam imayna kawsananchikpaq huk ñanllata rikuchiwanchik.',
       },
       {
-        t: 'Kamachiq wichisqanmanta, hina pas mana llamkakuychu kasqanmanta, QPeru Directivami hukllatan kamachiy huk akllasun, hina pas qillqakuna yaykuykunakunap apamusqanpas ruwasun.', // REVISAR ("renuncia", "inactividad", "coordinación interina")
-        mas: 'Huk kamachiq wichusqanmanta sinamikuna mana chinkasqachu kanqa. Hukllatan kamachiyqa hukllatan kamachiyta kanman, kamachiyta kutichiyta, hina pas qillqakunata yaykuykunakunata apamusqanmi mana willakuy, cuentas hina pas llamkaykunapas chinkachisqachu.', // REVISAR (cuentas = préstamo; "accesos")
+        t: 'Umalliq llamk’ayninta saqiptin utaq mana llamk’aptinqa, umalliq huñum huk runata umalliqpa rantinpi llamk’ananpaq akllanqa. Qillqasqakunata, yaykunapaq kichanakunatapas imayna qunankuta wakichinqa.',
+        mas: 'Umalliq lluqsiptinpas mana kaptinpas t’aqap llamk’ayninqa manam sayananchu. Musuq umalliqta akllanankukamaqa rantinpi kaqmi llamk’ayta purichinqa. Qillqasqakunata, yaykunapaq kichanakunatapas ñiqinchaspa quptinkuqa manam willanapas, sapa masip llikaman yaykuna sutinpas, ña ñawparichisqa llamk’aypas chinkanqachu.',
       },
       {
-        t: 'Kikin llamkakunanqa kamachiypi, kamachiq hukpi, hina pas Directivapi kananakuyta kanqa, kikin rikuchisqa yupaychaynintin.', // REVISAR ("méritos demostrables")
-        mas: 'Kay yuyaykuyqa QPerupaq ñan rikuchin. Wichaykunata rikuchisqan yupaychaynintin kanqanmi hukllatan yanapaway, kikinllataq kamachiykunaman kunkanakuyta.', // REVISAR ("ascensos", "constancia y aportes")
+        t: 'Masikunaqa allin llamk’asqankuta rikuchispa llamk’ay tinkunachiq utaq umalliqpa yanapaynin kayta atinku. Umalliq huñuman yaykunankupaqpas paykunata qhawarinmanku.',
+        mas: 'Kay kamachikuymi QPerú ukhupi wiñanapaq ñanta rikuchin. Mana sayaspa llamk’asqankuta, aypasqankuta, yanapasqankutapas rikuchiptinku, chaymanhina aswan hatun rurayta quptinkuqa llapankupaqmi kikin ñan kichakun. Chaymi masikunata QPerúwan kuska allinta llamk’anankupaq kallpachan.',
       },
       {
-        t: 'Akllakuykuna, QPeru yuyaykuykunapas yupaychaykunapas qillqasqan kanqa, kikin rikuyta.', // REVISAR ("nombramientos")
-        mas: 'Akllakuykunata, yuyaykuykunata, yupaychaykunatapas qillqasqan kananmi rikuchiyta, hina pas yupaychayta. Tukuy yuyaykuykuna kutiykuyta, chaymanta kikin willayta, hina pas kutiyta kan; kamachiykunaqa huk kikin yuyaykuykunata pakasqapin kawsachin.', // REVISAR ("transparencia y responsabilidad")
+        t: 'Pikunata akllasqankuta, QPerúpi ima taripasqankuta, imayna chaninchasqankutapas qillqanankum, qhipaman yapamanta qhawarinankupaq.',
+        mas: 'Akllasqankuta, taripasqankuta, chaninchasqankutapas qillqaspa saqiptinkuqa llapankum yachanku ima rurasqa kasqanta, pitaq chaymanta kutichinanta. Ima taripasqankutapas yapamanta qhawariyta, imarayku chayhina rurasqankuta sut’ichiyta, allichaytapas atinku. Runakuna hukmanyaptinpas QPerúpiqa ñawpa ruraykunap yuyariyninmi qhipakun.',
       },
     ],
   },

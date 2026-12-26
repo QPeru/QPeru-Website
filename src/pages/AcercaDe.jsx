@@ -8,7 +8,7 @@ import './AcercaDe.css'
 const nombres = {
   es: { vision: 'Visión', mision: 'Misión' },
   en: { vision: 'Vision', mision: 'Mission' },
-  qu: { vision: 'Qhaway', mision: 'Kamachiy' },
+  qu: { vision: 'Aypananchik', mision: 'Rurayninchik' },
 }
 
 export default function AcercaDe() {
@@ -17,7 +17,7 @@ export default function AcercaDe() {
   const { vision, mision } = t.sobreNosotros
   const nombre = nombres[lang] || nombres.es
   return (
-    <div className="acerca-pagina">
+    <div className="acerca-pagina" lang={lang}>
       <CampoEstelar className="acerca-estrellas" conAtomos />
       <header className="acerca-cabecera acerca-ancho">
         <div className="acerca-presentacion">

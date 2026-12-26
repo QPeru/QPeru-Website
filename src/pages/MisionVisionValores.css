@@ -32,7 +32,9 @@
 .mvv-titulo-final { display: block; }
 .mvv-titulo-final > span { color: var(--brand); }
 .mvv-portada .ev-hero__titulo:lang(qu) {
-  font-size: clamp(2rem, 5vw, 4.6rem);
+  max-width: 54%;
+  font-size: clamp(1.85rem, 4.1vw, 4.25rem);
+  line-height: 1.04;
 }
 .mvv-portada .ev-hero__sub { color: var(--mvv-copy); max-width: min(42vw, 38ch); }
 .mvv-portada .ev-hero__barra { display: none; }
@@ -64,7 +66,10 @@
   }
   .mvv-portada .ev-hero__sub { max-width: 38ch; }
   .mvv-portada .ev-hero__titulo { font-size: clamp(2.4rem, 13vw, 4.75rem); }
-  .mvv-portada .ev-hero__titulo:lang(qu) { font-size: clamp(1.9rem, 9.6vw, 3.6rem); }
+  .mvv-portada .ev-hero__titulo:lang(qu) {
+    max-width: 100%;
+    font-size: clamp(1.7rem, 8.3vw, 3.6rem);
+  }
   .mvv-amanecer {
     width: 100%;
     height: var(--alto-foto);

@@ -1,4 +1,4 @@
-// Diccionario de contenido ES/EN. Nombres propios, universidades y enlaces no
+// Diccionario de contenido ES/EN/QU. Nombres propios, universidades y enlaces no
 // se traducen. El selector de idioma en el navbar cambia `lang` vía contexto.
 export const content = {
   es: {
@@ -76,70 +76,6 @@ export const content = {
       nacionales: 'Colaboraciones nacionales',
       internacionales: 'Colaboraciones internacionales'
     },
-    // Contenido de la página de un área (hoy solo "Operaciones y Logística").
-    // Estructura OBLIGATORIA (misma para la tabla de contenido y el cuerpo):
-    //   Título → Nuestro rol → Áreas de trabajo → Cómo trabajamos →
-    //   Qué hemos logrado → Nuestro equipo → Aliados y colaboradores →
-    //   Únete al área → Contacto del área
-    // Los textos marcados CONTENIDO POR DEFINIR son de relleno: sustituir por
-    // datos reales del área antes de publicar.
-    // La versión en inglés usa este texto hasta que tenga traducción propia.
-    areaOperaciones: {
-      // Tabla de contenido lateral (columna izquierda)
-      tocTitulo: 'Tabla de contenido',
-      // 1. Nuestro rol
-      rolTitulo: 'Nuestro rol',
-      rol: 'Hacemos posible que las iniciativas de educación cuántica de QPeru se planifiquen, coordinen y ejecuten con solidez en todo el Perú.',
-      rolTexto:
-        'Somos el equipo que sostiene la operación detrás de cada taller, charla y campaña: ordenamos las prioridades, coordinamos con las demás áreas de QPeru y cuidamos que cada actividad llegue a su fecha con los recursos listos. Trabajamos con un responsable claro por iniciativa, de modo que siempre se sabe a quién preguntar y qué sigue.',
-      // 2. Áreas de trabajo
-      areasTitulo: 'Áreas de trabajo',
-      areas: [
-        {
-          titulo: 'Programas y eventos',
-          desc: 'Cronogramas, sedes y plataformas. Definimos fechas, responsables y logística de cada actividad: reservamos los espacios, preparamos la plataforma y damos seguimiento hasta el cierre del evento.',
-          dato: null // N.º de eventos: pendiente de definir (se oculta)
-        },
-        {
-          titulo: 'Alianzas',
-          desc: 'Enlace con universidades y grupos de investigación. Construimos y mantenemos relaciones con las instituciones que aportan sedes, ponentes, difusión y apoyo técnico para las actividades.',
-          dato: null // N.º de alianzas: pendiente de definir (se oculta)
-        },
-        {
-          titulo: 'Recursos y soporte',
-          desc: 'Materiales, presupuesto y soporte técnico. Gestionamos lo que cada actividad necesita y acompañamos a quienes organizan, desde la compra de materiales hasta el soporte el día del evento.',
-          dato: null // Recursos gestionados: pendiente de definir (se oculta)
-        }
-      ],
-      // 3. Cómo trabajamos
-      comoTrabajamosTitulo: 'Cómo trabajamos',
-      comoTrabajamos:
-        'Trabajamos por ciclos. Primero acordamos el objetivo, el calendario y el responsable de la iniciativa; después repartimos tareas con las demás áreas de QPeru y con el equipo del área; y por último hacemos seguimiento de cada hito hasta el cierre. Cada actividad nace con un punto de contacto definido, así que quien participa sabe a quién preguntar en cada etapa y qué se espera de él.',
-      // 4. Qué hemos logrado — CONTENIDO POR DEFINIR
-      logrosTitulo: 'Qué hemos logrado',
-      logros: [
-        {
-          t: 'Actividades planificadas',
-          d: 'Cronograma, sedes y plataformas definidos para cada iniciativa del área, con responsables y fechas acordadas antes de arrancar.'
-        },
-        {
-          t: 'Coordinación con las áreas',
-          d: 'Un punto de contacto claro por proyecto para trabajar junto al resto de QPeru, evitando tareas duplicadas y retrasos.'
-        },
-        {
-          t: 'Soporte entregado a tiempo',
-          d: 'Materiales, presupuesto y acompañamiento técnico disponibles para cada actividad, con seguimiento desde la planificación hasta el cierre.'
-        }
-      ], // REVISAR: sustituir por logros reales
-      // 5. Nuestro equipo: van las tarjetas que ya existen
-      equipoTitulo: 'Nuestro equipo',
-      // 6. Participa y colabora
-      invitacion: '¿Te gustaría organizar el próximo taller de QPerú? Súmate a nuestra agrupación y trae tus ideas. En Operaciones y Logística aprenderás a coordinar eventos y a resolver retos en equipo para acercar la computación cuántica a más estudiantes.',
-      // 7. Contactos
-      contactoTitulo: 'Contactos',
-      contacto:
-        'Escríbenos por el grupo de WhatsApp o por Discord y te conectamos con la coordinación del área. Respondemos dudas sobre actividades, alianzas y formas de participar; también atendemos propuestas de instituciones que quieran aliarse con QPeru.' // REVISAR: dato real
-    },
 
     // Página del área "Relaciones Públicas": estructura tomada del archivo
     // de referencia (cabecera + qué hace el área + equipo + consultas).
@@ -212,46 +148,6 @@ export const content = {
         lede: 'Ser la comunidad de referencia en computación cuántica del Perú.',
         texto: 'Buscamos formar una nueva generación de talento peruano capaz de participar como estudiantes, investigadores o profesionales en la segunda revolución cuántica, dentro y fuera del país.'
       },
-      valores: {
-        title: 'Nuestros valores',
-        items: [
-          {
-            id: 1, title: 'Comunidad',
-            description: [
-              'Una pregunta que haces en tu primer taller puede ser la misma que alguien en otra universidad lleva semanas intentando resolver. En QPerú queremos que esas dos personas se encuentren y puedan aprender juntas, sin importar en qué parte del Perú estén.',
-              'Imagina que un circuito cuántico te da un resultado inesperado. Al compartir el código y explicar qué esperabas ver, das a otros la oportunidad de probarlo contigo. La explicación que construyan puede servirle al siguiente grupo que se enfrente a la misma duda.',
-            ],
-          },
-          {
-            id: 2, title: 'Identidad',
-            description: [
-              'Las líneas de Nazca inspiran la identidad visual de QPerú. Nuestra identidad también se expresa en las preguntas que nacen en las aulas del país, en las lenguas que usamos para enseñar y en las historias de quienes se acercan a la computación cuántica.',
-              'Cuando compartimos un proyecto con otras comunidades, nos importa contar dónde surgió la idea, quiénes la desarrollaron y qué aprendieron. Así, quienes descubren el trabajo desde otro lugar pueden conocer a sus autores y abrir nuevas colaboraciones con el Perú.',
-            ],
-          },
-          {
-            id: 3, title: 'Innovación',
-            description: [
-              '¿Qué cambiaría si invirtieras el orden de dos operaciones en un circuito cuántico? Una pregunta pequeña puede dar lugar a un experimento. En QPerú alentamos a quienes participan en los talleres a proponer sus propias variantes y poner a prueba sus intuiciones.',
-              'Puedes dibujar dos circuitos, anticipar qué resultados dará cada uno y compararlos en un simulador. Si ocurre algo que no esperabas, intenta encontrar la explicación y compártela. Esa sorpresa puede convertirse en la próxima pregunta de investigación del equipo.',
-            ],
-          },
-          {
-            id: 4, title: 'Accesibilidad',
-            description: [
-              'Si hoy escuchas por primera vez la palabra «cúbit», también hay un lugar para ti en QPerú. Queremos que puedas empezar con lo que ya sabes y encontrar una explicación que te permita dar el siguiente paso.',
-              'En un taller, una misma idea puede explorarse con un dibujo, una explicación en palabras cotidianas y un ejercicio de programación. Mostrar cómo se relacionan esas tres formas de aprender permite que personas con experiencias distintas participen en la misma conversación y se ayuden entre sí.',
-            ],
-          },
-          {
-            id: 5, title: 'Rigor científico',
-            description: [
-              '¿Basta con ejecutar una vez un circuito cuántico para saber cómo se comporta? En muchos casos, cada ejecución puede dar un resultado distinto. Para entender qué ocurre, necesitamos repetir el experimento y observar con qué frecuencia aparece cada resultado.',
-              'En QPerú valoramos que quien comparte un hallazgo explique cómo lo obtuvo, cite sus fuentes y reconozca los límites de sus conclusiones. Dejar el circuito, los datos y el procedimiento al alcance de otras personas les permite comprobar el trabajo y señalar posibles errores.',
-            ],
-          },
-        ]
-      }
     },
     equipo: {
       title: 'EQUIPO DE TRABAJO'
@@ -495,46 +391,6 @@ export const content = {
         lede: "To be Peru's leading community in quantum computing.",
         texto: 'We want to build a new generation of Peruvian talent able to take part - as students, researchers or professionals - in the second quantum revolution, in Peru and abroad.'
       },
-      valores: {
-        title: 'Our core values',
-        items: [
-          {
-            id: 1, title: 'Community',
-            description: [
-              'A question you ask at your first workshop might be the same one someone at another university has been working on for weeks. At QPerú, we want you to find each other and learn together, wherever you are in Peru.',
-              'Imagine that a quantum circuit gives you an unexpected result. Sharing your code and explaining what you expected gives others a chance to test it with you. The explanation you develop together might help the next group that runs into the same problem.',
-            ],
-          },
-          {
-            id: 2, title: 'Identity',
-            description: [
-              'The Nazca Lines inspire QPerú’s visual identity. Our identity also comes from the questions that arise in classrooms across Peru, the languages we teach in and the stories of the people who discover quantum computing here.',
-              'When we share a project with other communities, we want people to know where the idea came from, who developed it and what they learned. Someone discovering the work abroad can then reach out to the people behind it and start a new collaboration in Peru.',
-            ],
-          },
-          {
-            id: 3, title: 'Innovation',
-            description: [
-              'What would happen if you reversed the order of two operations in a quantum circuit? A small question can lead to an experiment. At QPerú, we encourage workshop participants to try their own variations and put their intuition to the test.',
-              'Draw two circuits, predict what each one will do and compare their results in a simulator. If something surprises you, look for an explanation and share it. That surprise might lead to your team’s next research question.',
-            ],
-          },
-          {
-            id: 4, title: 'Accessibility',
-            description: [
-              'If today is the first time you have heard the word “qubit,” you belong at QPerú too. We want you to build on what you already know and find an explanation that helps you take the next step.',
-              'In a workshop, you might explore the same idea through a drawing, a plain-language explanation and a coding exercise. Showing how these approaches connect helps people with different backgrounds join the same conversation and learn from one another.',
-            ],
-          },
-          {
-            id: 5, title: 'Scientific Rigor',
-            description: [
-              'Can a single run tell us how a quantum circuit behaves? In many cases, the outcome can vary from one run to the next. To understand what is happening, we need to repeat the experiment and see how often each outcome occurs.',
-              'At QPerú, we value researchers who explain their methods, cite their sources and acknowledge the limits of their conclusions. Sharing the circuit, data and procedure lets others check the work and point out possible errors.',
-            ],
-          },
-        ]
-      }
     },
     equipo: {
       title: 'Our team'
@@ -642,316 +498,235 @@ export const content = {
     }
   },
   qu: {
-    // BORRADOR en quechua sureño unificado (Qhichwa) — primer bloque del sitio QPerú.
-    // Traduce solo textos visibles; claves, id, horario y href se conservan tal cual.
-    // Requiere REVISIÓN POR UN HABLANTE NATIVO antes de publicarse: siguiendo
-    // docs/quechua/glosario.md, lo dudoso lleva el comentario `// REVISAR` en su línea.
+    // Quechua sureño, variante collao. Véanse los criterios y las fuentes en docs/quechua.
+    // REVISAR con un especialista el término de trabajo «kuantika kumputasyun».
     meta: {
-      titulo: 'QPeru - Kuantika yupay llaqta, sinami hukkunawan', // REVISAR
-      descripcion: 'QPerú kichasqa Piruw llaqtam, kuantika yupayta chaninchan hina llapanraykuchin: tallerwan, rimanakuykunawan, llaqta kallpanwan - Kastillapi, Inglispi Qhichwapi.' // REVISAR
+      titulo: 'QPerú | Piruwpi kuantika kumputasyun ayllu',
+      descripcion: 'QPerúpiqa llapanchikmi kuantika kumputasyunta yachakuyta atinchik. Kastilla simipi, inglés simipi, qichwa simipipas rimaykunata, kuska yachakuykunata ima wakichiyku.'
     },
     nav: {
-      // Menú hamburguesa, selector de idioma y textos de accesibilidad
       menu: {
-        acercaDe: 'Ñuqanchikmanta', // REVISAR
-        eventos: 'Llamkanakuykuna', // REVISAR
-        publicaciones: 'Llika qillqana', // "Blog" — término acordado por QPerú
-        equipo: 'Llamkakuna',
-        solicitud: 'Ayninkuy', // REVISAR
-        subindice: 'Siku' // REVISAR
+        acercaDe: 'Ñuqaykumanta',
+        eventos: 'Huñunakuykuna',
+        publicaciones: 'Llika qillqana',
+        equipo: 'Llamk’aq masikuna',
+        solicitud: 'Huñukuy',
+        subindice: 'Kaqninkuna'
       },
-      idiomas: { es: 'Kastilla', en: 'Inglis', qu: 'Qhichwa' },
+      idiomas: { es: 'Kastilla simi', en: 'Inglés simi', qu: 'Qichwa simi' },
       aria: {
         idioma: 'Simi',
-        elegirIdioma: 'Simi akllay',
-        temaClaro: 'Wachkay', // REVISAR
-        temaOscuro: 'Yana tikray', // REVISAR
-        abrirMenu: 'Menuta kichay',
-        cerrarMenu: 'Menuta wichqay', // REVISAR
-        navegacion: 'Ñawpaq puriy', // REVISAR
-        inicio: 'QPerú - qallapi', // REVISAR
-        redes: 'QPerú rimanakuykuna' // REVISAR
+        elegirIdioma: 'Simita akllay',
+        temaClaro: 'K’anchayniyuqman tikray',
+        temaOscuro: 'Tutayaqman tikray',
+        abrirMenu: 'Kaqninkunata kichay',
+        cerrarMenu: 'Kaqninkunata wichq’ay',
+        navegacion: 'Aswan hatun t’aqakuna',
+        inicio: 'QPerú · Qallariy',
+        redes: 'QPerúp rimanakuna llikankuna'
       }
     },
     hero: {
-      scroll: 'Urayman puriy', // REVISAR
-      bajar: 'Qhipa secciónman awiy', // REVISAR (glosario §3)
-      pausarFondo: 'Qhipa kuyuyta samachiy', // REVISAR
-      reproducirFondo: 'Qhipa kuyuyta pukllachiy' // REVISAR
+      scroll: 'Urayman riy',
+      bajar: 'Hamuq t’aqaman uraykuy',
+      pausarFondo: 'Qhipapi kuyusqanta sayachiy',
+      reproducirFondo: 'Qhipapi kuyusqanta yapamanta purichiy'
     },
     intro: {
-      altMascota: 'QPerú ruwaycham: huk kuntur', // REVISAR
-      titulo: 'QPeru',
-      texto: 'QPerúqa kuantika yupayta Piruwman hukllachiypaq qallarirqan: kichasqa llaqta, tallerwan, rimanakuykunawan, yachay wasikunata kamachisqan, yachakuqkunapaq, llamkakunapaq, yachay munakuqkunapaq, tukuy Piruwpi.', // REVISAR
-      cta: 'Aswan rikuy'
+      altMascota: 'QPerúta riqsichiq urqu kuntur',
+      titulo: 'QPerú',
+      texto: 'Piruwpi llapa runakuna kuantika kumputasyunta yachakunankupaqmi QPerú paqarirqan. Yachakuqkunapaq, kamayuqkunapaq, yachay munaqkunapaqpas rimaykunata, kuska yachakunapaq huñunakuykunata ima wakichiyku.',
+      cta: 'Aswan qhaway'
     },
     origen: {
-      title: 'QPeru qallariy', // REVISAR
-      cta: 'Aswan yachay',
+      title: 'QPerúp qallariynin',
+      cta: 'Aswanta riqsiy',
       parrafos: [
-        'Kaypi QPeru imayna qallarirqan willakuyta: piykuna apaykurqanku, hayk\'a watapi, ima yuyaywan.', // REVISAR
-        'Kay listaman aswan yuyaykuna taqiyta munankichu, chayta kamachinankapas.' // REVISAR
+        'Kaypim QPerú imayna paqarisqanta willasunchik. Pikunam qallarichirqanku, ima watapim, imaraykum chayta rurarqanku.'
       ]
     },
     contacto: {
       whatsappTitulo: 'WhatsApp',
       discordTitulo: 'Discord',
-      discordSub: 'Llaqtan servidor' // REVISAR
+      discordSub: 'Ayllup Discordnin'
     },
     unete: {
-      qrSub: 'WhatsApp grupo'
+      qrSub: 'WhatsApp huñu'
     },
     acercaDe: {
-      intro: 'Líneas de Nazca kiksimuspa, QPerú yachakuqkuna, yachay churakuqkuna, yachachiqkuna, llamkakunata hukllachiykarqan: Piruw kuantika ñawpaqta ruraypaq.', // REVISAR
+      intro: 'Nazcap siq’inkunamantam QPerúpaq yuyay paqarirqan. Yachakuqkunata, k’uskiqkunata, yachachiqkunata, kamayuqkunata ima huñuyku, Piruwpi kuantika kumputasyunta kuska wiñachinanchikpaq.',
       descripcion: {
-        title: 'QPerú willakuy', // REVISAR
-        lede: 'QPerú kichasqa Piruw llaqtam, kuantika yupayta chaninchan hina llapanraykuchin: tallerwan, rimanakuykunawan, llaqta kallpanwan.', // REVISAR
+        title: 'QPerúmanta',
+        lede: 'QPerúqa Piruwpi llapan runakunapaq kichasqa ayllum. Rimaykunawan, kuska yachakuykunawan, ayllupi yanapanakuspa ima kuantika kumputasyunta llapanman riqsichiyku.',
         parrafos: [
-          'QPerúqa kuantika yupayta Piruwman hukllachiypaq qallarirqan: kichasqa llaqta, tallerwan, rimanakuykunawan, yachay wasikunata kamachisqan, yachakuqkunapaq, llamkakunapaq, yachay munakuqkunapaq, tukuy Piruwpi.', // REVISAR
-          'Kastillapi, Inglispi Qhichwapi llamkanchik, ichaqa chaninchanchik: kuantika yachayqa yachay wasikuna hukllakunapi, huk simi rimakuqkunallapas, mana apaychakuyta kanqachu.', // REVISAR
-          'Kaypi huklla rikuyta qamtaq hamuychu: tukuy llamkanakuykuna qampaq kanqa kiknay, tapuy, yachakusqaykita yupaychay.' // REVISAR
+          'Piruwpi kuantika kumputasyunta aswan achka runakuna riqsinankupaqmi kay ayllu paqarirqan. Suyuntinpi yachakuqkunapaq, kamayuqkunapaq, yachay munaqkunapaqpas rimaykunata, kuska yachakunapaq huñunakuykunata ima wakichiyku.',
+          'Kastilla simipi, inglés simipi, qichwa simipipas llamk’ayku. Kuantika yachayqa manam wakin k’uskiy wasikunallapaqchu, nitaq huk simillapi rimaqkunallapaqchu kanan.',
+          'Kaymanqa manam pipas qhawaqllachu hamun. Sapa huñunakuypiqa qampas llamk’anaykipaq, tapunaykipaq, tarisqaykita masiykikunaman willanaykipaq ima wakichiyku.'
         ]
       }
     },
     colaboraciones: {
-      title: 'Ayninkuykuna',
-      texto: 'Yachay wasikuna, kamachiykuna, llaqtakunawan ayninkuyku: Piruw ukupi hawapipas.', // REVISAR
-      nacionales: 'Piruw ayninkuykuna', // REVISAR
-      internacionales: 'Huk suyu ayninkuykuna' // REVISAR
+      title: 'Kuska llamk’ay',
+      texto: 'Piruwpi, huk suyukunapipas qullana yachay wasikunawan, huñukunawan, ayllukunawan ima kuska llamk’ayku.',
+      nacionales: 'Piruwpi llamk’aq masikuna',
+      internacionales: 'Huk suyukunapi llamk’aq masikuna'
     },
-
-    // Rimanakuykuna sinampi (estructura hucraykuyta willarishka)
-    // REVISAR: traducción de Operaciones y Logística y sus términos técnicos.
-    areaOperaciones: {
-      tocTitulo: 'Kaq qillqakunapa sinrin',
-      rolTitulo: 'Ñuqaykupa llamkayninku',
-      rol: 'Tukuy Piruwpi QPerúpa kuantika yachachiy llamkayninkunata wakichiyku, kamachiyku, allinta ruwananpaq yanapayku.',
-      rolTexto: 'Sapa taller, rimanakuy, hatun llamkay ima allin lluqsinanpaq yanapayku. Ima ñawpaqta ruwanata akllayku, QPerúpa huk sinaminkunawan llamkayku, sapa llamkanakuy punchawninpaq tukuy llamkanakuna wakisqa kananpaq. Sapa llamkaypaq huk kamachiqta churayku. Chaymi pipas piman tapunanta, ima qipanta hamunanta yachan.',
-      areasTitulo: 'Llamkay sinamikuna',
-      areas: [
-        { titulo: 'Wakichisqa llamkaykuna', desc: 'Punchawkunata, kitikunata, llika kitikunata ima wakichiyku. Sapa llamkaypaq kamachiqkunata akllayku, kitikunata allichayku, llika kitikunata wakichiyku. Llamkanakuy tukukunankama qatiykuchik.', dato: null },
-        { titulo: 'Ayninkuykuna', desc: 'Hatun yachay wasikunawan, yachay maskaq huñukunawan rimanakuyku. Llamkanakuykunapaq kitikunata, rimaqkunata, chaninchayta, yanapayta ima quq yachay wasikunawan kuska llamkayku.', dato: null },
-        { titulo: 'Llamkanakuna, yanapay', desc: 'Sapa llamkaypaq llamkanakunata, qullqita, yanapayta ima wakichiyku. Llamkanakunata rantiy qallariymanta llamkanakuy punchawpi yanapaykama kamachiqkunawan kuska llamkayku.', dato: null },
-      ],
-      comoTrabajamosTitulo: 'Imayna llamkayku',
-      comoTrabajamos: 'Mit’akunapi llamkayku. Ñawpaqta imaman chayanaykuta, punchawkunata, kamachiqta ima akllayku. Chaymanta QPerúpa huk sinaminkunawan llamkaykunata rakiyku. Tukuypitaq sapa ruwanakuyta tukukunankama qatiykuchik. Sapa llamkanakuy huk tapuna runayuq qallarin, chaymi huñunakuqkuna piman tapunankuta, ima ruwanankuta ima yachanku.',
-      logrosTitulo: 'Imakunata ruwarqayku',
-      logros: [
-        { t: 'Wakichisqa llamkanakuykuna', d: 'Sapa llamkanakuyta qallarispa, punchawkunata, kitikunata, llika kitikunata, kamachiqkunata ima wakichisqa kapuyku.' },
-        { t: 'Huk sinamikunawan kuska llamkay', d: 'Sapa llamkaypi huk tapuna runa kan, QPerúpa huk sinaminkunawan kuska llamkanaykupaq, llamkayta mana kutipakunapaq, mana qipanapaq ima.' },
-        { t: 'Pachanpi yanapay', d: 'Sapa llamkanakuyta wakichiymanta tukukuyninkama llamkanakuna, qullqi, yanapay ima kan.' },
-      ],
-      equipoTitulo: 'Ñuqaykupa llamkakuna',
-      invitacion: '¿QPerúpa hamuq tallerninta wakichiyta munankichu? Huñuyman hamuy, yuyayniykikunata apamuy. Kuska llamkaspa llamkanakuykunata wakichiyta, sasachakuykunata allichayta yachanki, aswan achka yachaqkunaman kuantika yupayta asuyachinanchikpaq.',
-      contactoTitulo: 'Rimanakuy',
-      contacto: 'WhatsApp huñunchikpi utaq Discordpi qillqamuwayku. Kay sinamipa kamachiqninwan tinkichisqaykiku. Llamkanakuykunamanta, ayninkuykunamanta, imayna yanapanamantapas tapuykunata kutichiyku. QPerúwan ayninkuyta munaq yachay wasikunapa yuyayninkunatapas chaskiyku.',
-    },
-    // REVISAR: redacción y términos de Relaciones Públicas.
     areaRelaciones: {
-      tocTitulo: 'Kaq qillqakunapa sinrin',
-      kicker: 'Ñuqanchikmanta',
-      intro: 'QPerúwan, Piruwpa kuantika yupay llaqtanwan rimayta, willayta, ayninkuyta munaqkunata tinkichiyku.',
-      funcionesTitulo: 'Imata kay sinami ruwan',
+      tocTitulo: 'Kaqninkuna',
+      kicker: 'Ñuqaykumanta',
+      intro: 'Piruwpi kuantika kumputasyun aylluwan rimanakuyta, willayta, kuska llamk’ayta ima munaqkunata QPerúwan tinkuchiyku.',
+      funcionesTitulo: '¿Imatataq kay t’aqapi rurayku?',
       funciones: [
         {
-          t: 'Kamachiykunawan rimanakuy',
-          d: 'Hatun yachay wasikunapa, huñukunapa, kamachiykunapa yuyayninkunata uyariyku. Ima munaypi tupasqaykuta maskayku, rimanakuyta qatiq runakunatapas tinkichiyku.',
+          t: 'Huk huñukunawan rimanakuy',
+          d: 'Qullana yachay wasikuna, huñukuna, tantanakuykuna ima yuyaychasqankuta uyariyku. Imapi munayninchik tupasqanta maskhayku, hinaspa chay rimayta qatichiy atiqkunata tinkuchiyku.',
         },
         {
           t: 'Willakuqkunata yanapay',
-          d: 'QPerúmanta tapuykunata, rimanakuy mañaykunata ima chaskiyku. Ima rimay kasqanta, hayk’aq lluqsinanta qawaspa, chiqapta kutichiq runawan rimanakuyku.',
+          d: 'QPerúmanta tapuykunata, tapunakunapaq mañakuykunata ima chaskiyku. Imamanta rimanankuta, hayk’ap willakunankuta qhawaspa, sut’ita kutichiy atiq masiykuwan rimanakuyku.',
         },
         {
-          t: 'QPerúpa rantinpi llamkay',
-          d: 'Huñunakuykunaman, rimanakuykunaman QPerúta waqyaptinku, chayta kamachiyku. Waqyaqkunawan imapaq rimanata, pikuna uyarinanta, imayna rimanata ima rimanakuyku.',
+          t: 'QPerúp rantinpi rimay',
+          d: 'Huñunakuykunaman, huñupi rimaykunaman, rimanakuykunaman ima QPerúta waqyamuptinku chaskiyku. Waqyamuqkunawan imapaq rimanaykuta, pikuna uyarinankuta, imayna rimanaykuta ima rimanakuyku.',
         },
       ],
-      equipoTitulo: 'Pikunataq kamachinku',
-      rolDir: 'Rimanakuykunapa kamachiqnin',
-      rolSub: 'Rimanakuykunapa huk kamachiqnin',
+      equipoTitulo: '¿Pikunataq umallinku?',
+      rolDir: 'Llaqtawan rimanakuy t’aqap umalliqnin',
+      rolSub: 'Llaqtawan rimanakuy t’aqap umalliqninpa yanapaynin',
       consultasTitulo: '¿Imaraykutaq QPerúman hamunki?',
-      consultasTexto: 'Tapuyniykipa imaraykunta akllay. Chaywanmi kay sinamiman ima willakuyta qillqanaykita yachanki.',
+      consultasTexto: 'Imapaq tapuyta munasqaykita akllay. Chayhinam kay t’aqaman qillqaspa ima willanata churanaykita yachanki.',
       consultas: [
         {
-          q: 'Ayninkuyta yuyaychayta munani',
-          d: 'Ima kamachiypa rantinpi kasqaykita, QPerúwan imata rurayta munasqaykita, pikunata yanapananta ima willamuwayku. Piwan rimanaykupaq runapa sutinta, qillqananta ima churay.',
+          q: 'Kuska llamk’ananchikta yuyaychayta munani',
+          d: 'Mayqan huñup rantinpi kasqaykita, QPerúwan imata rurayta munasqaykichikta, pikunata yanapananta ima willamuwayku. Piwan rimanaykupaqpas sutinta, llika chaskintapas churay.',
         },
         {
-          q: 'Tapunakuyta utaq willakuyta munani',
-          d: 'Maypi willanaykita, imamantataq qillqanaykita, hayk’aq tukuyninta ima willay. Tapunakuyta munaspaqa, aswan hatun tapuykunata, imayna rimanaykitapas apachimuy.',
+          q: 'Tapunakuyta utaq rimayta mañakuni',
+          d: 'Maypi willakunaykita, imamanta qillqanaykita, hayk’ap tukupunaykita ima willay. Tapunakuyta munaspaqa hatun tapuykunata, imayna tapunakuyta munasqaykitapas apachimuy.',
         },
         {
-          q: 'QPerúta llamkanakuyman waqyayta munani',
-          d: 'Huñunakuypa sutinta, punchawninta, imayna kananta, pikuna hamunanta ima willay. QPerú ima rurananta munasqaykita, pi llamkanakuyta kamachinanta ima willay.',
+          q: 'QPerúta huñunakuyman waqyayta munani',
+          d: 'Huñunakuypa sutinta, p’unchawninta, imayna kananta, pikuna hamunankuta ima willay. QPerú imata rurananta munasqaykita, pi chay huñunakuyta wakichisqantapas sut’ita willay.',
         },
       ],
     },
 
     sobreNosotros: {
-      title: 'Kamachiy',
+      title: 'Imayna huñunasqa kasqanchik',
       mvv: {
-        title: { firstLine: 'Kamachiy, ñawpaq,', connector: '', emphasis: 'yupaychaykuna' }, // REVISAR
-        intro: 'Ñuqanchikta makisqan, maykaman risunchik, QPerúta rurasunpaq yuyaykuna.' // REVISAR
+        title: { firstLine: 'Rurayninchik, aypananchik,', connector: '', emphasis: 'chaninninchikkuna ima' },
+        intro: 'QPerúpi imata rurasqanchik, mayman risqanchik, ima chaninkunawan purisqanchik.',
       },
       mision: {
-        title1: 'Chaninchay',
-        title2: 'llapanraykuy.', // REVISAR
-        lede: 'Ñuqanchik kamachiyqa kuantika yupayta Piruwpi chaninchaymi llapanraykuy, tallerkunawan, rimanakuykunawan kanan llaqtawan.', // REVISAR
-        texto: 'Ñuqanchik yuyaychanchikmi kuantikaqa manam uchillakuna yachay wasikunaman churakusqachu: huk yachaymi kay suyuqa, chayta yachayta, rimanakuyta, rurayta munan. Chayrayku tukuy ñuqanchik llamkanakuykunapi kanan kikunakuyta munanchik. Kaypimqa mana hukllapachu rikuyta hamuchkan.', // REVISAR
+        title1: 'Llapanman',
+        title2: 'riqsichiy.',
+        lede: 'Piruwpi kuantika kumputasyunta riqsichiy, llapan runapas yachakuyta atinankupaq ñanta kichariy ima rurayninchikmi. Chaypaqmi kuska llamk’aspa yachakunchik, rimanakunchik, ayllunchikpipas yanapanakunchik.',
+        texto: 'Kuantika yachayqa manam pisi t’aqwina wasikunallapaqchu. Piruw llaqtanchikpiqa kay rurapayayta hamut’ananchikmi, chaymanta rimanakunanchikmi, hinallataq wiñachinanchikmi. Chayraykum sapa huñunakuypi llapanchik kuska ruraspanchik yachakunchik. Kaymanqa manam pipas qhawaqllachu hamun.',
         facts: [
-          { k: 'Kichasqa', v: 'Tukuy llaqtakunaman kichasqa llamkanakuykuna' }, // REVISAR
-          { k: 'Llaqta', v: 'Piruw llaqtakunan kawsaypi kanan' }, // REVISAR
-          { k: 'Kimsa simiyuq', v: 'Kastilla simi · Inglis simi · Qhichwa' } // REVISAR
-        ]
+          { k: 'Kichasqa', v: 'Llapan runam kay ruraykunapi yanapakuyta atin' },
+          { k: 'Piruwpi', v: 'Piruwpi yachakuqkunawan llamk’aqkunawan kuska' },
+          { k: 'Kimsa simipi', v: 'Kastilla simi · Inglés simi · Qichwa simi' },
+        ],
       },
       vision: {
-        title1: 'Maykaman',
+        title1: 'Mayman',
         title2: 'risunchik.',
-        lede: 'Piruw kuantika yupaypi ñawpaq llaqta kankay.', // REVISAR
-        texto: 'Ñuqanchik musuq piruw kallpay runakuna, yachakuqkuna, yachachiqkuna, llamkakunahina iskay kuantika tikraypi kikunakuyta munanchik, kay suyupi karupipas.' // REVISAR
+        lede: 'Piruwpi kuantika kumputasyunmanta yachayta munaqkunap ñawpaqta maskhasqan ayllu kay.',
+        texto: 'Piruwpi qhipa wiñaq yachaysapa runakunata yachachiytam munayku. Chayhinapi kuantika yachaypa iskay ñiqin hatun tikrayninpi yachakuqkuna, t’aqwiqkuna utaq kamayuqkuna hina llamk’ayta atinqaku, Piruwpipas hawa llaqtakunapipas.',
       },
-      valores: {
-        title: 'Ñuqanchik yupaychaykuna', // REVISAR
-        items: [
-          {
-            id: 1, title: 'Llaqta',
-            description: [
-              'Ñawpaq kaq tallerpi tapusqaykitaqa huk yachay wasipi yachakuqpas unayña tapukuchkanman. QPerúpiqa Piruwpa mayqin llaqtanmantapas yachakuqkuna riqsinakuspa kuska yachakunankutam munayku.',
-              'Huk kuantika circuitota llamkachispa mana suyasqaykita tarispaykiqa, imayna rurasqaykita, imata suyasqaykitapas masiykikunaman willay. Kuska yapamanta ruraychik. Tarimusqaykichikta qillqaspaykichikqa huk yachakuqkunatapas yanapawaqchikmi.',
-            ],
-          }, // REVISAR
-          {
-            id: 2, title: 'Kikin',
-            description: [
-              'Nazcapi siqikuna QPerúpa unancha rurayninpaq yuyayta quwanku. Piruwpa yachay wasinkunapi tapukuyninchikpas, yachachinanchikpaq rimasqanchik simikunapas, kuantika yupayta yachakuqkunapa kawsayninpas pim kasqanchikta rikuchin.',
-              'Huk llaqtakunaman llamkasqanchikta riqsichispaqa maypi yuyay paqarisqanta, pikuna llamkasqankuta, imata yachakusqankutapas willayta munayku. Chayhinam karu llaqtapi kaqkunapas ruraqkunata riqsispa kuska llamkayta atinku.',
-            ],
-          }, // REVISAR
-          {
-            id: 3, title: 'Musuqyachiy',
-            description: [
-              '¿Imataq kanman huk kuantika circuitopi iskay ruraykunapa ñiqinta tikraspa? Huk tapukuymantam musuq yachayta maskayta qallariwaq. QPerúpa tallerkunapiqa yachakuqkuna kikin yuyayninkuta ruraspa qhawanankutam munayku.',
-              'Iskay circuitokunata siqiy. Sapa hukpi imata tarinaykita yuyay, hinaspa simuladorpi iskayninta tupachiy. Mana suyasqaykita tarispaykiqa imaraykum chayhina karqan chayta maskay, hinaspa masiykikunaman willay. Chaymantam musuq tapukuy paqarinman.',
-            ],
-          }, // REVISAR
-          {
-            id: 4, title: 'Kichasqay',
-            description: [
-              'Kunanraq «cúbit» nisqa simita uyarispaykipas QPerúpiqa yachakuwaqmi. Yachasqaykimanta qallarispa aswan yachakunaykipaq sutinta yachachiyta munayku.',
-              'Huk tallerpiqa huk yuyayllata siqiwan, sapa punchaw rimasqanchik simiwan, hinallataq programata ruraspa yachakuwaqmi. Kay kimsa ñankunata tupachispaqa sapa hukpa yachasqanmanta kuska rimanakuspa yanapanakuyta atinchik.',
-            ],
-          }, // REVISAR
-          {
-            id: 5, title: 'Yachay chiqap',
-            description: [
-              '¿Huk kutilla kuantika circuitota llamkachispa imayna llamkasqanta yachayta atinchikchu? Sapa kuti huknirayta tariwaqmi. Chayraykum achka kuti rurana, hinaspa sapa hukta hayka kuti tarisqanchikta yupana.',
-              'QPerúpiqa imayna tarisqanchikta, maymanta yachasqanchikta, imatachus manaraq yachanchik chaytapas sutinta willayta chaninchayku. Circuitota, tarisqanchikta, imayna rurasqanchiktapas qillqaspa saqiptinchikqa hukkunapas yapamanta ruraspa pantasqanchikta rikuchiwanchikman.',
-            ],
-          }, // REVISAR
-        ]
-      }
     },
     equipo: {
-      title: 'LLAMKAKUNA'
+      title: 'Llamk’aq masikuna'
     },
     eventosSeccion: {
       hero: {
-        titulo: 'Kanraq llamkanakuykuna', // REVISAR
-        subtitulo:
-          'Rimanakuykuna, tallerekuna llapanta yachaykuna, kuantika yupayta ñawpaq tukuykichikwan yachachinakuypaq.', // REVISAR
+        titulo: 'Ñawpaq huñunakuykuna',
       },
       filtros: {
-        etiqueta: 'Llamkanakuykuna suywa', // REVISAR
-        todos: 'Tukuy', // REVISAR
-        talleres: 'Tallerkuna', // REVISAR
-        charlas: 'Rimanakuykuna', // REVISAR
-        hackathons: 'Hackathons', // REVISAR
-        otros: 'Hukkuna', // REVISAR
-        buscar: 'Llamkanakuy maskhay', // REVISAR
-        buscarPlaceholder: 'Llamkanakuy maskhay...', // REVISAR
+        etiqueta: 'Huñunakuykunata akllay',
+        todos: 'Llapan',
+        talleres: 'Kuska yachakuykuna',
+        charlas: 'Rimaykuna',
+        hackathons: 'Hackathonkuna',
+        otros: 'Hukkuna',
+        buscar: 'Huñunakuykunata maskhay',
+        buscarPlaceholder: 'Huñunakuyta maskhay…',
       },
       tarjeta: {
-        verDetalles: 'Sichus rikuy', // REVISAR
-        verMenos: 'Aswan man rikuyta', // REVISAR
+        verDetalles: 'Imayna kasqanta qhaway',
+        verMenos: 'Pisillata qhaway',
       },
       estados: {
-        vacioTitulo: 'Manam llamkanakuykuna tarukanchu', // REVISAR
-        vacioTexto: 'Huk maskhaywan llamkay, utaq suytachu suywa.', // REVISAR
+        vacioTitulo: 'Manam huñunakuykunata tariykuchu',
+        vacioTexto: 'Huk simiwan maskhay utaq huk rikch’aq huñunakuyta akllay.',
       },
       categorias: {
-        charla: 'Rimanakuy', // REVISAR
-        taller: 'Taller',
-        concurso: 'Yupaychanakuy', // REVISAR
-        hackathon: 'Hackathon', // Préstamo técnico según docs/quechua/03-palabra.md.
-        internacional: 'Huk suyu', // REVISAR
+        charla: 'Rimay',
+        taller: 'Kuska yachakuy',
+        concurso: 'Atipanakuy',
+        hackathon: 'Hackathon',
+        internacional: 'Suyukunapura',
       },
     },
-
-    // Chaninchikuna (subíndice del menú Blog)
     noticiasSeccion: {
       hero: {
-        ceja: 'MUSUQ WILLAKUYKUNA · QPERÚ', // REVISAR
-        titulo: 'Chaninchikuna', // REVISAR
-        subtitulo:
-          'Llaqtanchikpa willakuykuna: yuyaq chaninakuykuna, hukkunawan llapankuykuna, llamkanakuykuna QPerúpi kaq tukuyta.', // REVISAR
+        ceja: 'KUNAN PACHA · QPERÚ',
+        titulo: 'Musuq willakuykuna',
       },
-      todas: 'Tukuy chaninchikuna', // REVISAR
-      destacada: 'Aqllasqa', // REVISAR
-      acciones: { lectura: 'min' },
-      planeta: { // REVISAR
-        etiqueta: 'Pachamama muyuq',
+      todas: 'Llapan musuq willakuykuna',
+      destacada: 'Akllasqa',
+      acciones: { lectura: 'tullmi ñawinchanapaq' },
+      planeta: {
+        etiqueta: 'Muyuchinaykipaq tiqsi muyu',
       },
       filtros: {
-        etiqueta: 'Chaninchikuna suywa', // REVISAR
-        todos: 'Tukuy', // REVISAR
-        buscar: 'Chaninchikuna maskhay', // REVISAR
-        buscarPlaceholder: 'Chaninchikuna maskhay...', // REVISAR
+        etiqueta: 'Willakuykunata akllay',
+        todos: 'Llapan',
+        buscar: 'Willakuykunata maskhay',
+        buscarPlaceholder: 'Willakuyta maskhay…',
       },
       categorias: {
-        evento: 'Llamkanakuykuna', // REVISAR
-        competencia: 'Atipanakuykuna', // REVISAR
-        convocatoria: 'Yuyay chaninakuykuna', // REVISAR
-        comunidad: 'Llaqtanchik', // REVISAR
-        alianza: 'Hukkunawan tikraykuy', // REVISAR
-        general: 'Chaninchikuna', // REVISAR
+        evento: 'Huñunakuykuna',
+        competencia: 'Atipanakuykuna',
+        convocatoria: 'Waqyaykuna',
+        comunidad: 'Ayllu',
+        alianza: 'Kuska llamk’ay',
+        general: 'Musuq willakuykuna',
       },
       tarjeta: {
-        leerMas: 'Aswan qillqay', // REVISAR
-        leerMenos: 'Aswan man qillqayta', // REVISAR
-        ctaExterna: 'Aswan rikuyta', // REVISAR
+        leerMas: 'Aswan ñawinchay',
+        leerMenos: 'Pisillata ñawinchay',
+        ctaExterna: 'Aswanta qhaway',
       },
       estados: {
-        vacioTitulo: 'Manam chaninchikuna tarukanchu', // REVISAR
-        vacioTexto: 'Huk simiwan maskhay.', // REVISAR
+        vacioTitulo: 'Manam willakuykunata tariykuchu',
+        vacioTexto: 'Huk simiwan maskhay.',
       },
     },
-
-    // Qhipa llamkanakuykuna (subíndice del menú Eventos)
     eventosProximos: {
-      titulo: 'Qhipa llamkanakuykuna', // REVISAR
-      subtitulo: 'Kaypi QPerúpaq qhipa rimanakuykuna, tallerekuna llapanta willakuykuna rikunqa.', // REVISAR
-      vacioTitulo: 'Manaraq qhipa llamkanakuykuna wakichisqachu', // REVISAR
-      vacioTexto: 'Qhipa punchawkunata wakichichkayku. Chaykama ñawpaq llamkanakuykunata rikuy.', // REVISAR
+      titulo: 'Hamuq huñunakuykuna',
+      subtitulo: 'Kaypim QPerúp hamuq rimayninkunata, kuska yachakuyninkunata, huk rurayninkunatapas qhawanki.',
+      vacioTitulo: 'Manaraqmi huñunakuykunapaq p’unchawta akllaykuchu',
+      vacioTexto: 'Ñiqipachata wakichichkayku. Kaypi qhawanaykipaq utqaylla kutimuy.',
     },
     solicitud: {
-      title: 'QPerú kikinkuna', // REVISAR
-      // Mensajes que van apareciendo en la burbuja al tocar al oso
+      title: 'QPerúp masinkuna',
       burbujas: [
-        '¡Llaqtaman ayninkuy, ñuqanchikwan kikunakuy!', // REVISAR
-        'QR-ta skenay, WhatsApp grupo-man yayki.', // REVISAR
-        'Kaypimqa mana hukllapachu yachan: imata rikusqaykita yupanchay.', // REVISAR
-        '¿Huk yuyaykiyuqkanki? Chayta apamuy ñuqanchik tallerkunaman, rimanakuykunaman.', // REVISAR
-        'Ñuqanchikta rimanakuykunapi qhawakuy, tukuy llamkanakuykunata ñawpaq yuyaychayki.' // REVISAR
+        '¡Aylluykuman huñukuy, ñuqaykuwan kuska llamk’ay!',
+        'QR unanchata celularniykiwan ñawinchay, hinaspa WhatsApp huñuman yaykuy.',
+        'Kaypiqa manam pipas sapallanchu yachakun. Tarisqaykita masiykikunaman willay.',
+        '¿Huk yuyayniykichu kan? Kuska yachakuykunaman, rimaykunaman ima apamuy.',
+        'Llikakunapi qatimuwayku, sapa huñunakuymanta ñawpaqtaraq yachanaykipaq.'
       ],
-      cambiarMensaje: 'Willakuyta tikraypaq Ursota makuy.', // REVISAR
-      altMascota: 'QPerú michuq' // REVISAR
+      cambiarMensaje: 'Willakuyta tikranaykipaq ukumarita llamiy',
+      altMascota: 'QPerúta riqsichiq ukumari'
     },
     footer: {
-      nombre: 'QPerú · Piruw kuantika llaqta',
-      correo: 'Qillqanakuy', // REVISAR
-      privacidad: 'Mana rikukuy política', // REVISAR
-      derechos: 'Tukuy hayñikuna waqaychasqa.', // REVISAR
-      creditoWeb: 'Llika ruraq, allichaq', // REVISAR
+      nombre: 'QPerú · Piruwpi kuantika kumputasyun ayllu',
+      correo: 'Llika chaski',
+      privacidad: 'Sapanka runap khipuranta waqaychanapaq kamachikuykuna',
+      derechos: 'Llapan hayñikuna waqaychasqa.',
+      creditoWeb: 'Llika raphita siq’iq, ruraq'
     }
   }
 }

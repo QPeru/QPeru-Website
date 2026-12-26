@@ -10,9 +10,9 @@ const whatsapp = comunidadLinks.find(({ id }) => id === 'whatsapp')
 const discord = comunidadLinks.find(({ id }) => id === 'discord')
 
 const cultura = [
-  { id: 'costa', mascota: 'pinguino', origen: '/imagenes/unete/unete-costa.webp', pueblos: 'Nazca · Mochica · Chimú · Paracas · Caral', nombre: 'Pingüino de QPerú', nombreEn: 'QPerú penguin' },
-  { id: 'sierra', mascota: 'condor', origen: '/imagenes/unete/unete-sierra.webp', pueblos: 'Inca · Chavín · Wari · Tiahuanaco · Recuay', nombre: 'Cóndor de QPerú con poncho andino', nombreEn: 'QPerú condor in an Andean poncho' },
-  { id: 'selva', mascota: 'oso', origen: '/imagenes/unete/unete-selva.webp', pueblos: 'Chachapoyas · Shipibo-Konibo · Asháninka · Awajún · Kukama Kukamiria', nombre: 'Oso de QPerú', nombreEn: 'QPerú bear' },
+  { id: 'costa', mascota: 'pinguino', origen: '/imagenes/unete/unete-costa.webp', pueblos: 'Nazca · Mochica · Chimú · Paracas · Caral', nombre: 'Pingüino de QPerú', nombreEn: 'QPerú penguin', nombreQu: 'QPerúp pingüinon' },
+  { id: 'sierra', mascota: 'condor', origen: '/imagenes/unete/unete-sierra.webp', pueblos: 'Inca · Chavín · Wari · Tiahuanaco · Recuay', nombre: 'Cóndor de QPerú con poncho andino', nombreEn: 'QPerú condor in an Andean poncho', nombreQu: 'Antipi awaykusqa punchuyuq QPerúp kunturin' },
+  { id: 'selva', mascota: 'oso', origen: '/imagenes/unete/unete-selva.webp', pueblos: 'Chachapoyas · Shipibo-Konibo · Asháninka · Awajún · Kukama Kukamiria', nombre: 'Oso de QPerú', nombreEn: 'QPerú bear', nombreQu: 'QPerúp ukumarin' },
 ]
 
 const mensajes = {
@@ -40,15 +40,15 @@ const mensajes = {
     ],
   },
   qu: {
-    etiqueta: 'QPerúman ayninkuy',
-    titulo: ['Piruwpa', 'kuantika', 'llaqtanman', 'ayninkuy'],
-    descripcion: 'QPerú llaqtapi kuska yachasun, rurasun, kuantika yupayta wiñachisun.',
-    regiones: ['Costa', 'Sierra', 'Selva'],
+    etiqueta: 'QPerúman huñukuy',
+    titulo: ['Piruwpa', 'kuantika', 'ayllunman', 'yaykuy'],
+    descripcion: 'Ñawra kawsayninchikmanta, ñawpa taytamamanchikkunap yachayninkumanta yachakuspa riqsinakusunchik, kuska yachakusunchik, kuantika kumputasyunpa qhipa pachantapas kuska wiñachisunchik.',
+    regiones: ['Chala suyu', 'Anti', 'Yunka'],
     beneficios: [
-      ['Huñunakuy', 'Kuska yachakuq llaqtawan.'],
-      ['Yachay', 'Tallerekuna, rimanakuykuna ima.'],
-      ['Ruway', 'Kuantika teknuluhiyawan.'],
-      ['Wiñachiy', 'Piruwpa yachayninta.'],
+      ['Riqsinakuy', 'Sunqumanta kuantika yachayta munaq masikunawan.'],
+      ['Yachakuy', 'Kuska yachakunapaq huñunakuykunapi, rimaykunapi, llamk’aykunapipas.'],
+      ['Kamariy', 'Kuantika rurapayaywan sasachakuykunata paskana ñankunata.'],
+      ['Kallpachay', 'Piruw runa kayninchikmanta pacha ñiqichasqa yachayta.'],
     ],
   },
 }
@@ -100,7 +100,7 @@ function MascotaRegional({ paisaje, lang }) {
       <picture>
         <source media="(max-width: 900px)" srcSet={imagen.small} />
         <img src={imagen.src} width={imagen.width} height={imagen.height}
-          alt={lang === 'en' ? paisaje.nombreEn : paisaje.nombre} fetchpriority={esCondor ? 'high' : 'auto'} />
+          alt={lang === 'qu' ? paisaje.nombreQu : lang === 'en' ? paisaje.nombreEn : paisaje.nombre} fetchpriority={esCondor ? 'high' : 'auto'} />
       </picture>
       <Orbita frontal />
     </div>

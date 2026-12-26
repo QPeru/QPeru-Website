@@ -96,6 +96,10 @@
   display: block;
 }
 
+.unete-pagina:lang(qu) :is(.unete-invitacion, .unete-beneficios, figcaption) {
+  overflow-wrap: anywhere;
+}
+
 
 .unete-titulo-rojo {
   color: var(--unete-intenso);

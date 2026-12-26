@@ -24,9 +24,10 @@ const localized = {
     '/noticias': 'News', '/articulos': 'Articles', '/reglamento': 'Regulations and policies', '/solicitud': 'Join QPerú',
   },
   qu: {
-    '/acerca-de': 'Ñuqanchikmanta', '/mision': 'Kamachiy, ñawpaq, yupaychaykuna', '/organizacion': 'Kamachiy',
-    '/sobre-nosotros': 'Llamkakuna', '/eventos': 'Kanraq llamkanakuykuna', '/proximos-eventos': 'Qhipa llamkanakuykuna',
-    '/noticias': 'Chaninchikuna', '/articulos': 'Qillqakuna', '/reglamento': 'Kamachiykuna política', '/solicitud': 'QPerúman ayninkuy',
+    '/acerca-de': 'Ñuqaykumanta', '/mision': 'Rurayninchik, aypananchik, chaninninchikkuna ima',
+    '/organizacion': 'Imayna huñunasqa kasqanchik', '/sobre-nosotros': 'Llamk’aq masikuna',
+    '/eventos': 'Ñawpaq huñunakuykuna', '/proximos-eventos': 'Hamuq huñunakuykuna',
+    '/noticias': 'Musuq willakuykuna', '/articulos': 'Qillqasqakuna', '/reglamento': 'Kamachikuykuna', '/solicitud': 'QPerúman huñukuy',
   },
 }
 

@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { useEsferaValores } from './valoresEscena'
 import './NuestrosValores.css'
 
-const closeLabels = { es: 'Cerrar', en: 'Close', qu: 'Wichqay' }
+const closeLabels = { es: 'Cerrar', en: 'Close', qu: 'Wichq’ay' }
 
 const ccBy = { name: 'CC BY 2.0', url: 'https://creativecommons.org/licenses/by/2.0/' }
 const ccBySa = { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' }

@@ -24,7 +24,7 @@ export default function Reglamento() {
   const r = reglamento[lang] || reglamento.es
 
   return (
-    <div className="reglamento-pagina">
+    <div className="reglamento-pagina" lang={lang}>
       <section className="reglamento-hero" aria-labelledby="reglamento-titulo">
         <div className="reglamento-hero__palacio" aria-hidden="true">
           <img src="/imagenes/reglamento/reglamento-palacio.webp" srcSet="/imagenes/reglamento/reglamento-palacio-small.webp 960w, /imagenes/reglamento/reglamento-palacio.webp 1840w"

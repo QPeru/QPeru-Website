@@ -31,7 +31,11 @@ export default function Navbar() {
   const pathname = normalizePath(rutaActual)
   const { lang, setLang, t } = useLanguage()
   const { theme, toggleTheme } = useTheme()
-  const hint = lang === 'en' ? 'Hold or press ↓ for seasonal themes' : 'Mantén pulsado o usa ↓ para elegir temporada'
+  const hint = {
+    es: 'Mantén pulsado o usa ↓ para elegir temporada',
+    en: 'Hold or press ↓ for seasonal themes',
+    qu: 'Raymip rikch’ayninta akllanaykipaq ñit’iylla utaq ↓ ñit’iy',
+  }[lang]
   const nav = t.nav
   const idiomaActual = IDIOMAS.find((i) => i.id === lang) || IDIOMAS[0]
   const nombreIdioma = nav.idiomas[idiomaActual.id] || idiomaActual.corto

@@ -34,7 +34,7 @@ const eventRoute = '/eventos/:slug'
 const interfaceCopy = {
   es: ['Ir al contenido', 'Página no encontrada', 'Volver al inicio'],
   en: ['Skip to content', 'Page not found', 'Back to home'],
-  qu: ['Qillqaman riy', 'Manam rapita tariykuchu', 'Qallariyman kutiy'],
+  qu: ['Hatun t’aqaman riy', 'Manam kay raphita tariykuchu', 'Qallariyman kutiy'],
 }
 
 function ScrollManager() {

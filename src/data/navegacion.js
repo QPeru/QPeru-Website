@@ -7,29 +7,29 @@ export function areaPorHash(hash) {
   return AREAS.find(({ id }) => ancla === `#area-${id}` || ancla.startsWith(`#area-${id}-`))
 }
 
-export const articulosTitulo = { es: 'Artículos', en: 'Articles', qu: 'Qillqakuna' }
+export const articulosTitulo = { es: 'Artículos', en: 'Articles', qu: 'Qillqasqakuna' }
 
 export const navegacion = [
   {
     key: 'acercaDe',
     href: '/acerca-de',
     children: [
-      { href: '/mision', es: 'Misión y Visión', en: 'Mission and Vision', qu: 'Kamachiy ñawpaq' },
-      { href: '/reglamento', es: 'Reglamentos y Políticas', en: 'Regulations and Policies', qu: 'Kamachiykuna política' },
+      { href: '/mision', es: 'Misión y Visión', en: 'Mission and Vision', qu: 'Rurayninchik, aypananchik' },
+      { href: '/reglamento', es: 'Reglamentos y Políticas', en: 'Regulations and Policies', qu: 'Kamachikuykuna' },
     ],
   },
   {
     key: 'eventos',
     href: '/eventos',
     children: [
-      { href: '/eventos', es: 'Eventos Anteriores', en: 'Past events', qu: 'Kanraq llamkanakuykuna' },
-      { href: '/proximos-eventos', es: 'Próximos Eventos', en: 'Upcoming events', qu: 'Qhipa llamkanakuykuna' },
+      { href: '/eventos', es: 'Eventos Anteriores', en: 'Past events', qu: 'Ñawpaq huñunakuykuna' },
+      { href: '/proximos-eventos', es: 'Próximos Eventos', en: 'Upcoming events', qu: 'Hamuq huñunakuykuna' },
     ],
   },
   {
     key: 'publicaciones',
     children: [
-      { href: '/noticias', es: 'Noticias', en: 'News', qu: 'Chaninchikuna' },
+      { href: '/noticias', es: 'Noticias', en: 'News', qu: 'Musuq willakuykuna' },
       { href: '/articulos', ...articulosTitulo },
     ],
   },

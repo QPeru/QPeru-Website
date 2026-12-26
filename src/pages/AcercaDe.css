@@ -40,6 +40,7 @@
 }
 
 .acerca-presentacion { width: min(100%, 720px); }
+.acerca-pagina:lang(qu) { overflow-wrap: anywhere; }
 
 .acerca-presentacion h1 {
   display: grid;

@@ -5,9 +5,8 @@ const LanguageContext = createContext(null)
 const STORAGE_KEY = 'qperu-lang'
 
 // Idiomas disponibles en el selector del navbar.
-// "qu" = quechua sureño unificado (Qhichwa): bloque propio en
-// src/i18n/content.js (borrador con revisión nativa pendiente) y en
-// src/data/reglamento.js. Ver docs/quechua/README.md.
+// El código «qu» identifica la versión en quechua sureño de QPerú.
+// Criterios de escritura y términos provisionales en docs/quechua/.
 export const LANGS = ['es', 'en', 'qu']
 
 export function LanguageProvider({ children }) {

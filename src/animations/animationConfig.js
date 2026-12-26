@@ -66,7 +66,7 @@ const labels = [
 ].join(', ')
 const actions = [
   'button:not([aria-pressed], [aria-expanded], [aria-controls], [aria-haspopup], .qhero-media-control)',
-  '.btn', '.qi-enlace', '.nt-enlace', '.agenda-enlace', '.unete-acceso', '[role="button"]',
+  '.btn', '.qi-enlace', '.agenda-enlace', '.unete-acceso', '[role="button"]',
 ].join(', ')
 
 // Integración con los componentes existentes. Las directivas explícitas tienen
@@ -78,7 +78,7 @@ const defaults = [
   ['h2', 'words'],
   ['h3, h4, .acerca-panel-titulo', 'subtitle'],
   ['p, dd', 'lines'],
-  ['.interior-articulos .btn, .detalle-area__cta, .detalle-area__enlace', 'button', 'card'],
+  ['.detalle-area__cta, .detalle-area__enlace', 'button', 'card'],
   [actions, 'button'],
   ['.qi-footer-logo', 'graphic', 'decoration'],
   ['.campo-estelar, .agenda-estrellas, .reglamento-energia--campo, .nt-articulo-cielo > div', null, 'stars'],

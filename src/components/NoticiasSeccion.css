@@ -36,26 +36,6 @@
   outline-offset: 4px;
 }
 
-.nt-enlace {
-  display: inline-flex;
-  width: fit-content;
-  align-items: center;
-  gap: 6px;
-  padding: 0 0 3px;
-  border: 0;
-  border-bottom: 2px solid var(--nt-rojo);
-  background: transparent;
-  color: var(--nt-texto);
-  font: inherit;
-  font-weight: 600;
-  line-height: 1.2;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.nt-enlace:hover { color: #ffd7b1; }
-.nt-enlace svg { width: 1.1em; height: 1.1em; }
-
 .nt-hero {
   position: relative;
   z-index: 1;
@@ -334,8 +314,8 @@
 }
 
 .nt-card__abrir {
-  margin-top: 10px;
-  font-size: clamp(.91rem, 1vw, 1.04rem);
+  color: inherit;
+  text-decoration: none;
 }
 
 .nt-card__abrir::after { content: ""; position: absolute; inset: 0; }
@@ -420,7 +400,6 @@
 :root[data-theme='light'] .nt > .nt-estrellas { opacity: 0.7; }
 :root[data-theme='light'] .nt :is(a, button, input, [tabindex]):focus-visible { outline-color: var(--foco); }
 :root[data-theme='light'] .nt-card__abrir:focus-visible::after { outline-color: var(--foco); }
-:root[data-theme='light'] .nt-enlace:hover { color: #9d1d2d; }
 :root[data-theme='light'] .nt-hero__sub { color: var(--nt-suave); }
 :root[data-theme='light'] .nt-hero__arco { border-top-color: #a87a14; }
 :root[data-theme='light'] .nt-hero__arquitectura {

@@ -13,7 +13,6 @@ const ordenFecha = ({ fecha }) => fecha ? Date.parse(fecha) : Number.MIN_SAFE_IN
 const NOTICIAS_ORDENADAS = [...NOTICIAS].sort((a, b) => ordenFecha(b) - ordenFecha(a))
 const normalizar = (texto) => texto.normalize('NFD').replace(/\p{M}/gu, '').replace(/['ʼ]/gu, '’').toLowerCase().trim()
 
-const DERECHA = 'M4 12h15m-6-6 6 6-6 6'
 const CALENDARIO = 'M4 6h16v14H4zM4 10h16M8 4v4m8-4v4'
 const BUSCAR = 'm15.7 15.7 5 5M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z'
 
@@ -54,15 +53,10 @@ function TarjetaNoticia({ noticia, textos, formatoFecha }) {
         <span className="nt-card__tipo">{tipo}</span>
       </header>
       <div className="nt-card__contenido">
-        <h2 className="nt-card__titulo" lang={noticia.idioma}>{noticia.titulo}</h2>
+        <h2 className="nt-card__titulo" lang={noticia.idioma}>
+          <Link className="nt-card__abrir" to={rutaNoticia(noticia.slug)}>{noticia.titulo}</Link>
+        </h2>
         <p className="nt-card__resumen" lang={noticia.idioma}>{noticia.resumen}</p>
-        <Link
-          className="nt-card__abrir nt-enlace"
-          to={rutaNoticia(noticia.slug)}
-          aria-label={`${textos.tarjeta.leerMas}: ${noticia.titulo}`}
-        >
-          {textos.tarjeta.leerMas} <Icono d={DERECHA} />
-        </Link>
       </div>
     </article>
   )

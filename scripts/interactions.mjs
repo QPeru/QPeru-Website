@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { AREAS } from '../src/data/team.js'
+import { publicaciones } from '../src/data/publicaciones.js'
 import { formulariosArea, correosArea } from '../src/data/participacionAreas.js'
 import { address, launch, out, routes, serve, wait } from './lab.mjs'
 
@@ -34,6 +35,16 @@ async function visit(path) {
   await page.goto(address(path, server.base), { waitUntil: 'domcontentloaded' })
   await visible('#root[data-q-ready] main h1')
   await page.evaluate(() => document.fonts.ready)
+}
+async function checkPublications(selector) {
+  const actual = await page.$$eval(selector, items => items.map(item => ({
+    title: item.querySelector('h2 a, h4 a').textContent,
+    source: item.querySelector('h2 a, h4 a').href,
+    doi: item.querySelector('a[href^="https://doi.org/"]').href,
+  })))
+  assert.deepEqual(actual, publicaciones.map(({ title, metadata }) => ({
+    title, source: metadata.url, doi: 'https://doi.org/' + metadata.doi,
+  })))
 }
 async function season(option) {
   await page.focus('.nav__theme-btn')
@@ -571,6 +582,7 @@ async function checkAreaLinks() {
 
 async function checkNavigation() {
   await visit('/noticias')
+  assert.equal(await count('.nt-card__titulo a'), await count('.nt-card'))
   await visible('.nt-planeta__vista[data-disponible] canvas')
   const planet = await page.$('.nt-planeta__vista')
   const box = await planet.boundingBox()
@@ -622,6 +634,11 @@ async function checkNavigation() {
   await visit('/noticias/qoders-qhack-2026')
   await visible('.nt-articulo__texto[lang="qu"]')
   assert.ok(await count('.nt-articulo__texto p') > 1, 'Falta el cuerpo de la noticia en QU')
+  await visit('/articulos')
+  await visible('.articulos[lang="qu"]')
+  await checkPublications('.articulos-tarjeta')
+  assert.deepEqual(await page.$$eval('.articulos-cuerpo > p:last-of-type', items => items.map(p => p.textContent)),
+    publicaciones.map(p => p.description.qu))
   await visit('/eventos/quantum-ctf')
   await visible('.evento-resumen[lang="qu"]')
   assert.match(await page.$eval('.evento-volver', el => el.textContent), /Huñunakuykunaman/)
@@ -629,6 +646,7 @@ async function checkNavigation() {
   await click('#nav-idiomas li:nth-child(1) button')
   await visible('.evento-resumen[lang="es"]')
   await visit('/sobre-nosotros#area-investigacion')
+  await checkPublications('#proyectos-avances .investigacion-publicaciones > li')
   await center('#explorador-investigacion')
   await visible('.rex-visor')
   await page.focus('.rex-visor')

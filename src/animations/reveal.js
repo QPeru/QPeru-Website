@@ -45,7 +45,7 @@ export function createReveals(seen) {
     const step = Math.min(config.stagger || 0, maxStagger / Math.max(1, parts.at(-1).index))
     // El enlace cubre toda la noticia mediante ::after. Una transformación
     // cambiaría su bloque de referencia y reduciría el área interactiva.
-    const keyframes = frames(element.matches('.nt-card__abrir') ? 'graphic' : type, profile.travel, !!split)
+    const keyframes = frames(type, profile.travel, !!split)
     const animations = []
     playing.set(element, { animations, split, entry, delay, start: performance.now() - elapsed })
     split?.mount()

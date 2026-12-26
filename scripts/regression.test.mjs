@@ -12,12 +12,36 @@ import { reglamento } from '../src/data/reglamento.js'
 import { cronicas } from '../src/data/cronicas.js'
 import { textosAcademica } from '../src/data/academica.js'
 import { textosInvestigacion, lineasInvestigacion } from '../src/data/investigacion.js'
+import { crearGrafoInvestigacion } from '../src/data/exploradorInvestigacion.js'
+import { publicaciones } from '../src/data/publicaciones.js'
+import { PEOPLE } from '../src/data/team.js'
 import { textosLegal } from '../src/data/legal.js'
 import { textosMarketing } from '../src/data/marketing.js'
 import { textosOperaciones } from '../src/data/operaciones.js'
 import { guiasPostulacion } from '../src/data/participacionAreas.js'
 
 const calendar = JSON.parse(await readFile(new URL('../public/seasons.json', import.meta.url), 'utf8'))
+
+test('Las publicaciones se encuentran por DOI en las mismas subáreas en los tres idiomas', () => {
+  assert.equal(PEOPLE.marco.cv.orcid, 'https://orcid.org/0009-0009-6019-2925')
+  const doi = publicaciones.map(({ metadata }) => metadata.doi.toLowerCase())
+  assert.equal(new Set(doi).size, doi.length)
+  assert.ok(doi.includes('10.14569/ijacsa.2026.01702106'))
+  assert.ok(doi.includes('10.1109/icalter69698.2025.11355118'))
+  for (const idioma of ['es', 'en', 'qu']) {
+    const grafo = crearGrafoInvestigacion(lineasInvestigacion, idioma)
+    assert.equal(grafo.articulos.length, publicaciones.length)
+    for (const registro of publicaciones) {
+      const articulo = grafo.nodos.get(registro.id)
+      assert.equal(articulo.title, registro.title)
+      assert.ok(articulo.description)
+      assert.equal(articulo.description, registro.description[idioma])
+      assert.ok(articulo.metadata.citation.includes('https://doi.org/' + registro.metadata.doi))
+      assert.deepEqual(articulo.parentIds, registro.relations.map(r => r.source))
+      assert.ok(articulo.parentIds.every(id => grafo.nodos.get(id)?.type === 'subarea'))
+    }
+  }
+})
 
 test('QU conserva los textos y las listas de la interfaz, áreas, valores y reglamento', () => {
   function comprobar(es, qu, ruta) {
@@ -42,7 +66,7 @@ test('QU conserva los textos y las listas de la interfaz, áreas, valores y regl
     comprobar(linea.es, linea.qu, linea.id)
   }
   for (const [slug, { qu, ...es }] of Object.entries(cronicas)) comprobar(es, qu, slug)
-  assert.equal(content.qu.noticiasSeccion.tarjeta.leerMas, 'Aswan ñawinchay')
+  assert.equal(content.qu.noticiasSeccion.hero.titulo, 'Musuq willakuykuna')
 })
 
 test('Las fechas en QU respetan los días de la semana, los meses y la medianoche de Lima', () => {

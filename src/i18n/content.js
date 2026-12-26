@@ -211,11 +211,6 @@ export const content = {
         alianza: 'Alianzas',
         general: 'Noticias'
       },
-      tarjeta: {
-        leerMas: 'Leer más',
-        leerMenos: 'Leer menos',
-        ctaExterna: 'Ver más detalle'
-      },
       estados: {
         vacioTitulo: 'No encontramos noticias',
         vacioTexto: 'Prueba con otra búsqueda.'
@@ -458,11 +453,6 @@ export const content = {
         alianza: 'Partnerships',
         general: 'News'
       },
-      tarjeta: {
-        leerMas: 'Read more',
-        leerMenos: 'Read less',
-        ctaExterna: 'See full details'
-      },
       estados: {
         vacioTitulo: 'No news found',
         vacioTexto: 'Try another search.'
@@ -692,11 +682,6 @@ export const content = {
         comunidad: 'Ayllu',
         alianza: 'Kuska llamk’ay',
         general: 'Musuq willakuykuna',
-      },
-      tarjeta: {
-        leerMas: 'Aswan ñawinchay',
-        leerMenos: 'Pisillata ñawinchay',
-        ctaExterna: 'Aswanta qhaway',
       },
       estados: {
         vacioTitulo: 'Manam willakuykunata tariykuchu',

@@ -1,7 +1,7 @@
 # Referencia de quechua sureño para QPerú
 
-Material de apoyo para traducir la interfaz del sitio al **quechua sureño unificado**
-variante normativa que usaremos como base para el botón **QU** del selector de idioma).
+Material de apoyo para la versión en **quechua sureño unificado** que se
+activa con el botón **QU** del selector de idioma.
 
 ## Fuente
 
@@ -28,44 +28,40 @@ página de origen para poder cotejarla.
 
 1. **Antes de escribir una traducción**, leer `02-letras-y-fonologia.md` (grafías) y
    `06-ortografia.md` (tilde, mayúsculas, puntuación).
-2. Para términos nuevos o del inglés/castellano, ir a `03-palabra.md` §6-§7: el libro da el
-   procedimiento (préstamo justificado, acuñación, extensión semántica, rescate léxico).
-   **No inventar** una traducción si el libro no la respalda: marcar `// REVISAR`.
+2. Para términos nuevos o préstamos, consultar los apartados 6 y 7 de
+   `03-palabra.md` sobre acuñación, extensión semántica y rescate léxico.
+   Identificar las propuestas que requieren validación en el glosario.
 3. Para verbos (botones, imperativos, instrucciones) usar `05-sufijos-verbal.md`.
 4. Al final, pasar el checklist de `06-ortografia.md` §5.
 
-## Limitaciones (léelas)
+## Criterios que aplica el sitio
 
-- Soy un modelo de lenguaje, **no hablante nativo**: toda traducción publicada debe pasar
-  por revisión de un hablante nativo o especialista en quechua.
-- El destilado conserva los ejemplos **tal cual** vienen en el libro; si algo se ve raro
-  (erratas del original, tablas dañadas por la extracción) está marcado con
-  `[tabla ilegible en la extracción]` o `REVISAR`.
-- El libro documenta variantes **collao** y **chanca** con algunas grafías distintas
-  (`p'unchaw/punchaw`, `qh/q`…). Elegir una convención unificada es una decisión de QPerú;
-  anotarla aquí cuando se tome.
+El selector **QU** usa la escritura unificada del quechua sureño con las formas
+collao cuando el Minedu presenta dos variantes. Por ejemplo, el genitivo es
+`-p` tras vocal y `-pa` tras consonante (Manual, p. 94). El plural inclusivo
+incluye a quien lee. Para las acciones que el equipo describe desde su propia
+perspectiva se emplea el exclusivo cuando corresponde.
 
-## Estado de la traducción (actualizado)
+Además del manual, consultar el **Vocabulario pedagógico quechua sureño**
+(*Yachachinapaq simikuna, Urin Qichwa*, Minedu, primera edición de 2021).
+El archivo local se llama `vocabulario-pedinaria-qechua-sureño.pdf`. Las
+páginas impresas 15–64 incluyen entradas y ejemplos, las 65–90 sirven para
+buscar desde el castellano y a partir de la 91 se agrupan por campo semántico.
+La página 10 explica cómo interpretar las variantes. El [glosario](glosario.md)
+distingue los términos documentados de las adaptaciones del sitio.
 
-- [x] `glosario.md` — ES ↔ Qhichwa acordado (todas las traducciones usan estas palabras).
-- [x] **Bloque `qu` completo en `src/i18n/content.js`** (122 claves, espejo exacto de `es`/`en`).
-- [x] **Bloque `qu` completo en `src/data/reglamento.js`** (10 ítems).
-- [x] `qu` en los roles y títulos del equipo (`Miembrosequipo.jsx` → `TXT.qu`).
-- [x] `nombreQu` / `lemaQu` de cada departamento (`team.js`) → visibles en el submenú
-      del navbar (`Navbar.jsx`), en el encabezado del área (`Equipo.jsx`) y en la lista
-      (`Miembrosequipo.jsx`).
-- [x] El botón **QU** del selector ya funciona (no hace falta tocar `LanguageContext`).
+## Cómo comprobar la traducción
 
-**Verificación automatizada:** un script comprobó que `content.qu` tiene exactamente las
-mismas 122 hojas y los mismos arrays/`id` que `es` y `en`, que `reglamento.qu` tiene los
-mismos 25 campos y 10 ítems, y que **ninguna frase quedó en español** (0 restos).
+- `npm test` comprueba los textos compartidos, las listas por área, los valores,
+  el reglamento, las crónicas y las fechas de la versión QU.
+- `npm run build` y `npm run analyze` comprueban la compilación y los límites de carga.
+- Tras compilar, `npm run test:ui` prueba, entre otras interacciones, el cambio de
+  idioma, su persistencia al navegar y el contenido de noticias y eventos.
 
-**Pendiente — revisión léxica** (aparecen letras vetadas/préstamos, decidir con el equipo
-y el revisor nativo; la mayoría son válidos como préstamo §6.1 c, pero conviene confirmar):
+Los textos de las tarjetas de valores están en `src/data/valores.js`. Los párrafos
+de noticias están en `src/data/cuerposNoticias.js` y las crónicas de eventos en
+`src/data/cronicas.js`. El boceto de Artículos solo aparece en desarrollo.
 
-`universidad`, `sección`, `sábado`, `grupo`, `imajen`, `servidor`, `directiva`,
-`algoritmos`, `annealing`, `blog`, `inglis`, `skenay`… — y **~114 líneas marcadas
-`// REVISAR`** en `content.js`, `reglamento.js`, `team.js` y `Miembrosequipo.jsx`.
-
-- [ ] Revisión nativa de todo lo marcado `REVISAR` (y decisión sobre los préstamos de arriba).
-- [ ] Quitar los archivos auxiliares `docs/quechua/_qu_*.js` (ya están ensamblados en el código).
+Las pruebas comprueban la cobertura y el comportamiento de la interfaz. Sigue
+pendiente la revisión de naturalidad por hablantes de quechua sureño y la
+validación especializada de las expresiones científicas.

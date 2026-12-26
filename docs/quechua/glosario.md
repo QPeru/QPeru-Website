@@ -1,122 +1,81 @@
-# Glosario de trabajo ES → Qhichwa (quechua sureño unificado)
+# Glosario de QPerú en quechua sureño
 
-> **ESTE GLOSARIO ES UN BORRADOR Y DEBE SER REVISADO POR UN HABLANTE NATIVO.**
-> Sirve para que todas las traducciones del sitio usen las MISMAS palabras.
-> Reglas de escritura: `02-letras-y-fonologia.md` (letras) y `06-ortografia.md` (tilde, mayúsculas).
-> Préstamos y neologismos: `03-palabra.md` §6-§7.
+La interfaz usa las formas collao del quechua sureño. Las referencias indican
+la página impresa de los dos libros del Minedu descritos en el [README](README.md).
 
-## 0. Reglas que siguen TODOS los textos
+## Escritura
 
-1. **Un fonema = una grafía**; solo vocales `<a> <i> <i> <u>` → decir `a, i, u` (nunca `e`, `o` en palabras quechuas).
-2. **Letras vetadas** en palabras quechuas: `j c cc qu f b d e g o v x z` (Cap. III §2.5.3). No escribir "computación" como palabra quechua.
-3. **`q` = uvular, `k` = velar**: *qillqay* (escribir), *kawsay* (vivir).
-4. **Nombres propios y marcas** se escriben con la grafía de origen: `QPerú, WhatsApp, Discord, Qiskit, CSWeek, IEEE, PUCP, UCSM, Nazca, Arequipa`.
-5. **Préstamos tecnológicos recientes** con la grafía de origen (Cap. IV §6.1 c): `workshop, online, QR, servidor, imajen, paragraph`. No abusar: si hay término quechua, se usa el quechua. *(Ya acordados por QPerú y fuera de los préstamos: **blog = Llika qillqana**, **Marketing = Riqsichiy**.)*
-6. Mayúscula inicial en oración y en nombres propios; minúscula en el resto (Cap. VI §2).
-7. Interjecciones y vocativos con tilde cuando son agudas (`¡Añay!`, `¡Hamuyyá!`) — ver Cap. VI §1.
+- En palabras propias del quechua se escriben las tres vocales **a, i, u**. La
+  pronunciación puede variar junto a **q**. Conservar la distinción entre **q**
+  y **k** y, en collao, entre consonantes simples, aspiradas y glotalizadas.
+- Conservar los sufijos completos. El genitivo es **-p** tras vocal y **-pa**
+  tras consonante, como en *QPerúp* y *Piruwpa* (Manual, pp. 36–37 y 94).
+- Diferenciar *ñuqanchik* (incluye al interlocutor) de *ñuqayku* (lo excluye).
+  En las invitaciones se puede emplear el exhortativo inclusivo **-sunchik**.
+- Escribir *mayqan* para preguntar cuál y *hayk’ap* para preguntar cuándo.
+  El acento prosódico suele caer en la penúltima sílaba. Las excepciones se
+  explican en el Manual, pp. 140–141.
+- Mantener las marcas y nombres de las instituciones, por ejemplo QPerú,
+  WhatsApp, Discord, Qiskit, PUCP y Universidad Nacional de Ingeniería.
 
-## 1. Núcleo
+## Vocabulario documentado
 
-| ES | Qhichwa | Nota |
+| Castellano | Quechua usado | Vocabulario pedagógico |
 |---|---|---|
-| Perú | **Piruw** | endónimo |
-| comunidad | **llaqta** (pl. `llaqtakuna`) | también `ayllu` |
-| pueblo / gente | **llaqta / runakuna** | |
-| abierto/a | **kichasqa** | partic. de `kichay` 'abrir' |
-| para todos | **llapanrayku** | |
-| nuevo/a | **musuq** | |
-| siguiente / próximo | **qhipa** | |
-| pasado (ya hecho) | **kanraq** | REVISAR |
-| tiempo / fecha | **pacha** | |
-| adelante / futuro | **ñawpaq** | |
-| vida | **kawsay** | |
-| saber / conocimiento | **yachay** | |
-| empezar | **qallariy** | |
-| ver | **rikuy** | |
-| hablar / conversar | **rimay** / **rimanakuy** | |
-| escribir | **qillqay** | |
-| trabajo / hacer | **llamkay** / **ruray** | |
-| aprender / enseñar | **yachakuy** / **yachachiy** | |
-| colaborar / unirse | **ayninkuy** | REVISAR para "Únete" |
-| difundir / divulgar | **chaninchay** | |
-| ordenar / organizar | **kamachiy** | base de "organización" y "misión" |
-| compartir | **yupaychay** | REVISAR |
-| mostrar / anunciar | **chaninchay** | |
+| Índice | kaqninkuna | p. 22 |
+| Noticia | musuq willakuy | p. 25 |
+| Leer | ñawinchay | p. 26 |
+| Letra o grafía | qillqa | p. 28 |
+| Texto, escritura | qillqasqa | p. 28 |
+| Contar | yupay | p. 55 |
+| Dato, datos | khipura | pp. 48 y 78 |
+| Investigar | k’uskiy, t’aqwiy | p. 82 |
+| Computación | kumputasyun, computación | p. 92 |
+| Computadora | kumputarura, computadora | p. 92 |
+| Universidad | qullana yachay wasi | p. 93 |
+| Minuto | tullmi | p. 97 |
+| Director, directora | umalliq | p. 151 |
+| Comunidad | ayllu | p. 154 |
+| Costa, sierra y selva | Chala suyu, Anti, Yunka | p. 155 |
 
-## 2. Términos de QPerú
+Los días y meses de `src/i18n/formatoFecha.js` proceden de la p. 97.
+Las formas breves del calendario son abreviaciones de la interfaz.
 
-| ES | Qhichwa | Nota |
-|---|---|---|
-| computación cuántica | **kuantika yupay** | REVISAR (neologismo por descripción, §7.1.1 c) |
-| cuántico/a | **kuantika** | REVISAR |
-| comunidad cuántica | **kuantika llaqta** | |
-| taller | **taller** | préstamo reciente (§6.1 c) |
-| charla | **rimanakuy** | |
-| estudiantes | **yachakuqkuna** | 'los que aprenden' |
-| equipo / equipo de trabajo | **llamkakuna** | 'los que trabajan' |
-| organización | **kamachiy** | 'orden, mandato' |
-| misión | **kamachiy** | REVISAR |
-| visión (hacia dónde vamos) | **ñawpaq** | REVISAR |
-| valores | **yupaychaykuna** | REVISAR |
-| colaboraciones | **ayninkuykuna** | |
-| reglamento | **kamachiykuna** | REVISAR |
-| política | **política** | préstamo (§6.1 c) |
-| privacidad | **mana rikukuy** | REVISAR |
-| evento / actividad | **llamkanakuy** | REVISAR |
-| blog | **Llika qillqana** | ✅ acordado por QPerú (antes: préstamo `blog`) |
-| redes sociales | **rimanakuykuna** | REVISAR |
-| contacto | **rimanakuy** | |
-| correo | **qillqanakuy** | REVISAR |
-| imagen | **imajen** | préstamo |
-| grupo | **grupo** | préstamo REVISAR |
-| servidor | **servidor** | préstamo |
-| QR | **QR** | sigla |
-| área | **sinami** | REVISAR ('lado, sector') |
-| director / coordinador | **kamachiq** | 'el que ordena' REVISAR |
-| subdirector | **kamachiq huk** | REVISAR |
-| voluntario | **akllasqa** | REVISAR |
-| integrante | **kikin** | REVISAR |
-| miembro core | **kikin llamkakuna** | REVISAR |
+## Decisiones para la interfaz
 
-## 3. Frases cortas de interfaz
+Estas equivalencias se adaptan al contexto del sitio. Algunas son frases
+construidas a partir de las entradas del vocabulario.
 
-| ES | Qhichwa | Nota |
-|---|---|---|
-| Ver más / Conoce más | **Aswan rikuy** / **Aswan yachay** | |
-| Ver evento → | **Llamkanakuyta rikuy →** | |
-| Avísame primero | **Ñawpaq chaninchay** | REVISAR |
-| Únete | **Ayninkuy** | REVISAR |
-| Escanea el QR y entra al grupo | **QR-ta skenay chay llapan WhatsApp grupo-man** | `skenay` = préstamo REVISAR |
-| Toca al oso | **Ursota makuy** | REVISAR |
-| Bajar a la siguiente sección | **Qhipa secciónman awiy** | REVISAR |
-| Eventos Anteriores | **Kanraq llamkanakuykuna** | REVISAR |
-| Próximos eventos | **Qhipa llamkanakuykuna** | REVISAR |
-| Noticias | **Chaninchikuna** | REVISAR (de `chaninchay` 'anunciar') |
-| Artículos | **Qillqakuna** | REVISAR (de `qillqay` 'escribir') |
-| Cambiar a tema claro/oscuro | **Wachkay / Yana tikray** | REVISAR |
-| Abrir menú | **Menuta kichay** | |
-| Elegir idioma | **Simita akllay** | |
+| Castellano | Texto de la interfaz |
+|---|---|
+| Acerca de | Ñuqaykumanta |
+| Misión y visión | Rurayninchik, aypananchik |
+| Nuestros valores | Chaninninchikkuna |
+| Reglamentos y políticas | Kamachikuykuna |
+| Eventos anteriores | Ñawpaq huñunakuykuna |
+| Próximos eventos | Hamuq huñunakuykuna |
+| Blog | Llika qillqana |
+| Noticias | Musuq willakuykuna |
+| Artículos | Qillqasqakuna |
+| Leer más | Aswan ñawinchay |
+| Equipo | Llamk’aq masikuna |
+| Únete | Huñukuy |
+| Asuntos Académicos | Yachachiy |
+| Investigación | K’uskiy |
+| Relaciones Públicas | Llaqtawan rimanakuy |
+| Asuntos Legales | Kamachiy simikuna |
+| Marketing | Riqsichiy |
+| Operaciones y Logística | Ruraykunata wakichiy |
+| Subdirector o subdirectora | Umalliqpa yanapaynin |
 
-## 4. Nombres de los departamentos (subíndices y páginas)
+## Términos técnicos por validar
 
-| ES | Qhichwa | Símbolo |
-|---|---|---|
-| Leadership Board | **Leadership Board** (préstamo) o **Ñawpaq kamachiqkuna** | Ψ |
-| Asuntos Académicos | **Yachachiy masiy** | λ |
-| Investigación | **Yachay** | ∇ |
-| Relaciones Públicas | **Rimanakuykuna** | ∪ |
-| Asuntos Legales | **Yupaychay masiy** | § |
-| Marketing | **Riqsichiy** | ∝ — ✅ acordado por QPerú |
-| Operaciones y Logística | **Ruray chakiy** | ⊗ |
-| Co-Fundadores | **Qallariqkuna** | |
-| Miembros Core | **Kikin llamkakuna** | |
-| Misión y Visión | **Kamachiy ñawpaq** | |
-| Organización | **Kamachiy** | |
-| Reglamentos y Políticas | **Kamachiykuna política** | |
+**Kuantika kumputasyun** es la propuesta de trabajo para «computación cuántica».
+El vocabulario registra *kumputasyun* para computación y *yupay* para contar.
+No se encontró una entrada para la expresión compuesta. El adjetivo *kuantika*
+procede del glosario previo de QPerú y queda pendiente de validación.
 
-*(Todo de esta sección es REVISAR: los departamentos se pueden renombrar por consenso.)*
-
-## 5. Política de marcado
-
-- Todo lo dudoso lleva comentario `// REVISAR` en el código.
-- **Nada se publica sin revisión nativa**: `docs/quechua/README.md` §Limitaciones.
+Conviene contrastar también con hablantes y especialistas los nombres de las
+líneas de investigación y sus subáreas. Para préstamos recientes y neologismos
+consultar el Manual, pp. 79–85. En los textos se mantienen siglas y nombres
+técnicos reconocibles, como QKD, QGNN, Qiskit y QHack.

@@ -28,7 +28,7 @@ export const fotoQuantumCTF = ganadoresCTF ? {
     qu: 'Qiskit Fall Fest · Quantum CTF atipaqkuna' },
   alt: { es: 'Ganadores del Quantum CTF con sus reconocimientos frente al letrero de Open PUCP.',
     en: 'Quantum CTF winners holding their awards in front of the Open PUCP sign.',
-    qu: 'Quantum CTF atipaqkuna chaskisqankuta hapichkanku, Open PUCP qillqapa ñawpaqninpi.' },
+    qu: 'Quantum CTF atipaqkunaqa chaskisqankuta hap’ichkanku, Open PUCP qillqap ñawpaqninpi.' },
 } : null
 
 export const fotosUTEC = [
@@ -41,10 +41,10 @@ export const fotosUTEC = [
     height: 912,
     horizontal: true,
     titulo: { es: 'UTEC · Foto grupal', en: 'UTEC · Group photo',
-      qu: 'UTEC · Huñusqa runakunapa foton' },
+      qu: 'UTEC · Huñusqa runakunap foton' },
     alt: { es: 'Participantes reunidos frente a una pantalla con una demostración de SpinQ.',
       en: 'Participants gathered in front of a screen showing a SpinQ demonstration.',
-      qu: 'Runakuna huñusqa, SpinQ rikuchikuptin pantalla nisqapa ñawpaqninpi.' },
+      qu: 'SpinQta rikuchiq pantallap ñawpaqninpi huñusqa runakuna.' },
   },
   {
     id: 'qiskit-utec-exposicion',
@@ -58,7 +58,7 @@ export const fotosUTEC = [
       qu: 'UTEC · Rikuchiy' },
     alt: { es: 'Un expositor se dirige al público en el auditorio de UTEC.',
       en: 'A presenter addresses the audience in the UTEC auditorium.',
-      qu: 'Huk rimaq UTECpa hatun huñunakuynin wasipi runakunaman rimachkan.' },
+      qu: 'Huk rimaqmi UTECpa hatun huñunakuna wasinpi runakunaman rimachkan.' },
   },
 ]
 
@@ -75,7 +75,7 @@ export const galeria = [
     titulo: { es: 'Qiskit Fall Fest · Participantes', en: 'Qiskit Fall Fest · Participants',
       qu: 'Qiskit Fall Fest · Huñunakuqkuna' },
     alt: { es: 'Foto grupal de participantes en las fases del hackathon.', en: 'Group photo of participants during the hackathon stages.',
-      qu: 'Hackathon nisqapa rakinkunapi huñunakuq runakunapa foton.' },
+      qu: 'Hackathon nisqap rakinkunapi huñunakuq runakunap foton.' },
   },
   {
     id: 'qiskit-fases-panoramica',
@@ -87,7 +87,7 @@ export const galeria = [
     titulo: { es: 'Qiskit Fall Fest · Fases del hackathon', en: 'Qiskit Fall Fest · Hackathon stages',
       qu: 'Qiskit Fall Fest · Hackathonpa rakinkuna' },
     alt: { es: 'Vista panorámica del público reunido frente al escenario.', en: 'Wide view of the audience gathered in front of the stage.',
-      qu: 'Rimanapaq patapa ñawpaqninpi huñusqa runakunapa hatun foton.' },
+      qu: 'Rimanapaq patap ñawpaqninpi huñusqa runakunap hatun foton.' },
   },
   {
     id: 'qiskit-final-grupal',
@@ -99,7 +99,7 @@ export const galeria = [
     titulo: { es: 'Qiskit Fall Fest · Final del hackathon', en: 'Qiskit Fall Fest · Hackathon final',
       qu: 'Qiskit Fall Fest · Hackathonpa tukukuynin' },
     alt: { es: 'Foto grupal en el escenario de la final del hackathon.', en: 'Group photo on stage at the hackathon final.',
-      qu: 'Hackathonpa tukukuyninpi rimanapaq patapi huñusqa runakunapa foton.' },
+      qu: 'Hackathonpa tukukuyninpi rimanapaq patapi huñusqa runakunap foton.' },
   },
   {
     id: 'qiskit-final-ganadores',

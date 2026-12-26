@@ -23,7 +23,7 @@ const fotoArequipa = {
   alt: {
     es: 'Ponente frente a una diapositiva sobre entrelazamiento cuántico en la Universidad Católica de Santa María.',
     en: 'Speaker presenting quantum entanglement at Universidad Católica de Santa María.',
-    qu: 'Santa María Katólika Yachay Wasipi kuantika tinkisqamanta rimaq.',
+    qu: 'Universidad Católica de Santa María nisqapi kuantika t’inkisqamanta rimaq, chaymanta rikuchiq siq’ip ñawpaqninpi.',
   },
 }
 
@@ -38,7 +38,7 @@ const fotoStage1 = {
   alt: {
     es: 'Afiche de la inauguración virtual y las ponencias del Qiskit Fall Fest 2026, con retratos de los ponentes.',
     en: 'Qiskit Fall Fest 2026 poster for the virtual opening and talks, with speaker portraits.',
-    qu: 'Qiskit Fall Fest 2026-pa llikapi kichariynin, rimanakuyninkuna ima. Afichepi rimaqkunapa fotonkuna kachkan.',
+    qu: 'Qiskit Fall Fest 2026 nisqap llikapi kichariyninmanta, rimayninkunamanta ima willakuq raphi. Chaypim rimaqkunap fotonkuna kachkan.',
   },
 }
 
@@ -55,7 +55,10 @@ export const EVENTOS = [
     slug: 'evento-arequipa',
     ciudad: 'Arequipa, Perú', presencial: true,
     foto: fotoArequipa,
-    qu: { titulo: 'Arequipapi llamkanakuy', descripcion: 'QPerúpa rimanakuynin Universidad Católica de Santa María (UCSM) nisqapi. Arequipamanta yachakuqkunaman kuantika yupaypa qallariyninta, QPerú llaqtatapas riqsichirqanku.' },
+    qu: {
+      titulo: 'Arequipapi huñunakuy', ciudad: 'Arequipa, Piruw',
+      descripcion: 'Universidad Católica de Santa María (UCSM) nisqapi huñunakuspam Arequipamanta yachakuqkunaman kuantika kumputasyunpa qallariyninta, QPerú ayllutapas riqsichirqanku.',
+    },
     descripcion:
       'Charla presencial de QPerú en la Universidad Católica de Santa María (UCSM): introducción a la computación cuántica y a la comunidad para estudiantes de Arequipa.',
     fecha_inicio: '2024-05-18T10:00:00-05:00',
@@ -70,7 +73,10 @@ export const EVENTOS = [
     ciudad: 'Lima, Perú', presencial: true,
     // La misma foto de grupo vinculada a los tres stages en Inicio.
     fotoTarjeta: { ...fotoFases, tarjeta: tarjetaFestival },
-    qu: { titulo: 'Qiskit Fall Fest kimsa rakiyuq', descripcion: 'IEEE Computer Society PUCP, Sociedad de Físicos de la PUCP ima QPerúwan kuska kuantika yupay raymita rurarqanku. Kimsa rakipim huk pachallapi rimanakuykuna, tallerpi ruraykuna, rikuchiykuna ima karqan.' },
+    qu: {
+      titulo: 'Qiskit Fall Fest kimsa rakiyuq', ciudad: 'Lima, Piruw',
+      descripcion: 'IEEE Computer Society PUCP, Sociedad de Físicos de la PUCP ima QPerúwan kuska kuantika kumputasyun raymita rurarqanku. Kimsa kitipim huk pachallapi rimaykuna, kuska yachakuykuna, rikuchiykuna ima karqan.',
+    },
     descripcion:
       'Festival de computación cuántica junto a IEEE Computer Society PUCP y la Sociedad de Físicos de la PUCP, con tres stages en paralelo: charlas, talleres prácticos y demos.',
     fecha_inicio: '2025-11-15T09:00:00-05:00',
@@ -83,7 +89,10 @@ export const EVENTOS = [
     titulo: 'Quantum CTF',
     slug: 'quantum-ctf',
     ciudad: 'Lima, Perú',
-    qu: { titulo: 'Quantum CTF', descripcion: 'Kuantika amachaymanta Capture the Flag nisqa atipanakuy. Huñukunapi criptografía poscuántica, agilidad criptográfica nisqakunamanta sasachakuykunata paskarqanku. Chaskisqa yupaykunata chay pachallapi rikuchirqanku.' },
+    qu: {
+      titulo: 'Quantum CTF', ciudad: 'Lima, Piruw',
+      descripcion: 'Kuantika amachaymanta Capture the Flag nisqa atipanakuy. Huñukunapi criptografía poscuántica, agilidad criptográfica nisqakunamanta sasachakuykunata paskarqanku. Chaskisqa yupaykunata chay pachallapi rikuchirqanku.',
+    },
     foto: { ...fotoQuantumCTF, tarjeta: tarjetaCTF, posicion: '19% center' },
     descripcion:
       'Capture the Flag de seguridad cuántica: retos de criptografía post-cuántica y agilidad criptográfica, en equipos y con puntaje en vivo.',
@@ -102,7 +111,10 @@ export const EVENTOS = [
       src: '/imagenes/eventos/tarjetas/andes-960.webp',
       width: 960, height: 960,
     },
-    qu: { titulo: 'Huk suyupi llamkanakuy', descripcion: 'QPerú huk suyupi kuantika yupay huñunakuyman rirqan. Chaypi rimanakuykuna karqan, qaylla suyukunamanta llaqtakunawan riqsinakuytapas rurarqanku.' },
+    qu: {
+      titulo: 'Huk suyupi huñunakuy',
+      descripcion: 'QPerúqa huk suyupi kuantika kumputasyunmanta huñunakuyman rirqan. Chaypiqa rimarqanku, qaylla suyukunamanta ayllukunawanpas riqsinakurqanku.',
+    },
     descripcion:
       'Participación de QPerú en un evento internacional de computación cuántica: charlas y networking con comunidades de la región.',
     fecha_inicio: '2026-09-05T10:00:00-04:00',
@@ -115,7 +127,10 @@ export const EVENTOS = [
     titulo: 'Computación cuántica en UTEC',
     slug: 'computacion-cuantica-utec',
     ciudad: 'Lima, Perú', presencial: true,
-    qu: { titulo: 'UTECpi kuantika yupay', descripcion: 'UTECpa hatun huñunakuynin wasipi kuantika yupaymanta rimarqanku, SpinQtapas rikuchirqanku.' },
+    qu: {
+      titulo: 'UTECpi kuantika kumputasyun', ciudad: 'Lima, Piruw',
+      descripcion: 'UTECpa hatun huñunakuna wasinpi kuantika kumputasyunmanta rimarqanku, SpinQtapas rikuchirqanku.',
+    },
     descripcion: 'Exposición de computación cuántica en el auditorio de UTEC, con una presentación de SpinQ.',
     lugar: 'Universidad de Ingeniería y Tecnología (UTEC)',
     categoria: 'charla',
@@ -132,7 +147,7 @@ export const EVENTOS = [
     categoria: 'charla',
     foto: fotoStage1,
     en: { descripcion: 'Virtual opening and talks for Qiskit Fall Fest 2026.', lugar: 'Online' },
-    qu: { descripcion: 'Qiskit Fall Fest 2026-pa llikapi kichariynin, rimanakuyninkuna ima.', lugar: 'Llikapi' },
+    qu: { titulo: 'Qiskit Fall Fest 2026 · Ñawpaq raki', descripcion: 'Qiskit Fall Fest 2026 nisqap llikapi kichariynin, rimayninkuna ima.', lugar: 'Llikapi' },
   },
   {
     id: 7,
@@ -147,7 +162,7 @@ export const EVENTOS = [
     foto: fotoFases,
     fotosDetalle: fotosFasesDetalle,
     en: { titulo: 'Qiskit Fall Fest 2026 · Hackathon stages', descripcion: 'Photos of participants during the hackathon stages.' },
-    qu: { titulo: 'Qiskit Fall Fest 2026 · Hackathonpa rakinkuna', descripcion: 'Hackathonpa rakinkunapi huñunakuqkunapa fotonkuna.' },
+    qu: { titulo: 'Qiskit Fall Fest 2026 · Hackathonpa rakinkuna', ciudad: 'Lima, Piruw', descripcion: 'Hackathonpa rakinkunapi huñunakuqkunap fotonkuna.' },
   },
   {
     id: 8,
@@ -160,7 +175,7 @@ export const EVENTOS = [
     foto: { ...fotoFinal, tarjeta: tarjetaFinal },
     fotosDetalle: fotosFinalDetalle,
     en: { titulo: 'Qiskit Fall Fest 2026 · Hackathon final', descripcion: 'Photos of participants and winners at the hackathon final.' },
-    qu: { titulo: 'Qiskit Fall Fest 2026 · Hackathonpa tukukuynin', descripcion: 'Hackathonpa tukukuyninpi huñunakuqkunapa, atipaqkunapapas fotonkuna.' },
+    qu: { titulo: 'Qiskit Fall Fest 2026 · Hackathonpa tukukuynin', descripcion: 'Hackathonpa tukukuyninpi huñunakuqkunap, atipaqkunap ima fotonkuna.' },
   },
 ]
 

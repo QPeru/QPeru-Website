@@ -16,6 +16,7 @@ const Icono = ({ d, ...props }) => (
 const ICONO_BUSCAR = 'M16.5 16.5 21 21M18.5 11a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z'
 
 const etiquetaCategoria = { es: 'Categoría', en: 'Category', qu: 'Niraq' }
+const normalizar = (texto) => texto.replace(/['ʼ]/gu, '’').toLowerCase().trim()
 
 // La fecha ISO conserva el día y la hora de la sede. Los eventos sin fecha van al final.
 const archivoPorFecha = [...EVENTOS].sort((a, b) =>
@@ -58,7 +59,7 @@ export default function EventosSeccion() {
 
   const coincidencias = useMemo(() => {
     const regla = FILTROS.find((f) => f.id === filtro) || FILTROS[0]
-    const q = busqueda.trim().toLowerCase()
+    const q = normalizar(busqueda)
 
     return archivoPorFecha.map(ev => localizarEvento(ev, lang)).filter((ev) => {
       const okCat = regla.categorias
@@ -68,7 +69,7 @@ export default function EventosSeccion() {
           : true
 
       const okQ =
-        !q || `${ev.titulo} ${ev.descripcion} ${ev.lugar || ''} ${ev.ciudad || ''}`.toLowerCase().includes(q)
+        !q || normalizar(`${ev.titulo} ${ev.descripcion} ${ev.lugar || ''} ${ev.ciudad || ''}`).includes(q)
 
       return okCat && okQ
     })

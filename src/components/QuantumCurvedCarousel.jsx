@@ -12,10 +12,10 @@ const labels = {
     helpSingle: 'Press Enter to enlarge the photo.',
     pause: 'Carousel paused', play: 'Carousel resumed', close: 'Close enlarged photo' },
   // REVISAR: terminología de los controles y préstamos para el teclado.
-  qu: { gallery: 'QPerúpa fotokuna', carousel: 'Muyuq fotokuna', card: 'foto', of: '/',
-    help: 'Fotota hatunyachinaykipaq Intro ñitiy. Rikunapaq flechakunata ñitiy. Samachinaykipaq, utaq yapamanta muyuchinaykipaq Espacio ñitiy.',
-    helpSingle: 'Fotota hatunyachinaykipaq Intro ñitiy.',
-    pause: 'Muyuy samachisqa', play: 'Muyuy yapamanta qallarisqa', close: 'Hatunyachisqa fotota wichqay' },
+  qu: { gallery: 'QPerúp fotonkuna', carousel: 'Muyuq fotokuna', card: 'foto', of: '/',
+    help: 'Fotota hatunyachinaykipaq «Enter» ñit’iy. Huk fotoman rinaykipaq ichuqman utaq pañaman rikuchiq wach’ita ñit’iy. Samachinaykipaq utaq yapamanta muyuchinaykipaq «Espacio» ñit’iy.',
+    helpSingle: 'Fotota hatunyachinaykipaq «Enter» ñit’iy.',
+    pause: 'Muyuy samachisqa', play: 'Muyuy yapamanta qallarisqa', close: 'Hatunyachisqa fotota wichq’ay' },
 }
 
 function FotoAmpliada({ foto, idioma, titulo, cerrar, etiquetaCerrar }) {

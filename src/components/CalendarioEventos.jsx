@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { useLanguage } from '../context/LanguageContext'
+import { crearFormatoFecha } from '../i18n/formatoFecha'
 import { EnlaceEvento } from './EventCard'
 import { IconoCalendario } from './EventoFicha'
 import './CalendarioEventos.css'
@@ -14,8 +15,8 @@ const textos = {
     quitar: 'Clear date filter', vacio: 'No dates for this search.',
   },
   qu: {
-    titulo: 'Pachawara', anterior: 'Ñawpaq llamkanakuykuna killa', siguiente: 'Qhipa llamkanakuykuna killa',
-    quitar: 'P’unchaw suywana pichay', vacio: 'Kay maskhaypaqqa manam p’unchawkuna kanchu.',
+    titulo: 'Ñiqipacha', anterior: 'Huñunakuykunayuq ñawpaq killa', siguiente: 'Huñunakuykunayuq hamuq killa',
+    quitar: 'Akllasqa p’unchawta qichuy', vacio: 'Maskhasqaykipaq manam p’unchaw kanchu.',
   },
 }
 
@@ -31,7 +32,6 @@ function Flecha({ anterior }) {
 export default function CalendarioEventos({ eventos, fecha, params, actualizar }) {
   const { lang } = useLanguage()
   const t = textos[lang]
-  const locale = { es: 'es-PE', en: 'en-US', qu: 'qu-PE' }[lang]
   const abierto = params.get('calendario') === '1'
   const botonAbrir = useRef(null)
   const fechaCorta = fecha?.split('-').reverse().join('/')
@@ -46,8 +46,8 @@ export default function CalendarioEventos({ eventos, fecha, params, actualizar }
   const dias = new Set(agenda.map(ev => Number(ev.fecha_inicio.slice(8, 10))))
   const primero = mes && new Date(mes + '-01')
   const total = mes && new Date(Date.UTC(primero.getUTCFullYear(), primero.getUTCMonth() + 1, 0)).getUTCDate()
-  const semana = new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone: 'UTC' })
-  const nombreMes = mes && primero.toLocaleDateString(locale, { month: 'long', timeZone: 'UTC' })
+  const semana = crearFormatoFecha(lang, { weekday: 'short', timeZone: 'UTC' })
+  const nombreMes = mes && crearFormatoFecha(lang, { month: 'long', timeZone: 'UTC' }).format(primero)
   const cambiarMes = siguiente => actualizar({ mes: siguiente, fecha: null })
 
   function elegirDia(iso) {
@@ -82,7 +82,7 @@ export default function CalendarioEventos({ eventos, fecha, params, actualizar }
             </div>
             <div className="ev-cal__dias">
               {Array.from({ length: 7 }, (_, i) => (
-                <small key={i} aria-hidden="true">{semana.format(Date.UTC(2024, 0, 1 + i)).slice(0, 3)}</small>
+                <small key={i} aria-hidden="true">{semana.format(Date.UTC(2024, 0, 1 + i)).slice(0, lang === 'qu' ? 4 : 3)}</small>
               ))}
               {Array.from({ length: total }, (_, i) => {
                 const dia = i + 1

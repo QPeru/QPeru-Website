@@ -172,6 +172,9 @@ a.agenda-lamina:focus-visible {
   text-wrap: initial;
 }
 
+.agenda-laminas:lang(qu) { container-type: inline-size; }
+.agenda-lamina:lang(qu) h2 { max-width: 100%; font-size: min(9.5cqi, 4rem); }
+
 .agenda-categoria {
   display: flex;
   align-items: center;

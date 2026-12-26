@@ -19,9 +19,9 @@ const textos = {
     recursos: 'Recordings and resources', inscripcion: 'Registration',
   },
   qu: {
-    volver: 'Llamkanakuykunaman kutiy', actividades: 'Ruraykuna', instituciones: 'Huñunakuq wasikuna',
-    resultados: 'Rurasqakuna', ponentes: 'Rimaqkuna', aprendizajes: 'Yachasqakuna', galeria: 'Fotokuna',
-    recursos: 'Grabacionkuna, llamkanakunapas', inscripcion: 'Qillqakuy',
+    volver: 'Huñunakuykunaman kutiy', actividades: 'Chay p’unchaw rurasqakuna', instituciones: 'Yanapaq huñukuna',
+    resultados: 'Lluqsiyninkuna', ponentes: 'Rimaqkuna', aprendizajes: 'Yachasqakuna', galeria: 'Fotokuna',
+    recursos: 'Waqaychasqa rimaykunawan llamk’anakunawan', inscripcion: 'Sutiykita qillqay',
   },
 }
 
@@ -76,7 +76,8 @@ export default function EventoDetalle({ noEncontrada }) {
 
   const evento = localizarEvento(registro, lang)
   const vigente = ahora !== null && eventoVigente(evento, ahora)
-  const relato = !vigente && evento.idioma === 'es' ? cronicas[evento.slug] : null
+  const cronica = !vigente && cronicas[evento.slug]
+  const relato = evento.idioma === 'es' ? cronica : cronica?.[evento.idioma]
   const texto = textos[lang]
   const fotos = evento.fotosDetalle?.filter(foto => foto.src !== evento.foto?.src)
   const secciones = ['actividades', 'ponentes', 'instituciones', 'aprendizajes', 'resultados']

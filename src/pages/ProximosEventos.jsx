@@ -22,15 +22,15 @@ const mensajes = {
     selva: { region: 'Rainforest', titulo: 'Upcoming QPerú meetups' },
   },
   qu: {
-    costa: { region: 'Costa', titulo: 'Qhipa kuantika rimanakuykuna' },
-    sierra: { region: 'Sierra', titulo: 'Qhipa tallerekuna' },
-    selva: { region: 'Selva', titulo: 'QPerúpa qhipa huñunakuyninkuna' },
+    costa: { region: 'Chala suyu', titulo: 'Kuantika kumputasyunmanta hamuq rimaykuna' },
+    sierra: { region: 'Anti', titulo: 'Hamuq kuska yachakuykuna' },
+    selva: { region: 'Yunka', titulo: 'QPerúp hamuq huñunakuyninkuna' },
   },
 }
 const controles = {
   es: { agenda: 'Agenda de QPerú', escena: 'Escena', pausa: 'Pausar animación', reproducir: 'Reproducir animación' },
   en: { agenda: 'QPerú schedule', escena: 'Scene', pausa: 'Pause animation', reproducir: 'Play animation' },
-  qu: { agenda: 'QPerúpa llamkanakuyninkuna', escena: 'Rikuchiy', pausa: 'Samachiy', reproducir: 'Qallariy' },
+  qu: { agenda: 'QPerúp huñunakuyninkuna', escena: 'Rikuchiy', pausa: 'Kuyuyta samachiy', reproducir: 'Yapamanta kuyuchiy' },
 }
 
 function eventosVigentes(ahora) {

@@ -229,6 +229,7 @@
     max-width: 100%;
     font-size: clamp(2.75rem, 10vw, 3.75rem);
   }
+  .ev > .ev-hero--archivo .ev-hero__titulo:lang(qu) { font-size: min(10.5vw, 3.75rem); }
   .ev > .ev-hero--archivo .ev-hero__plano { inset: -28px -30px 14%; }
   .ev > .ev-hero--archivo .ev-hero__plano img { object-position: 84% center; }
   .ev > .ev-hero--archivo .ev-hero__escena::after,
@@ -350,6 +351,10 @@
 
 @media (max-width: 359px) {
   .ev-filtros { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 520px) {
+  .ev-filtros:lang(qu) { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ── Movimiento reducido ── */

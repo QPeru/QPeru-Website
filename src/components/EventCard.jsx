@@ -19,7 +19,7 @@ export default function EventCard({ evento }) {
     <article className="ev-pieza" id={evento.slug}>
       <EnlaceEvento className="ev-card" evento={evento} data-animation-disabled="true">
         {archivo && (
-          <div className="ev-card__arte" data-foto={foto ? '' : undefined} aria-hidden="true">
+          <div className="ev-card__arte" aria-hidden="true">
             <img src={archivo} srcSet={grande && archivo !== grande ? `${archivo} 1x, ${grande} 2x` : undefined}
               width={imagen.width} height={imagen.height} style={{ objectPosition: imagen.posicion }}
               alt="" loading="lazy" decoding="async" />

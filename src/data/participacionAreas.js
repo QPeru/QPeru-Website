@@ -92,24 +92,36 @@ export const guiasPostulacion = {
     },
   },
   qu: {
-    titulo: 'Qillqakunapaq pisi yanapay',
-    datos: 'Ñawpaq willaykuna',
-    basicos: 'Llapa sutiyki, correo, llaqtayki utaq suyuyki, hatun yachay wasiyki utaq huñuyki.',
-    perfil: 'Yachayniyki, pachayki',
-    horas: 'sapa simanapi hayk’a horata yanapayta atinki (3–5 h hina).',
-    interes: 'Aswan munasqayki llamkay',
+    titulo: 'Imayna qillqakunapaq yanapana',
+    datos: 'Kikin khipuraykikuna',
+    basicos: 'Hunt’asqa sutiyki, llika chaskiyki, llaqtayki utaq suyuyki, qullana yachay wasiyki utaq huñuyki.',
+    perfil: 'Yachayniyki, llamk’anaykipaq pachayki',
+    horas: 'sapa simanapi hayk’a uratachus yanapayta atinki chaytapas willay (3–5 h hina).',
+    interes: 'Aswan munasqayki llamk’ay',
     areas: {
       academica: {
-        perfil: 'Mayk’aq yachaypi kachkanki, ima kuantika yachayta yachachiyta munanki,',
-        interes: 'Kuantika yachachiy, Qiskitwan yantay utaq yachakuqkunata yanapay.',
+        perfil: 'Mayqan ñiqinpichus yachakuchkanki utaq maykamachus yachakurqanki, kuantika kumputasyunmanta imatachus yachachiyta munanki,',
+        interes: 'Kuantika yachayta yachachiy, Qiskitwan ruraspa yachachiy utaq yachakuqkunata pusay.',
+      },
+      investigacion: {
+        perfil: 'Mayqan ñiqinpichus yachakuchkanki utaq maykamachus yachakurqanki, ñiqichasqa yachaypi ima tapukuytachus k’uskiyta munanki,',
+        interes: 'Kuantika makinap yachakuynin, pakasqa qillqaywan hark’aywan, ñiqichasqa ruraykuna, kuantika willanap tiqsinkuna utaq kuantika llikakuna.',
       },
       relaciones: {
-        perfil: 'Mayk’aq yachaypi kachkanki, ima huñukunawan QPerúta tinkichiyta munanki,',
-        interes: 'Kamachiykunawan rimanakuy, willakuqkunata yanapay utaq QPerúpa rantinpi llamkay.',
+        perfil: 'Mayqan ñiqinpichus yachakuchkanki utaq maykamachus yachakurqanki, ima ayllukunawan utaq willakuqkunawanchus QPerúta t’inkichiyta munanki,',
+        interes: 'Huñukunawan rimanakuy, willakuqkunap tapukuyninkunata kutichiy utaq huñunakuykunapi rimanakuykunapipas QPerúp rantinpi rimay.',
+      },
+      legal: {
+        perfil: 'Kamachiy simikunamanta utaq chaywan t’inkisqa yachaymanta mayqan ñiqinpichus yachakuchkanki utaq maykamachus yachakurqanki,',
+        interes: 'Khipurakunatawan rikch’ayninchiktawan hark’ay, rimanakusqakuna, yanapanakuykuna utaq chanin kaywan allin kawsaypaq kamachikuykunawan.',
+      },
+      marketing: {
+        perfil: 'Mayqan ñiqinpichus yachakuchkanki utaq maykamachus yachakurqanki, kuantika kumputasyunta riqsichinapaq ima willanatachus paqarichiyta munanki,',
+        interes: 'Willanakunata wakichiywan qillqaywan, siq’ikunata ruray utaq willanakuy llikakunatawan riqsichiykunatawan purichiy.',
       },
       operaciones: {
-        perfil: 'Mayk’aq yachaypi kachkanki, ima llamkanakuyta wakichiyta munanki,',
-        interes: 'Wakichisqa llamkaykuna, ayninkuykuna utaq llamkanakuna, yanapay.',
+        perfil: 'Mayqan ñiqinpichus yachakuchkanki utaq maykamachus yachakurqanki, ruraspa yachakuypi utaq huñunakuypi imatachus wakichiyta munanki,',
+        interes: 'Llamk’aykunatawan huñunakuykunatawan wakichiy, kitikunatawan rimaqkunatawan tarinapaq masikunawan rimanakuy utaq llamk’anakunata rakiy, makinakunawan yanapay.',
       },
     },
   },

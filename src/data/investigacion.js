@@ -1,31 +1,42 @@
+// Las denominaciones especializadas en quechua son propuestas descriptivas de QPerú.
 export const lineasInvestigacion = [
   {
     id: 'machine-learning',
     nombre: 'Quantum Machine Learning',
+    nombreQu: 'Kuantika makinap yachakuynin',
+    qu: ['Khipurakunata kuantika kaykunawan rikuchiy', 'Tupunkuna t’ikrakuq rikch’anakuna', 'Kuantika ukhunchasqa yachakuy', 'T’inkisqa siq’ikunapaq kuantika llikakuna (QGNN)', 'Kernel nisqawan llamk’ay', 'Musuq khipurakunata paqarichiq rikch’anakuna', 'Kumputarurap kallpanta mana usuchispa llamk’ay'],
     es: ['Representaciones cuánticas de datos', 'Modelos variacionales', 'Aprendizaje profundo cuántico', 'Quantum Graph Neural Networks — QGNNs', 'Métodos de kernels', 'Modelos generativos', 'Eficiencia de recursos computacionales'],
     en: ['Quantum data representations', 'Variational models', 'Quantum deep learning', 'Quantum Graph Neural Networks — QGNNs', 'Kernel methods', 'Generative models', 'Computational resource efficiency'],
   },
   {
     id: 'cryptography',
     nombre: 'Quantum Cryptography & Security',
+    nombreQu: 'Kuantika pakasqa qillqaywan hark’aywan',
+    qu: ['Kuantika pakasqa qillqanapaq kamachikuykuna', 'Kuantika kumputaruramantapas qillqasqata hark’ay', 'Churasqa llamk’anakunap allin hark’asqa kaynin', 'Willanakunata waqaychanapaq llamk’anakuna'],
     es: ['Protocolos criptográficos cuánticos', 'Criptografía poscuántica', 'Seguridad de implementaciones', 'Tecnologías para la protección de información'],
     en: ['Quantum cryptographic protocols', 'Post-quantum cryptography', 'Implementation security', 'Information protection'],
   },
   {
     id: 'algorithms',
     nombre: 'Quantum Algorithms & Computing',
+    nombreQu: 'Kuantika kumputasyunwan ñiqichasqa ruraykunawan',
+    qu: ['Kuantika kumputasyunwan aswan allinta akllay', 'Maskhanapaq ñiqichasqa ruraykuna', 'Kuantika kayta yachapayay', 'Kumputarurawan khipurakunata llamk’ay', 'Kamachiykunata makinap unanchananman t’ikray', 'Pantasqakunata allichay'],
     es: ['Optimización cuántica', 'Algoritmos de búsqueda', 'Simulación cuántica', 'Procesamiento computacional', 'Compilación', 'Corrección de errores'],
     en: ['Quantum optimization', 'Search algorithms', 'Quantum simulation', 'Computing', 'Compilation', 'Error correction'],
   },
   {
     id: 'foundations',
     nombre: 'Quantum Information & Foundations',
+    nombreQu: 'Kuantika willanap tiqsinkuna',
+    qu: ['Kuantika willanamanta yachay', 'Kuantika kaykunap t’inkisqa kaynin', 'Kuantika tupuykuna', 'Kuantika willana ñankuna', 'Kuantika hukllachasqa kaypa chinkaynin', 'Ñawrayupap, isikap tiqsinkuna'],
     es: ['Teoría de la información cuántica', 'Entrelazamiento', 'Mediciones cuánticas', 'Canales cuánticos', 'Decoherencia', 'Fundamentos matemáticos y físicos'],
     en: ['Quantum information theory', 'Entanglement', 'Quantum measurements', 'Quantum channels', 'Decoherence', 'Mathematical and physical foundations'],
   },
   {
     id: 'networks',
     nombre: 'Quantum Communication & Networks',
+    nombreQu: 'Kuantika willanakuywan llikakunawan',
+    qu: ['Kuantika willanakunapaq kamachikuykuna', 'T’inkisqa kuantika kaykunata rakiy', 'Kuantika kutichiqkuna', 'QKD llikakuna', 'Llikakunap llamk’ayninta yachapayay', 'Kuantika internetpaq llamk’anakuna'],
     es: ['Protocolos de comunicación cuántica', 'Distribución de entrelazamiento', 'Repetidores cuánticos', 'Redes QKD', 'Simulación de redes', 'Infraestructura para el internet cuántico'],
     en: ['Quantum communication protocols', 'Entanglement distribution', 'Quantum repeaters', 'QKD networks', 'Network simulation', 'Quantum internet infrastructure'],
   },
@@ -33,6 +44,7 @@ export const lineasInvestigacion = [
 
 export const textosInvestigacion = {
   es: {
+    explorador: 'Explorador de Investigación',
     presentacion: [
       'El Área de Investigación de QPerú tiene como propósito promover el desarrollo de investigación científica en computación, información y tecnologías cuánticas, mediante el trabajo colaborativo de estudiantes, profesionales e investigadores.',
       'Sus actividades comprenden la formulación de proyectos, el estudio de problemas científicos, el desarrollo de métodos y herramientas computacionales, la evaluación experimental y la difusión de resultados.',
@@ -47,6 +59,7 @@ export const textosInvestigacion = {
     contacto: 'Correo institucional de QPerú para consultas sobre investigación y colaboración.',
   },
   en: {
+    explorador: 'Research explorer',
     presentacion: [
       'The QPerú Research area promotes scientific research in quantum computing, information, and technologies through collaboration among students, professionals, and researchers.',
       'Its activities include designing projects, studying scientific problems, developing computational methods and tools, conducting experimental evaluations, and sharing results.',
@@ -59,5 +72,20 @@ export const textosInvestigacion = {
     cargos: ['Research Director', 'Deputy Research Director'],
     colabora: 'To propose a research collaboration or get to know the QPerú community, contact us through our institutional email.',
     contacto: 'QPerú’s institutional email for inquiries about research and collaboration.',
+  },
+  qu: {
+    explorador: 'K’uskiy t’aqakunata riqsina',
+    presentacion: [
+      'QPerúp K’uskiy t’aqanpiqa yachakuqkuna, kamayuqkuna, k’uskiqkunapas kuskam llamk’ayku. Kuantika kumputasyunta, kuantika willanata, kuantika llamk’anakunatapas ñiqichasqa yachaywan k’uskinapaqmi kallpachayku.',
+      'Llamk’aykunata wakichiyku, ñiqichasqa yachaypi sasachakuykunata k’uskiyku, kumputarurawan llamk’anapaq ñankunatawan llamk’anakunatawan rurayku. Yanaykuspa chaninchayku, chaymanta ima lluqsisqantapas ch’iqichiyku.',
+      'Piruwpi aswan allinta k’uskiyta yachanankupaqmi yanapayku. K’uskiq huñukunawan, qullana yachay wasikunawan, kamayuq yachay wasikunawan, kuantika llamk’anakunamanta yachayta munaq huñukunawanpas yachayniykuta rakinakuyta munayku.',
+    ],
+    indice: 'K’uskiy t’aqap kaqninkuna',
+    agenda: 'QPerúpiqa pichqa t’aqapim k’uskiyku.',
+    proyectos: 'Kay t’aqap llamk’ayninkunata, ñawparisqankunata, lluqsichisqan qillqasqakunatapas manaraqmi llapaman riqsichiykuchu.',
+    metodo: ['Llamk’aykunata wakichiy, ñiqichasqa yachaypi sasachakuykunata k’uskiy', 'Kumputarurawan llamk’anapaq ñankunatawan llamk’anakunatawan ruray', 'Yanaykuspa chaninchay', 'Lluqsisqakunata ch’iqichiy'],
+    cargos: ['K’uskiy t’aqap umalliqnin', 'K’uskiy t’aqap umalliqninpa yanapaynin'],
+    colabora: 'Kuska k’uskiyta yuyaychayta utaq QPerú aylluta riqsiyta munaspaqa, aylluykup llika chaskinman qillqamuwayku.',
+    contacto: 'K’uskiymanta utaq kuska llamk’aymanta tapukunaykipaq QPerúp llika chaskin.',
   },
 }

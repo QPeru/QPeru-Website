@@ -164,11 +164,11 @@ export const AREAS = [
     id: 'academica',
     nombre: 'Asuntos Académicos',
     nombreEn: 'Academic Affairs',
-    nombreQu: 'Yachachiy masiy', // REVISAR
+    nombreQu: 'Yachachiy',
     simbolo: 'λ',
     lema: 'Educación · Formación · Mentoría',
     lemaEn: 'Education · Training · Mentorship',
-    lemaQu: 'Yachachiy · Yachakuy · Yanapay', // REVISAR
+    lemaQu: 'Yachachiy · Yachakuy · Pusay',
     color: '#D4A017',
     director: 'nicole',
     subdirector: 'dennis',
@@ -177,11 +177,11 @@ export const AREAS = [
     id: 'investigacion',
     nombre: 'Investigación',
     nombreEn: 'Research',
-    nombreQu: 'Yachay', // REVISAR
+    nombreQu: 'K’uskiy',
     simbolo: '∇',
     lema: 'Investigación científica · Innovación · Colaboración',
     lemaEn: 'Scientific Research · Innovation · Collaboration',
-    lemaQu: 'Yachay · Musuqchay · Ayninkuy', // REVISAR
+    lemaQu: 'Ñiqichasqa yachayta k’uskiy · Musuqyachiy · Kuska llamk’ay',
     color: '#DC3545',
     director: 'marco',
     subdirector: 'marino',
@@ -190,11 +190,11 @@ export const AREAS = [
     id: 'relaciones',
     nombre: 'Relaciones Públicas',
     nombreEn: 'Public Relations',
-    nombreQu: 'Rimanakuykuna', // REVISAR
+    nombreQu: 'Llaqtawan rimanakuy',
     simbolo: '∪',
     lema: 'Alianzas · Networking · Relaciones institucionales',
     lemaEn: 'Partnerships · Networking · Institutional Relations',
-    lemaQu: 'Ayni · Rimanakuy · Kamachiy', // REVISAR
+    lemaQu: 'Ayni · Riqsinakuy · Huñukunawan rimanakuy',
     color: '#8B5CF6',
     director: 'jimena',
     subdirector: null,
@@ -203,11 +203,11 @@ export const AREAS = [
     id: 'legal',
     nombre: 'Asuntos Legales',
     nombreEn: 'Legal Affairs',
-    nombreQu: 'Yupaychay masiy', // REVISAR
+    nombreQu: 'Kamachiy simikuna',
     simbolo: '§',
     lema: 'Cumplimiento · Ética · Protección de datos',
     lemaEn: 'Compliance · Ethics · Data Protection',
-    lemaQu: 'Kamachiy · Yupaychay · Yachay rikuchiy', // REVISAR
+    lemaQu: 'Kamachikuykunata hunt’ay · Chanin ruray · Khipurakunata waqaychay',
     color: '#2563EB',
     director: 'adriana',
     subdirector: 'ariana',
@@ -220,7 +220,7 @@ export const AREAS = [
     simbolo: 'α',
     lema: 'Comunicaciones · Marca · Difusión',
     lemaEn: 'Communications · Branding · Public Outreach',
-    lemaQu: 'Chaninchay · Suti · Rimanchik', // REVISAR
+    lemaQu: 'Willanakuy · Unancha · Ch’iqichiy',
     color: '#F59A23',
     director: 'fabian',
     subdirector: 'meily',
@@ -229,14 +229,14 @@ export const AREAS = [
     id: 'operaciones',
     nombre: 'Operaciones y Logística',
     nombreEn: 'Operations & Logistics',
-    nombreQu: 'Ruray chakiy', // REVISAR
+    nombreQu: 'Ruraykunata wakichiy',
     simbolo: '⊗',
     // ids de PEOPLE que aparecen en "Miembros importantes" (sección de la
     // página del área). Vacío hasta que QPerú pase los nombres.
     destacados: [],
     lema: 'Eventos · Infraestructura · Recursos',
     lemaEn: 'Event Management · Infrastructure · Resource Coordination',
-    lemaQu: 'Llamkanakuy · Wasikuna · Apachiy', // REVISAR
+    lemaQu: 'Huñunakuykuna · Llamk’ana wasikuna · Yanapakuqkunata huñuy',
     color: '#16A085',
     director: 'dire',
     subdirector: 'jarem',

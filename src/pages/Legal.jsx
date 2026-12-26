@@ -5,8 +5,6 @@ import DetalleArea, { EquipoArea, ListaArea } from '../components/DetalleArea'
 import { CeramicasTiahuanaco, FiguraTiahuanaco, GuardaTiahuanaco, PuertaDelSol, VasijaTiahuanaco, VasoTiahuanaco } from '../components/ArteTiahuanaco'
 import './Legal.css'
 
-const asunto = '(Asuntos Legales)'
-
 function Pilares({ texto }) {
   return <table className="legal-pilares">
     <caption><h3>{texto.pilares}</h3></caption>
@@ -25,6 +23,7 @@ export default function Legal({ area }) {
   const { lang } = useLanguage()
   const idioma = textosLegal[lang] ? lang : 'es'
   const texto = textosLegal[idioma]
+  const asunto = idioma === 'qu' ? `(${area.nombreQu})` : '(Asuntos Legales)'
   const { participa, contacto } = seccionesParticipacion(area, idioma, {
     invitacion: <p><strong>{texto.invitacion}</strong></p>,
     postula: texto.postula,

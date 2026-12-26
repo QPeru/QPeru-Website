@@ -25,14 +25,13 @@ function ExploradorDiferido({ idioma }) {
   }, [])
 
   return <section id="explorador-investigacion" className="investigacion-explorador" ref={contenedor} tabIndex={-1}
-    aria-label={idioma === 'en' ? 'Research explorer' : 'Explorador de Investigación'}>
+    aria-label={textosInvestigacion[idioma].explorador}>
     {visible && <Suspense fallback={null}><Explorador idioma={idioma} lineas={lineasInvestigacion} /></Suspense>}
   </section>
 }
 
 export default function Investigacion({ area }) {
-  const { lang } = useLanguage()
-  const idioma = lang === 'en' ? 'en' : 'es'
+  const { lang: idioma } = useLanguage()
   const texto = textosInvestigacion[idioma]
 
   const { participa } = seccionesParticipacion(area, idioma, {
@@ -46,8 +45,8 @@ export default function Investigacion({ area }) {
     'areas-investigacion': <>
       <p>{texto.agenda}</p>
       <ul className="detalle-area__lineas">
-        {lineasInvestigacion.map(({ id, nombre, [idioma]: temas }) => (
-          <LineaArea key={id} titulo={<span lang="en">{nombre}</span>}>
+        {lineasInvestigacion.map(({ id, nombre, nombreQu, [idioma]: temas }) => (
+          <LineaArea key={id} titulo={<span lang={idioma === 'qu' ? 'qu' : 'en'}>{idioma === 'qu' ? nombreQu : nombre}</span>}>
             <ul>{temas.map((tema) => <li key={tema}>{tema}</li>)}</ul>
           </LineaArea>
         ))}
@@ -67,9 +66,9 @@ export default function Investigacion({ area }) {
     'nuestro-rol': <PiezasChavin />,
     'areas-investigacion': <PiezasChavin individual />,
   }
-  const secciones = seccionesInvestigacion.map(([id, es, en, icono]) => ({
+  const secciones = seccionesInvestigacion.map(({ id, icono, [idioma]: titulo }) => ({
     id,
-    titulo: idioma === 'en' ? en : es,
+    titulo,
     icono,
     contenido: apartados[id],
     figura: figuras[id],

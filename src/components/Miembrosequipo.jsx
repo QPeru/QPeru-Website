@@ -41,19 +41,17 @@ const TXT = {
     linkedin: 'LinkedIn of',
     github: 'GitHub of',
   },
-  // ── Quechua sureño unificado (Qhichwa) — BORRADOR, requiere revisión
-  // nativa. Términos dudosos marcados en docs/quechua/glosario.md. ──
   qu: {
-    fundadores: { t: 'QPeru Qallariqkuna', s: 'QPeru qallariy ñawpaq' }, // REVISAR
-    board: { t: 'QPeru Leadership Board', s: 'Hatun kamachiy, llapan kananchik' }, // REVISAR
-    coord: { t: 'Sinami kamachiqkuna', s: 'Sinamipa hatun kanan kikin' }, // REVISAR
-    core: { t: 'Kikin llamkakuna', s: 'Sinamiman mana kanqan kikin' }, // REVISAR
-    vacante: 'Mana kanqa', // REVISAR
-    rolFund: 'Qallariq', // REVISAR
-    rolBoard: 'Leadership Board', // préstamo
-    rolDir: 'Kamachiq', // REVISAR
-    rolSub: 'Kamachiq huk', // REVISAR
-    rolCore: 'Kikin llamkaq', // REVISAR
+    fundadores: { t: 'QPerúta kuska qallarichiqkuna', s: 'QPerúp qallariynin, aypanan ima' },
+    board: { t: 'QPerúp umalliqninkuna', s: 'Llapan llamk’aykunata pusaqkuna, tinkuchiqkuna' },
+    coord: { t: 'Llamk’ay t’aqakunata tinkuchiqkuna', s: 'Sapa t’aqap umalliqninkunawan llamk’aq masinkunawan' },
+    core: { t: 'Sapa kuti llamk’aq masikuna', s: 'Mana huk t’aqallapi llamk’aqkuna' },
+    vacante: 'Manaraqmi pipas kanchu',
+    rolFund: 'Kuska qallarichiq',
+    rolBoard: 'Umalliq huñupi kaq',
+    rolDir: 'Umalliq',
+    rolSub: 'Umalliqpa yanapaynin',
+    rolCore: 'Sapa kuti llamk’aq masi',
     linkedin: 'LinkedIn',
     github: 'GitHub',
   },

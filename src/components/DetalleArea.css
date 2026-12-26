@@ -31,6 +31,7 @@
 }
 
 .detalle-area p { margin: 0; }
+.detalle-area:lang(qu) { overflow-wrap: anywhere; }
 .detalle-area a { color: inherit; }
 .detalle-area :is(a, button, summary):focus-visible {
   outline: 2px solid var(--detalle-ambar);

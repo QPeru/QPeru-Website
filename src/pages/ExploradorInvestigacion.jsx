@@ -37,6 +37,23 @@ const interfaz = {
     leer: 'Read article', doi: 'View DOI', arxiv: 'View arXiv', pdf: 'View PDF', copiar: 'Copy citation', copiado: 'Citation copied', errorCopia: 'Could not copy the citation.',
     palabras: 'Keywords', metodos: 'Methods', relaciones: 'Related subareas',
   },
+  qu: {
+    etiqueta: 'K’uskiy t’aqakuna', titulo: 'K’uskiy t’aqakunata', enfasis: 'riqsiy',
+    descripcion: 'Kay siq’ipi k’uskiy t’aqakunata, huch’uy t’aqakunata, qillqasqakunatapas akllay, imayna t’inkisqa kasqankuta qhawanaykipaq.',
+    buscar: 'T’aqata, huch’uy t’aqata utaq qillqasqata maskhay', pista: 'T’aqa, qillqasqa…', resultados: 'Maskhaspa tarisqakuna', sinResultados: 'Manam maskhasqaykita tariykuchu.',
+    todas: 'Llapan t’aqakuna', todos: 'Llapan qillqasqakuna', vista: 'Imayna qhawana', grafo: 'Siq’i', lista: 'Sinri',
+    presentar: 'Rikuchiy', anterior: 'Ñawpaq', siguiente: 'Qhipa', pausar: 'Sayachiy', reanudar: 'Purichillay', salir: 'Rikuchiymanta lluqsiy',
+    cerrar: 'Willanata wichq’ay', inspector: 'K’uskiymanta willana', subareas: 'Huch’uy t’aqakuna', articulos: 'Qillqasqakuna', explorar: 'T’aqata riqsiy',
+    vacio: 'Kay k’uskiy t’aqapiqa manaraqmi qillqasqakunata churaykuchu',
+    sinFiltrados: 'Manam akllasqaykiman hina qillqasqakuna kanchu.', areaDe: 'K’uskiy t’aqa',
+    escena: 'Titicaca quchapi tuturamanta rurasqa wat’akuna, ñankunawan t’inkisqa.',
+    camara: 'Kuyuchina pacha t’iktusqa. Hatunyachinapaq iskay ruk’anaykita t’aqay, huch’uyyachinapaqtaq huñuy. Pantallapi aysay utaq trackpad nisqapi iskay ruk’anaykiwan kuyuchiy. Wach’ikunawan kuyuchiy, 0 ñit’inawanqa hunt’ata qhaway.',
+    inicio: 'Chawpi wat’aman kutiy',
+    leyenda: 'Unanchakuna', conexion: 'Tutura ñan', credito: 'Uros ayllup kawsayninman hina siq’isqa. Unanchaqa Wikimedia Commons nisqamanta.',
+    tipos: { root: 'Chawpi wat’a', 'research-area': 'K’uskiy t’aqa', subarea: 'Huch’uy k’uskiy t’aqa', article: 'K’uskiymanta qillqasqa' },
+    leer: 'Qillqasqata ñawinchay', doi: 'DOI nisqata qhaway', arxiv: 'arXiv nisqapi maskhay', pdf: 'PDF nisqata qhaway', copiar: 'Pukyumanta willanata kikinchay', copiado: 'Willana kikinchasqaña', errorCopia: 'Manam willanata kikinchayta atikurqanchu.',
+    palabras: 'Kuraq simikuna', metodos: 'Llamk’ay ñankuna', relaciones: 'T’inkisqa huch’uy t’aqakuna',
+  },
 }
 
 function Orbita() {
@@ -58,7 +75,7 @@ function Leyenda({ texto }) {
   </details>
 }
 
-const normalizar = (valor) => String(valor).normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
+const normalizar = (valor) => String(valor).normalize('NFD').replace(/[\p{Diacritic}’'ʼ]/gu, '').toLowerCase()
 
 function coincide(nodo, consulta) {
   const { authors, year, keywords } = nodo.metadata || {}
@@ -68,7 +85,7 @@ function coincide(nodo, consulta) {
 function ListaNodos({ nodos, elegir, seleccionado }) {
   return <ul className="rex-lista-nodos">{nodos.map((nodo) => <li key={nodo.id}>
     <button type="button" aria-pressed={seleccionado?.id === nodo.id} onClick={() => elegir(nodo)}>
-      <IconoExplorador nombre={nodo.icon} /><span lang={nodo.type === 'research-area' ? 'en' : undefined}>{nodo.title}</span>
+      <IconoExplorador nombre={nodo.icon} /><span lang={nodo.lang}>{nodo.title}</span>
     </button>
   </li>)}</ul>
 }
@@ -86,10 +103,10 @@ function Inspector({ texto, grafo, seleccionado, area, expandido, mostrarArticul
   return <aside className="rex-inspector" aria-label={texto.inspector}>
     <header>
       <span className="rex-icono-inspector"><IconoExplorador nombre={seleccionado.icon} /></span>
-      <h3 lang={seleccionado.type === 'research-area' ? 'en' : undefined}>{seleccionado.title}</h3>
+      <h3 lang={seleccionado.lang}>{seleccionado.title}</h3>
       <button type="button" className="rex-cerrar" aria-label={texto.cerrar} onClick={cerrar}><IconoExplorador nombre="close" /></button>
     </header>
-    {subarea && <p className="rex-contexto">{texto.areaDe} · <span lang="en">{area.title}</span></p>}
+    {subarea && <p className="rex-contexto">{texto.areaDe} · <span lang={area.lang}>{area.title}</span></p>}
     {seleccionado.description && <p>{seleccionado.description}</p>}
     {articulo ? <>
       {metadata.authors && <p>{metadata.authors.join(', ')}</p>}
@@ -283,7 +300,7 @@ export default function ExploradorInvestigacion({ idioma, lineas }) {
     <div className="rex-herramientas">
       <form role="search" className="rex-buscador" onSubmit={(event) => { event.preventDefault(); if (resultados[0]) elegirResultado(resultados[0]) }}>
         <IconoExplorador nombre="search" />
-        <input ref={buscador} type="search" autoComplete="off" value={consulta} aria-label={texto.buscar} placeholder={texto.buscar}
+        <input ref={buscador} type="search" autoComplete="off" value={consulta} aria-label={texto.buscar} placeholder={texto.pista || texto.buscar}
           aria-controls={consulta.trim() ? 'rex-resultados' : undefined}
           onChange={(event) => { pausar(); setConsulta(event.target.value) }} />
         {consulta.trim() && <div className="rex-resultados" id="rex-resultados" aria-label={texto.resultados}>
@@ -297,7 +314,7 @@ export default function ExploradorInvestigacion({ idioma, lineas }) {
         else { pausar(); reiniciar() }
       }}>
         <option value="">{texto.todas}</option>
-        {grafo.areas.map(({ id, title }) => <option key={id} value={id} lang="en">{title}</option>)}
+        {grafo.areas.map(({ id, title, lang }) => <option key={id} value={id} lang={lang}>{title}</option>)}
       </select>
       <select aria-label={texto.todos} value={filtroArticulo} disabled={opcionesArticulo.length === 0}
         onChange={(event) => { pausar(); setFiltroArticulo(event.target.value) }}>
@@ -323,7 +340,7 @@ export default function ExploradorInvestigacion({ idioma, lineas }) {
       {vista === 'grafo' ? <EscenarioTiticaca grafo={grafo} etiquetas={texto} seleccionado={seleccionado} area={area} ruta={ruta}
         expandido={expandido} documentos={nodosDocumento} elegir={elegir} reiniciar={() => { setFiltroArea(''); reiniciar() }} pausar={pausar} /> : <div className="rex-listado">
         {areasDisponibles.map((nodo) => <details key={nodo.id} open={nodo.id === rama && expandido}>
-          <summary lang="en">{nodo.title}</summary>
+          <summary lang={nodo.lang}>{nodo.title}</summary>
           <p>{nodo.description}</p>
           <button type="button" className="rex-ver-area" onClick={() => elegir(nodo)}>{texto.areaDe}<IconoExplorador nombre="right" /></button>
           <ListaNodos nodos={nodo.subareas} elegir={elegir} seleccionado={seleccionado} />

@@ -9,8 +9,12 @@
   scroll-margin-top: 1.25rem;
 }
 
-@media (570px < width < 1200px) {
-  #area-academica .detalle-area__indice-amplio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#area-academica-recursos .detalle-area__enlace {
+  min-height: 44px;
+  gap: .35em;
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.1;
 }
 
 /* Los cordones se anclan a los separadores existentes, fuera del flujo. */

@@ -12,7 +12,6 @@ const iconos = {
   avances: 'M3 21h18M5 17v-4h3v4m3 0v-8h3v8m3 0V5h3v12M4 9l5-4 4 1 5-4',
   metodo: 'M9 3h6m-5 0v8l-5 7a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-7V3M8 15h8m-5 3h.01m3-2h.01',
   formacion: 'm2 9 10-5 10 5-10 5L2 9Zm4 2v6c4 3 8 3 12 0v-6m4-2v7',
-  talleres: 'M3 3h18v13H3zM6 20l3-4m9 4-3-4M7 12l3-3 3 2 4-5',
   recursos: 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14',
   equipo: 'M15 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2m18 0v-2a4 4 0 0 0-3-4m-3-11a4 4 0 0 1 0 8M13 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
   colabora: 'm2 12 4-6 3 1m13 5-4-6-3 1m-6 2 2-2 3 0 5 5a2 2 0 0 1-2 3l-3-3m-9 0 6 6a2 2 0 0 0 3-1 2 2 0 0 0 3-2m-7 2 2-2m-5-1 2-2m1 6 2-2',
@@ -35,12 +34,6 @@ export function Ancla({ id, className, children }) {
       apartado.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
     }
   }}>{children}</Link>
-}
-
-export function Flecha() {
-  return <svg width="23" height="20" viewBox="0 0 24 20" fill="none" aria-hidden="true">
-    <path d="M3 10h17m-7-7 7 7-7 7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
 }
 
 function Indice({ etiqueta, secciones }) {

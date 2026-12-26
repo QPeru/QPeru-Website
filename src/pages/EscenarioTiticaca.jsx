@@ -99,7 +99,7 @@ function Isla({ nodo, seleccionado, atenuado, elegir, etiqueta }) {
         : <img className="rex-isla-arte" src={`${asset}isla-${nodo.arte || 'subarea'}.webp`} alt="" draggable="false" />}
       {nodo.type === 'root' && <span className="rex-mastil"><img src={`${asset}pabellon-peru.svg`} width="54" height="36" alt="" draggable="false" /></span>}
     </span>
-    <span className="rex-isla-etiqueta" lang={nodo.type === 'research-area' ? 'en' : undefined}>
+    <span className="rex-isla-etiqueta" lang={nodo.lang}>
       <span><IconoExplorador nombre={nodo.icon} /></span>{nodo.title}
     </span>
   </button>

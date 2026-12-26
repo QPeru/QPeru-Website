@@ -1,10 +1,9 @@
 import { useEffect } from 'react'
-import { Link } from 'react-router-dom'
 import { seccionesParticipacion } from '../components/ParticipacionArea'
 import { useLanguage } from '../context/LanguageContext'
 import { textosAcademica } from '../data/academica'
 import { socialLinks } from '../data/socialLinks'
-import DetalleArea, { EquipoArea, Flecha, LineaArea } from '../components/DetalleArea'
+import DetalleArea, { EquipoArea, LineaArea } from '../components/DetalleArea'
 import { cargosDeArea } from '../components/Miembrosequipo'
 import QuipuAcademico, { QuipuAbanico } from '../components/QuipuAcademico'
 import { FiguraParacas, IlustracionParacas, MantoParacas, PaisajeParacas, VasijaParacas } from '../components/ArteParacas'
@@ -73,20 +72,18 @@ export default function Academica({ area }) {
       </>,
     },
     {
-      id: 'area-academica-talleres', icono: 'talleres', titulo: texto.talleres,
-      contenido: <ul className="detalle-area__lista">
-        <li><Link className="detalle-area__enlace" to="/noticias/computacion-cuantica-utec">{texto.utec}<Flecha /></Link></li>
-        <li><Link className="detalle-area__enlace" to="/noticias/qiskit-fall-fest-tres-stages">{texto.festival}<Flecha /></Link></li>
-      </ul>,
-    },
-    {
       id: 'area-academica-recursos', icono: 'recursos', titulo: texto.recursos,
       figura: <IlustracionParacas />,
       contenido: <>
         <p>{texto.materiales}</p>
         <div className="detalle-area__enlaces">
-          {recursos.map(({ id, href, label }) => (
-            <a key={id} className="detalle-area__enlace" href={href} target="_blank" rel="noopener noreferrer">{label}<Flecha /></a>
+          {recursos.map(({ id, href, label, path }) => (
+            <a key={id} className="detalle-area__enlace" href={href} target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" width="1.5em" height="1.5em" fill="currentColor" fillRule="evenodd" aria-hidden="true">
+                <path d={path} />
+              </svg>
+              {label}
+            </a>
           ))}
         </div>
       </>,

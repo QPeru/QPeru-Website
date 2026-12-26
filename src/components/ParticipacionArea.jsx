@@ -21,13 +21,13 @@ const etiquetas = {
     subdirector: 'Deputy director',
   },
   qu: {
-    participa: 'Kuska llamkasun',
-    postular: area => `${area.nombreQu}man qillqakuy`,
-    pendiente: 'Qillqakunaqa manaraqmi kanchu.',
+    participa: 'Kuska llamk’asunchik',
+    postular: area => `${area.nombreQu} t’aqaman qillqakuy`,
+    pendiente: 'Manaraqmi suti qillqana raphi kanchu.',
     contacto: 'Rimanakuy',
-    correoPendiente: 'Kay sinamipa correon manaraqmi takyachisqachu.',
-    director: 'Kamachiq',
-    subdirector: 'Kamachiq huk',
+    correoPendiente: 'Kay t’aqap llika chaskinqa manaraqmi takyachisqachu.',
+    director: 'Umalliq',
+    subdirector: 'Umalliqpa yanapaynin',
   },
 }
 
@@ -49,12 +49,11 @@ function Postulacion({ area, texto }) {
 }
 
 function GuiaPostulacion({ area, idioma }) {
-  const lang = guiasPostulacion[idioma]?.areas[area.id] ? idioma : 'es'
-  const guia = guiasPostulacion[lang]
+  const guia = guiasPostulacion[idioma]
   const detalle = guia.areas[area.id]
   if (!detalle) return null
 
-  return <ul className="detalle-area__lineas detalle-area__guia" lang={lang}>
+  return <ul className="detalle-area__lineas detalle-area__guia" lang={idioma}>
     <LineaArea titulo={<span>{guia.titulo}</span>}>
       <ol className="detalle-area__metodo">
         <li><strong>{guia.datos}.</strong> {guia.basicos}</li>

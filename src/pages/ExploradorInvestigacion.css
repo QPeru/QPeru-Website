@@ -371,6 +371,7 @@
   .rex-encabezado { margin-bottom: .95rem; }
   .rex-herramientas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .42rem; }
   .rex-herramientas select { width: 100%; padding-inline: .38rem; font-size: .76rem; }
+  .rex:lang(qu) .rex-herramientas select { grid-column: 1 / -1; max-width: none; }
   .rex-buscador { grid-column: 1 / -1; }
   .rex-vistas { min-width: 0; gap: .25rem; }
   .rex-vistas button, .rex-herramientas .rex-presentar { padding-inline: .38rem; font-size: .78rem; }
@@ -388,6 +389,11 @@
   .rex-isla-etiqueta span { width: 1rem; height: 1rem; }
   .rex-isla-etiqueta svg { width: .63rem; height: .63rem; }
   .rex-isla--subarea .rex-isla-etiqueta { max-width: 4.9rem; font-size: .59rem; }
+  /* El texto aglutinado necesita más ancho y separación de la isla central. */
+  .rex:lang(qu) .rex-mundo { inset-inline: .5rem; }
+  .rex:lang(qu) .rex-isla--root { top: 57%; width: 6rem; height: 3.8rem; }
+  .rex:lang(qu) .rex-isla--research-area .rex-isla-etiqueta span { display: none; }
+  .rex:lang(qu) .rex-isla-etiqueta { text-wrap: balance; text-align: center; }
   .rex-lateral { display: flex; }
   .rex-lateral .rex-leyenda { align-self: start; }
   .rex-inspector { width: 100%; }

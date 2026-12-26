@@ -1,0 +1,117 @@
+.boceto-articulos {
+  --tenue: color-mix(in srgb, var(--text) 68%, var(--fondo));
+  --ancho-articulos: min(100% - 2.5rem, 84%, 74rem);
+  font: 400 1rem/1.5 'DM Sans', var(--f-body);
+}
+
+.boceto-articulos header {
+  position: relative;
+  --evento-serif: Georgia, 'Times New Roman', serif;
+}
+
+.boceto-articulos:lang(qu) .ev > .ev-hero--archivo .ev-hero__titulo {
+  font-size: clamp(1.95rem, 5.2vw, 5rem);
+  max-width: 100%;
+}
+
+.boceto-articulos:lang(qu) .boceto-tarjeta {
+  overflow-wrap: anywhere;
+}
+
+.boceto-articulos .ev > .ev-hero--archivo .ev-hero__plano img {
+  object-position: 86% 57%;
+  filter: sepia(.62) saturate(1.45) contrast(1.24);
+}
+
+/* El fundido de la fotografía queda detrás del título y fuera de las tarjetas. */
+.boceto-articulos .ev-hero__escena::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 57% 0 0;
+  background: linear-gradient(transparent, var(--ev-fondo) 98%);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  mask-image: linear-gradient(transparent, #000 80%);
+}
+
+.boceto-creditos {
+  position: absolute;
+  z-index: 2;
+  right: calc((100% - var(--ancho-articulos)) / 2);
+  bottom: 0;
+  padding-block: .45rem;
+  font-size: .75rem;
+  color: var(--tenue);
+  text-underline-offset: .2em;
+}
+
+.boceto-lista {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.3rem, 2.2vw, 2rem);
+  width: var(--ancho-articulos);
+  margin: clamp(1.25rem, 2.5vw, 2.2rem) auto clamp(4rem, 8vw, 7rem);
+}
+
+.boceto-tarjeta {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: var(--surface);
+  border-radius: .35rem;
+  overflow: hidden;
+}
+
+.boceto-imagen {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2;
+  object-fit: cover;
+}
+.boceto-imagen[data-geoglifo] { filter: brightness(.82) contrast(1.45); }
+.boceto-tarjeta:first-child img { object-position: center 96%; }
+
+.boceto-cuerpo {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  padding: clamp(1.25rem, 2vw, 1.85rem);
+}
+
+.boceto-tarjeta h2 {
+  margin: 0;
+  font: 700 clamp(1.5rem, 1.95vw, 1.8rem)/1.09 var(--f-display);
+  letter-spacing: -.02em;
+}
+
+.boceto-tarjeta p {
+  margin: .75rem 0 1.3rem;
+  font-size: .94rem;
+  color: var(--tenue);
+  font-style: italic;
+}
+
+.boceto-tarjeta button {
+  margin-top: auto;
+  padding: .46rem 1.15rem;
+  border: 0;
+  border-radius: 2rem;
+  font: 600 .85rem/1.4 'DM Sans', var(--f-body);
+  color: #211807;
+  background: #e0b04a;
+  opacity: 1;
+  cursor: default;
+}
+
+@media (max-width: 1100px) {
+  .boceto-articulos { --ancho-articulos: min(100% - 3rem, 58rem); }
+  .boceto-lista { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 790px) {
+  .boceto-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 540px) {
+  .boceto-articulos { --ancho-articulos: min(100% - 2.5rem, 25rem); }
+  .boceto-lista { grid-template-columns: 1fr; }
+}

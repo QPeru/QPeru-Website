@@ -1,5 +1,6 @@
 import { useLanguage } from '../context/LanguageContext'
 import { localizarNoticia } from '../data/noticias'
+import { parrafosNoticia } from '../data/cuerposNoticias'
 import { crearFormatoFecha } from '../i18n/formatoFecha'
 import '../components/NoticiasSeccion.css'
 import './NoticiaDetalle.css'
@@ -44,7 +45,8 @@ function FotoNoticia({ foto, idioma, loading, coversHeader }) {
 export default function NoticiaDetalle({ noticia }) {
   const { lang, t } = useLanguage()
   const textos = t.noticiasSeccion
-  const { titulo, resumen, cuerpo, autor, cargo, area, idioma, categoria, fecha, foto, fotos, imagen, portada, portadaCompacta } = localizarNoticia(noticia, lang)
+  const contenido = localizarNoticia(noticia, lang)
+  const { titulo, resumen, autor, cargo, area, idioma, categoria, fecha, foto, fotos, imagen, portada, portadaCompacta } = contenido
   const formatoFecha = fecha && crearFormatoFecha(lang, {
     day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Lima',
   }).format(new Date(fecha))
@@ -53,7 +55,7 @@ export default function NoticiaDetalle({ noticia }) {
   const headerSet = portada
     ? (portadaCompacta ? `${portadaCompacta} 640w, ${portada} 1200w` : undefined)
     : photoSet(principal)
-  const parrafos = [cuerpo].flat().filter(Boolean)
+  const parrafos = parrafosNoticia(contenido)
   const cargoAutor = cargo || area
   const palabras = [resumen, ...parrafos].join(' ').trim().split(/\s+/u).filter(Boolean).length
   const minutos = Math.max(1, Math.ceil(palabras / 220))

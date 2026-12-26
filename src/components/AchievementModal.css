@@ -144,6 +144,14 @@ html:has(.achievement-modal[open]) { overflow: hidden; scrollbar-gutter: stable;
   letter-spacing: -.035em;
   text-transform: uppercase;
 }
+.achievement-modal:lang(qu) h2 {
+  max-width: 27ch;
+  margin-inline: auto;
+  font-size: clamp(1.55rem, 4.3vw, 3.1rem);
+  line-height: 1;
+  text-wrap: balance;
+}
+.achievement-modal:lang(qu) dt { overflow-wrap: anywhere; }
 .achievement-competencia { font: italic 400 clamp(.88rem, 1.75vw, 1.2rem)/1.4 Georgia, 'Times New Roman', serif; text-wrap: balance; }
 .achievement-organizador { color: var(--achievement-gris); font-size: .78rem; }
 .achievement-chakana { display: flex; align-items: center; justify-content: center; gap: .6rem; margin: .6rem auto .45rem; color: var(--achievement-oro); }

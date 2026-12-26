@@ -2,6 +2,7 @@
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
 import { localizarNoticia, NOTICIAS, rutaNoticia } from '../data/noticias'
+import { parrafosNoticia } from '../data/cuerposNoticias'
 import { crearFormatoFecha } from '../i18n/formatoFecha'
 import CampoEstelar from './CampoEstelar'
 import NoticiasPlaneta from './NoticiasPlaneta'
@@ -10,7 +11,7 @@ import './NoticiasSeccion.css'
 
 const ordenFecha = ({ fecha }) => fecha ? Date.parse(fecha) : Number.MIN_SAFE_INTEGER
 const NOTICIAS_ORDENADAS = [...NOTICIAS].sort((a, b) => ordenFecha(b) - ordenFecha(a))
-const normalizar = (texto) => texto.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim()
+const normalizar = (texto) => texto.normalize('NFD').replace(/\p{M}/gu, '').replace(/['ʼ]/gu, '’').toLowerCase().trim()
 
 const DERECHA = 'M4 12h15m-6-6 6 6-6 6'
 const CALENDARIO = 'M4 6h16v14H4zM4 10h16M8 4v4m8-4v4'
@@ -81,7 +82,7 @@ export default function NoticiasSeccion() {
     .map((noticia) => localizarNoticia(noticia, lang))
     .filter((noticia) => {
       if (!consulta) return true
-      const texto = normalizar([noticia.titulo, noticia.resumen, noticia.autor, noticia.cuerpo].flat().join(' '))
+      const texto = normalizar([noticia.titulo, noticia.resumen, noticia.autor, ...parrafosNoticia(noticia)].join(' '))
       return palabras.every((palabra) => texto.includes(palabra))
     })
 

@@ -3,8 +3,8 @@ import NoticiasSeccion from '../components/NoticiasSeccion'
 import { NOTICIAS, rutaNoticia } from '../data/noticias'
 
 // Página de Noticias (subíndice del menú "Blog").
-// Toda la maquetación vive en NoticiasSeccion.jsx y todo el contenido
-// editable en src/data/noticias.js; aquí solo se monta la sección.
+// La maquetación vive en NoticiasSeccion.jsx y los textos en
+// src/data/noticias.js y src/data/cuerposNoticias.js.
 export default function Noticias() {
   const [params] = useSearchParams()
   const slug = params.get('noticia')

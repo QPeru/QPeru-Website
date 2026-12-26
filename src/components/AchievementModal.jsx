@@ -20,6 +20,13 @@ const aviso = {
     noticias: 'View in news',
     cerrar: 'Close recognition',
   },
+  qu: {
+    etiqueta: 'Tiqsi muyupi yupaychasqa',
+    organizador: 'Wakichiq',
+    equipo: '¡Allin rurasqaykichikmanta kusikuyku!',
+    noticias: 'Musuq willakuyta ñawinchay',
+    cerrar: 'Yupaychayta wichq’ay',
+  },
 }
 
 const trazos = {
@@ -59,13 +66,12 @@ export default function AchievementModal({ reconocimiento }) {
   const cierre = useRef(null)
   const tituloId = useId()
   const competenciaId = useId()
-  const { lang } = useLanguage()
+  const { lang: idioma } = useLanguage()
   const { key: visita, hash } = useLocation()
   const tipoNavegacion = useNavigationType()
-  const idioma = lang === 'en' ? 'en' : 'es'
   const copy = aviso[idioma]
   const { id, activo, equipo, ranking, anio, competencia, organizador, imagenes, integrantes,
-    estadisticas, noticia } = reconocimiento
+    estadisticas, noticia } = { ...reconocimiento, ...reconocimiento[idioma] }
 
   useEffect(() => {
     if (!activo || hash) return

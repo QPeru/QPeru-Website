@@ -126,7 +126,7 @@
   overflow-wrap: anywhere;
 }
 
-.nt[lang="qu"] .nt-hero h1 { font-size: clamp(2.85rem, 6vw, 6.9rem); line-height: .87; }
+.nt[lang="qu"] .nt-hero h1 { font-size: min(12.4cqi, 6.9rem); line-height: .98; }
 
 .nt-hero__sub {
   max-width: 610px;
@@ -330,6 +330,7 @@
   color: var(--nt-suave);
   font-size: clamp(.88rem, .95vw, 1rem);
   line-height: 1.32;
+  overflow-wrap: anywhere;
 }
 
 .nt-card__abrir {

@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { seasonAt, untilMidnight } from '../src/seasons/calendar.js'
-import { tiempoParaConvocatoria } from '../src/data/participacionAreas.js'
+import { tiempoParaConvocatoria } from '../src/data/convocatoria.js'
 import { frameMonitor, initialLevel } from '../src/performance/quality.js'
 import { layers, motionProfile, reveals } from '../src/animations/animationConfig.js'
 

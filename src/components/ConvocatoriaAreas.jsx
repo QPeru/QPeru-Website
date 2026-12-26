@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { fechaConvocatoria, tiempoParaConvocatoria } from '../data/participacionAreas'
+import { fechaConvocatoria, tiempoParaConvocatoria } from '../data/convocatoria'
 
 export default function ConvocatoriaAreas({ copy }) {
   // El HTML prerenderizado reserva el espacio de los dígitos sin congelar una hora de compilación.

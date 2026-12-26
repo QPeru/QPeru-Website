@@ -1,7 +1,6 @@
 import { pixelRatio } from '../performance/quality'
 import { useEffect, useRef } from 'react'
 import CampoEstelar from './CampoEstelar'
-import { drawMachuPicchu } from './misionIlustraciones'
 import { MISION } from './paletasEscena'
 import { usePaletaEscena } from '../hooks/usePaletaEscena'
 
@@ -49,8 +48,9 @@ export function PaisajeCuantico() {
     let medidas
     let cerca = false
     let escalaAnterior
+    let dibujarPaisaje
     const dibujar = () => {
-      if (!cerca || !medidas?.width || !medidas.height) return
+      if (!cerca || !dibujarPaisaje || !medidas?.width || !medidas.height) return
       const { width, height } = medidas
       const ratio = pixelRatio(1.8)
       // la paleta forma parte de la clave: un cambio de tema obliga a redibujar
@@ -61,21 +61,32 @@ export function PaisajeCuantico() {
       canvas.height = Math.ceil(height * ratio)
       context.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0)
       context.save()
-      drawMachuPicchu(context, width, height, paleta.current)
+      dibujarPaisaje(context, width, height, paleta.current)
       context.restore()
     }
     const tamano = new ResizeObserver(([entrada]) => {
       medidas = entrada.contentRect
       dibujar()
     })
-    const presencia = new IntersectionObserver(([entrada]) => {
+    const presencia = new IntersectionObserver(async ([entrada]) => {
       cerca = entrada.isIntersecting
+      if (!cerca) return
+      if (!dibujarPaisaje) {
+        try {
+          const ilustraciones = await import('./misionIlustraciones')
+          dibujarPaisaje = ilustraciones.drawMachuPicchu
+        } catch {
+          // La ilustración es decorativa. Reintentar al volver a la sección.
+          return
+        }
+      }
       dibujar()
-    })
+    }, { rootMargin: '200px 0px' })
     alCambiar.current = dibujar // si está lejos de la vista, se dibujará al acercarse
     tamano.observe(canvas)
     presencia.observe(canvas)
     return () => {
+      cerca = false
       alCambiar.current = null
       tamano.disconnect()
       presencia.disconnect()

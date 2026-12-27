@@ -59,7 +59,8 @@ distingue los términos documentados de las adaptaciones del sitio.
   idioma, su persistencia al navegar y el contenido de noticias y eventos.
 
 Los textos de las tarjetas de valores están en `src/data/valores.js`. Los párrafos
-de noticias están en `src/data/cuerposNoticias.js` y las crónicas de eventos en
+de las noticias nuevas están en `src/data/noticias/<slug>.js` y los de las
+anteriores, en `src/data/cuerposNoticias.js`. Las crónicas de eventos están en
 `src/data/cronicas.js`. Artículos y Proyectos y avances comparten los resúmenes de
 `src/data/publicaciones.js`. Los títulos conservan el idioma de publicación.
 

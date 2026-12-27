@@ -280,6 +280,7 @@
 }
 
 .nt-card__fecha svg { width: 15px; height: 15px; color: #ffd797; }
+.nt-card__lugar { align-self: center; font-size: .85rem; color: var(--nt-suave); }
 .nt-card__tipo {
   flex: 0 0 auto;
   max-width: 100%;
@@ -291,6 +292,8 @@
 }
 
 .nt-card__contenido { width: min(70%, 400px); min-width: 0; }
+.nt-card:not(:has(.nt-card__foto)) .nt-card__contenido { width: 100%; }
+.nt-card:not(:has(.nt-card__foto)) .nt-card__resumen { -webkit-line-clamp: 3; }
 
 .nt-card .nt-card__titulo {
   font-size: clamp(1.25rem, 1.53vw, 1.75rem);

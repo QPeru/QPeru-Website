@@ -49,6 +49,13 @@
   margin: clamp(1.25rem, 2.5vw, 2.2rem) auto clamp(4rem, 8vw, 7rem);
 }
 
+.articulos-vacio {
+  grid-column: 1 / -1;
+  margin: 2rem 0;
+  color: var(--tenue);
+  text-align: center;
+}
+
 .articulos-tarjeta {
   display: flex;
   flex-direction: column;

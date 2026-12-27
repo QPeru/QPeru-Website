@@ -63,14 +63,6 @@ function crearEscenas(eventos) {
   return escenas
 }
 
-function Flecha() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M5 12h14m-6-6 6 6-6 6" />
-    </svg>
-  )
-}
-
 function Diapositiva({ evento, estado, region, lang, categorias }) {
   const { titulo, descripcion, categoria, modalidad, lugar } = { ...evento, ...evento[lang] }
   const { fecha_inicio: inicio, fecha_fin: fin } = evento
@@ -209,7 +201,7 @@ export default function ProximosEventos() {
                   <p className="solo-lectores">{mensaje.region}</p>
                   <h2>{mensaje.titulo}</h2>
                   <Link className="agenda-enlace agenda-enlace--archivo" to={pasados.href}>
-                    {pasados[lang] || pasados.es}<Flecha />
+                    {pasados[lang] || pasados.es}
                   </Link>
                 </div>
               )

@@ -12,7 +12,7 @@ export const pages = {
   '/eventos': ['Eventos anteriores', 'Explora las charlas, talleres y hackatones de QPerú, incluido el Qiskit Fall Fest. Consulta las fechas, detalles y fotografías.'],
   '/proximos-eventos': ['Próximos eventos', 'Consulta la agenda de próximas actividades de computación cuántica de QPerú y accede al archivo de eventos anteriores.'],
   '/noticias': ['Noticias', 'Lee las noticias de QPerú sobre eventos, convocatorias, alianzas y su comunidad de computación cuántica.'],
-  '/articulos': ['Artículos', 'Explora publicaciones científicas de integrantes de QPerú sobre selección de variables con QUBO, clasificación de datos y detección temprana de ransomware.'],
+  '/articulos': ['Artículos', 'Artículos y publicaciones científicas de la comunidad de computación cuántica QPerú.'],
   '/reglamento': ['Reglamentos y políticas', 'Consulta el reglamento interno de QPerú, sus áreas de trabajo, responsabilidades y principios de participación.'],
   '/solicitud': ['Únete a QPerú', 'Conéctate con la comunidad de computación cuántica de QPerú en WhatsApp y Discord y conoce cómo participar.'],
 }

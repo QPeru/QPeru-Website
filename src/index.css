@@ -16,6 +16,14 @@
 
 /* ═══ 1. TOKENS, RESET Y BASE ═══════════════════════ */
 
+summary.desplegable {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  cursor: pointer;
+}
+summary.desplegable::-webkit-details-marker { display: none; }
+
 :root {
   --motion-out: cubic-bezier(.22, 1, .36, 1);
   --motion-smooth: cubic-bezier(.16, 1, .3, 1);

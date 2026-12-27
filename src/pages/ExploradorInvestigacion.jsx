@@ -6,7 +6,7 @@ import './ExploradorInvestigacion.css'
 const interfaz = {
   es: {
     etiqueta: 'Áreas de investigación', titulo: 'Explorador de', enfasis: 'Investigación',
-    buscar: 'Buscar área, subárea o artículo...', resultados: 'Resultados de búsqueda', sinResultados: 'No encontramos coincidencias.',
+    buscar: 'Buscar área, subárea o artículo...', buscarAreas: 'Buscar área o subárea…', resultados: 'Resultados de búsqueda', sinResultados: 'No encontramos coincidencias.',
     todas: 'Todas las áreas', todos: 'Todos los artículos', vista: 'Visualización', grafo: 'Grafo', lista: 'Lista',
     presentar: 'Presentar', anterior: 'Anterior', siguiente: 'Siguiente', pausar: 'Pausar', reanudar: 'Reanudar', salir: 'Salir de presentación',
     cerrar: 'Cerrar inspector', inspector: 'Detalle científico', subareas: 'Subáreas', articulos: 'Artículos', explorar: 'Explorar área',
@@ -22,8 +22,8 @@ const interfaz = {
   },
   en: {
     etiqueta: 'Research areas', titulo: 'Research', enfasis: 'Explorer',
-    descripcion: 'Interactive graph of our research areas, subareas and articles.',
-    buscar: 'Search areas, subareas or articles...', resultados: 'Search results', sinResultados: 'No matches found.',
+    descripcion: 'Explore our research areas and how their subareas connect.',
+    buscar: 'Search areas, subareas or articles...', buscarAreas: 'Search areas or subareas…', resultados: 'Search results', sinResultados: 'No matches found.',
     todas: 'All research areas', todos: 'All articles', vista: 'View', grafo: 'Graph', lista: 'List',
     presentar: 'Present', anterior: 'Previous', siguiente: 'Next', pausar: 'Pause', reanudar: 'Resume', salir: 'Exit presentation',
     cerrar: 'Close details', inspector: 'Scientific details', subareas: 'Subareas', articulos: 'Articles', explorar: 'Explore area',
@@ -39,8 +39,8 @@ const interfaz = {
   },
   qu: {
     etiqueta: 'K’uskiy t’aqakuna', titulo: 'K’uskiy t’aqakunata', enfasis: 'riqsiy',
-    descripcion: 'Kay siq’ipi k’uskiy t’aqakunata, huch’uy t’aqakunata, qillqasqakunatapas akllay, imayna t’inkisqa kasqankuta qhawanaykipaq.',
-    buscar: 'T’aqata, huch’uy t’aqata utaq qillqasqata maskhay', pista: 'T’aqa, qillqasqa…', resultados: 'Maskhaspa tarisqakuna', sinResultados: 'Manam maskhasqaykita tariykuchu.',
+    descripcion: 'Kay siq’ipi k’uskiy t’aqakunata, huch’uy t’aqakunatapas akllay, imayna t’inkisqa kasqankuta qhawanaykipaq.',
+    buscar: 'T’aqata, huch’uy t’aqata utaq qillqasqata maskhay', buscarAreas: 'T’aqata maskhay…', pista: 'T’aqa, qillqasqa…', resultados: 'Maskhaspa tarisqakuna', sinResultados: 'Manam maskhasqaykita tariykuchu.',
     todas: 'Llapan t’aqakuna', todos: 'Llapan qillqasqakuna', vista: 'Imayna qhawana', grafo: 'Siq’i', lista: 'Sinri',
     presentar: 'Rikuchiy', anterior: 'Ñawpaq', siguiente: 'Qhipa', pausar: 'Sayachiy', reanudar: 'Purichillay', salir: 'Rikuchiymanta lluqsiy',
     cerrar: 'Willanata wichq’ay', inspector: 'K’uskiymanta willana', subareas: 'Huch’uy t’aqakuna', articulos: 'Qillqasqakuna', explorar: 'T’aqata riqsiy',
@@ -63,11 +63,12 @@ function Orbita() {
   </svg>
 }
 
-function Leyenda({ texto }) {
+function Leyenda({ texto, hayArticulos }) {
+  const tipos = Object.entries(texto.tipos).filter(([tipo]) => tipo !== 'article' || hayArticulos)
   return <details className="rex-leyenda" open>
-    <summary>{texto.leyenda}</summary>
+    <summary className="desplegable">{texto.leyenda}</summary>
     <ul>
-      {Object.entries(texto.tipos).map(([tipo, etiqueta]) => <li key={tipo}><i className={`rex-marca-leyenda rex-marca-leyenda--${tipo}`} aria-hidden="true">
+      {tipos.map(([tipo, etiqueta]) => <li key={tipo}><i className={`rex-marca-leyenda rex-marca-leyenda--${tipo}`} aria-hidden="true">
         {tipo === 'article' || tipo === 'subarea' ? <IconoExplorador nombre={tipo} /> : null}
       </i>{etiqueta}</li>)}
       <li><i className="rex-marca-leyenda rex-marca-leyenda--camino" aria-hidden="true" />{texto.conexion}</li>
@@ -128,17 +129,17 @@ function Inspector({ texto, grafo, seleccionado, area, expandido, mostrarArticul
       {copia && <p role="status">{copia}</p>}
     </> : <>
       {!subarea && <button type="button" className="rex-fila-inspector" aria-expanded={expandido} aria-controls="rex-subareas" onClick={() => desplegar(!expandido)}>
-        <IconoExplorador nombre="network" /><span>{texto.subareas} ({area.subareas.length})</span><IconoExplorador nombre="right" />
+        <IconoExplorador nombre="network" /><span>{texto.subareas} ({area.subareas.length})</span>
       </button>}
       {expandido && !subarea && <div id="rex-subareas"><ListaNodos nodos={area.subareas} elegir={elegir} seleccionado={seleccionado} /></div>}
-      <button type="button" className="rex-fila-inspector" aria-expanded={mostrarArticulos} aria-controls="rex-articulos" onClick={alternarArticulos}>
-        <IconoExplorador nombre="article" /><span>{texto.articulos} ({total})</span><IconoExplorador nombre="right" />
-      </button>
-      {mostrarArticulos && <div id="rex-articulos">
+      {grafo.articulos.length > 0 && <button type="button" className="rex-fila-inspector" aria-expanded={mostrarArticulos} aria-controls="rex-articulos" onClick={alternarArticulos}>
+        <IconoExplorador nombre="article" /><span>{texto.articulos} ({total})</span>
+      </button>}
+      {grafo.articulos.length > 0 && mostrarArticulos && <div id="rex-articulos">
         {documentos.length ? <ListaNodos nodos={documentos} elegir={elegir} seleccionado={seleccionado} />
           : <p className="rex-vacio">{total ? texto.sinFiltrados : `${texto.vacio}.`}</p>}
       </div>}
-      {!subarea && <button type="button" className="rex-boton-research" onClick={() => desplegar(true)}>{texto.explorar}<IconoExplorador nombre="right" /></button>}
+      {!subarea && <button type="button" className="rex-boton-research" onClick={() => desplegar(true)}>{texto.explorar}</button>}
     </>}
   </aside>
 }
@@ -202,6 +203,8 @@ export default function ExploradorInvestigacion({ idioma, lineas }) {
   if (mostrarArticulos) documentos.forEach(({ id }) => ruta.add(id))
   seleccionado.parentIds.forEach((id) => ruta.add(id))
   ruta.add(seleccion)
+  const hayArticulos = grafo.articulos.length > 0
+  const buscar = hayArticulos ? texto.buscar : texto.buscarAreas
   const nodosDocumento = mostrarArticulos ? documentos : []
 
   const pausar = useCallback(() => {
@@ -308,13 +311,13 @@ export default function ExploradorInvestigacion({ idioma, lineas }) {
       <Orbita />
       <p className="rex-etiqueta">{texto.etiqueta}</p>
       <h2>{texto.titulo} <span>{texto.enfasis}</span> ∇</h2>
-      <p>{texto.descripcion}</p>
+      {texto.descripcion && <p>{texto.descripcion}</p>}
     </header>
 
     <div className="rex-herramientas">
       <form role="search" className="rex-buscador" onSubmit={(event) => { event.preventDefault(); if (resultados[0]) elegirResultado(resultados[0]) }}>
         <IconoExplorador nombre="search" />
-        <input ref={buscador} type="search" autoComplete="off" value={consulta} aria-label={texto.buscar} placeholder={texto.pista || texto.buscar}
+        <input ref={buscador} type="search" autoComplete="off" value={consulta} aria-label={buscar} placeholder={hayArticulos && texto.pista ? texto.pista : buscar}
           aria-controls={consulta.trim() ? 'rex-resultados' : undefined}
           onChange={(event) => { pausar(); setConsulta(event.target.value) }} />
         {consulta.trim() && <div className="rex-resultados" id="rex-resultados" aria-label={texto.resultados}>
@@ -330,11 +333,11 @@ export default function ExploradorInvestigacion({ idioma, lineas }) {
         <option value="">{texto.todas}</option>
         {grafo.areas.map(({ id, title, lang }) => <option key={id} value={id} lang={lang}>{title}</option>)}
       </select>
-      <select aria-label={texto.todos} value={filtroArticulo} disabled={opcionesArticulo.length === 0}
+      {hayArticulos && <select aria-label={texto.todos} value={filtroArticulo} disabled={opcionesArticulo.length === 0}
         onChange={(event) => filtrarArticulos(event.target.value)}>
         <option value="">{texto.todos}</option>
         {opcionesArticulo.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
-      </select>
+      </select>}
       <div className="rex-vistas" role="group" aria-label={texto.vista}>
         {[['grafo', 'graph'], ['lista', 'list']].map(([id, icono]) => <button key={id} type="button" aria-pressed={vista === id}
           onClick={() => { pausar(); setVista(id) }}><IconoExplorador nombre={icono} />{texto[id]}</button>)}
@@ -354,9 +357,9 @@ export default function ExploradorInvestigacion({ idioma, lineas }) {
       {vista === 'grafo' ? <EscenarioTiticaca grafo={grafo} etiquetas={texto} seleccionado={seleccionado} area={area} ruta={ruta}
         expandido={expandido} documentos={nodosDocumento} elegir={elegir} reiniciar={() => { setFiltroArea(''); reiniciar() }} pausar={pausar} /> : <div className="rex-listado">
         {areasDisponibles.map((nodo) => <details key={nodo.id} open={nodo.id === rama && expandido}>
-          <summary lang={nodo.lang}>{nodo.title}</summary>
+          <summary className="desplegable" lang={nodo.lang}>{nodo.title}</summary>
           <p>{nodo.description}</p>
-          <button type="button" className="rex-ver-area" onClick={() => elegir(nodo)}>{texto.areaDe}<IconoExplorador nombre="right" /></button>
+          <button type="button" className="rex-ver-area" onClick={() => elegir(nodo)}>{texto.areaDe}</button>
           <ListaNodos nodos={nodo.subareas} elegir={elegir} seleccionado={seleccionado} />
         </details>)}
       </div>}
@@ -366,7 +369,7 @@ export default function ExploradorInvestigacion({ idioma, lineas }) {
           cerrar={() => { pausar(); reiniciar(); setFiltroArea(''); escenario.current.querySelector('[data-isla="qperu-research"]')?.focus({ preventScroll: true }) }}
           desplegar={(valor) => { pausar(); setExpandido(valor); if (valor) setMostrarArticulos(false) }}
           alternarArticulos={() => { pausar(); setMostrarArticulos(!mostrarArticulos) }} />}
-        {vista === 'grafo' && <Leyenda texto={texto} />}
+        {vista === 'grafo' && <Leyenda texto={texto} hayArticulos={hayArticulos} />}
       </div>
     </div>
     <a className="rex-creditos" href="https://commons.wikimedia.org/wiki/File:State_flag_of_Peru_(variant).svg">{texto.credito}</a>

@@ -1,6 +1,6 @@
 // ── Noticias del blog de QPerú (menú "Blog" → "Noticias") ─────────────
-// Los párrafos se guardan en cuerposNoticias.js para cargarlos solo en
-// el buscador y el detalle, no en Inicio ni en todas las demás páginas.
+// Cada nota tiene su cuerpo en noticias/<slug>.js. Las entradas anteriores
+// siguen en cuerposNoticias.js. Solo el buscador y el detalle los necesitan.
 //
 // Campos de cada entrada:
 //   id         número único (no se repite; sirve de key de React)
@@ -18,20 +18,21 @@
 // El orden en el array NO importa: la página ordena por fecha, de más
 // nueva a más vieja.
 //
-// CONTENIDO DE EJEMPLO — textos de trabajo basados en los eventos ya
-// publicados en src/data/eventos.js. Sustituir por noticias reales
-// antes de dar la sección por buena.
+// Algunas entradas anteriores son ejemplos. Solo las marcadas como
+// verificadas se consideran para destacar en Inicio.
 
 import campusPUCP from '../assets/noticias/campus-pucp-1280.webp'
 import valleSagrado from '../assets/noticias/valle-sagrado-pisac-1280.webp'
 import campusMiniatura from '../assets/noticias/campus-pucp-thumb.webp'
 import valleMiniatura from '../assets/noticias/valle-sagrado-pisac-thumb.webp'
 import { fotoQuantumCTF, fotosUTEC } from './galeria'
+import { noticiasBrasil } from './noticiasBrasil.js'
 
 export const CATEGORIAS = ['evento', 'competencia', 'convocatoria', 'comunidad', 'alianza']
 
 // REVISAR: traducciones en quechua sureño unificado.
 export const NOTICIAS = [
+  ...noticiasBrasil,
   {
     id: 7,
     slug: 'qoders-qhack-2026',

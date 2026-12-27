@@ -8,25 +8,19 @@ import './CalendarioEventos.css'
 const textos = {
   es: {
     titulo: 'Calendario', anterior: 'Mes anterior con eventos', siguiente: 'Siguiente mes con eventos',
+    previo: 'Anterior', proximo: 'Siguiente',
     quitar: 'Quitar filtro de fecha', vacio: 'Sin fechas para esta búsqueda.',
   },
   en: {
     titulo: 'Calendar', anterior: 'Previous month with events', siguiente: 'Next month with events',
+    previo: 'Previous', proximo: 'Next',
     quitar: 'Clear date filter', vacio: 'No dates for this search.',
   },
   qu: {
     titulo: 'Ñiqipacha', anterior: 'Huñunakuykunayuq ñawpaq killa', siguiente: 'Huñunakuykunayuq hamuq killa',
+    previo: 'Ñawpaq', proximo: 'Hamuq',
     quitar: 'Akllasqa p’unchawta qichuy', vacio: 'Maskhasqaykipaq manam p’unchaw kanchu.',
   },
-}
-
-function Flecha({ anterior }) {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d={anterior ? 'm15 6-6 6 6 6' : 'm9 6 6 6-6 6'} />
-    </svg>
-  )
 }
 
 export default function CalendarioEventos({ eventos, fecha, params, actualizar }) {
@@ -36,7 +30,7 @@ export default function CalendarioEventos({ eventos, fecha, params, actualizar }
   const botonAbrir = useRef(null)
   const fechaCorta = fecha?.split('-').reverse().join('/')
   // La agenda conserva el orden de las tarjetas. Solo los meses se ordenan
-  // de forma ascendente para navegar con las flechas anterior y siguiente.
+  // de forma ascendente para navegar entre meses.
   const fechados = eventos.filter(ev => ev.fecha_inicio)
   const meses = [...new Set(fechados.map(ev => ev.fecha_inicio.slice(0, 7)))].sort()
   const solicitado = fecha?.slice(0, 7) || params.get('mes')
@@ -61,7 +55,7 @@ export default function CalendarioEventos({ eventos, fecha, params, actualizar }
         <h2><IconoCalendario />{t.titulo}</h2>
         <button type="button" className="ev-cal__abrir" ref={botonAbrir} aria-expanded={abierto} aria-controls="ev-cal-contenido"
           onClick={() => actualizar({ calendario: abierto ? null : '1' })}>
-          <IconoCalendario />{t.titulo}<Flecha />
+          <IconoCalendario />{t.titulo}
         </button>
         {fecha && (
           <button type="button" className="ev-cal__quitar" aria-label={`${t.quitar} ${fechaCorta}`}
@@ -76,9 +70,9 @@ export default function CalendarioEventos({ eventos, fecha, params, actualizar }
             <div className="ev-cal__mes">
               <strong aria-live="polite">{nombreMes} {primero.getUTCFullYear()}</strong>
               <button type="button" aria-label={t.anterior} title={t.anterior} disabled={indice === 0}
-                onClick={() => cambiarMes(meses[indice - 1])}><Flecha anterior /></button>
+                onClick={() => cambiarMes(meses[indice - 1])}>{t.previo}</button>
               <button type="button" aria-label={t.siguiente} title={t.siguiente} disabled={indice === meses.length - 1}
-                onClick={() => cambiarMes(meses[indice + 1])}><Flecha /></button>
+                onClick={() => cambiarMes(meses[indice + 1])}>{t.proximo}</button>
             </div>
             <div className="ev-cal__dias">
               {Array.from({ length: 7 }, (_, i) => (

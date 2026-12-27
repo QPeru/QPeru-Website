@@ -1,5 +1,5 @@
 // Texto completo de cada noticia. Solo se necesita para el buscador y el detalle.
-const cuerpos = {
+export const cuerpos = {
   'qoders-qhack-2026': {
     es: [
       'Qoders, el equipo de Renzo Cienfuegos, Kelvin Andrei Cahuana Condori y María Pareja, figuró en el tramo del puesto 61 al 70 de la clasificación oficial del QHack 2026.',
@@ -82,8 +82,4 @@ const cuerpos = {
       'Maypim, hayk’aptaq kanqa chayta yachaspaqa «Hamuq huñunakuykuna» nisqapi willasqaykiku.',
     ],
   },
-}
-
-export function parrafosNoticia({ slug, idioma }) {
-  return cuerpos[slug]?.[idioma] ?? []
 }

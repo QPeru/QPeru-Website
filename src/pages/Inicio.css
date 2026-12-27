@@ -79,9 +79,11 @@ main:has(> .qi-presentacion) .qhero-stars {
   width: fit-content;
   max-width: 100%;
   min-height: 44px;
-  gap: .65rem;
-  padding-block: .4rem;
-  border-block-end: 1px solid color-mix(in srgb, var(--qi-acento) 62%, transparent);
+  justify-content: center;
+  text-align: center;
+  padding: .5rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--qi-acento) 62%, transparent);
+  border-radius: .75rem;
   color: inherit;
   font-size: 1.06rem;
   font-weight: 650;
@@ -89,7 +91,6 @@ main:has(> .qi-presentacion) .qhero-stars {
   text-decoration: none;
 }
 .qi-enlace:focus-visible { color: var(--qi-acento); border-color: currentColor; }
-.qi-enlace span { font-size: 1.1em; }
 .qi-presentacion :focus-visible { outline: 2px solid var(--qi-acento); outline-offset: 4px; }
 @media (hover: hover) and (pointer: fine) {
   .qi-enlace:hover { color: var(--qi-acento); border-color: currentColor; }

@@ -42,6 +42,11 @@ function routeAssets(path) {
     const key = manifest[source] ? source : Object.keys(manifest).find(key =>
       manifest[key].isDynamicEntry && manifest[key].name === page)
     collect(key ?? source)
+    if (articles.has(path)) {
+      const cuerpo = `src/data/noticias/${articles.get(path).slug}.js`
+      collect(manifest[cuerpo] ? cuerpo : 'src/data/cuerposNoticias.js')
+      if (articles.get(path).album) collect('src/components/GaleriaNoticia.jsx')
+    }
   }
   return [...assets]
 }

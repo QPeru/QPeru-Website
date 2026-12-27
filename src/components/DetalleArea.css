@@ -241,20 +241,11 @@
 .detalle-area__lineas details[open] { border-color: #aa804c; }
 .detalle-area__lineas summary span { overflow-wrap: anywhere; }
 .detalle-area__lineas summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .65rem;
   min-height: 4rem;
   padding: .75rem .9rem;
   border-radius: inherit;
   font: 700 clamp(1.02rem, 1.35vw, 1.21rem)/1.2 var(--detalle-serif);
-  list-style: none;
-  cursor: pointer;
 }
-.detalle-area__lineas summary::-webkit-details-marker { display: none; }
-.detalle-area__lineas svg { flex: none; width: 1rem; color: var(--detalle-oro); transition: transform 230ms var(--detalle-ease); }
-.detalle-area__lineas details[open] summary svg { transform: rotate(180deg); }
 .detalle-area__linea-detalle {
   margin: 0 .9rem;
   padding: .75rem 0 .9rem;

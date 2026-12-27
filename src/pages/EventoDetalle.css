@@ -18,7 +18,9 @@
 
 .evento-volver {
   display: inline-flex;
-  gap: .6rem;
+  padding: .5rem 1rem;
+  border: 1px solid currentColor;
+  border-radius: .75rem;
   align-items: center;
   min-height: 44px;
   color: var(--evento-acento);

@@ -13,8 +13,9 @@ import { cronicas } from '../src/data/cronicas.js'
 import { textosAcademica } from '../src/data/academica.js'
 import { textosInvestigacion, lineasInvestigacion } from '../src/data/investigacion.js'
 import { crearGrafoInvestigacion } from '../src/data/exploradorInvestigacion.js'
-import { publicaciones } from '../src/data/publicaciones.js'
+import { publicaciones, trabajosQubo } from '../src/data/publicaciones.js'
 import { PEOPLE } from '../src/data/team.js'
+import { noticiasBrasil } from '../src/data/noticiasBrasil.js'
 import { textosLegal } from '../src/data/legal.js'
 import { textosMarketing } from '../src/data/marketing.js'
 import { textosOperaciones } from '../src/data/operaciones.js'
@@ -22,16 +23,65 @@ import { guiasPostulacion } from '../src/data/participacionAreas.js'
 
 const calendar = JSON.parse(await readFile(new URL('../public/seasons.json', import.meta.url), 'utf8'))
 
-test('Las publicaciones se encuentran por DOI en las mismas subáreas en los tres idiomas', () => {
+test('Las tres noticias de Brasil tienen textos, enlaces y traducciones independientes', async () => {
+  const notas = new Map()
+  for (const nota of noticiasBrasil) {
+    const { default: bloques } = await import('../src/data/noticias/' + nota.slug + '.js')
+    notas.set(nota.slug, bloques.es)
+    for (const lang of ['es', 'en', 'qu']) {
+      const texto = lang === 'es' ? nota : nota[lang]
+      assert.ok(texto.titulo && texto.resumen.includes(nota.referencia.texto), nota.slug)
+      assert.ok(bloques[lang].length > 1, nota.slug)
+      assert.ok(bloques[lang].every(b => typeof b === 'string' || b.subtitulo || b.lista?.length))
+    }
+  }
+  assert.equal(notas.size, 3)
+  const rio = notas.get('hackathon-cuantica-sostenibilidad-rio')
+  assert.ok(rio.some(b => b.subtitulo?.includes('BF-DCQO')))
+  assert.match(notas.get('visita-laboratorio-cuantico-cbpf').join(' '), /Rede Rio Quântica/)
+  const viaje = notas.get('agente-viajero-ictp-saifr-sao-paulo')
+  assert.deepEqual(viaje.find(b => b.lista).lista.map(([tipo]) => tipo), ['One-hot', 'Matriz posicional (GPS)'])
+  assert.match(viaje.join(' '), /18 de 20 intentos y GPS en ninguno de los 17/)
+})
+
+test('Las portadas de Brasil tienen fotos locales y descripciones en los tres idiomas', async () => {
+  const fotos = new Set()
+  for (const nota of noticiasBrasil) {
+    assert.equal(nota.imagen, nota.album[0].src)
+    assert.ok(nota.album.length >= 2)
+    for (const foto of nota.album) {
+      assert.ok(!fotos.has(foto.src), foto.src)
+      fotos.add(foto.src)
+      assert.ok((await readFile(new URL('../public' + foto.src, import.meta.url))).length > 0)
+      for (const idioma of ['es', 'en', 'qu']) assert.ok(foto.alt[idioma]?.trim())
+    }
+  }
+  assert.ok(fotos.size >= 8)
+  assert.equal(noticiasBrasil.find(n => n.slug === 'hackathon-cuantica-sostenibilidad-rio').referencia.href,
+    'https://indico.cern.ch/event/1716817/')
+})
+
+test('Los trabajos QUBO se conservan fuera del catálogo público y del explorador', () => {
+  for (const { id } of trabajosQubo) {
+    assert.ok(!publicaciones.some(publicacion => publicacion.id === id))
+    for (const idioma of ['es', 'en', 'qu']) {
+      const grafo = crearGrafoInvestigacion(lineasInvestigacion, idioma)
+      assert.ok(!grafo.nodos.has(id))
+      assert.ok(!grafo.conexiones.some(conexion => conexion.target === id))
+    }
+  }
+})
+
+test('Las publicaciones archivadas conservan sus DOI y subáreas en los tres idiomas', () => {
   assert.equal(PEOPLE.marco.cv.orcid, 'https://orcid.org/0009-0009-6019-2925')
-  const doi = publicaciones.map(({ metadata }) => metadata.doi.toLowerCase())
+  const doi = trabajosQubo.map(({ metadata }) => metadata.doi.toLowerCase())
   assert.equal(new Set(doi).size, doi.length)
   assert.ok(doi.includes('10.14569/ijacsa.2026.01702106'))
   assert.ok(doi.includes('10.1109/icalter69698.2025.11355118'))
   for (const idioma of ['es', 'en', 'qu']) {
-    const grafo = crearGrafoInvestigacion(lineasInvestigacion, idioma)
-    assert.equal(grafo.articulos.length, publicaciones.length)
-    for (const registro of publicaciones) {
+    const grafo = crearGrafoInvestigacion(lineasInvestigacion, idioma, trabajosQubo)
+    assert.equal(grafo.articulos.length, trabajosQubo.length)
+    for (const registro of trabajosQubo) {
       const articulo = grafo.nodos.get(registro.id)
       assert.equal(articulo.title, registro.title)
       assert.ok(articulo.description)

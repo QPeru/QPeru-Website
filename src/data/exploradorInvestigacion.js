@@ -33,7 +33,7 @@ const descripciones = {
   },
 }
 
-export function crearGrafoInvestigacion(lineasInvestigacion, idioma) {
+export function crearGrafoInvestigacion(lineasInvestigacion, idioma, registros = publicaciones) {
   const raiz = { id: 'qperu-research', type: 'root', title: idioma === 'qu' ? 'QPerú K’uskiy ∇' : 'QPerú Research ∇', parentIds: [], icon: 'network' }
   const areas = lineasInvestigacion.map((linea) => ({
     id: linea.id,
@@ -53,7 +53,7 @@ export function crearGrafoInvestigacion(lineasInvestigacion, idioma) {
   }))
   const ramas = areas.flatMap((area) => [area, ...area.subareas])
   const ids = new Set(ramas.map(({ id }) => id))
-  const articulos = publicaciones.map(({ id, title, description, metadata, relations }) => ({
+  const articulos = registros.map(({ id, title, description, metadata, relations }) => ({
     id, title, lang: 'en', description: description[idioma], type: 'article', icon: 'article',
     metadata: { ...metadata, citation: citaPublicacion({ title, metadata }) },
     relaciones: relations.filter(({ source, evidence }) => ids.has(source) && evidence),

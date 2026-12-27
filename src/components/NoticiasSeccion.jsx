@@ -1,15 +1,15 @@
-﻿import { useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
 import { localizarNoticia, NOTICIAS, rutaNoticia } from '../data/noticias'
-import { parrafosNoticia } from '../data/cuerposNoticias'
+import { cargarCuerpo, textoPlano } from '../data/lecturaNoticias'
 import { crearFormatoFecha } from '../i18n/formatoFecha'
 import CampoEstelar from './CampoEstelar'
 import NoticiasPlaneta from './NoticiasPlaneta'
 import FotoCercana from './FotoCercana'
 import './NoticiasSeccion.css'
 
-const ordenFecha = ({ fecha }) => fecha ? Date.parse(fecha) : Number.MIN_SAFE_INTEGER
+const ordenFecha = ({ fecha, orden }) => fecha || orden ? Date.parse(fecha || orden) : Number.MIN_SAFE_INTEGER
 const NOTICIAS_ORDENADAS = [...NOTICIAS].sort((a, b) => ordenFecha(b) - ordenFecha(a))
 const normalizar = (texto) => texto.normalize('NFD').replace(/\p{M}/gu, '').replace(/['ʼ]/gu, '’').toLowerCase().trim()
 
@@ -45,6 +45,7 @@ function TarjetaNoticia({ noticia, textos, formatoFecha }) {
           style={{ objectPosition: foto?.posicion }} />
       )}
       <header className="nt-card__meta">
+        {noticia.lugar && <span className="nt-card__lugar">{noticia.lugar}</span>}
         {noticia.fecha && (
           <time className="nt-card__fecha" dateTime={noticia.fecha}>
             <Icono d={CALENDARIO} /> {formatoFecha(noticia.fecha)}
@@ -66,17 +67,29 @@ export default function NoticiasSeccion() {
   const { lang, t } = useLanguage()
   const textos = t.noticiasSeccion
   const [busqueda, setBusqueda] = useState('')
+  const [cuerpos, setCuerpos] = useState(null)
   const fechaTarjeta = crearFormatoFecha(lang, {
     day: 'numeric', month: 'short', year: 'numeric', timeZone: 'America/Lima',
   })
   const formatoFecha = (fecha) => lang === 'qu' ? fechaTarjeta.format(new Date(fecha)) : fechaCorta(fecha, fechaTarjeta)
   const consulta = normalizar(busqueda)
+  const necesitaTextos = Boolean(consulta) && !cuerpos
+  useEffect(() => {
+    if (!necesitaTextos) return
+    let vigente = true
+    Promise.all(NOTICIAS.map(async ({ slug }) => {
+      try { return [slug, await cargarCuerpo(slug)] }
+      catch { return [slug, {}] }
+    })).then(entradas => { if (vigente) setCuerpos(Object.fromEntries(entradas)) })
+    return () => { vigente = false }
+  }, [necesitaTextos])
   const palabras = consulta.split(/\s+/)
   const visibles = NOTICIAS_ORDENADAS
     .map((noticia) => localizarNoticia(noticia, lang))
     .filter((noticia) => {
       if (!consulta) return true
-      const texto = normalizar([noticia.titulo, noticia.resumen, noticia.autor, ...parrafosNoticia(noticia)].join(' '))
+      const detalle = cuerpos?.[noticia.slug]?.[noticia.idioma] ?? []
+      const texto = normalizar([noticia.titulo, noticia.resumen, noticia.autor, noticia.lugar, textoPlano(detalle)].join(' '))
       return palabras.every((palabra) => texto.includes(palabra))
     })
 
@@ -111,7 +124,7 @@ export default function NoticiasSeccion() {
             />
           </div>
         </header>
-        <div id="nt-resultados" className="nt-grid">
+        <div id="nt-resultados" className="nt-grid" aria-busy={necesitaTextos}>
           {visibles.map((noticia) => (
             <TarjetaNoticia
               key={noticia.id}
@@ -121,7 +134,7 @@ export default function NoticiasSeccion() {
             />
           ))}
         </div>
-        {visibles.length === 0 && (
+        {!necesitaTextos && visibles.length === 0 && (
           <div className="nt-vacio" role="status">
             <p><strong>{textos.estados.vacioTitulo}</strong></p>
             <p>{textos.estados.vacioTexto}</p>

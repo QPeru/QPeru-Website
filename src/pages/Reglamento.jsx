@@ -59,9 +59,6 @@ export default function Reglamento() {
                     aria-controls={`regla-mas-${i}`}
                   >
                     {open ? r.verMenos : r.verMas}
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M4 12h15m-6-6 6 6-6 6" />
-                    </svg>
                   </button>
 
                   <div id={`regla-mas-${i}`} className={`regla-mas${open ? ' open' : ''}`} aria-hidden={!open}>

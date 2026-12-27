@@ -232,8 +232,6 @@
   cursor: pointer;
 }
 
-.reglamento-pagina .regla-btn svg { width: 20px; height: 20px; transition: transform .2s ease; }
-.reglamento-pagina .regla-btn[aria-expanded="true"] svg { transform: rotate(-90deg); }
 .reglamento-pagina .regla-btn:hover { border-color: var(--reglamento-oro); }
 .reglamento-pagina :is(.regla-btn, .reglamento-credito a):focus-visible { outline: 2px solid var(--reglamento-oro); outline-offset: 4px; }
 
@@ -289,7 +287,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reglamento-pagina :is(.regla-mas, .regla-btn svg) { transition: none; }
+  .reglamento-pagina .regla-mas { transition: none; }
 }
 
 /* ── Tema claro ("Nazca de día") ──

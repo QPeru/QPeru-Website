@@ -1,0 +1,36 @@
+/* Las fotos completas permanecen disponibles bajo la noticia. */
+.nt-album { touch-action: pan-y pinch-zoom; cursor: pointer; }
+.nt.nt-articulo .nt-album:focus-visible { outline-offset: -4px; }
+.nt.nt-articulo .nt-album h1 {
+  font-size: clamp(1.55rem, 3.2vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -.015em;
+}
+
+/* Se mezclan solo las fotos, sin oscurecer el fondo a mitad del fundido. */
+.nt-articulo__fondo.nt-album__fotos {
+  isolation: isolate;
+  background: transparent;
+}
+.nt-album__fotos img {
+  position: absolute;
+  inset: 0;
+  object-position: center 32%;
+  mix-blend-mode: plus-lighter;
+  transition: opacity 1.2s ease-in-out;
+}
+.nt-album__fotos img[aria-hidden="true"] { opacity: 0; }
+.nt-album__fotos::after {
+  background: linear-gradient(0deg, var(--nt-fondo), transparent var(--nt-fade, 48%)),
+    linear-gradient(50deg, #090809f0 0%, #09080996 46%, #09080929 88%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .nt-album__fotos img { transition-duration: var(--motion-control); }
+}
+@media (max-width: 720px) {
+  .nt-album .nt-articulo__cabecera-interior { min-height: clamp(21rem, 82vw, 26rem); }
+  .nt-album__fotos::after {
+    background: linear-gradient(0deg, var(--nt-fondo), transparent var(--nt-fade, 35%)),
+      linear-gradient(0deg, #090809e6 4%, #09080996 49%, #09080914 98%);
+  }
+}

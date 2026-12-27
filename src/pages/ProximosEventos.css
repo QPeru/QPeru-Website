@@ -221,7 +221,8 @@ a.agenda-lamina:focus-visible {
   isolation: isolate;
   display: inline-flex;
   align-items: center;
-  gap: .9rem;
+  justify-content: center;
+  text-align: center;
   min-height: 48px;
   max-width: 100%;
   margin-block-start: 1.35rem;
@@ -253,10 +254,6 @@ a.agenda-lamina:focus-visible {
   clip-path: var(--agenda-chaflan);
   background: var(--agenda-rojo);
   transition: background-color 200ms ease;
-}
-
-.agenda-enlace svg {
-  flex: 0 0 1.1rem;
 }
 
 .agenda-enlace--archivo {

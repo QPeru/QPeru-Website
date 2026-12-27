@@ -177,12 +177,11 @@ function Actualidad({ copy, idioma }) {
             </div>
             <div>
               <p>{copy.evento.resumen}</p>
-              <Link to={evento.ruta} className="qi-enlace">{copy.evento.enlace}<span aria-hidden="true">↗</span></Link>
+              <Link to={evento.ruta} className="qi-enlace">{copy.evento.enlace}</Link>
             </div>
           </article>
           {ediciones.map(({ tipo, registro, fecha, ruta, imagen, alt }) => {
             const [categoria, titulo, resumen, enlace] = copy[tipo]
-            const accion = <>{enlace}<span aria-hidden="true">↗</span></>
             const foto = typeof registro?.imagen === 'string' && registro.imagen.includes('/') ? registro.imagen : imagen
             const contenido = registro && tipo === 'noticia' ? localizarNoticia(registro, idioma) : registro
             return (
@@ -195,7 +194,7 @@ function Actualidad({ copy, idioma }) {
                   {fecha && Number.isFinite(Date.parse(fecha)) && <time dateTime={fecha}>{formato(fecha)}</time>}
                   <h3 lang={contenido?.idioma}>{contenido?.titulo || titulo}</h3>
                   <p lang={contenido?.idioma}>{contenido?.resumen || contenido?.descripcion || resumen}</p>
-                  {ruta.startsWith('/') ? <Link to={ruta} className="qi-enlace">{accion}</Link> : <a href={ruta} className="qi-enlace">{accion}</a>}
+                  {ruta.startsWith('/') ? <Link to={ruta} className="qi-enlace">{enlace}</Link> : <a href={ruta} className="qi-enlace">{enlace}</a>}
                 </div>
               </article>
             )

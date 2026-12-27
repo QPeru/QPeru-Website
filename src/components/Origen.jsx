@@ -25,7 +25,7 @@ export default function Origen({ copy }) {
             ))}
           </ul>
           <Link to="/sobre-nosotros#tm-fundadores" className="qi-enlace">
-            {copy.verFundadores}<span aria-hidden="true">↗</span>
+            {copy.verFundadores}
           </Link>
         </div>
       </div>

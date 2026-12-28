@@ -9,7 +9,6 @@ import fotoLuis from '../assets/team/luis-morales-thumb.webp'
 import fotoMarco from '../assets/team/marco-mayta-200.webp'
 import fotoNicole from '../assets/team/nicole-thumb.webp'
 import fotoJimena from '../assets/team/jimena-thumb.webp'
-import fotoAdriana from '../assets/team/adriana-thumb.webp'
 import fotoFabian from '../assets/team/fabian-thumb.webp'
 import fotoDire from '../assets/team/dire-thumb.webp'
 import fotoJoseph from '../assets/team/joseph-thumb.webp'
@@ -27,7 +26,6 @@ export const fotos = {
   marco: fotoMarco,
   nicole: fotoNicole,
   jimena: fotoJimena,
-  adriana: fotoAdriana,
   fabian: fotoFabian,
   dire: fotoDire,
   joseph: fotoJoseph,

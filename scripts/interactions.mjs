@@ -554,8 +554,8 @@ async function checkAreaLinks() {
       assert.equal(await count('#area-legal .detalle-area__separador img[src$="/tiah1.jpg"]'), 1)
       assert.equal(await count('#area-legal-formacion .tiah-puerta img[src$="/tiah6.jpg"]'), 1)
       assert.equal(await count('#area-legal-formacion tbody th[scope="row"]'), 3)
-      assert.deepEqual(await page.$$eval('#area-legal-equipo h3', els => els.map(el => el.textContent)), ['Adriana Justo', 'Ariana Ticona'])
-      assert.equal(await count('#area-legal-equipo .detalle-area__cargo'), 2)
+      assert.deepEqual(await page.$$eval('#area-legal-equipo h3', els => els.map(el => el.textContent)), ['Ariana Ticona'])
+      assert.deepEqual(await page.$$eval('#area-legal-equipo .detalle-area__cargo', els => els.map(el => el.textContent)), [`Subdirección de ${nombre}`])
       assert.equal(await count('#area-legal-equipo > div > p, #area-legal-equipo li em'), 0)
     }
     if (id === 'relaciones') {

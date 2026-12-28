@@ -90,11 +90,6 @@ export const PEOPLE = {
     universidad: 'UNMSM',
     cv: { resumen: '', formacion: [], experiencia: [], habilidades: [], linkedin: 'https://www.linkedin.com/in/jimena-rebaza-carpio-31b884197/', github: '' },
   },
-  adriana: {
-    nombre: 'Adriana Justo',
-    universidad: 'UCSP',
-    cv: { resumen: '', formacion: [], experiencia: [], habilidades: [], linkedin: 'https://www.linkedin.com/in/adriana-justo-nu%C3%B1ez-b182133a7/', github: '' },
-  },
   fabian: {
     nombre: 'Fabian Simón',
     universidad: 'ISIL',
@@ -214,7 +209,7 @@ export const AREAS = [
     lemaEn: 'Compliance · Ethics · Data Protection',
     lemaQu: 'Kamachikuykunata hunt’ay · Chanin ruray · Khipurakunata waqaychay',
     color: '#2563EB',
-    director: 'adriana',
+    director: null,
     subdirector: 'ariana',
   },
   {

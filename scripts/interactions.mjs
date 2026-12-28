@@ -535,7 +535,7 @@ async function checkAreaLinks() {
       assert.equal(await count('#contacto a[href^="mailto:"]'), 1)
     } else if (correosArea[id]) {
       const correos = await page.$$eval(contacto + ' a', items => items.map(a => a.href))
-      const asunto = id === 'legal' ? '?subject=' + encodeURIComponent('(Asuntos Legales)') : ''
+      const asunto = id === 'legal' ? '?subject=' + encodeURIComponent(`(${nombre})`) : ''
       assert.deepEqual(correos, Object.values(correosArea[id]).map(email => 'mailto:' + email + asunto))
     } else {
       assert.equal(await count(contacto + ' .detalle-area__pendiente'), 1, path)

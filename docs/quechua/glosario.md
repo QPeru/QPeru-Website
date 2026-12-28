@@ -63,7 +63,7 @@ construidas a partir de las entradas del vocabulario.
 | Asuntos Académicos | Yachachiy |
 | Investigación | K’uskiy |
 | Relaciones Públicas | Llaqtawan rimanakuy |
-| Asuntos Legales | Kamachiy simikuna |
+| Asuntos Legales y Finanzas | Kamachiy simikuna, qullqi kamachiypas |
 | Marketing | Riqsichiy |
 | Operaciones y Logística | Ruraykunata wakichiy |
 | Subdirector o subdirectora | Umalliqpa yanapaynin |

@@ -14,7 +14,8 @@ import { textosAcademica } from '../src/data/academica.js'
 import { textosInvestigacion, lineasInvestigacion } from '../src/data/investigacion.js'
 import { crearGrafoInvestigacion } from '../src/data/exploradorInvestigacion.js'
 import { publicaciones, trabajosQubo } from '../src/data/publicaciones.js'
-import { PEOPLE } from '../src/data/team.js'
+import { AREAS, PEOPLE } from '../src/data/team.js'
+import { tituloPortada } from '../src/data/portadasAreas.js'
 import { noticiasBrasil } from '../src/data/noticiasBrasil.js'
 import { textosLegal } from '../src/data/legal.js'
 import { textosMarketing } from '../src/data/marketing.js'
@@ -22,6 +23,17 @@ import { textosOperaciones } from '../src/data/operaciones.js'
 import { guiasPostulacion } from '../src/data/participacionAreas.js'
 
 const calendar = JSON.parse(await readFile(new URL('../public/seasons.json', import.meta.url), 'utf8'))
+
+test('La portada y los cargos de Asuntos Legales y Finanzas conservan el nombre completo', () => {
+  const area = AREAS.find(({ id }) => id === 'legal')
+  assert.equal(area.nombre, 'Asuntos Legales y Finanzas')
+  for (const [idioma, nombre] of Object.entries({ es: area.nombre, en: area.nombreEn, qu: area.nombreQu })) {
+    const titulo = tituloPortada(area, idioma).filter(Boolean).join(' ')
+    assert.equal(titulo, idioma === 'es' ? `Área de ${nombre}` : nombre)
+    assert.equal(textosLegal[idioma].nombre, nombre)
+    assert.ok(textosLegal[idioma].cargos.every(cargo => cargo.includes(nombre)))
+  }
+})
 
 test('Las tres noticias de Brasil tienen textos, enlaces y traducciones independientes', async () => {
   const notas = new Map()

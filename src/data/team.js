@@ -206,9 +206,9 @@ export const AREAS = [
   },
   {
     id: 'legal',
-    nombre: 'Asuntos Legales',
-    nombreEn: 'Legal Affairs',
-    nombreQu: 'Kamachiy simikuna',
+    nombre: 'Asuntos Legales y Finanzas',
+    nombreEn: 'Legal Affairs & Finance',
+    nombreQu: 'Kamachiy simikuna, qullqi kamachiypas',
     simbolo: '§',
     lema: 'Cumplimiento · Ética · Protección de datos',
     lemaEn: 'Compliance · Ethics · Data Protection',

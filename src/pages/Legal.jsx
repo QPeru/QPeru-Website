@@ -23,7 +23,7 @@ export default function Legal({ area }) {
   const { lang } = useLanguage()
   const idioma = textosLegal[lang] ? lang : 'es'
   const texto = textosLegal[idioma]
-  const asunto = idioma === 'qu' ? `(${area.nombreQu})` : '(Asuntos Legales)'
+  const asunto = `(${texto.nombre})`
   const { participa, contacto } = seccionesParticipacion(area, idioma, {
     invitacion: <p><strong>{texto.invitacion}</strong></p>,
     postula: texto.postula,
@@ -34,7 +34,7 @@ export default function Legal({ area }) {
     {
       id: 'area-legal-rol', icono: 'rol', titulo: texto.rol,
       contenido: <div className="detalle-area__presentacion">
-        <p><strong>{texto.nombre}</strong> {texto.presentacion}</p>
+        <p><strong>{texto.nombre} ({area.simbolo})</strong> {texto.presentacion}</p>
       </div>,
     },
     {

@@ -1,8 +1,12 @@
+import { AREAS } from './team.js'
+
+const { nombre, nombreEn, nombreQu } = AREAS.find(area => area.id === 'legal')
+
 export const textosLegal = {
   es: {
-    indice: 'Secciones de Asuntos Legales',
+    indice: `Secciones de ${nombre}`,
     rol: 'Nuestro rol',
-    nombre: 'Asuntos Legales (§)',
+    nombre,
     presentacion: 'acompaña y protege las actividades de QPerú. Trabajamos de la mano con las demás áreas para que nuestros eventos, convenios, publicaciones y convocatorias se realicen con respaldo normativo, transparencia y respeto a los derechos de nuestra comunidad.',
     ruta: 'Ruta de aprendizaje',
     pilares: 'Nuestros 3 pilares',
@@ -27,16 +31,16 @@ export const textosLegal = {
       { t: 'Investigación normativa', d: 'Recopilar qué políticas o estándares éticos existen en otros países sobre tecnologías emergentes.' },
     ],
     equipo: 'Nuestro equipo',
-    cargos: ['Dirección de Asuntos Legales', 'Subdirección de Asuntos Legales'],
+    cargos: [`Dirección de ${nombre}`, `Subdirección de ${nombre}`],
     invitacion: '¿Te gustaría sumar desde Derecho, políticas públicas o ética tecnológica?',
     postula: 'Postula en nuestro formulario de convocatoria.',
     consultas: 'Consultas internas o institucionales',
     escribir: 'Escríbenos indicando en el asunto',
   },
   en: {
-    indice: 'Legal Affairs sections',
+    indice: `${nombreEn} sections`,
     rol: 'Our role',
-    nombre: 'Legal Affairs (§)',
+    nombre: nombreEn,
     presentacion: 'supports and protects QPerú’s activities. We work with all teams to ensure that our events, agreements, publications and calls for applications follow the law, uphold transparency and respect the rights of our community.',
     ruta: 'Learning path',
     pilares: 'Our 3 pillars',
@@ -61,16 +65,16 @@ export const textosLegal = {
       { t: 'Regulatory research', d: 'Documenting how other countries approach policies and ethical standards for emerging technologies.' },
     ],
     equipo: 'Our team',
-    cargos: ['Director of Legal Affairs', 'Deputy Director of Legal Affairs'],
+    cargos: [`Director of ${nombreEn}`, `Deputy Director of ${nombreEn}`],
     invitacion: 'Would you like to contribute your knowledge of law, public policy or technology ethics?',
     postula: 'Apply through our recruitment form.',
     consultas: 'Internal or institutional inquiries',
     escribir: 'Email us with the subject',
   },
   qu: {
-    indice: 'Kamachiy simikuna t’aqap kaqninkuna',
+    indice: `${nombreQu} t’aqap kaqninkuna`,
     rol: 'Rurayniyku',
-    nombre: 'Kamachiy simikuna (§)',
+    nombre: nombreQu,
     presentacion: 'nisqa t’aqapiqa QPerúp rurayninkunata yanapayku, hark’aykupas. Huk llamk’ay t’aqakunawan kuskam llamk’ayku. Chayhinatam huñunakuykuna, rimanakusqakuna, qillqasqakuna, waqyakuykunapas kamachikuykunaman hina, sut’ita, ayllunchikpi runakunap alliqninkunata yupaychaspa rurananpaq yanapayku.',
     ruta: 'Yachakuy ñan',
     pilares: 'Kimsa tiqsiyku',
@@ -95,7 +99,7 @@ export const textosLegal = {
       { t: 'Kamachikuykunata k’uskiy', d: 'Huk mama llaqtakunapi musuq llamk’anakunamanta ima kamachikuykunachus, chanin kaypaq ima yachachikuykunachus kan, chayta huñuyku.' },
     ],
     equipo: 'Llamk’aq masiyku',
-    cargos: ['Kamachiy simikuna t’aqap umalliqnin', 'Kamachiy simikuna t’aqap umalliqninpa yanapaynin'],
+    cargos: [`${nombreQu} t’aqap umalliqnin`, `${nombreQu} t’aqap umalliqninpa yanapaynin`],
     invitacion: '¿Kamachiy simikunamanta, llaqtapaq kamachikuykunamanta utaq musuq llamk’anakunawan chanin kaymanta yachayniykiwan yanapayta munankichu?',
     postula: 'Waqyakuyniykup raphinpi sutiykita qillqakuy.',
     consultas: 'Ayllu ukhumanta utaq huk huñukunamanta tapukuykuna',

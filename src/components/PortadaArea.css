@@ -54,6 +54,7 @@
 .portada-area[data-area="operaciones"] { --tamano-titulo: 15.3cqi; }
 .portada-area[data-area="marketing"] { --tamano-titulo: 17.6cqi; }
 .portada-area:lang(qu)[data-area="relaciones"] { --tamano-titulo: 11.8cqi; }
+.portada-area:lang(qu)[data-area="legal"] { --tamano-titulo: 14.8cqi; }
 
 .portada-area__intro h1 {
   margin: 0;

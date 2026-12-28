@@ -59,7 +59,8 @@ export const portadasAreas = {
 export function tituloPortada(area, idioma) {
   if (idioma === 'es') return ['Área de', area.nombre]
   if (idioma === 'qu') return ['', area.nombreQu]
-  if (area.id === 'operaciones') return ['Operations', '& Logistics']
-  const [titulo, destacado] = area.nombreEn.split(' ')
-  return [titulo, destacado || 'Area']
+  const separador = area.nombreEn.includes(' & ') ? ' & ' : ' '
+  const corte = area.nombreEn.indexOf(separador)
+  if (corte === -1) return [area.nombreEn, 'Area']
+  return [area.nombreEn.slice(0, corte), area.nombreEn.slice(corte + 1)]
 }

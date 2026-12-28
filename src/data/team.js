@@ -90,6 +90,11 @@ export const PEOPLE = {
     universidad: 'UNMSM',
     cv: { resumen: '', formacion: [], experiencia: [], habilidades: [], linkedin: 'https://www.linkedin.com/in/jimena-rebaza-carpio-31b884197/', github: '' },
   },
+  mario: {
+    nombre: 'Mario Leyser Vilca Zamora',
+    universidad: 'UNMSM',
+    cv: { resumen: '', formacion: [], experiencia: [], habilidades: [], linkedin: 'https://www.linkedin.com/in/mario-leyser-vilca-zamora-b686a3240/', github: '' },
+  },
   fabian: {
     nombre: 'Fabian Simón',
     universidad: 'ISIL',
@@ -197,7 +202,7 @@ export const AREAS = [
     lemaQu: 'Ayni · Riqsinakuy · Huñukunawan rimanakuy',
     color: '#8B5CF6',
     director: 'jimena',
-    subdirector: null,
+    subdirector: 'mario',
   },
   {
     id: 'legal',

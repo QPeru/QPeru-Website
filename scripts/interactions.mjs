@@ -559,6 +559,11 @@ async function checkAreaLinks() {
       assert.equal(await count('#area-legal-equipo > div > p, #area-legal-equipo li em'), 0)
     }
     if (id === 'relaciones') {
+      const subdirector = '#area-relaciones-equipo li:nth-child(2)'
+      assert.equal(await page.$eval(subdirector + ' h3', el => el.textContent), 'Mario Leyser Vilca Zamora')
+      assert.equal(await page.$eval(subdirector + ' .detalle-area__cargo', el => el.textContent), 'Subdirector de Relaciones Públicas')
+      assert.equal(await page.$eval(subdirector + ' a', el => el.href), 'https://www.linkedin.com/in/mario-leyser-vilca-zamora-b686a3240/')
+      await page.$eval(subdirector + ' img', img => img.decode())
       const consulta = '#area-relaciones-consultas details'
       assert.equal(await count(consulta), 3)
       await page.focus(consulta + ' summary')

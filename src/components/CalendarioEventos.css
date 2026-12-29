@@ -119,7 +119,15 @@
   color: var(--oro);
   font: 700 1.36rem/1 var(--evento-serif);
   min-width: 2.5rem;
+  padding-right: .4rem;
+  white-space: nowrap;
   border-right: 1px solid var(--borde-suave);
+}
+.ev-cal__agenda time small {
+  display: block;
+  margin-top: .25rem;
+  font: 500 .78rem/1.2 'DM Sans', var(--f-body);
+  font-variant-numeric: tabular-nums;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -131,7 +139,15 @@
 }
 
 @media (min-width: 760px) and (min-height: 760px) {
-  .ev-cal { position: sticky; top: calc(var(--nav-height, 78px) + 16px); }
+  .ev-cal {
+    position: sticky;
+    top: calc(var(--nav-height, 78px) + 16px);
+    max-height: calc(100dvh - var(--nav-height, 78px) - 32px);
+    display: flex;
+    flex-direction: column;
+  }
+  .ev-cal__contenido { display: flex; flex-direction: column; min-height: 0; }
+  .ev-cal__agenda { overflow-y: auto; scrollbar-width: thin; }
 }
 
 @media (max-width: 759px) {

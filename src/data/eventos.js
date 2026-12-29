@@ -1,12 +1,19 @@
-// Eventos reales de QPerú (charlas, talleres, concurso y evento en el
-// extranjero). Las fotografías se incluyen cuando están disponibles.
+// Eventos de QPerú. Las fotografías se incluyen cuando están disponibles.
 // "Fecha" es ISO con huso explícito; la hora se lee tal cual del string.
 
-import { fotoQuantumCTF, fotosUTEC, galeria } from './galeria'
+import { fotosUTEC, galeria } from './galeria'
+import { quantumCTF } from './quantumCTF.js'
+import { etapa1FallFest } from './etapa1FallFest.js'
 import ponenciaUCSM from '../assets/charla-1/01-800.webp'
 import tarjetaUCSM from '../assets/charla-1/01-480.webp'
-import tarjetaFestival from '../assets/qiskit_fall_fest/hackathon_fases/grupal-480.webp'
-import tarjetaCTF from '../assets/qiskit_fall_fest/qcf/ganadores-480.webp'
+import tarjetaCTF from '../assets/qiskit_fall_fest/qcf/afiche-ctf-480.webp'
+import aficheCTF from '../assets/qiskit_fall_fest/qcf/afiche-ctf-695.webp'
+import tarjetaUCSP from '../assets/qiskit_fall_fest/rural/arequipa_UCSP-480.webp'
+import aficheUCSP from '../assets/qiskit_fall_fest/rural/arequipa_UCSP-685.webp'
+import tarjetaUNAP from '../assets/qiskit_fall_fest/rural/puno_UNAP-480.webp'
+import aficheUNAP from '../assets/qiskit_fall_fest/rural/puno_UNAP-697.webp'
+import tarjetaTourUCSM from '../assets/qiskit_fall_fest/rural/arequipa_UCSM-480.webp'
+import aficheTourUCSM from '../assets/qiskit_fall_fest/rural/arequipa_UCSM-681.webp'
 import tarjetaUTEC from '../assets/qiskit_fall_fest/utec/grupal_utec-480.webp'
 import tarjetaStage1 from '../assets/qiskit_fall_fest/stage1/ignaguracion_ponentes-480.webp'
 import tarjetaFases from '../assets/qiskit_fall_fest/hackathon_fases/panarama-480.webp'
@@ -34,7 +41,7 @@ const fotoStage1 = {
   miniatura: miniaturaStage1,
   width: 698,
   height: 690,
-  posicion: 'center 25%',
+  afiche: true,
   alt: {
     es: 'Afiche de la inauguración virtual y las ponencias del Qiskit Fall Fest 2026, con retratos de los ponentes.',
     en: 'Qiskit Fall Fest 2026 poster for the virtual opening and talks, with speaker portraits.',
@@ -67,60 +74,37 @@ export const EVENTOS = [
     categoria: 'charla'
   },
   {
-    id: 2,
-    titulo: 'Qiskit Fall Fest con sus 3 stages',
-    slug: 'qiskit-fall-fest-3-stages',
-    ciudad: 'Lima, Perú', presencial: true,
-    // La misma foto de grupo vinculada a los tres stages en Inicio.
-    fotoTarjeta: { ...fotoFases, tarjeta: tarjetaFestival },
-    qu: {
-      titulo: 'Qiskit Fall Fest kimsa rakiyuq', ciudad: 'Lima, Piruw',
-      descripcion: 'IEEE Computer Society PUCP, Sociedad de Físicos de la PUCP ima QPerúwan kuska kuantika kumputasyun raymita rurarqanku. Kimsa kitipim huk pachallapi rimaykuna, kuska yachakuykuna, rikuchiykuna ima karqan.',
-    },
-    descripcion:
-      'Festival de computación cuántica junto a IEEE Computer Society PUCP y la Sociedad de Físicos de la PUCP, con tres stages en paralelo: charlas, talleres prácticos y demos.',
-    fecha_inicio: '2025-11-15T09:00:00-05:00',
-    fecha_fin: '2025-11-15T18:00:00-05:00',
-    lugar: 'PUCP, Lima',
-    categoria: 'taller'
-  },
-  {
     id: 3,
-    titulo: 'Quantum CTF',
+    titulo: 'IBM Quantum CTF 2026',
     slug: 'quantum-ctf',
     ciudad: 'Lima, Perú',
     qu: {
-      titulo: 'Quantum CTF', ciudad: 'Lima, Piruw',
-      descripcion: 'Kuantika amachaymanta Capture the Flag nisqa atipanakuy. Huñukunapi criptografía poscuántica, agilidad criptográfica nisqakunamanta sasachakuykunata paskarqanku. Chaskisqa yupaykunata chay pachallapi rikuchirqanku.',
+      ciudad: 'Lima, Piruw', lugar: 'Llikapi, Limapi Open PUCPpipas',
+      descripcion: 'Piruwpi ñawpaq kuantika Capture the Flag atipanakuy. Llikapi atipanakusqankumantam aswan allin huñukuna Open PUCPpi huñunakurqanku.',
     },
-    foto: { ...fotoQuantumCTF, tarjeta: tarjetaCTF, posicion: '19% center' },
-    descripcion:
-      'Capture the Flag de seguridad cuántica: retos de criptografía post-cuántica y agilidad criptográfica, en equipos y con puntaje en vivo.',
-    fecha_inicio: '2026-03-21T09:00:00-05:00',
-    fecha_fin: '2026-03-21T17:00:00-05:00',
-    lugar: 'Lima',
+    en: {
+      ciudad: 'Lima, Peru', lugar: 'Online and at Open PUCP, Lima',
+      descripcion: 'Peru’s first quantum Capture the Flag competition featured international online qualifiers and an in-person final at Open PUCP.',
+    },
+    foto: {
+      id: 'ibm-quantum-ctf-2026-afiche', afiche: true,
+      src: aficheCTF, tarjeta: tarjetaCTF, width: 695, height: 866,
+      titulo: {
+        es: 'Afiche original del IBM Quantum CTF 2026. La inscripción ya cerró.',
+        en: 'Original IBM Quantum CTF 2026 poster. Registration has closed.',
+        qu: 'IBM Quantum CTF 2026 nisqap ñawpaq willakuq raphin. Suti qillqachiyqa tukurquñam.',
+      },
+      alt: {
+        es: 'Afiche del IBM Quantum CTF con la clasificación virtual del 22 y 23 de octubre y la final del 24 en Open PUCP.',
+        en: 'IBM Quantum CTF poster showing the online qualifiers on October 22 and 23 and the final at Open PUCP on October 24.',
+        qu: 'IBM Quantum CTF nisqap Kantaray killap 22, 23 p’unchawninkunapi llikapi atipanakuymanta, 24 p’unchawninpi Open PUCPpi tukukuq atipanakuymanta willakuq raphi.',
+      },
+    },
+    descripcion: 'Primer Capture the Flag cuántico del Perú, con una clasificación virtual abierta a todo el mundo y una final presencial en Open PUCP.',
+    fecha_inicio: quantumCTF.inicio,
+    fecha_fin: quantumCTF.fin,
+    lugar: 'En línea y en Open PUCP, Lima',
     categoria: 'concurso'
-  },
-  {
-    id: 4,
-    titulo: 'Evento al extranjero',
-    slug: 'evento-al-extranjero',
-    // Sin registro fotográfico. La ilustración solo se muestra en el listado.
-    ilustracion: {
-      tarjeta: '/imagenes/eventos/tarjetas/andes-480.webp',
-      src: '/imagenes/eventos/tarjetas/andes-960.webp',
-      width: 960, height: 960,
-    },
-    qu: {
-      titulo: 'Huk suyupi huñunakuy',
-      descripcion: 'QPerúqa huk suyupi kuantika kumputasyunmanta huñunakuyman rirqan. Chaypiqa rimarqanku, qaylla suyukunamanta ayllukunawanpas riqsinakurqanku.',
-    },
-    descripcion:
-      'Participación de QPerú en un evento internacional de computación cuántica: charlas y networking con comunidades de la región.',
-    fecha_inicio: '2026-09-05T10:00:00-04:00',
-    fecha_fin: '2026-09-05T16:00:00-04:00',
-    lugar: 'Santiago, Chile',
-    categoria: 'internacional'
   },
   {
     id: 5,
@@ -137,18 +121,13 @@ export const EVENTOS = [
     foto: { ...fotosUTEC[0], tarjeta: tarjetaUTEC },
     fotosDetalle: fotosUTEC.slice(1),
   },
-  {
-    id: 6,
-    slug: 'qiskit-fall-fest-2026-stage-1',
-    titulo: 'Qiskit Fall Fest 2026 · Stage 1',
-    descripcion: 'Inauguración virtual y ponencias del Qiskit Fall Fest 2026.',
-    fecha_inicio: '2026-10-01',
-    lugar: 'Virtual',
-    categoria: 'charla',
+  ...etapa1FallFest.map(({ arte, ...sesion }) => ({
+    ...sesion,
     foto: fotoStage1,
-    en: { descripcion: 'Virtual opening and talks for Qiskit Fall Fest 2026.', lugar: 'Online' },
-    qu: { titulo: 'Qiskit Fall Fest 2026 · Ñawpaq raki', descripcion: 'Qiskit Fall Fest 2026 nisqap llikapi kichariynin, rimayninkuna ima.', lugar: 'Llikapi' },
-  },
+    fotoTarjeta: arte ? {
+      src: `/imagenes/eventos/tarjetas/${arte}.svg`, width: 480, height: 480, afiche: true,
+    } : fotoStage1,
+  })),
   {
     id: 7,
     slug: 'qiskit-fall-fest-2026-hackathon-fases',
@@ -176,6 +155,109 @@ export const EVENTOS = [
     fotosDetalle: fotosFinalDetalle,
     en: { titulo: 'Qiskit Fall Fest 2026 · Hackathon final', descripcion: 'Photos of participants and winners at the hackathon final.' },
     qu: { titulo: 'Qiskit Fall Fest 2026 · Hackathonpa tukukuynin', descripcion: 'Hackathonpa tukukuyninpi huñunakuqkunap, atipaqkunap ima fotonkuna.' },
+  },
+  {
+    id: 9,
+    slug: 'qiskit-fall-fest-2026-ucsp-arequipa',
+    titulo: 'IBM Quantum | Qiskit Fall Fest 2026 – UCSP University Tour – Arequipa',
+    tituloBreve: 'UCSP University Tour',
+    descripcion: 'Día 1 del IBM Quantum University Tour en la UCSP. Cuatro ponencias sobre robótica blanda, sistemas cuánticos abiertos, aprendizaje automático cuántico y oportunidades en Latinoamérica.',
+    fecha_inicio: '2026-10-19T09:00:00-05:00',
+    fecha_fin: '2026-10-19T13:00:00-05:00',
+    ciudad: 'Arequipa, Perú',
+    lugar: 'UCSP, aula N318, Arequipa',
+    presencial: true,
+    categoria: 'charla',
+    foto: {
+      id: 'university-tour-ucsp-arequipa', afiche: true,
+      src: aficheUCSP, tarjeta: tarjetaUCSP, width: 685, height: 851,
+      titulo: {
+        es: 'IBM Quantum University Tour en la UCSP, Arequipa. Afiche de las dos jornadas.',
+        en: 'IBM Quantum University Tour at UCSP, Arequipa. Poster for both days.',
+        qu: 'Arequipapi UCSPpi IBM Quantum University Tour nisqap iskay p’unchawninmanta willakuq raphi.',
+      },
+      alt: {
+        es: 'Afiche del IBM Quantum University Tour en la UCSP con la mascota del festival en chullo, el campus y el Misti.',
+        en: 'IBM Quantum University Tour poster showing the festival mascot in a chullo, the UCSP campus and the Misti volcano.',
+        qu: 'IBM Quantum University Tour nisqamanta willakuq raphi. Chaypim ch’ulluyuq uywacha, UCSP yachay wasi, Misti urqu ima rikukun.',
+      },
+    },
+    en: {
+      descripcion: 'Day 1 of the IBM Quantum University Tour at UCSP. Four talks on soft robotics, open quantum systems, quantum machine learning and opportunities in Latin America.',
+      ciudad: 'Arequipa, Peru', lugar: 'UCSP, room N318, Arequipa',
+    },
+    qu: {
+      descripcion: 'UCSPpi IBM Quantum University Tour nisqap ñawpaq p’unchawnin. Robótica blanda, kichasqa kuantika sistemakuna, quantum machine learning, Latinoamericapi yachakuykunamanta ima tawa rimaykuna.',
+      ciudad: 'Arequipa, Piruw', lugar: 'UCSP, N318 yachana wasi, Arequipa',
+    },
+  },
+  {
+    id: 10,
+    slug: 'qiskit-fall-fest-2026-unap-puno',
+    titulo: 'IBM Quantum | Qiskit Fall Fest 2026 – Puno',
+    tituloBreve: 'UNAP University Tour',
+    descripcion: 'El Qiskit Fall Fest llegó a Puno con una ponencia de Leonid Alemán Gonzales sobre computación cuántica e inteligencia artificial y una transmisión en vivo de Marco Mayta sobre Qiskit.',
+    fecha_inicio: '2026-10-20T16:00:00-05:00',
+    fecha_fin: '2026-10-20T18:00:00-05:00',
+    ciudad: 'Puno, Perú',
+    lugar: 'Auditorio de la Facultad de Ingeniería Estadística e Informática (FINESI), Universidad Nacional del Altiplano (UNAP), Puno',
+    presencial: true,
+    categoria: 'charla',
+    foto: {
+      id: 'university-tour-unap-puno', afiche: true,
+      src: aficheUNAP, tarjeta: tarjetaUNAP, width: 697, height: 863,
+      titulo: {
+        es: 'Afiche del IBM Quantum University Tour en la UNAP, Puno.',
+        en: 'IBM Quantum University Tour poster for UNAP in Puno.',
+        qu: 'Punupi UNAPpi IBM Quantum University Tour nisqamanta willakuq raphi.',
+      },
+      alt: {
+        es: 'La mascota con chullo del Qiskit Fall Fest sobre la entrada de la Universidad Nacional del Altiplano, con montañas nevadas al fondo.',
+        en: 'The Qiskit Fall Fest mascot wearing a chullo above the entrance to Universidad Nacional del Altiplano, with snowy mountains behind it.',
+        qu: 'Qiskit Fall Festpa ch’ulluyuq uywachan Universidad Nacional del Altiplano nisqap punkunpa hawanpi. Qhipanpiqa rit’iyuq urqukunam rikukun.',
+      },
+    },
+    en: {
+      descripcion: 'Qiskit Fall Fest in Puno featured a talk by Leonid Alemán Gonzales about quantum computing and AI and a live broadcast by Marco Mayta about Qiskit.',
+      ciudad: 'Puno, Peru', lugar: 'Faculty of Statistical Engineering and Computer Science (FINESI) auditorium, Universidad Nacional del Altiplano (UNAP), Puno',
+    },
+    qu: {
+      descripcion: 'Punupi Qiskit Fall Festpiqa Leonid Alemán Gonzales kuantika kumputasyunmanta, inteligencia artificial nisqamanta ima rimarqan. Marco Maytañataq Qiskitmanta llikapi chay pachallapi rimarqan.',
+      ciudad: 'Puno, Piruw', lugar: 'Punupi Universidad Nacional del Altiplano (UNAP) nisqap Facultad de Ingeniería Estadística e Informática (FINESI) huñunakuna wasin',
+    },
+  },
+  {
+    id: 11,
+    slug: 'qiskit-fall-fest-2026-ucsm-arequipa',
+    titulo: 'IBM Quantum | Qiskit Fall Fest 2026 – UCSM University Tour – Arequipa',
+    tituloBreve: 'UCSM University Tour',
+    descripcion: 'Una jornada de computación cuántica en la Universidad Católica de Santa María, con ponentes internacionales y dos transmisiones en vivo desde la UPC Monterrico, Lima.',
+    fecha_inicio: '2026-10-21T09:00:00-05:00',
+    fecha_fin: '2026-10-21T20:30:00-05:00',
+    lugar: 'UCSM, Torre Santa María, aula TSM-701-B, Arequipa',
+    ciudad: 'Arequipa, Perú', presencial: true, categoria: 'charla',
+    foto: {
+      id: 'university-tour-ucsm-arequipa', afiche: true,
+      src: aficheTourUCSM, tarjeta: tarjetaTourUCSM, width: 681, height: 853,
+      titulo: {
+        es: 'Afiche de las jornadas del IBM Quantum University Tour en la UCSM, Arequipa.',
+        en: 'Poster for the IBM Quantum University Tour at UCSM in Arequipa.',
+        qu: 'Arequipapi UCSMpi IBM Quantum University Tour nisqamanta willakuq raphi.',
+      },
+      alt: {
+        es: 'La mascota del Qiskit Fall Fest con chullo sobre la Torre Santa María, con el Misti al fondo.',
+        en: 'The Qiskit Fall Fest mascot in a chullo on Torre Santa María, with the Misti volcano behind it.',
+        qu: 'Qiskit Fall Festpa ch’ulluyuq uywachan Torre Santa Maríap hawanpi. Qhipanpiqa Misti urqum rikukun.',
+      },
+    },
+    en: {
+      descripcion: 'A full day of quantum computing at Universidad Católica de Santa María with international speakers and two live broadcasts from UPC Monterrico in Lima.',
+      lugar: 'UCSM, Torre Santa María, room TSM-701-B, Arequipa', ciudad: 'Arequipa, Peru',
+    },
+    qu: {
+      descripcion: 'Universidad Católica de Santa Maríapi kuantika kumputasyunmanta huk p’unchaw hunt’a rimaykuna. Achka suyukunamanta rimaqkunawan, Limapi UPC Monterrico nisqamanta iskay rimaykunawan ima.',
+      lugar: 'UCSM, Torre Santa María, TSM-701-B yachana wasi, Arequipa', ciudad: 'Arequipa, Piruw',
+    },
   },
 ]
 

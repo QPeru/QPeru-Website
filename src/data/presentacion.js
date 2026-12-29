@@ -1,10 +1,13 @@
-import { EVENTOS } from './eventos'
+import { EVENTOS, localizarEvento, rutaEvento } from './eventos'
 import { NOTICIAS } from './noticias'
-import { galeria } from './galeria'
 import { nacionales, internacionales } from './colaboraciones'
 
-const fallFest = EVENTOS.find((evento) => evento.slug === 'qiskit-fall-fest-3-stages')
-const fotoFallFest = galeria.find((foto) => foto.id === 'qiskit-fases-grupal')
+const fallFest = EVENTOS.find((evento) => evento.slug === 'qiskit-fall-fest-2026-hackathon-final')
+
+function resumenEvento(idioma, enlace) {
+  const { titulo, descripcion } = localizarEvento(fallFest, idioma)
+  return { titulo, resumen: descripcion, enlace }
+}
 
 // Publicar impacto solo con un mapa validado, coordenadas comprobadas e indicadores con fuente.
 // Forma esperada: { mapa, nodos: [{ id, x, y }], conexiones: [[id, id]], indicadores: [{ titulo, valor, fuente }] }
@@ -19,7 +22,7 @@ export function obtenerActualidad(ahora = Date.now()) {
     .sort((a, b) => Date.parse(b.fecha) - Date.parse(a.fecha))[0]
 
   return [
-    { fecha: fallFest?.fecha_inicio, lugar: fallFest?.lugar, ruta: '/eventos#qiskit-fall-fest-3-stages', imagen: fotoFallFest.miniatura, alt: fotoFallFest.alt },
+    { fecha: fallFest.fecha_inicio, lugar: fallFest.lugar, ruta: rutaEvento(fallFest.slug), imagen: fallFest.foto.miniatura, alt: fallFest.foto.alt },
     { tipo: 'noticia', registro: noticia, fecha: noticia?.fecha, ruta: noticia ? `/noticias?noticia=${encodeURIComponent(noticia.slug)}` : '/noticias', imagen: '/imagenes/noticias/noticias-comunidad.webp' },
     { tipo: 'articulo', ruta: '/articulos', imagen: '/imagenes/noticias/noticias-criostato.webp' },
   ]
@@ -57,7 +60,7 @@ export const presentacion = {
     ecosistema: 'Conectando conocimiento y talento',
     actualidad: {
       titulo: 'Último evento',
-      evento: { titulo: 'Qiskit Fall Fest 2025', resumen: 'Charlas, talleres prácticos y demostraciones de computación cuántica en la PUCP.', enlace: 'Ver evento' },
+      evento: resumenEvento('es', 'Ver evento'),
       noticia: ['Noticias', 'Noticias de QPerú', 'Consulta las publicaciones del blog de QPerú.', 'Ver noticias'],
       articulo: ['Artículos', 'Artículos', 'Explora las publicaciones científicas de integrantes de QPerú.', 'Ver artículos'],
     },
@@ -93,7 +96,7 @@ export const presentacion = {
     ecosistema: 'Connecting knowledge and talent',
     actualidad: {
       titulo: 'Latest event',
-      evento: { titulo: 'Qiskit Fall Fest 2025', resumen: 'Quantum computing talks, hands-on workshops and demonstrations at PUCP.', enlace: 'View event' },
+      evento: resumenEvento('en', 'View event'),
       noticia: ['News', 'QPerú news', 'Read the posts on the QPerú blog.', 'See the news'],
       articulo: ['Articles', 'Articles', 'Explore research papers by QPerú members.', 'See articles'],
     },
@@ -129,7 +132,7 @@ export const presentacion = {
     ecosistema: 'Yachayta yachaysapa runakunawan tinkuchinchik',
     actualidad: {
       titulo: 'Qhipa kaq huñunakuy',
-      evento: { titulo: 'Qiskit Fall Fest 2025', resumen: 'PUCP nisqapi kuantika kumputasyunmanta rimaykuna, kuska yachakunapaq huñunakuykuna, rikuchiykuna ima.', enlace: 'Huñunakuyta qhaway' },
+      evento: resumenEvento('qu', 'Huñunakuyta qhaway'),
       noticia: ['Musuq willakuykuna', 'QPerúp musuq willakuyninkuna', 'QPerúp llika qillqananpi lluqsichisqakunata ñawinchay.', 'Musuq willakuykunata qhaway'],
       articulo: ['Qillqasqakuna', 'Qillqasqakuna', 'QPerúpi llamk’aq masiykup k’uskiyninkumanta qillqasqankuta ñawinchay.', 'Qillqasqakunata qhaway'],
     },

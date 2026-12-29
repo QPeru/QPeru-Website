@@ -1,0 +1,290 @@
+const festival = 'Qiskit Fall Fest 2026'
+const instituciones = [
+  'Pontificia Universidad Católica del Perú (PUCP)',
+  'IEEE Student Branch',
+  'IEEE Computer Society',
+  'Quantum Hub Perú',
+]
+const respaldo = [...instituciones, 'ASDF', 'AAII']
+const respaldoConQPeru = [...instituciones, 'QPerú', 'ASDF', 'AAII']
+const formacionMarino = [
+  'Murali, A. S., Chuquilín, M., Lee, E. J. (2025). Multi-scale Attention Network for Diabetic Foot Ulcer Segmentation Using Self-supervised Learning. Diabetic Foot Ulcers Grand Challenge, DFUC 2024. Lecture Notes in Computer Science, vol. 15335. Springer, Cham.',
+  'QC1112: Introduction to Quantum Computing, The University of British Columbia (2023).',
+  'Especialista en Programación y Proceso de Datos - PYTHON, CETI (2021).',
+]
+
+const perfilDennis = {
+  es: 'Estudiante de octavo semestre de Física en la PUCP y miembro del Grupo de Física Teórica de la PUCP (GFT PUCP). Cursó Física Moderna y Mecánica Cuántica 1, además de Introducción a la Información Cuántica en la UNT. En 2025 preparó el temario y dictó el taller de Introducción al Álgebra Lineal del GFT PUCP.',
+  en: 'An eighth-semester physics student at PUCP and a member of its Theoretical Physics Group (GFT PUCP). He studied Modern Physics and Quantum Mechanics 1 at PUCP and Introduction to Quantum Information at UNT. In 2025 he designed and taught the group’s Introduction to Linear Algebra workshop.',
+  qu: 'PUCPpi Física nisqata pusaq ñiqin semestripi yachakuq, Grupo de Física Teórica de la PUCP (GFT PUCP) huñup rakin. Física Moderna, Mecánica Cuántica 1 nisqakunata, UNTpiñataq Introducción a la Información Cuántica nisqatapas yachakurqan. 2025 watapi GFT PUCPpi Introducción al Álgebra Lineal nisqa yachachinapaq temariota wakichispa yachachirqan.',
+}
+
+// Las horas corresponden a Lima. Las convocatorias solo indican el inicio.
+const sesiones = [
+  {
+    id: 6, slug: 'qiskit-fall-fest-2026-stage-1',
+    nombre: 'Opening & Kick Off',
+    complemento: 'IBM QGSS Advanced Recommendations',
+    fecha_inicio: '2026-09-21T18:00:00-05:00',
+    ponente: 'Daniel Mamani',
+    perfil: {
+      es: 'Presidente de IEEE Computer Society PUCP · IBM QGSS Advanced',
+      en: 'President of IEEE Computer Society PUCP · IBM QGSS Advanced',
+      qu: 'IEEE Computer Society PUCP huñup umalliqnin · IBM QGSS Advanced',
+    },
+    descripcion: {
+      es: 'Daniel Mamani inauguró la Etapa 1 del Qiskit Fall Fest 2026 con una introducción a la computación cuántica y recomendaciones para IBM QGSS Advanced.',
+      en: 'Daniel Mamani opened Stage 1 of Qiskit Fall Fest 2026 with an introduction to quantum computing and recommendations for IBM QGSS Advanced.',
+      qu: 'Daniel Mamani Qiskit Fall Fest 2026 nisqap ñawpaq rakinta kicharirqan. Kuantika kumputasyunta riqsichispa IBM QGSS Advanced nisqapaq yuyaychaykunata qurqan.',
+    },
+    respaldo: respaldoConQPeru,
+  },
+  {
+    id: 12, slug: 'qiskit-fall-fest-2026-quantum-environment-and-initialization',
+    nombre: 'Quantum Environment and Initialization',
+    fecha_inicio: '2026-09-21T20:00:00-05:00',
+    ponente: 'Nicole Fernández',
+    perfil: { es: 'Física, PUCP', en: 'Physicist, PUCP', qu: 'PUCPpi Física yachaq' },
+    descripcion: {
+      es: 'En la segunda sesión de la Etapa 1, Nicole Fernández presentó el entorno de trabajo cuántico y explicó cómo preparar un sistema en su estado inicial.',
+      en: 'In the second session of Stage 1, Nicole Fernández introduced the quantum computing environment and explained how to prepare a system in its initial state.',
+      qu: 'Ñawpaq rakip iskay ñiqin rimayninpi Nicole Fernández kuantika llamk’ana pachata riqsichirqan. Imaynatam huk sistemata qallariq kayninpi wakichina chaytapas sut’incharqan.',
+    },
+    respaldo: respaldoConQPeru,
+    arte: 'inicializacion',
+  },
+  {
+    id: 13, slug: 'qiskit-fall-fest-2026-essential-mathematics',
+    nombre: 'Essential Mathematics',
+    fecha_inicio: '2026-09-22T10:00:00-05:00',
+    ponente: 'Dennis Quiso', perfil: perfilDennis,
+    descripcion: {
+      es: 'Dennis Quiso presentó las bases matemáticas de la computación cuántica en esta sesión de la Etapa 1.',
+      en: 'Dennis Quiso introduced the mathematical foundations of quantum computing in this Stage 1 session.',
+      qu: 'Ñawpaq rakip kay rimayninpi Dennis Quiso kuantika kumputasyunpa yupay yachaypa qallariyninkunata riqsichirqan.',
+    },
+    respaldo: respaldoConQPeru,
+    arte: 'matematicas',
+  },
+  {
+    id: 14, slug: 'qiskit-fall-fest-2026-essential-python-programming',
+    nombre: 'Essential Python Programming',
+    fecha_inicio: '2026-09-22T15:00:00-05:00',
+    categoria: 'taller',
+    ponente: 'Dire Espinal',
+    descripcion: {
+      es: 'En este taller de la Etapa 1, Dire Espinal enseñó los fundamentos de programación en Python necesarios para empezar a trabajar con Qiskit.',
+      en: 'In this Stage 1 workshop, Dire Espinal taught the Python programming essentials needed to get started with Qiskit.',
+      qu: 'Ñawpaq rakip kay kuska yachakuyninpi Dire Espinal Qiskitwan llamk’ayta qallarinapaq Pythonpi programaypa qallariyninkunata yachachirqan.',
+    },
+    respaldo: respaldoConQPeru,
+    arte: 'python',
+  },
+  {
+    id: 15, slug: 'qiskit-fall-fest-2026-classical-systems',
+    nombre: 'Quantum Computing Fundamentals: Classical Systems',
+    fecha_inicio: '2026-09-23T20:30:00-05:00',
+    ponente: 'Renzo Cienfuegos',
+    perfil: { es: 'QPerú', en: 'QPerú', qu: 'QPerú' },
+    descripcion: {
+      es: 'Renzo Cienfuegos repasó los principios de los sistemas clásicos como punto de partida para estudiar computación cuántica en la Etapa 1.',
+      en: 'In this Stage 1 talk, Renzo Cienfuegos reviewed classical systems as a starting point for studying quantum computing.',
+      qu: 'Ñawpaq rakipi Renzo Cienfuegos kuantika kumputasyunta yachakuyta qallarinapaq sistema clásico nisqakunap qallariyninkunata yuyarichirqan.',
+    },
+    respaldo,
+    arte: 'sistemas-clasicos',
+  },
+  {
+    id: 16, slug: 'qiskit-fall-fest-2026-stern-gerlach',
+    nombre: 'Why do we need Quantum Mechanics? Stern-Gerlach',
+    fecha_inicio: '2026-09-24T10:00:00-05:00',
+    ponente: 'Dennis Quiso', perfil: perfilDennis,
+    descripcion: {
+      es: '¿Por qué necesitamos la mecánica cuántica? En esta sesión de la Etapa 1, Dennis Quiso exploró los orígenes de la teoría cuántica a través del experimento de Stern-Gerlach.',
+      en: 'Why do we need quantum mechanics? In this Stage 1 session, Dennis Quiso explored the origins of quantum theory through the Stern-Gerlach experiment.',
+      qu: '¿Imaraykutaq mecánica cuántica nisqata munanchik? Ñawpaq rakip kay rimayninpi Dennis Quiso Stern-Gerlachpa yachay maskhayninwan teoría cuántica nisqap qallariyninmanta rimarqan.',
+    },
+    respaldo,
+    arte: 'stern-gerlach',
+  },
+  {
+    id: 17, slug: 'qiskit-fall-fest-2026-first-quantization-and-operator-algebra',
+    nombre: 'First Quantization and Operator Algebra',
+    fecha_inicio: '2026-09-24T12:00:00-05:00',
+    ponente: 'Rodrigo Horna',
+    descripcion: {
+      es: 'En esta sesión teórica de la Etapa 1, Rodrigo Horna presentó la primera cuantización y el álgebra de operadores.',
+      en: 'In this theoretical session of Stage 1, Rodrigo Horna introduced first quantization and operator algebra.',
+      qu: 'Ñawpaq rakip kay rimayninpi Rodrigo Horna ñawpaq cuantización nisqata, álgebra de operadores nisqatapas riqsichirqan.',
+    },
+    respaldo,
+    arte: 'operadores',
+  },
+  {
+    id: 18, slug: 'qiskit-fall-fest-2026-unitary-evolution-and-schrodinger-equation',
+    nombre: 'Unitary Evolution and Schrödinger Equation',
+    fecha_inicio: '2026-09-25T10:00:00-05:00',
+    ponente: 'Antonio Romero',
+    descripcion: {
+      es: 'Antonio Romero explicó cómo la ecuación de Schrödinger describe la evolución unitaria de un sistema cuántico en esta sesión de la Etapa 1.',
+      en: 'In this Stage 1 session, Antonio Romero explained how the Schrödinger equation describes the unitary evolution of a quantum system.',
+      qu: 'Ñawpaq rakip kay rimayninpi Antonio Romero Schrödingerpa ecuación nisqanwan imayna huk sistema cuántico nisqa pachawan tikrakusqanta sut’incharqan.',
+    },
+    perfil: {
+      es: 'Bachiller en Física y estudiante de la Maestría en Física en la PUCP, donde también es jefe de práctica en pregrado. Sus intereses de investigación incluyen la mecánica cuántica, la óptica cuántica y la óptica aplicada. Ha trabajado en la simulación de detectores con Geant4 para el proyecto TAMBO del Grupo de Altas Energías y en el desarrollo y las pruebas de sistemas ópticos de precisión.',
+      en: 'Antonio holds a bachelor’s degree in physics from PUCP and is pursuing a master’s degree in physics there. He also teaches undergraduate practical classes. His research interests include quantum mechanics, quantum optics and applied optics. He has simulated detectors with Geant4 for the High Energy Group’s TAMBO project and developed and tested precision optical systems.',
+      qu: 'PUCPpi Física nisqapi bachiller, maestríatapas chaypi yachakuchkan. Pregradopi jefe de práctica hinapas llamk’an. Mecánica cuántica, óptica cuántica, óptica aplicada nisqakunata maskhayta munan. Grupo de Altas Energías huñup TAMBO llamk’ayninpaq Geant4wan detectores nisqakunata simularqan. Óptica de precisión nisqap llamk’anankunatapas ruraspa chanincharqan.',
+    },
+    trayectoria: {
+      es: [
+        'Segundo lugar en la Competencia Nacional de Pequeños Satélites de 2026, otorgado por INRAS.',
+        'Participó en la Quantum Optics School de 2025, en el marco de RIAO-OPTILAS.',
+        'Presentó «Diseño y manufactura de espejos asféricos para la implementación de un telescopio astronómico Cassegrain clásico» en RIAO-OPTILAS (Santa Cruz, Bolivia, 2025) y en el XXXI Simposio Peruano de Física (Lima, Perú, 2025).',
+      ],
+      en: [
+        'INRAS awarded him second place in the 2026 National Small Satellite Competition.',
+        'He attended the 2025 Quantum Optics School at RIAO-OPTILAS.',
+        'He presented “Design and manufacture of aspheric mirrors for a classical Cassegrain astronomical telescope” at RIAO-OPTILAS (Santa Cruz, Bolivia, 2025) and the 31st Peruvian Physics Symposium (Lima, Peru, 2025).',
+      ],
+      qu: [
+        '2026 watapi Competencia Nacional de Pequeños Satélites nisqapi iskay ñiqinpi kasqanrayku INRAS payta riqsirqan.',
+        '2025 watapi RIAO-OPTILAS ukupi Quantum Optics School nisqapi yachakurqan.',
+        '«Diseño y manufactura de espejos asféricos para la implementación de un telescopio astronómico Cassegrain clásico» nisqata RIAO-OPTILAS (Santa Cruz, Bolivia, 2025) nisqapiwan XXXI Simposio Peruano de Física (Lima, Piruw, 2025) nisqapi riqsichirqan.',
+      ],
+    },
+    respaldo,
+    arte: 'evolucion-unitaria',
+  },
+  {
+    id: 19, slug: 'qiskit-fall-fest-2026-introduction-to-quantum-optical-devices',
+    nombre: 'Introduction to Quantum Optical Devices',
+    fecha_inicio: '2026-09-25T12:00:00-05:00',
+    ponente: 'Rodrigo Horna',
+    descripcion: {
+      es: 'Rodrigo Horna presentó los dispositivos de óptica cuántica y sus aplicaciones en esta sesión de la Etapa 1.',
+      en: 'Rodrigo Horna introduced quantum optical devices and their applications in this Stage 1 session.',
+      qu: 'Ñawpaq rakip kay rimayninpi Rodrigo Horna óptica cuántica nisqap llamk’anankunata, imapaqchus chaykuna allin kasqantapas riqsichirqan.',
+    },
+    respaldo,
+    arte: 'optica',
+  },
+  {
+    id: 20, slug: 'qiskit-fall-fest-2026-basic-quantum-systems',
+    nombre: 'Quantum Computing Fundamentals: Basic Quantum Systems',
+    fecha_inicio: '2026-09-26T09:30:00-05:00',
+    ponente: 'Enrique Cervantes',
+    descripcion: {
+      es: 'Enrique Cervantes presentó los sistemas cuánticos básicos en esta charla de la Etapa 1 sobre fundamentos de computación cuántica.',
+      en: 'Enrique Cervantes introduced basic quantum systems in this Stage 1 talk on the foundations of quantum computing.',
+      qu: 'Ñawpaq rakip kay rimayninpi Enrique Cervantes kuantika kumputasyunpa qallariyninmanta rimaspa sistema cuántico básico nisqakunata riqsichirqan.',
+    },
+    respaldo,
+    arte: 'sistemas-cuanticos',
+  },
+  {
+    id: 21, slug: 'qiskit-fall-fest-2026-qubit-operations',
+    nombre: 'Quantum Computing Fundamentals: Qubit Operations',
+    fecha_inicio: '2026-09-27T15:30:00-05:00',
+    ponente: 'Marino A. Chuquilín',
+    descripcion: {
+      es: 'En esta sesión de la Etapa 1, Marino A. Chuquilín presentó las operaciones que se realizan sobre los qubits y cómo cambian su estado.',
+      en: 'In this Stage 1 session, Marino A. Chuquilín presented qubit operations and how they change the state of a qubit.',
+      qu: 'Ñawpaq rakip kay rimayninpi Marino A. Chuquilín qubitkunapi imakunata ruranata, chaywan imayna kayninku tikrakusqantapas riqsichirqan.',
+    },
+    perfil: {
+      es: 'A sus 21 años, estudiaba Física en la Universidad de Arizona. Le interesa la computación cuántica y su aplicación a la inteligencia artificial en biología y neurociencia computacional.',
+      en: 'At 21, Marino was studying physics at the University of Arizona. His interests include quantum computing and its applications to artificial intelligence in biology and computational neuroscience.',
+      qu: '21 watayuq kaspa Universidad de Arizona nisqapi Física nisqata yachakuchkarqan. Kuantika kumputasyunta, biología, neurociencia computacional nisqakunapi inteligencia artificialwan imayna llamk’anatapas yachayta munan.',
+    },
+    trayectoria: { es: formacionMarino, en: formacionMarino, qu: formacionMarino },
+    respaldo,
+    arte: 'operaciones-qubit',
+  },
+  {
+    id: 22, slug: 'qiskit-fall-fest-2026-entanglement-and-protocols',
+    nombre: 'Quantum Computing Fundamentals: Entanglement and Protocols',
+    fecha_inicio: '2026-09-28T15:00:00-05:00',
+    ponente: 'Kelvin Cahuana',
+    descripcion: {
+      es: 'Kelvin Cahuana exploró el entrelazamiento cuántico y su papel en los protocolos cuánticos durante esta sesión de la Etapa 1.',
+      en: 'Kelvin Cahuana explored quantum entanglement and its role in quantum protocols in this Stage 1 session.',
+      qu: 'Ñawpaq rakip kay rimayninpi Kelvin Cahuana kuantika t’inkisqamanta, protocolo cuántico nisqakunapi imapaqchus allin kasqantapas rimarqan.',
+    },
+    respaldo: respaldoConQPeru,
+    arte: 'entrelazamiento',
+  },
+  {
+    id: 23, slug: 'qiskit-fall-fest-2026-sakurai-statistical-review',
+    nombre: 'Review | Fundamental Concepts of Modern Quantum',
+    subtitulo: 'J. J. Sakurai: A Statistical Review for the Qiskit Fall Fest 2026',
+    fecha_inicio: '2026-09-28T20:00:00-05:00',
+    ponente: 'Daniel Mamani',
+    descripcion: {
+      es: 'Daniel Mamani propuso un repaso estadístico de los conceptos de mecánica cuántica de J. J. Sakurai para la Etapa 1. La primera parte estaba prevista hasta el tercer tema, sobre kets de base y representaciones matriciales.',
+      en: 'Daniel Mamani proposed a statistical review of J. J. Sakurai’s quantum mechanics concepts for Stage 1. The first part was expected to cover the first three topics, ending with base kets and matrix representations.',
+      qu: 'Ñawpaq rakipi Daniel Mamani J. J. Sakuraip mecánica cuántica nisqamanta yachayninkunata estadísticawan yuyarinapaq wakichirqan. Ñawpaq rakipiqa kimsa ñiqin yachaykama, base kets, representaciones matriciales nisqakunakama chayanankupaqmi yuyarqanku.',
+    },
+    temario: [
+      'The Stern–Gerlach Experiment',
+      'Kets, Bras, and Operators',
+      'Base Kets and Matrix Representations',
+      'Measurements, Observables, and the Uncertainty Relations',
+      'Change of Basis',
+      'Position, Momentum, and Translation',
+      'Wave Functions in Position and Momentum Space',
+    ],
+    respaldo: respaldoConQPeru,
+    arte: 'sakurai',
+  },
+  {
+    id: 24, slug: 'qiskit-fall-fest-2026-complex-algebra-and-quantum-states',
+    nombre: 'Complex Algebra and Mathematical Representation of Quantum States',
+    fecha_inicio: '2026-09-29T19:00:00-05:00',
+    ponente: 'Maria Pareja',
+    descripcion: {
+      es: 'En esta sesión de la Etapa 1, Maria Pareja explicó cómo se usa el álgebra de números complejos para representar matemáticamente los estados cuánticos.',
+      en: 'In this Stage 1 session, Maria Pareja explained how complex algebra is used to represent quantum states mathematically.',
+      qu: 'Ñawpaq rakip kay rimayninpi Maria Pareja números complejos nisqakunap álgebranwan imayna estado cuántico nisqakunata rikuchinata sut’incharqan.',
+    },
+    respaldo: respaldoConQPeru,
+    arte: 'algebra-compleja',
+  },
+  {
+    id: 25, slug: 'qiskit-fall-fest-2026-qubit-geometry-and-transformations',
+    nombre: 'Qubit Geometry and Transformations',
+    fecha_inicio: '2026-09-29T21:00:00-05:00',
+    ponente: 'Maria Pareja',
+    descripcion: {
+      es: 'En la segunda charla del martes 29, Maria Pareja exploró la geometría del qubit y sus transformaciones como parte de la Etapa 1.',
+      en: 'In the second Stage 1 talk on Tuesday the 29th, Maria Pareja explored the geometry of a qubit and its transformations.',
+      qu: 'Ñawpaq rakipi, 29 p’unchawpi iskay ñiqin rimayninpi, Maria Pareja qubitpa geometríanmanta, imayna tikrakusqanmanta ima rimarqan.',
+    },
+    respaldo: respaldoConQPeru,
+    arte: 'geometria-qubit',
+  },
+  {
+    id: 26, slug: 'qiskit-fall-fest-2026-fourier-and-qft',
+    nombre: 'Quantum Mathematical Formalism: Fourier and QFT',
+    fecha_inicio: '2026-09-30T20:00:00-05:00',
+    ponente: 'Maria Pareja',
+    descripcion: {
+      es: 'Maria Pareja cerró la Etapa 1 del Qiskit Fall Fest 2026 con una sesión sobre la transformada de Fourier y su versión cuántica, la QFT.',
+      en: 'Maria Pareja closed Stage 1 of Qiskit Fall Fest 2026 with a session on the Fourier transform and its quantum counterpart, the QFT.',
+      qu: 'Maria Pareja Qiskit Fall Fest 2026 nisqap ñawpaq rakinta tukuchirqan. Fourierpa transformadanmanta, chaypa kuantika rikch’aynin QFT nisqamanta ima rimarqan.',
+    },
+    respaldo: respaldoConQPeru,
+    arte: 'fourier',
+  },
+]
+
+export const etapa1FallFest = sesiones.map(({ nombre, complemento, subtitulo = festival, descripcion, perfil, trayectoria, ...sesion }) => ({
+  categoria: 'charla',
+  ...sesion,
+  titulo: (complemento ? nombre + ' | ' + complemento : nombre) + ' - ' + subtitulo,
+  tituloBreve: nombre,
+  subtitulo: complemento ? complemento + ' - ' + subtitulo : subtitulo,
+  idiomaTitulo: 'en',
+  descripcion: descripcion.es, perfil: perfil?.es, trayectoria: trayectoria?.es, lugar: '100 % virtual · Hora de Perú',
+  en: { descripcion: descripcion.en, perfil: perfil?.en, trayectoria: trayectoria?.en, lugar: '100% online · Peru time' },
+  qu: { descripcion: descripcion.qu, perfil: perfil?.qu, trayectoria: trayectoria?.qu, lugar: 'Llimpin llikapi · Piruwpa pachan' },
+}))

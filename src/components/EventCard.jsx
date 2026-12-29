@@ -14,13 +14,18 @@ export default function EventCard({ evento }) {
   const imagen = foto || evento.ilustracion
   const grande = imagen?.miniatura || imagen?.src
   const archivo = imagen?.tarjeta || grande
+  const variantes = grande && archivo !== grande ? `${archivo} 1x, ${grande} 2x` : undefined
 
   return (
     <article className="ev-pieza" id={evento.slug}>
-      <EnlaceEvento className="ev-card" evento={evento} data-animation-disabled="true">
+      <EnlaceEvento className="ev-card" evento={evento} data-afiche={imagen?.afiche || undefined} data-animation-disabled="true">
+        {imagen?.afiche && (
+          <img className="ev-card__fondo" src={archivo} srcSet={variantes} alt="" aria-hidden="true"
+            loading="lazy" decoding="async" />
+        )}
         {archivo && (
           <div className="ev-card__arte" aria-hidden="true">
-            <img src={archivo} srcSet={grande && archivo !== grande ? `${archivo} 1x, ${grande} 2x` : undefined}
+            <img src={archivo} srcSet={variantes}
               width={imagen.width} height={imagen.height} style={{ objectPosition: imagen.posicion }}
               alt="" loading="lazy" decoding="async" />
           </div>
@@ -29,7 +34,10 @@ export default function EventCard({ evento }) {
           <span className="ev-card__marca"><img src={logo} width="2000" height="636" alt="QPerú" /></span>
           <CategoriaEvento evento={evento} />
         </div>
-        <TituloEvento evento={evento} as="h2" />
+        <div className="ev-card__titulo">
+          <TituloEvento evento={evento} as="h2" />
+          {evento.ponente && <p>{evento.ponente}</p>}
+        </div>
         <DatosEvento evento={evento} compacto />
       </EnlaceEvento>
     </article>

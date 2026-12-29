@@ -2,6 +2,7 @@ import { useMemo, useRef } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
 import { EVENTOS, localizarEvento } from '../data/eventos'
+import { diasEvento } from '../data/diasEvento'
 import EventCard from './EventCard'
 import CalendarioEventos from './CalendarioEventos'
 import CabeceraEditorial from './CabeceraEditorial'
@@ -20,7 +21,7 @@ const etiquetaCategoria = { es: 'Categoría', en: 'Category', qu: 'Niraq' }
 const normalizar = (texto) => texto.replace(/['ʼ]/gu, '’').toLowerCase().trim()
 
 // La fecha ISO conserva el día y la hora de la sede. Los eventos sin fecha van al final.
-const archivoPorFecha = [...EVENTOS].sort((a, b) =>
+const archivoPorFecha = EVENTOS.map(ev => ({ ...ev, dias: diasEvento(ev) })).sort((a, b) =>
   (b.fecha_inicio ?? '').localeCompare(a.fecha_inicio ?? '')
 )
 
@@ -77,8 +78,9 @@ export default function EventosSeccion() {
   }, [filtro, busqueda, lang])
 
   const seleccion = params.get('fecha')
-  const fecha = seleccion && coincidencias.some(ev => ev.fecha_inicio?.slice(0, 10) === seleccion) ? seleccion : null
-  const visibles = fecha ? coincidencias.filter(ev => ev.fecha_inicio?.slice(0, 10) === fecha) : coincidencias
+  const delDia = seleccion ? coincidencias.filter(ev => ev.dias.includes(seleccion)) : []
+  const fecha = delDia.length ? seleccion : null
+  const visibles = fecha ? delDia : coincidencias
 
   return (
     <section className="ev" id="eventos">

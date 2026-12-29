@@ -5,6 +5,20 @@ const meses = [
 ]
 const dias = ['Inti', 'Killa', 'Atipa', 'Quyllur', 'Illapa', 'Ch’aska', 'K’uychi']
 
+// Intervalos de días civiles. El formateador recibe fechas sin hora en UTC.
+export function formatoPeriodo(formato, inicio, fin) {
+  const desde = new Date(inicio.slice(0, 10))
+  const hasta = fin ? new Date(fin.slice(0, 10)) : desde
+  if (+desde === +hasta) return formato.format(desde)
+  // Las versiones de ICU de Node y del navegador pueden usar espacios
+  // finos o normales alrededor de la raya. El HTML inicial debe coincidir.
+  if (formato.formatRange) return formato.formatRange(desde, hasta).replace(/\s*–\s*/gu, '–')
+  if (inicio.slice(0, 7) === fin.slice(0, 7)) {
+    return desde.getUTCDate() + '–' + formato.format(hasta)
+  }
+  return formato.format(desde) + ' – ' + formato.format(hasta)
+}
+
 export function crearFormatoFecha(idioma, opciones = {}) {
   if (idioma !== 'qu') return new Intl.DateTimeFormat(idioma === 'en' ? 'en-US' : 'es-PE', opciones)
 

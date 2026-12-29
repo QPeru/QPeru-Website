@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#8278cf" stroke-width="2" opacity=".3"/>
+    </pattern>
+  </defs>
+  <path fill="#e4d5ff" d="M0 0h480v480H0z"/>
+  <path fill="#b9a3f2" d="M0 280h40v40h80v40h40v40H0zM360 0h120v120h-40V80h-80z"/>
+  <path fill="url(#grid)" d="M0 0h480v400H0z"/>
+  <path fill="#fb6ba8" d="M80 40h40v40H80zm320 280h40v40h-40z"/>
+  <g stroke="#281546" stroke-width="6" fill="none" stroke-linejoin="round">
+    <path d="M62 278H415M152 353V49m-11 13 11-13 11 13m239 205 13 11-13 11"/>
+    <path d="M152 95H339V278" stroke-dasharray="8 9" stroke-width="4"/>
+    <path d="M152 278L339 95" stroke="#dd3777" stroke-width="9"/>
+    <path d="M217 278a65 65 0 0 0-19-46"/>
+    <circle cx="339" cy="95" r="13" fill="#ff78ae"/>
+    <g stroke="none" font-family="serif" font-size="37" font-style="italic" fill="#281546">
+    <text x="349" y="323">Re</text><text x="75" y="110">Im</text><text x="352" y="147">z</text></g>
+  </g>
+  <path fill="#281546" d="M0 400h480v80H0z"/>
+  <text x="240" y="451" fill="#f5f2ff" text-anchor="middle" font-family="monospace" font-size="32" font-weight="bold">Qiskit Fall Fest 2026</text>
+</svg>

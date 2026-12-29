@@ -9,7 +9,10 @@ const tarjetas = [
   ['src/assets/qiskit_fall_fest/hackathon_fases/panarama.jpg', [480]],
   ['src/assets/qiskit_fall_fest/hackathon_final/grupal.jpg', [480]],
   ['src/assets/qiskit_fall_fest/utec/grupal_utec.png', [480]],
-  ['src/assets/qiskit_fall_fest/qcf/ganadores.png', [480]],
+  ['src/assets/qiskit_fall_fest/qcf/Captura de pantalla 2026-12-29 133045.png', [480, 695], 'afiche-ctf'],
+  ['src/assets/qiskit_fall_fest/rural/arequipa_UCSP.png', [480, 685]],
+  ['src/assets/qiskit_fall_fest/rural/puno_UNAP.png', [480, 697]],
+  ['src/assets/qiskit_fall_fest/rural/arequipa_UCSM.png', [480, 681]],
   ['src/assets/qiskit_fall_fest/stage1/ignaguracion_ponentes.png', [480]],
 ]
 const files = process.argv.includes('--eventos') ? tarjetas : [
@@ -32,10 +35,11 @@ const files = process.argv.includes('--eventos') ? tarjetas : [
   ]),
 ]
 sharp.concurrency(2)
-for (const [input, widths] of files) {
+for (const [input, widths, nombre] of files) {
   const original = (await stat(input)).size
+  const base = nombre ? input.replace(/[^/]+$/, nombre) : input.replace(/\.[^.]+$/, '')
   for (const width of widths) {
-    const output = input.replace(/\.[^.]+$/, '-' + width + '.webp')
+    const output = base + '-' + width + '.webp'
     const result = await sharp(input).rotate().resize({width, withoutEnlargement:true})
       .webp({quality: width > 1000 ? 87 : 84, alphaQuality:95, effort:5, smartSubsample:true}).toFile(output)
     console.log(output, result.width, result.height, original, result.size)

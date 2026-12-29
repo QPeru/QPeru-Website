@@ -1,14 +1,12 @@
 .evento-detalle {
   --evento-acento: #ffcf83;
-  color: #f8f6f5;
-  background: radial-gradient(ellipse 75% 620px at 92% 0, #510e18, transparent), #0b080a;
+  color: var(--text);
+  background: var(--fondo);
   overflow-wrap: anywhere;
 }
 
 :root[data-theme="light"] .evento-detalle {
   --evento-acento: #510e18;
-  color: #0b080a;
-  background: var(--fondo);
 }
 
 .evento-detalle__interior.container {
@@ -74,8 +72,39 @@
 }
 
 .evento-detalle__bloque p { max-width: 60ch; }
-.evento-detalle__bloque ul { padding-inline-start: 1em; }
+.evento-detalle__bloque :is(ol, ul) { padding-inline-start: 1.25em; }
 .evento-detalle__bloque li::marker { color: var(--evento-acento); }
+.evento-ponente p { margin-top: .4em; }
+.evento-ponente ul { max-width: 60ch; margin-top: 1em; }
+.evento-ponente li + li, .evento-temario li + li { margin-top: .55em; }
+.evento-detalle .evento-titulo:has(+ .evento-subtitulo) { margin-bottom: .18em; }
+.evento-subtitulo {
+  margin-bottom: 1.4em;
+  font: italic clamp(1.25rem, 2vw, 1.75rem)/1.25 var(--evento-serif);
+  text-wrap: balance;
+}
+.evento-organizacion { margin-top: 1em; font-size: 1rem; }
+.evento-organizacion strong { color: var(--evento-acento); }
+.evento-convocatoria h2 { text-wrap: balance; }
+.evento-convocatoria :is(ul, dl) { max-width: 60ch; }
+.evento-convocatoria :is(.evento-detalle__bloque > div > p + p, dl > div + div) { margin-top: 1.15em; }
+.evento-convocatoria li + li { margin-top: .42em; }
+.evento-convocatoria dt { font-weight: 700; }
+.evento-convocatoria dd { margin: .15em 0 0; }
+.evento-sesion { margin-top: 1.5em; max-width: 60ch; }
+.evento-sesion h3 { font-size: 1.1em; line-height: 1.35; text-wrap: pretty; }
+.evento-sesion__datos { margin: .2em 0 .65em; color: var(--evento-acento); font-variant-numeric: tabular-nums; }
+.evento-sesion__origen { display: block; font-size: .9em; }
+.evento-convocatoria__cierre {
+  margin-top: 1.5em;
+  font: italic 1.2em/1.4 var(--evento-serif);
+  text-wrap: pretty;
+}
+.evento-enlaces a { color: inherit; text-underline-offset: .2em; }
+p + .evento-enlaces { margin-top: 1em; }
+.evento-enlaces li + li { margin-top: .6em; }
+.evento-detalle__entrada > .evento-foto[data-vertical] { max-width: 460px; justify-self: center; }
+
 .evento-galeria { display: grid; gap: 2rem; }
 .evento-foto a { display: block; border-radius: 20px; }
 .evento-foto img { width: 100%; height: auto; border-radius: inherit; }

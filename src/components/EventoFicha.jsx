@@ -1,5 +1,5 @@
 import { useLanguage } from '../context/LanguageContext'
-import { crearFormatoFecha } from '../i18n/formatoFecha'
+import { crearFormatoFecha, formatoPeriodo } from '../i18n/formatoFecha'
 import './EventoFicha.css'
 
 const calendario = 'M4.5 5h15A1.5 1.5 0 0 1 21 6.5v13a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19.5v-13A1.5 1.5 0 0 1 4.5 5ZM3 10h18M7.5 2.5v5m9-5v5'
@@ -30,13 +30,15 @@ export function CategoriaEvento({ evento }) {
 }
 
 export function TituloEvento({ evento, as: Encabezado }) {
-  const palabras = evento.titulo.split(' ')
-  const corte = evento.titulo.startsWith('Qiskit Fall Fest ') ? 3 : Math.max(1, Math.floor(palabras.length / 2))
+  const titulo = evento.tituloBreve || evento.titulo
+  const palabras = titulo.split(' ')
+  const pausa = palabras.findIndex(palabra => /[:?]$/.test(palabra)) + 1
+  const corte = titulo.startsWith('Qiskit Fall Fest ') ? 3 : pausa || Math.max(1, Math.floor(palabras.length / 2))
   const inicio = palabras.slice(0, corte).join(' ')
   const final = palabras.slice(corte).join(' ')
   const longitud = Math.max(inicio.length, final.length)
   return (
-    <Encabezado className="evento-titulo" lang={evento.idioma}
+    <Encabezado className="evento-titulo" lang={evento.idiomaTitulo || evento.idioma}
       data-largo={longitud > 18 ? 'largo' : longitud > 10 ? 'medio' : 'corto'}>
       {inicio}{final && <> <span>{final}</span></>}
     </Encabezado>
@@ -47,12 +49,11 @@ export function DatosEvento({ evento, compacto = false }) {
   const { lang } = useLanguage()
   const { fecha_inicio: inicio, fecha_fin: fin, ciudad, lugar, modalidad } = evento
   // Tomar el día y las horas locales de la sede, sin convertirlos al huso del visitante.
-  const fecha = inicio && crearFormatoFecha(lang, {
-    day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
-  }).format(new Date(inicio.slice(0, 10)))
-  const fechaBreve = compacto && inicio && crearFormatoFecha(lang, {
-    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
-  }).format(new Date(inicio.slice(0, 10)))
+  const periodo = month => formatoPeriodo(crearFormatoFecha(lang, {
+    day: 'numeric', month, year: 'numeric', timeZone: 'UTC',
+  }), inicio, fin)
+  const fecha = inicio && periodo('long')
+  const fechaBreve = compacto && inicio && periodo('short')
   const horario = [inicio, fin].map(iso => iso?.slice(11, 16)).filter(Boolean).join('–')
   const sitio = (compacto && ciudad) || lugar || modalidad || ciudad
   if (!fecha && !sitio) return null

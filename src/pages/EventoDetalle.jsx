@@ -12,16 +12,19 @@ const textos = {
     volver: 'Volver a Eventos', actividades: 'La jornada', instituciones: 'Instituciones participantes',
     resultados: 'Resultados', ponentes: 'Ponentes', aprendizajes: 'Aprendizajes', galeria: 'Galería de fotos',
     recursos: 'Grabaciones y materiales', inscripcion: 'Inscripción',
+    enlaces: 'Enlaces del evento', ponente: 'Ponente', respaldo: 'Con el respaldo de', temario: 'Temario previsto',
   },
   en: {
     volver: 'Back to events', actividades: 'Activities', instituciones: 'Participating institutions',
     resultados: 'Results', ponentes: 'Speakers', aprendizajes: 'Key takeaways', galeria: 'Photo gallery',
     recursos: 'Recordings and resources', inscripcion: 'Registration',
+    enlaces: 'Event links', ponente: 'Speaker', respaldo: 'Supported by', temario: 'Planned topics',
   },
   qu: {
     volver: 'Huñunakuykunaman kutiy', actividades: 'Chay p’unchaw rurasqakuna', instituciones: 'Yanapaq huñukuna',
     resultados: 'Lluqsiyninkuna', ponentes: 'Rimaqkuna', aprendizajes: 'Yachasqakuna', galeria: 'Fotokuna',
     recursos: 'Waqaychasqa rimaykunawan llamk’anakunawan', inscripcion: 'Sutiykita qillqay',
+    enlaces: 'Huñunakuypa t’inkinkuna', ponente: 'Rimaq', respaldo: 'Yanapaq huñukuna', temario: 'Wakichisqa yachaykuna',
   },
 }
 
@@ -61,6 +64,55 @@ function Fotografia({ foto, portada }) {
   )
 }
 
+function Convocatoria({ programa }) {
+  return (
+    <div className="evento-convocatoria">
+      <section className="evento-detalle__bloque">
+        <h2>{programa.titulo}</h2>
+        <div>
+          {programa.introduccion.map(parrafo => <p key={parrafo}>{parrafo}</p>)}
+        </div>
+      </section>
+      <section className="evento-detalle__bloque">
+        <h2>{programa.formato}</h2>
+        <div>
+          <p>{programa.descripcion}</p>
+          {programa.sesiones.map(sesion => (
+            <div key={sesion.nombre} className="evento-sesion">
+              <h3>{sesion.nombre}</h3>
+              <p className="evento-sesion__datos">
+                {sesion.hora && <time dateTime={sesion.hora}>{sesion.hora}</time>}
+                {sesion.ponente && ' · ' + sesion.ponente}
+                {sesion.fecha}
+                {sesion.transmision && <span className="evento-sesion__origen">{sesion.transmision}</span>}
+              </p>
+              {sesion.texto && <p>{sesion.texto}</p>}
+              {sesion.detalles && <ul>{sesion.detalles.map(detalle => <li key={detalle}>{detalle}</li>)}</ul>}
+            </div>
+          ))}
+        </div>
+      </section>
+      {programa.desafios && (
+        <section className="evento-detalle__bloque">
+          <h2>{programa.areas}</h2>
+          <dl>
+            {programa.desafios.map(([area, descripcion]) => (
+              <div key={area}><dt lang="en">{area}</dt><dd>{descripcion}</dd></div>
+            ))}
+          </dl>
+        </section>
+      )}
+      <section className="evento-detalle__bloque">
+        <h2>{programa.publico}</h2>
+        <div>
+          <ul>{programa.destinatarios.map(item => <li key={item}>{item}</li>)}</ul>
+          {programa.cierre && <p lang="en" className="evento-convocatoria__cierre">{programa.cierre}</p>}
+        </div>
+      </section>
+    </div>
+  )
+}
+
 export default function EventoDetalle({ noEncontrada }) {
   const { slug } = useParams()
   const { lang } = useLanguage()
@@ -74,9 +126,12 @@ export default function EventoDetalle({ noEncontrada }) {
   const vigente = ahora !== null && eventoVigente(evento, ahora)
   const cronica = !vigente && cronicas[evento.slug]
   const relato = evento.idioma === 'es' ? cronica : cronica?.[evento.idioma]
+  const programa = relato?.convocatoria
+  const subtitulo = programa?.subtitulo || evento.subtitulo
   const texto = textos[lang]
   const fotos = evento.fotosDetalle?.filter(foto => foto.src !== evento.foto?.src)
   const secciones = ['actividades', 'ponentes', 'instituciones', 'aprendizajes', 'resultados']
+  const enlaces = relato?.enlaces || evento.recursos
 
   return (
     <article className="evento-detalle" data-animation-disabled="true">
@@ -87,13 +142,42 @@ export default function EventoDetalle({ noEncontrada }) {
           <header>
             <CategoriaEvento evento={evento} />
             <TituloEvento evento={evento} as="h1" />
+            {subtitulo && <p className="evento-subtitulo" lang={programa?.idiomaSubtitulo || evento.idiomaTitulo || evento.idioma}>{subtitulo}</p>}
             <DatosEvento evento={evento} />
             <p className="evento-resumen" lang={evento.idioma}>{relato?.resumen || evento.descripcion}</p>
+            {programa && (
+              <p className="evento-organizacion">
+                <strong>{programa.organizacion}</strong> {programa.organizadores}
+              </p>
+            )}
             {vigente && evento.inscripcion && <a href={evento.inscripcion}>{texto.inscripcion}</a>}
           </header>
           {evento.foto && <Fotografia foto={evento.foto} portada />}
         </div>
 
+        {programa && <Convocatoria programa={programa} />}
+        {evento.temario && (
+          <section className="evento-detalle__bloque evento-temario">
+            <h2>{texto.temario}</h2>
+            <ol lang="en">{evento.temario.map(tema => <li key={tema}>{tema}</li>)}</ol>
+          </section>
+        )}
+        {evento.ponente && (
+          <section className="evento-detalle__bloque evento-ponente">
+            <h2>{texto.ponente}</h2>
+            <div>
+              <strong>{evento.ponente}</strong>
+              {evento.perfil && <p>{evento.perfil}</p>}
+              {evento.trayectoria && <ul>{evento.trayectoria.map(item => <li key={item}>{item}</li>)}</ul>}
+            </div>
+          </section>
+        )}
+        {evento.respaldo && (
+          <section className="evento-detalle__bloque evento-respaldo">
+            <h2>{texto.respaldo}</h2>
+            <ul>{evento.respaldo.map(institucion => <li key={institucion}>{institucion}</li>)}</ul>
+          </section>
+        )}
         {secciones.map(clave => {
           const valor = relato?.[clave]
           if (!valor?.length) return null
@@ -114,10 +198,13 @@ export default function EventoDetalle({ noEncontrada }) {
             </div>
           </section>
         )}
-        {!!evento.recursos?.length && (
+        {!!enlaces?.length && (
           <section className="evento-detalle__bloque">
-            <h2>{texto.recursos}</h2>
-            <ul>{evento.recursos.map(({ href, titulo }) => <li key={href}><a href={href}>{titulo}</a></li>)}</ul>
+            <h2>{relato?.enlaces ? texto.enlaces : texto.recursos}</h2>
+            <div>
+              {relato?.transmision && <p>{relato.transmision}</p>}
+              <ul className="evento-enlaces">{enlaces.map(({ href, titulo }) => <li key={href}><a href={href}>{titulo}</a></li>)}</ul>
+            </div>
           </section>
         )}
       </div>

@@ -31,13 +31,15 @@ export default function CalendarioEventos({ eventos, fecha, params, actualizar }
   const fechaCorta = fecha?.split('-').reverse().join('/')
   // La agenda conserva el orden de las tarjetas. Solo los meses se ordenan
   // de forma ascendente para navegar entre meses.
-  const fechados = eventos.filter(ev => ev.fecha_inicio)
-  const meses = [...new Set(fechados.map(ev => ev.fecha_inicio.slice(0, 7)))].sort()
+  const jornadas = eventos.flatMap(ev => ev.dias)
+  const meses = [...new Set(jornadas.map(dia => dia.slice(0, 7)))].sort()
   const solicitado = fecha?.slice(0, 7) || params.get('mes')
   const mes = meses.includes(solicitado) ? solicitado : meses.at(-1)
   const indice = meses.indexOf(mes)
-  const agenda = fechados.filter(ev => ev.fecha_inicio.startsWith(mes))
-  const dias = new Set(agenda.map(ev => Number(ev.fecha_inicio.slice(8, 10))))
+  const agenda = eventos.map(evento => ({
+    evento, fechas: evento.dias.filter(dia => dia.startsWith(mes)),
+  })).filter(({ fechas }) => fechas.length)
+  const dias = new Set(agenda.flatMap(({ fechas }) => fechas.map(dia => Number(dia.slice(8)))))
   const primero = mes && new Date(mes + '-01')
   const total = mes && new Date(Date.UTC(primero.getUTCFullYear(), primero.getUTCMonth() + 1, 0)).getUTCDate()
   const semana = crearFormatoFecha(lang, { weekday: 'short', timeZone: 'UTC' })
@@ -92,11 +94,16 @@ export default function CalendarioEventos({ eventos, fecha, params, actualizar }
               })}
             </div>
             <ul className="ev-cal__agenda">
-              {agenda.map(evento => (
+              {agenda.map(({ evento, fechas }) => (
                 <li key={evento.id}>
                   <EnlaceEvento evento={evento}>
-                    <time dateTime={evento.fecha_inicio}>{evento.fecha_inicio.slice(8, 10)}</time>
-                    <span lang={evento.idioma}>{evento.titulo}</span>
+                    <time dateTime={fechas[0]}>
+                      {fechas[0].slice(8)}{fechas.length > 1 && '–' + fechas.at(-1).slice(8)}
+                      {!evento.fecha_fin && evento.fecha_inicio.length > 10 && (
+                        <small>{evento.fecha_inicio.slice(11, 16)}</small>
+                      )}
+                    </time>
+                    <span lang={evento.idiomaTitulo || evento.idioma}>{evento.tituloBreve || evento.titulo}</span>
                   </EnlaceEvento>
                 </li>
               ))}

@@ -16,9 +16,7 @@ export default function MisionVisionValores() {
     <div className="mvv-pagina" lang={lang}>
       <div className="mvv-portada" data-scene="">
         <CabeceraEditorial
-          titulo={<>{firstLine}{' '}<span className="mvv-titulo-final">
-            {connector && `${connector} `}<span>{emphasis}</span>
-          </span></>}
+          titulo={<>{firstLine} <span>{connector && `${connector} `}{emphasis}</span></>}
           subtitulo={mvv.intro}
         />
         <div className="mvv-amanecer" aria-hidden="true">

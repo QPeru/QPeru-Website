@@ -3,7 +3,6 @@
   display: grid;
   gap: clamp(17px, 1.35vw, 28px);
   padding-block: clamp(28px, 3vw, 52px) clamp(20px, 2vw, 36px);
-  font-family: system-ui, sans-serif;
 }
 
 .qmv .qmv-panel {
@@ -36,7 +35,7 @@
   margin-bottom: clamp(9px, .68cqw, 17px);
   color: var(--rim);
   font-size: clamp(.79rem, 1.17cqw, 1.35rem);
-  font-weight: 730;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: .14em;
   line-height: 1.1;
@@ -52,8 +51,7 @@
 .qmv .qmv-heading h2 {
   margin: 0;
   color: var(--text);
-  font: 790 clamp(1.4rem, 2.52cqw, 2.8rem)/1 system-ui, sans-serif;
-  letter-spacing: -.04em;
+  font-size: clamp(1.4rem, 2.52cqw, 2.8rem);
   overflow-wrap: anywhere;
 }
 
@@ -63,8 +61,6 @@
   padding-inline-start: var(--space);
   border-inline-start: 1px solid color-mix(in srgb, var(--rim) 60%, transparent);
   font-size: clamp(.94rem, 1.1cqw, 1.2rem);
-  line-height: 1.45;
-  letter-spacing: -.015em;
   color: var(--mvv-copy);
   overflow-wrap: anywhere;
 }
@@ -75,7 +71,7 @@
   color: var(--text);
   font-size: clamp(1rem, 1.31cqw, 1.5rem);
   line-height: 1.26;
-  font-weight: 740;
+  font-weight: 700;
   letter-spacing: -.025em;
 }
 

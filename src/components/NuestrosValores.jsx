@@ -198,9 +198,11 @@ export default function NuestrosValores({ title, items, lang }) {
         ))}
       </div>
       <EsferaValores />
-      <dialog className="qv-dialog" style={{ '--qv-rim': detail && regions[detail.id].color }} ref={dialog} aria-labelledby="qv-detail-title" aria-describedby="qv-detail-description" onClose={() => {
+      <dialog className="qv-dialog" style={{ '--qv-rim': detail && regions[detail.id].color }} ref={dialog} aria-labelledby="qv-detail-title" aria-describedby="qv-detail-description" onClose={event => {
+        // El cierre nativo puede llegar después de enfocar o abrir otro valor.
+        if (event.currentTarget.open) return
         setSelected(null)
-        opener.current?.focus({ preventScroll: true })
+        if (document.activeElement === document.body) opener.current?.focus({ preventScroll: true })
       }}>
         <div className="qv-dialog-panel">
           <div className="qv-dialog-face">

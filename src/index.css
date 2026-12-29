@@ -1,7 +1,6 @@
 /* ═══════════════════════════════════════════════════
    QPerú - landing
-   Tipografía: League Spartan en todo el sitio
-               (solo la portada usa Archivo de base)
+   Tipografía base: League Spartan
    Orden del archivo:
      1. Tokens, reset y base
      2. Tipografía y botones
@@ -210,6 +209,19 @@ h1,
 
 h2 { font-size: clamp(1.9rem, 4vw, 2.9rem); margin-bottom: 0.6em; }
 h3 { font-size: 1.2rem; }
+
+/* Tipografía compartida por las páginas editoriales. */
+.ev, .evento-detalle, .agenda, .mvv-pagina {
+  --evento-serif: Georgia, 'Times New Roman', serif;
+  font: 400 1.0625rem/1.55 'DM Sans', var(--f-body);
+}
+
+.ev h2, .evento-detalle h2, .agenda h2, .mvv-pagina :is(h2, h3) {
+  font-family: var(--evento-serif);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -.025em;
+}
 
 .rojo { color: var(--rojo); }
 

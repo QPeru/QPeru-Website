@@ -6,10 +6,14 @@ import { tiempoParaConvocatoria } from '../src/data/convocatoria.js'
 import { frameMonitor, initialLevel } from '../src/performance/quality.js'
 import { layers, motionProfile, reveals } from '../src/animations/animationConfig.js'
 import { content } from '../src/i18n/content.js'
-import { crearFormatoFecha } from '../src/i18n/formatoFecha.js'
+import { crearFormatoFecha, formatoPeriodo } from '../src/i18n/formatoFecha.js'
 import { valores } from '../src/data/valores.js'
 import { reglamento } from '../src/data/reglamento.js'
 import { cronicas } from '../src/data/cronicas.js'
+import { diasEvento } from '../src/data/diasEvento.js'
+import { etapa1FallFest } from '../src/data/etapa1FallFest.js'
+import { quantumCTF } from '../src/data/quantumCTF.js'
+import { WSP_COMUNIDAD } from '../src/data/socialLinks.js'
 import { textosAcademica } from '../src/data/academica.js'
 import { textosInvestigacion, lineasInvestigacion } from '../src/data/investigacion.js'
 import { crearGrafoInvestigacion } from '../src/data/exploradorInvestigacion.js'
@@ -23,6 +27,85 @@ import { textosOperaciones } from '../src/data/operaciones.js'
 import { guiasPostulacion } from '../src/data/participacionAreas.js'
 
 const calendar = JSON.parse(await readFile(new URL('../public/seasons.json', import.meta.url), 'utf8'))
+
+test('QCTF y las jornadas universitarias conservan su propio programa en cada idioma', () => {
+  const ctf = cronicas['quantum-ctf']
+  const ucsp = cronicas['qiskit-fall-fest-2026-ucsp-arequipa']
+  const unap = cronicas['qiskit-fall-fest-2026-unap-puno']
+  const ucsm = cronicas['qiskit-fall-fest-2026-ucsm-arequipa']
+  for (const idioma of ['es', 'en', 'qu']) {
+    const torneo = idioma === 'es' ? ctf : ctf[idioma]
+    const jornada = idioma === 'es' ? ucsp : ucsp[idioma]
+    const puno = idioma === 'es' ? unap : unap[idioma]
+    assert.equal(torneo.convocatoria.sesiones.length, 2)
+    assert.equal(torneo.convocatoria.desafios.length, 4)
+    assert.deepEqual(jornada.convocatoria.sesiones.map(s => [s.hora, s.ponente]), [
+      ['09:00', 'Hossam Mohamed'], ['10:00', 'Rodrigo Martín Horna Castillo'],
+      ['11:00', 'Jana Ahmed'], ['12:00', 'Iván Barrientos Salas'],
+    ])
+    assert.deepEqual(jornada.enlaces.map(e => e.href), [WSP_COMUNIDAD, 'https://luma.com/x6irpi2j'])
+    assert.deepEqual(puno.convocatoria.sesiones.map(s => [s.hora, s.ponente]), [
+      ['16:00', 'Leonid Alemán Gonzales'], ['17:00', 'Marco Mayta'],
+    ])
+    assert.deepEqual(puno.enlaces.map(e => e.href), [WSP_COMUNIDAD])
+    assert.match(puno.transmision, /WhatsApp/)
+    const santaMaria = idioma === 'es' ? ucsm : ucsm[idioma]
+    const sesiones = santaMaria.convocatoria.sesiones
+    assert.equal(sesiones.length, 12)
+    assert.equal(sesiones[5].hora, '14:00')
+    assert.deepEqual(sesiones.filter(s => s.transmision).map(s => s.hora), ['18:30', '19:30'])
+    assert.deepEqual(santaMaria.enlaces.map(e => e.href), [WSP_COMUNIDAD, 'https://luma.com/calendar/cal-ycobIBWn7tuK4xG'])
+  }
+})
+
+test('La Etapa 1 conserva las sesiones, los horarios de Perú y el respaldo de cada convocatoria', () => {
+  assert.deepEqual(etapa1FallFest.map(s => [s.fecha_inicio, s.ponente, s.categoria]), [
+    ['2026-09-21T18:00:00-05:00', 'Daniel Mamani', 'charla'],
+    ['2026-09-21T20:00:00-05:00', 'Nicole Fernández', 'charla'],
+    ['2026-09-22T10:00:00-05:00', 'Dennis Quiso', 'charla'],
+    ['2026-09-22T15:00:00-05:00', 'Dire Espinal', 'taller'],
+    ['2026-09-23T20:30:00-05:00', 'Renzo Cienfuegos', 'charla'],
+    ['2026-09-24T10:00:00-05:00', 'Dennis Quiso', 'charla'],
+    ['2026-09-24T12:00:00-05:00', 'Rodrigo Horna', 'charla'],
+    ['2026-09-25T10:00:00-05:00', 'Antonio Romero', 'charla'],
+    ['2026-09-25T12:00:00-05:00', 'Rodrigo Horna', 'charla'],
+    ['2026-09-26T09:30:00-05:00', 'Enrique Cervantes', 'charla'],
+    ['2026-09-27T15:30:00-05:00', 'Marino A. Chuquilín', 'charla'],
+    ['2026-09-28T15:00:00-05:00', 'Kelvin Cahuana', 'charla'],
+    ['2026-09-28T20:00:00-05:00', 'Daniel Mamani', 'charla'],
+    ['2026-09-29T19:00:00-05:00', 'Maria Pareja', 'charla'],
+    ['2026-09-29T21:00:00-05:00', 'Maria Pareja', 'charla'],
+    ['2026-09-30T20:00:00-05:00', 'Maria Pareja', 'charla'],
+  ])
+  assert.equal(new Set(etapa1FallFest.map(s => s.slug)).size, etapa1FallFest.length)
+  assert.equal(etapa1FallFest[0].slug, 'qiskit-fall-fest-2026-stage-1')
+  assert.equal(etapa1FallFest[0].titulo, 'Opening & Kick Off | IBM QGSS Advanced Recommendations - Qiskit Fall Fest 2026')
+  assert.equal(etapa1FallFest.find(s => s.temario).temario.length, 7)
+  assert.equal(new Set(etapa1FallFest.map(s => s.id)).size, etapa1FallFest.length)
+  for (const sesion of etapa1FallFest) {
+    const conQPeru = sesion.fecha_inicio < '2026-09-23' || sesion.fecha_inicio >= '2026-09-28'
+    assert.equal(sesion.respaldo.includes('QPerú'), conQPeru)
+    assert.equal(sesion.respaldo.length, conQPeru ? 7 : 6)
+    assert.ok(sesion.titulo.endsWith('Qiskit Fall Fest 2026'))
+    for (const idioma of [sesion, sesion.en, sesion.qu]) {
+      assert.ok(idioma.descripcion.includes(sesion.ponente))
+      assert.ok(idioma.lugar)
+      assert.equal(!!idioma.perfil, [6, 12, 13, 15, 16, 18, 21].includes(sesion.id))
+      assert.equal(idioma.trayectoria?.length ?? 0, [18, 21].includes(sesion.id) ? 3 : 0)
+    }
+  }
+})
+
+test('El calendario incluye la clasificación, la final y los eventos de un solo día', () => {
+  assert.deepEqual(diasEvento({ fecha_inicio: quantumCTF.inicio, fecha_fin: quantumCTF.fin }),
+    ['2026-10-22', '2026-10-23', '2026-10-24'])
+  assert.deepEqual(diasEvento({ fecha_inicio: '2026-10-19T09:00:00-05:00', fecha_fin: '2026-10-19T13:00:00-05:00' }), ['2026-10-19'])
+  assert.deepEqual(diasEvento({}), [])
+  for (const espacio of [' ', '\u2009']) {
+    const formato = { formatRange: () => `22${espacio}–${espacio}24 oct. 2026` }
+    assert.equal(formatoPeriodo(formato, quantumCTF.inicio, quantumCTF.fin), '22–24 oct. 2026')
+  }
+})
 
 test('La portada y los cargos de Asuntos Legales y Finanzas conservan el nombre completo', () => {
   const area = AREAS.find(({ id }) => id === 'legal')
@@ -127,7 +210,10 @@ test('QU conserva los textos y las listas de la interfaz, áreas, valores y regl
     assert.ok(linea.nombreQu, linea.id)
     comprobar(linea.es, linea.qu, linea.id)
   }
-  for (const [slug, { qu, ...es }] of Object.entries(cronicas)) comprobar(es, qu, slug)
+  for (const [slug, { qu, en, ...es }] of Object.entries(cronicas)) {
+    comprobar(es, qu, slug)
+    if (en) comprobar(es, en, slug)
+  }
   assert.equal(content.qu.noticiasSeccion.hero.titulo, 'Musuq willakuykuna')
 })
 

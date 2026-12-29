@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { AREAS } from '../src/data/team.js'
+import { etapa1FallFest } from '../src/data/etapa1FallFest.js'
 import { publicaciones } from '../src/data/publicaciones.js'
 import { formulariosArea, correosArea } from '../src/data/participacionAreas.js'
 import { address, launch, out, routes, serve, wait } from './lab.mjs'
@@ -243,7 +244,17 @@ async function checkNewestFirst(selector) {
 }
 
 async function checkEvents() {
+  const tipografia = () => page.$eval('.ev-hero__titulo', titulo => {
+    const estilo = getComputedStyle(titulo)
+    return [estilo.fontFamily, estilo.fontSize, estilo.fontWeight, estilo.letterSpacing,
+      estilo.lineHeight, estilo.color, getComputedStyle(titulo.querySelector('span')).color]
+  })
+  await visit('/mision')
+  const mision = await tipografia()
+  assert.ok(await page.$$eval('.qmv h2, .qv h2, .qv h3', (titulos, fuente) =>
+    titulos.length === 8 && titulos.every(t => getComputedStyle(t).fontFamily === fuente), mision[0]))
   await visit('/eventos')
+  assert.deepEqual(await tipografia(), mision)
   const cards = await page.$$eval('a.ev-card', links => links.map(link => ({
     path: link.pathname, title: link.querySelector('h2').textContent,
   })))
@@ -267,6 +278,15 @@ async function checkEvents() {
   const fotos = await page.$$eval('.ev-card__arte img', images => images.map(img => img.src))
   assert.equal(fotos.length, cards.length)
   assert.equal(new Set(fotos).size, cards.length, 'Hay fotos repetidas en el archivo de eventos')
+  const afiches = await page.$$eval('.ev-card[data-afiche] .ev-card__arte img', images => images.map(img => {
+    const estilo = getComputedStyle(img)
+    const caja = img.getBoundingClientRect()
+    const tarjeta = img.closest('.ev-card').getBoundingClientRect()
+    return estilo.objectFit === 'contain' && estilo.filter === 'none' && estilo.maskImage === 'none' &&
+      caja.left >= tarjeta.left && caja.right <= tarjeta.right && caja.top >= tarjeta.top && caja.bottom <= tarjeta.bottom
+  }))
+  assert.ok(afiches.length >= 5 && afiches.every(Boolean), 'Los afiches deben verse completos y nítidos')
+  await comprobarFondo('.ev-cuerpo')
 
   for (const [index, {path, title}] of cards.entries()) {
     const card = `a.ev-card[href="${path}"]`
@@ -289,6 +309,20 @@ async function checkEvents() {
     assert.equal(new URL(page.url()).pathname, path)
     assert.equal(await page.$eval('.evento-detalle h1', h => h.textContent), title)
     assert.equal(await count('.evento-detalle img[src*="/tarjetas/"]'), 0)
+    await comprobarFondo('.evento-detalle')
+    const programa = {
+      '/eventos/quantum-ctf': ['afiche-ctf-', 2],
+      '/eventos/qiskit-fall-fest-2026-ucsp-arequipa': ['arequipa_UCSP-', 4],
+      '/eventos/qiskit-fall-fest-2026-unap-puno': ['puno_UNAP-', 2],
+      '/eventos/qiskit-fall-fest-2026-ucsm-arequipa': ['arequipa_UCSM-', 12],
+    }[path]
+    if (programa) {
+      const [imagen, sesiones] = programa
+      assert.equal(await count('.evento-foto img'), 1)
+      assert.equal(await count(`.evento-foto img[src*="${imagen}"]`), 1)
+      assert.equal(await count('.evento-convocatoria .evento-sesion'), sesiones)
+      assert.equal(await count('.evento-detalle__entrada .evento-organizacion'), 1)
+    }
     await wait(460) // La instantánea de la transición de ruta deja de cubrir el enlace.
     if (index % 2) await page.goBack()
     else await click('.evento-volver')
@@ -319,6 +353,14 @@ async function checkEvents() {
   await checkEventDates(cards.length)
 }
 
+async function comprobarFondo(selector) {
+  assert.ok(await page.$eval(selector, el => {
+    const fondo = getComputedStyle(el)
+    return fondo.backgroundColor === getComputedStyle(document.querySelector('.qi-footer')).backgroundColor &&
+      fondo.backgroundImage === 'none'
+  }), selector + ' debe conservar el fondo del pie de QPerú')
+}
+
 async function checkEventDates(total) {
   await visit('/eventos?mes=2026-10')
   await center('.ev-cal__mes')
@@ -326,14 +368,39 @@ async function checkEventDates(total) {
   assert.ok(await page.$eval('.ev-cal', cal =>
     cal.getBoundingClientRect().right < document.querySelector('.ev-card').getBoundingClientRect().left))
   await click('.ev-cal__mes button:first-of-type')
-  await visible('.ev-cal__agenda a[href="/eventos/evento-al-extranjero"]')
+  await visible('.ev-cal__agenda a[href="/eventos/qiskit-fall-fest-2026-stage-1"]')
+  assert.equal(await count('.ev-cal__agenda a'), etapa1FallFest.length)
+  for (const dia of new Set(etapa1FallFest.map(s => s.fecha_inicio.slice(8, 10)))) {
+    const sesiones = etapa1FallFest.filter(s => s.fecha_inicio.slice(8, 10) === dia).reverse()
+    const horas = sesiones.map(s => s.fecha_inicio.slice(11, 16))
+    const boton = `.ev-cal__dias button[aria-label^="${dia} "]`
+    await click(boton)
+    await visible(boton + '[aria-pressed=true]')
+    assert.deepEqual(await page.$$eval('.ev-pieza', items => items.map(item => item.id)), sesiones.map(s => s.slug))
+    assert.deepEqual(await page.$$eval('.ev-card time', fechas => fechas.map(t => t.dateTime.slice(11, 16))), horas)
+    assert.deepEqual(await page.$$eval(`.ev-cal__agenda time[datetime="2026-09-${dia}"] small`,
+      items => items.map(h => h.textContent)), horas)
+  }
   await click('.ev-cal__mes button:last-of-type')
   const final = '/eventos/qiskit-fall-fest-2026-hackathon-final'
   const enlace = '.ev-cal__agenda a[href="' + final + '"]'
   await visible(enlace)
+  const ucsp = 'qiskit-fall-fest-2026-ucsp-arequipa'
+  for (const [numero, esperados] of [
+    [19, [ucsp]], [20, ['qiskit-fall-fest-2026-unap-puno']], [21, ['qiskit-fall-fest-2026-ucsm-arequipa']],
+    [22, ['quantum-ctf']], [23, ['quantum-ctf']],
+    [24, ['qiskit-fall-fest-2026-hackathon-fases', 'quantum-ctf']],
+  ]) {
+    const boton = `.ev-cal__dias button[aria-label^="${numero} "]`
+    await page.focus(boton)
+    await press('Enter')
+    await visible(boton + '[aria-pressed=true]')
+    assert.deepEqual(await page.$$eval('.ev-pieza', items => items.map(item => item.id)), esperados)
+  }
   const dia = '.ev-cal__dias button[aria-label^="25 "]'
   await page.focus(dia)
   await press('Enter')
+  await visible(dia + '[aria-pressed=true]')
   await visible('.ev-cal__quitar')
   assert.equal(await count('.ev-card'), 1)
   assert.equal(await page.$eval('.ev-card', el => el.pathname), final)
@@ -588,6 +655,18 @@ async function checkAreaLinks() {
 async function checkNavigation() {
   await visit('/noticias')
   assert.equal(await count('.nt-card__titulo a'), await count('.nt-card'))
+  await checkNewestFirst('.nt-card:has(time)')
+  const tarjetas = await page.$$eval('.nt-grid .nt-card', cards =>
+    cards.map(card => ({ fila: card.offsetTop, columna: card.offsetLeft })))
+  for (let i = 1; i < tarjetas.length; i++) {
+    const anterior = tarjetas[i - 1]
+    const actual = tarjetas[i]
+    assert.ok(actual.fila > anterior.fila ||
+      (actual.fila === anterior.fila && actual.columna > anterior.columna), 'Noticias debe leerse por filas')
+  }
+  assert.equal(await count('a[href="/noticias/convocatoria-voluntariado"]'), 0)
+  const diaQHack = await page.$eval('.nt-card:has(a[href="/noticias/qoders-qhack-2026"]) time', el => el.dateTime)
+  assert.equal(diaQHack, '2026-10-23')
   await visible('.nt-planeta__vista[data-disponible] canvas')
   const planet = await page.$('.nt-planeta__vista')
   const box = await planet.boundingBox()
@@ -638,7 +717,12 @@ async function checkNavigation() {
   assert.equal(await count('.qv-card-trigger'), 5)
   await visit('/noticias/qoders-qhack-2026')
   await visible('.nt-articulo__texto[lang="qu"]')
+  assert.equal(await page.$eval('.nt-articulo__datos time', el => el.dateTime), diaQHack)
   assert.ok(await count('.nt-articulo__texto p') > 1, 'Falta el cuerpo de la noticia en QU')
+  await visit('/noticias/quantum-ctf-2026')
+  assert.equal(await page.$eval('.nt-articulo__datos time', el => el.dateTime), '2026-10-22')
+  assert.equal(await count('.nt-articulo__foto img[src*="ganadores-"]'), 1)
+  assert.equal(await count('.nt-articulo img[src*="afiche-ctf-"]'), 0)
   await visit('/articulos')
   await visible('.articulos[lang="qu"]')
   await checkPublications('.articulos-tarjeta')

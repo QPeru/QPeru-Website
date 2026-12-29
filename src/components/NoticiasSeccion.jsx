@@ -1,7 +1,7 @@
 ﻿import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
-import { localizarNoticia, NOTICIAS, rutaNoticia } from '../data/noticias'
+import { diaNoticia, localizarNoticia, NOTICIAS, rutaNoticia } from '../data/noticias'
 import { cargarCuerpo, textoPlano } from '../data/lecturaNoticias'
 import { crearFormatoFecha } from '../i18n/formatoFecha'
 import CampoEstelar from './CampoEstelar'
@@ -9,8 +9,8 @@ import NoticiasPlaneta from './NoticiasPlaneta'
 import FotoCercana from './FotoCercana'
 import './NoticiasSeccion.css'
 
-const ordenFecha = ({ fecha, orden }) => fecha || orden ? Date.parse(fecha || orden) : Number.MIN_SAFE_INTEGER
-const NOTICIAS_ORDENADAS = [...NOTICIAS].sort((a, b) => ordenFecha(b) - ordenFecha(a))
+const ordenFecha = noticia => noticia.orden ?? diaNoticia(noticia) ?? ''
+const NOTICIAS_ORDENADAS = [...NOTICIAS].sort((a, b) => ordenFecha(b).localeCompare(ordenFecha(a)))
 const normalizar = (texto) => texto.normalize('NFD').replace(/\p{M}/gu, '').replace(/['ʼ]/gu, '’').toLowerCase().trim()
 
 const CALENDARIO = 'M4 6h16v14H4zM4 10h16M8 4v4m8-4v4'
@@ -32,6 +32,7 @@ function fechaCorta(fecha, formato) {
 }
 
 function TarjetaNoticia({ noticia, textos, formatoFecha }) {
+  const dia = diaNoticia(noticia)
   const foto = noticia.foto || noticia.fotos?.[0]
   const tipo = Object.hasOwn(textos.categorias, noticia.categoria)
     ? textos.categorias[noticia.categoria]
@@ -46,9 +47,9 @@ function TarjetaNoticia({ noticia, textos, formatoFecha }) {
       )}
       <header className="nt-card__meta">
         {noticia.lugar && <span className="nt-card__lugar">{noticia.lugar}</span>}
-        {noticia.fecha && (
-          <time className="nt-card__fecha" dateTime={noticia.fecha}>
-            <Icono d={CALENDARIO} /> {formatoFecha(noticia.fecha)}
+        {dia && (
+          <time className="nt-card__fecha" dateTime={dia}>
+            <Icono d={CALENDARIO} /> {formatoFecha(dia)}
           </time>
         )}
         <span className="nt-card__tipo">{tipo}</span>
@@ -69,7 +70,7 @@ export default function NoticiasSeccion() {
   const [busqueda, setBusqueda] = useState('')
   const [cuerpos, setCuerpos] = useState(null)
   const fechaTarjeta = crearFormatoFecha(lang, {
-    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'America/Lima',
+    day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
   })
   const formatoFecha = (fecha) => lang === 'qu' ? fechaTarjeta.format(new Date(fecha)) : fechaCorta(fecha, fechaTarjeta)
   const consulta = normalizar(busqueda)

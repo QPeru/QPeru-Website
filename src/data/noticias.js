@@ -7,7 +7,9 @@
 //   slug       identificador corto en URL y clave de los párrafos
 //   titulo     titular de la tarjeta
 //   resumen    entradilla de la noticia
-//   fecha      OPCIONAL: ISO con huso explícito; se ordena y formatea sola
+//   fecha      OPCIONAL: publicación en hora de Lima con huso explícito
+//   fechaActividad  OPCIONAL: día de la actividad o de su cierre (AAAA-MM-DD)
+//   orden      OPCIONAL: referencia para agrupar una nota sin día confirmado
 //   autor      firma de la noticia
 //   categoria  clave de CATEGORIAS (la etiqueta traducida vive en i18n)
 //   enlace     OPCIONAL: { href, etiqueta } para consultar una fuente o página relacionada
@@ -27,6 +29,7 @@ import campusMiniatura from '../assets/noticias/campus-pucp-thumb.webp'
 import valleMiniatura from '../assets/noticias/valle-sagrado-pisac-thumb.webp'
 import { fotoQuantumCTF, fotosUTEC } from './galeria'
 import { noticiasBrasil } from './noticiasBrasil.js'
+import { quantumCTF } from './quantumCTF.js'
 
 export const CATEGORIAS = ['evento', 'competencia', 'convocatoria', 'comunidad', 'alianza']
 
@@ -49,6 +52,7 @@ export const NOTICIAS = [
       autor: 'QPerú team',
     },
     fecha: '2026-12-11T14:04:12-05:00',
+    fechaActividad: '2026-10-23', // https://qhack.ai/
     autor: 'Equipo QPerú',
     categoria: 'competencia',
     verificada: true,
@@ -75,35 +79,23 @@ export const NOTICIAS = [
     id: 1,
     slug: 'quantum-ctf-2026',
     qu: {
-      titulo: 'QPerúqa Quantum CTF 2026 nisqapaq sutikunata chaskiyta qallarirqan',
-      resumen: 'Kuantika amachaymanta Capture the Flag nisqaqa Pawqar Waray killapim kutimun. Huñukunapim criptografía poscuántica nisqamanta sasachakuykunata paskanku, chaskisqa yupaykunatapas chay pachallapi rikunku.',
+      titulo: 'IBM Quantum CTF 2026, Piruwpi ñawpaq kuantika Capture the Flag atipanakuy',
+      resumen: 'QPerúwan IEEE Computer Society PUCPwanmi IBM Quantum CTF 2026 nisqata wakichirqanku. Llikapi aswan allin qhipaq huñukunaqa Limapi, Open PUCPpi, tukukuq atipanakuyta rurarqanku.',
       autor: 'QPerúp llamk’aq huñun',
     },
-    imagen: fotoQuantumCTF?.src || '/imagenes/noticias/noticias-criostato.webp',
+    en: {
+      titulo: 'IBM Quantum CTF 2026: The First Quantum Capture The Flag in Peru',
+      resumen: 'QPerú and IEEE Computer Society PUCP organized IBM Quantum CTF 2026. The top teams from the online qualifiers met for the final at Open PUCP in Lima.',
+      autor: 'QPerú team',
+    },
+    imagen: fotoQuantumCTF.src,
     foto: fotoQuantumCTF,
-    titulo: 'QPerú abre inscripciones al Quantum CTF 2026',
-    resumen:
-      'El Capture the Flag de seguridad cuántica vuelve en marzo: retos de criptografía post-cuántica, equipos y puntaje en vivo.',
-    fecha: '2026-03-02T10:00:00-05:00',
+    titulo: 'IBM Quantum CTF 2026, el primer Capture the Flag cuántico del Perú',
+    resumen: 'QPerú e IEEE Computer Society PUCP organizaron el IBM Quantum CTF 2026. Los equipos con mayor puntaje en la clasificación virtual disputaron la final en Open PUCP, Lima.',
+    referencia: { texto: 'IBM Quantum CTF 2026', href: quantumCTF.programa },
+    fechaActividad: quantumCTF.inicio,
     autor: 'Equipo QPerú',
     categoria: 'competencia'
-  },
-  {
-    id: 2,
-    slug: 'convocatoria-voluntariado',
-    qu: {
-      titulo: '2026 watap kuska yachakuyninkunapaq yanapaqkunata maskhayku',
-      resumen: 'Kuska yachakuykunata pusayta, llamk’anakunata wakichiyta utaq yachachina qillqasqakunata huk simiman tikrayta munaq runakunatam maskhayku. Manam yachaysapa kanaykichu.',
-      autor: 'Ayllup pusaqninkuna',
-    },
-    imagen: 'fachada',
-    titulo: 'Convocatoria: voluntariado para talleres 2026',
-    resumen:
-      'Buscamos personas que quieran facilitar talleres, ayudar en logística o traducir materiales. No hace falta ser experto.',
-    fecha: '2026-01-15T09:00:00-05:00',
-    autor: 'Coordinación de comunidad',
-    categoria: 'convocatoria',
-    enlace: { href: '/solicitud' }
   },
   {
     id: 3,
@@ -118,6 +110,7 @@ export const NOTICIAS = [
     resumen:
       'Charlas, talleres prácticos y demos en paralelo junto a IEEE Computer Society PUCP y la Sociedad de Físicos de la PUCP.',
     fecha: '2025-11-18T14:00:00-05:00',
+    fechaActividad: '2025-11-15',
     autor: 'Equipo de eventos',
     categoria: 'evento',
     enlace: { href: '/eventos' }
@@ -189,6 +182,7 @@ export const NOTICIAS = [
     imagen: fotosUTEC[0].src,
     fotos: fotosUTEC,
     titulo: 'Computación cuántica en UTEC',
+    fechaActividad: '2026-10-23', // https://events.vtools.ieee.org/m/592975
     resumen: 'Fotos de la exposición y de los participantes reunidos en el auditorio de UTEC.',
     autor: 'Equipo QPerú',
     categoria: 'evento',
@@ -197,6 +191,10 @@ export const NOTICIAS = [
 ]
 
 export const rutaNoticia = (slug) => `/noticias/${encodeURIComponent(slug)}`
+
+export function diaNoticia({ fechaActividad, fecha }) {
+  return fechaActividad ?? fecha?.slice(0, 10)
+}
 
 export function localizarNoticia(noticia, idioma) {
   const traduccion = noticia[idioma]

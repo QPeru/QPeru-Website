@@ -1,6 +1,6 @@
 import { lazy } from 'react'
 import { useLanguage } from '../context/LanguageContext'
-import { localizarNoticia, NOTICIAS } from '../data/noticias'
+import { diaNoticia, localizarNoticia, NOTICIAS } from '../data/noticias'
 import { cargarCuerpo, textoPlano } from '../data/lecturaNoticias'
 import { crearFormatoFecha } from '../i18n/formatoFecha'
 import '../components/NoticiasSeccion.css'
@@ -63,9 +63,10 @@ function Lectura({ noticia, cuerpo }) {
   const { lang, t } = useLanguage()
   const textos = t.noticiasSeccion
   const contenido = localizarNoticia(noticia, lang)
-  const { titulo, resumen, autor, cargo, area, idioma, categoria, fecha, foto, fotos, imagen, portada, portadaCompacta } = contenido
+  const { titulo, resumen, autor, cargo, area, idioma, categoria, foto, fotos, imagen, portada, portadaCompacta } = contenido
+  const fecha = diaNoticia(contenido)
   const formatoFecha = fecha && crearFormatoFecha(lang, {
-    day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Lima',
+    day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
   }).format(new Date(fecha))
   const { album } = contenido
   const [principal, ...galeria] = album ?? fotos ?? (foto ? [foto] : [])

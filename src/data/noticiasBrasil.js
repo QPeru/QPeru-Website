@@ -1,6 +1,5 @@
 import { fotosHackathon, fotosLaboratorio, fotosSaoPaulo } from './fotosBrasil.js'
 
-// El cierre de cada encuentro ordena las notas mientras no tengan fecha de publicación.
 // La visita se agrupa con la cobertura de Río, sin atribuirle un día.
 const rio = '2026-12-02'
 const hackathon = 'Quantum Computing and Sustainability: Hackathon and Workshop'
@@ -12,7 +11,7 @@ export const noticiasBrasil = [
     slug: 'hackathon-cuantica-sostenibilidad-rio',
     album: fotosHackathon,
     ciudad: 'Río de Janeiro',
-    orden: rio,
+    fechaActividad: rio,
     categoria: 'competencia',
     titulo: 'QPerú en Río: tercer lugar en un hackathon de computación cuántica y sostenibilidad',
     resumen: `Del 30 de noviembre al 2 de diciembre de 2026, Maria Julia Pareja Abarca, miembro fundadora de QPerú, participó en ${hackathon}, realizado en el Centro Brasileiro de Pesquisas Físicas (CBPF), en Río de Janeiro. Su equipo, de seis integrantes de distintos países, entre ellos Brasil, Costa Rica y Venezuela, obtuvo el tercer lugar.`,
@@ -50,7 +49,7 @@ export const noticiasBrasil = [
     slug: 'agente-viajero-ictp-saifr-sao-paulo',
     album: fotosSaoPaulo,
     ciudad: 'São Paulo',
-    orden: '2026-11-27',
+    fechaActividad: '2026-11-27',
     categoria: 'evento',
     titulo: '¿Cómo le explicamos a una computadora cuántica qué es un viaje?',
     resumen: `Maria Pareja, miembro fundadora de QPerú, presentó un póster en la Tercera Escuela sobre Computación Cuántica ICTP-SAIFR, que se realizó del 16 al 27 de noviembre de 2026 en IFT-UNESP, São Paulo. Su título: ${poster}.`,

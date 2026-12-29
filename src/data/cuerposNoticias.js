@@ -20,30 +20,6 @@ export const cuerpos = {
       'Qoders huñuta kusisqalla napaykuyku. Xanaduta, PennyLaneta, QHack wakichiqkunatapas añanchayku kay atipanakuyta kallpachasqankurayku.',
     ],
   },
-  'quantum-ctf-2026': {
-    es: [
-      'El Quantum CTF es nuestra forma de acercar la seguridad cuántica a quienes ya tienen base clásica: los retos cubren criptografía post-cuántica y agilidad criptográfica, y se resuelven en equipos.',
-      'La edición se juega en formato presencial en Lima, con puntaje en vivo durante toda la jornada. Las inscripciones se abren por este canal y también en nuestro grupo de WhatsApp.',
-      'Si quieres participar o apoyar como mentor, escríbenos y te contamos cómo preparar el equipo.',
-    ],
-    qu: [
-      'Quantum CTF nisqawanmi kuantika amachayta riqsichiyku ñawpaqmantapacha kumputarura amachayta yachaqkunaman. Huñukunapiqa criptografía poscuántica nisqamanta, agilidad criptográfica nisqamanta ima sasachakuykunata paskanku.',
-      'Limapim huñunakuspa atipanakunqaku. P’unchaw hunt’am hayk’a yupayta chaskisqankuta chay pachallapi rikunqaku. Kay llikapi, WhatsApp huñuykupipas sutiykita qillqachiyta atinki.',
-      '¿Atipanakuyta utaq hukkunata pusaspa yanapayta munankichu? Qillqamuwayku. Imaynatam huñuykita wakichiwaq chayta willasqaykiku.',
-    ],
-  },
-  'convocatoria-voluntariado': {
-    es: [
-      'El voluntariado de QPerú es la puerta de entrada a la comunidad: acompaña a un facilitador, ayuda con la logística del día, revisa ejercicios o traduce materiales al inglés y al quechua.',
-      'No se pide experiencia previa en computación cuántica, sino ganas de compartir lo que se aprende. Damos una sesión de preparación antes de cada ciclo.',
-      'Déjanos tu nombre y el área que te interesa en el formulario de Únete y te contactamos con la próxima cohorte.',
-    ],
-    qu: [
-      'Yanapaspam QPerú aylluman yaykuyta atinki. Kuska yachakuyta pusaqwan kuska llamk’ay, chay p’unchawpaq llamk’anakunata wakichiy, ruranakunata qhawariy utaq qillqasqakunata inglés simiman, qichwa simimanpas tikray.',
-      'Manam ñawpaqta kuantika kumputasyunmanta yachayniyuq kanaykichu. Yachakusqaykita hukkunaman yachachiyta munanaykillam. Sapa mit’a qallarinanpaqqa huk kutita huñunakuspa wakichikuyku.',
-      'Aylluman yaykunaykipaq qillqana raphiman sutiykita, maypi llamk’ayta munasqaykitapas qillqay. Hamuq huñu qallariptinmi qillqamusqaykiku.',
-    ],
-  },
   'qiskit-fall-fest-tres-stages': {
     es: [
       'El Fall Fest reunió a más de cien personas durante una jornada completa en la PUCP, con tres stages en paralelo: una línea de charlas, talleres prácticos con Qiskit y una zona de demos.',

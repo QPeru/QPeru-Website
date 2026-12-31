@@ -255,13 +255,6 @@ async function checkEvents() {
     titulos.length === 8 && titulos.every(t => getComputedStyle(t).fontFamily === fuente), mision[0]))
   await visit('/eventos')
   assert.deepEqual(await tipografia(), mision)
-  const cards = await page.$$eval('a.ev-card', links => links.map(link => ({
-    path: link.pathname, title: link.querySelector('h2').textContent,
-  })))
-  assert.ok(cards.length > 0)
-  await checkNewestFirst('a.ev-card')
-  assert.deepEqual(cards.map(card => card.path).sort(), routes.filter(r => r.startsWith('/eventos/')).sort())
-  assert.equal(await count('.ev-card button, .ev-card a'), 0)
   const portada = () => page.$eval('.ev-hero__escena', escena => {
     const img = escena.querySelector('img')
     const r = img.getBoundingClientRect()
@@ -275,19 +268,39 @@ async function checkEvents() {
   await page.evaluate(() => scrollTo({ top: 140, behavior: 'instant' }))
   await wait(450)
   assert.deepEqual(await portada(), inicial)
-  const fotos = await page.$$eval('.ev-card__arte img', images => images.map(img => img.src))
+  const rutas = routes.filter(r => r.startsWith('/eventos/'))
+  const cards = [], fotos = [], afiches = []
+  for (let pagina = 1; pagina <= Math.ceil(rutas.length / 8); pagina++) {
+    if (pagina > 1) await click('.paginacion button:last-child')
+    await visible(`.paginacion [aria-current="page"][aria-label="Página ${pagina}"]`)
+    const actuales = await page.$$eval('a.ev-card', links => links.map(link => ({
+      path: link.pathname, title: link.querySelector('h2').textContent,
+      fecha: link.querySelector('time')?.dateTime ?? '',
+    })))
+    assert.equal(actuales.length, Math.min(8, rutas.length - cards.length))
+    assert.equal(await count('.ev-card button, .ev-card a'), 0)
+    cards.push(...actuales)
+    fotos.push(...await page.$$eval('.ev-card__arte img', images => images.map(img => img.src)))
+    afiches.push(...await page.$$eval('.ev-card[data-afiche] .ev-card__arte img', images => images.map(img => {
+      const estilo = getComputedStyle(img)
+      const caja = img.getBoundingClientRect()
+      const tarjeta = img.closest('.ev-card').getBoundingClientRect()
+      return estilo.objectFit === 'contain' && estilo.filter === 'none' && estilo.maskImage === 'none' &&
+        caja.left >= tarjeta.left && caja.right <= tarjeta.right && caja.top >= tarjeta.top && caja.bottom <= tarjeta.bottom
+    })))
+    await checkEventCards(actuales)
+  }
+  assert.deepEqual(cards.map(card => card.path).sort(), rutas.sort())
+  const fechas = cards.map(card => card.fecha)
+  assert.deepEqual(fechas, [...fechas].sort().reverse())
   assert.equal(fotos.length, cards.length)
   assert.equal(new Set(fotos).size, cards.length, 'Hay fotos repetidas en el archivo de eventos')
-  const afiches = await page.$$eval('.ev-card[data-afiche] .ev-card__arte img', images => images.map(img => {
-    const estilo = getComputedStyle(img)
-    const caja = img.getBoundingClientRect()
-    const tarjeta = img.closest('.ev-card').getBoundingClientRect()
-    return estilo.objectFit === 'contain' && estilo.filter === 'none' && estilo.maskImage === 'none' &&
-      caja.left >= tarjeta.left && caja.right <= tarjeta.right && caja.top >= tarjeta.top && caja.bottom <= tarjeta.bottom
-  }))
   assert.ok(afiches.length >= 5 && afiches.every(Boolean), 'Los afiches deben verse completos y nítidos')
   await comprobarFondo('.ev-cuerpo')
+  await checkEventFilters(Math.min(8, cards.length))
+}
 
+async function checkEventCards(cards) {
   for (const [index, {path, title}] of cards.entries()) {
     const card = `a.ev-card[href="${path}"]`
     await center(card)
@@ -331,9 +344,14 @@ async function checkEvents() {
     assert.ok(Math.abs(saved - await page.evaluate(() => scrollY)) < 4, path + ' perdió la posición del listado')
   }
 
+}
+
+async function checkEventFilters(primeraPagina) {
   await center('.ev-filtros')
   assert.equal(await count('.ev-filtros button'), 0)
   await page.select('.ev-categoria', 'hackathons')
+  await visible('.paginacion [aria-current="page"][aria-label="Página 1"]')
+  assert.ok(!new URL(page.url()).searchParams.has('pagina'))
   await checkNewestFirst('a.ev-card')
   await page.type('.ev-buscar__input', 'final', { delay: 55 })
   await page.waitForFunction(() => document.querySelectorAll('a.ev-card').length === 1)
@@ -350,7 +368,7 @@ async function checkEvents() {
   assert.equal(await page.$eval('.ev-buscar__input', el => el.value), 'final')
   assert.equal(await count('a.ev-card'), 1)
   assert.ok(Math.abs(saved - await page.evaluate(() => scrollY)) < 4)
-  await checkEventDates(cards.length)
+  await checkEventDates(primeraPagina)
 }
 
 async function comprobarFondo(selector) {
@@ -654,6 +672,8 @@ async function checkAreaLinks() {
 
 async function checkNavigation() {
   await visit('/noticias')
+  assert.equal(await count('.nt-card'), Math.min(8, routes.filter(r => r.startsWith('/noticias/')).length))
+  await visible('.paginacion [aria-current="page"][aria-label="Página 1"]')
   assert.equal(await count('.nt-card__titulo a'), await count('.nt-card'))
   await checkNewestFirst('.nt-card:has(time)')
   const tarjetas = await page.$$eval('.nt-grid .nt-card', cards =>
@@ -681,6 +701,7 @@ async function checkNavigation() {
   await press('ArrowRight')
   await page.type('input[type=search]', 'zzzznotfound')
   await visible('.nt-vacio')
+  assert.equal(await count('.paginacion'), 0)
   await page.keyboard.down('Control')
   await press('a')
   await page.keyboard.up('Control')

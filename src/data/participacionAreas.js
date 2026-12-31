@@ -2,7 +2,7 @@
 export const formulariosArea = {
   academica: null,
   investigacion: null,
-  relaciones: null,
+  relaciones: 'https://forms.gle/1UcXp6atF9mri1pm7',
   legal: null,
   marketing: null,
   operaciones: null,

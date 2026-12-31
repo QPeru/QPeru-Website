@@ -20,18 +20,6 @@ export const cuerpos = {
       'Qoders huñuta kusisqalla napaykuyku. Xanaduta, PennyLaneta, QHack wakichiqkunatapas añanchayku kay atipanakuyta kallpachasqankurayku.',
     ],
   },
-  'qiskit-fall-fest-tres-stages': {
-    es: [
-      'El Fall Fest reunió a más de cien personas durante una jornada completa en la PUCP, con tres stages en paralelo: una línea de charlas, talleres prácticos con Qiskit y una zona de demos.',
-      'La particularidad de esta edición fue el trabajo conjunto con IEEE Computer Society PUCP y la Sociedad de Físicos de la PUCP: cada grupo curó su propio stage y la programación se solapó a propósito para que siempre hubiera algo por ver.',
-      'Los materiales de los talleres quedan publicados en nuestro repositorio para quien quiera repetirlos en su universidad.',
-    ],
-    qu: [
-      'Fall Fest nisqapiqa pachakmanta aswan achka runakunam PUCPpi huk p’unchaw hunt’a huñunakurqanku. Kimsa kitipim huk pachallapi rimanakuykuna, Qiskitwan kuska yachakuykuna, rikuchiykuna ima karqan.',
-      'Kay kutipiqa IEEE Computer Society PUCP, Sociedad de Físicos de la PUCP ima kuska llamk’arqanku. Sapa huñum kikin rakinta wakichirqan. Tukuy pacha qhawana kananpaqmi ruraykunata huk pachallapi churarqanku.',
-      'Kuska yachakuykunap llamk’anankunaqa llikapi waqaychanaykupim kachkan. Munaspaqa qullana yachay wasiykipi yapamanta chaykunawan llamk’ay.',
-    ],
-  },
   'comunidad-en-tres-idiomas': {
     es: [
       'El selector de idiomas de QPerú permite elegir Qhichwa para recorrer el menú y consultar la presentación de la comunidad en quechua sureño. Varios textos de esta primera versión todavía requieren revisión por hablantes de la lengua.',
@@ -44,18 +32,6 @@ export const cuerpos = {
       'Ministerio de Culturap Base de Datos de Pueblos Indígenas u Originarios nisqanmanhinaqa 3,8 millón runakunamanta aswan achka runakunam qichwapi rimayta yachakurqanku. Piruwpiqa imaymana qichwa simikunatam rimanku, chaykunamanta hukninmi urin qichwa. Chay ñawra rimaykunata riqsiyqa llikata qhawaqkuna allinta hamut’anankupaq sut’i simikunata akllaytam yanapan.',
       'Qichwa rimaq yachakuqkunapas ayllukunapas riqsisqanku simipiqa aswan llamp’ullatam ñiqichasqa yachay aylluta riqsiyta atinku. Mana manchakuspa maskhayta, tapuyta, yanapaytapas atinku. Chaywanmi qichwapi kunan pachap yachayninkunamanta, qubit nisqakunamanta, kuantika kumputasyunmantapas rimanapaq kiti miran.',
       'Sapa yachaypa siminkunata huk simiman tikraspanchikqa yachaypa chiqap kayninta, siminchikpa allin rimaynintapas waqaychananchikmi. Qichwata rimaspaqa kay qillqasqakunata ñawinchay. Mayqan rimaykunatam allinta hamut’anki, mayqankunatataq sut’inchananchik chayta aylluman willay.',
-    ],
-  },
-  'alianza-pucp': {
-    es: [
-      'El acuerdo nos permite usar espacios de la universidad para los ciclos abiertos y sumar a sus grupos de investigación como aliados de contenido.',
-      'El primer ciclo estará orientado a estudiantes de física e informática, con sesiones quincenales y material abierto.',
-      'Las sedes y fechas confirmadas se publicarán en la sección de Próximos Eventos.',
-    ],
-    qu: [
-      'Kay rimanakuywanmi qullana yachay wasip kitinkunapi llapanpaq kichasqa yachachiy mit’akunata rurayta atiyku. K’uskiq huñunkunapas yachachina qillqasqakunata wakichiyta yanapanqaku.',
-      'Ñawpaq mit’aqa isika, informática nisqakunata yachakuqkunapaqmi kanqa. Sapa iskay qanchischawmanta huñunakusunchik. Yachana qillqasqakunapas llapanpaq kichasqa kanqa.',
-      'Maypim, hayk’aptaq kanqa chayta yachaspaqa «Hamuq huñunakuykuna» nisqapi willasqaykiku.',
     ],
   },
 }

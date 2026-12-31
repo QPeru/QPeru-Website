@@ -1,11 +1,11 @@
 import { useMemo, useRef } from 'react'
-import { useSearchParams } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
 import { EVENTOS, localizarEvento } from '../data/eventos'
 import { diasEvento } from '../data/diasEvento'
 import EventCard from './EventCard'
 import CalendarioEventos from './CalendarioEventos'
 import CabeceraEditorial from './CabeceraEditorial'
+import ListaPaginada, { useFiltrosListado } from './ListaPaginada'
 import './EventosSeccion.css'
 
 // Iconos (SVG en línea, sin librerías)
@@ -40,23 +40,16 @@ export default function EventosSeccion() {
   const [primera, ...resto] = s.hero.titulo.split(' ')
 
   const archivo = useRef(null)
-  const [params, setParams] = useSearchParams()
+  const [params, cambiarFiltros] = useFiltrosListado()
   const filtro = FILTROS.find(item => item.id === params.get('categoria'))?.id || 'todos'
   const busqueda = params.get('q') || ''
 
-  // Una sola entrada en el historial conserva la consulta y la posición
-  // del listado al volver de una crónica, incluso con el botón del navegador.
   function actualizar(cambios) {
-    const siguientes = new URLSearchParams(params)
-    for (const [clave, valor] of Object.entries(cambios)) {
-      if (valor) siguientes.set(clave, valor)
-      else siguientes.delete(clave)
-    }
     // Con el calendario fijo se puede escoger un día desde el final del listado.
     if (cambios.fecha && archivo.current.getBoundingClientRect().top < 0) {
       archivo.current.scrollIntoView({ behavior: 'instant', block: 'start' })
     }
-    setParams(siguientes, { replace: true, preventScrollReset: true })
+    cambiarFiltros(cambios)
   }
 
   const coincidencias = useMemo(() => {
@@ -115,11 +108,9 @@ export default function EventosSeccion() {
             </div>
 
             {visibles.length > 0 ? (
-              <div className="ev-grid" aria-live="polite">
-                {visibles.map((evento) => (
-                  <EventCard key={evento.id} evento={evento} />
-                ))}
-              </div>
+              <ListaPaginada resultados={visibles} className="ev-grid" aria-live="polite">
+                {evento => <EventCard key={evento.id} evento={evento} />}
+              </ListaPaginada>
             ) : (
               <div className="ev-vacio" role="status">
                 <h2>{s.estados.vacioTitulo}</h2>

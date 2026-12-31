@@ -25,8 +25,30 @@ import { textosLegal } from '../src/data/legal.js'
 import { textosMarketing } from '../src/data/marketing.js'
 import { textosOperaciones } from '../src/data/operaciones.js'
 import { guiasPostulacion } from '../src/data/participacionAreas.js'
+import { paginar } from '../src/data/paginacion.js'
 
 const calendar = JSON.parse(await readFile(new URL('../public/seasons.json', import.meta.url), 'utf8'))
+
+test('Noticias y eventos muestran hasta ocho tarjetas por página, sin omitir ni repetir resultados', () => {
+  const tarjetas = Array.from({ length: 49 }, (_, i) => ({ slug: 'nota-' + i }))
+  for (const cantidad of [0, 1, 7, 8, 9, 16, 24, 25, 49]) {
+    const elementos = tarjetas.slice(0, cantidad)
+    const { total } = paginar(elementos, null)
+    assert.equal(total, Math.ceil(cantidad / 8))
+    const recorrido = []
+    for (let i = 1; i <= total; i++) {
+      const pagina = paginar(elementos, String(i))
+      assert.ok(pagina.numeros.includes(i) && pagina.numeros.length <= 5)
+      assert.equal(pagina.tarjetas.length, Math.min(8, cantidad - recorrido.length))
+      recorrido.push(...pagina.tarjetas)
+    }
+    assert.deepEqual(recorrido, elementos)
+  }
+  assert.equal(paginar(tarjetas, '99').pagina, 7)
+  assert.equal(paginar(tarjetas, '-1').pagina, 1)
+  assert.equal(paginar(tarjetas, 'texto').pagina, 1)
+  assert.equal(paginar(tarjetas, null, '#nota-17').pagina, 3)
+})
 
 test('QCTF y las jornadas universitarias conservan su propio programa en cada idioma', () => {
   const ctf = cronicas['quantum-ctf']

@@ -3,6 +3,7 @@ import { useLanguage } from '../context/LanguageContext'
 import { diaNoticia, localizarNoticia, NOTICIAS } from '../data/noticias'
 import { cargarCuerpo, textoPlano } from '../data/lecturaNoticias'
 import { crearFormatoFecha } from '../i18n/formatoFecha'
+import logoEquipo from '../assets/noticias/logo.png'
 import '../components/NoticiasSeccion.css'
 import './NoticiaDetalle.css'
 
@@ -103,7 +104,7 @@ function Lectura({ noticia, cuerpo }) {
         <div className="nt-articulo__meta">
           {autor && (
             <div className="nt-articulo__autor" lang={idioma}>
-              <img src="/favicon-96.webp" width="40" height="40" alt="" />
+              <img src={noticia.autor === 'Equipo QPerú' ? logoEquipo : '/favicon-96.webp'} width="40" height="40" alt="" />
               <div><strong>{autor}</strong>{cargoAutor && <span>{cargoAutor}</span>}</div>
             </div>
           )}

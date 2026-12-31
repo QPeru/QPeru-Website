@@ -23,9 +23,7 @@
 // Algunas entradas anteriores son ejemplos. Solo las marcadas como
 // verificadas se consideran para destacar en Inicio.
 
-import campusPUCP from '../assets/noticias/campus-pucp-1280.webp'
 import valleSagrado from '../assets/noticias/valle-sagrado-pisac-1280.webp'
-import campusMiniatura from '../assets/noticias/campus-pucp-thumb.webp'
 import valleMiniatura from '../assets/noticias/valle-sagrado-pisac-thumb.webp'
 import { fotoQuantumCTF, fotosUTEC } from './galeria'
 import { noticiasBrasil } from './noticiasBrasil.js'
@@ -98,24 +96,6 @@ export const NOTICIAS = [
     categoria: 'competencia'
   },
   {
-    id: 3,
-    slug: 'qiskit-fall-fest-tres-stages',
-    qu: {
-      titulo: 'Kayhinam Qiskit Fall Festpa kimsa rakinkuna karqan',
-      resumen: 'IEEE Computer Society PUCP, Sociedad de Físicos de la PUCP ima yanapaptinku, huk pachallapi rimaykuna, kuska yachakuykuna, rikuchiykuna ima karqan.',
-      autor: 'Huñunakuykunata wakichiq huñu',
-    },
-    imagen: '/imagenes/noticias/noticias-comunidad.webp',
-    titulo: 'Así estuvo el Qiskit Fall Fest con sus 3 stages',
-    resumen:
-      'Charlas, talleres prácticos y demos en paralelo junto a IEEE Computer Society PUCP y la Sociedad de Físicos de la PUCP.',
-    fecha: '2025-11-18T14:00:00-05:00',
-    fechaActividad: '2025-11-15',
-    autor: 'Equipo de eventos',
-    categoria: 'evento',
-    enlace: { href: '/eventos' }
-  },
-  {
     id: 4,
     slug: 'comunidad-en-tres-idiomas',
     qu: {
@@ -144,32 +124,6 @@ export const NOTICIAS = [
       href: 'https://bdpi.cultura.gob.pe/lenguas/quechua',
       etiqueta: 'Fuente: ficha del quechua del Ministerio de Cultura',
     }
-  },
-  {
-    id: 5,
-    slug: 'alianza-pucp',
-    qu: {
-      titulo: 'Yachachiy mit’akunapaq PUCPwan musuq rimanakuy',
-      resumen: 'Qullana yachay wasipi llapanpaq kichasqa yachachiy mit’akunata wakichinapaqmi rimanakuyta qillqarqayku. Yachay wasiqa kitikunata qunqa, k’uskiq huñunkunapas yanapanqaku.',
-      autor: 'Huk huñukunawan rimanakuqkuna',
-    },
-    imagen: campusPUCP,
-    foto: {
-      id: 'campus-pucp',
-      src: campusPUCP,
-      miniatura: campusMiniatura,
-      width: 1280,
-      height: 960,
-      posicion: 'center 76%',
-      alt: { es: 'Vista elevada de los edificios y áreas verdes del campus de la PUCP.', qu: 'PUCPpa wasinkuna, qumir kitinkunapas hanaqmanta qhawasqa.' },
-      titulo: { es: 'Campus de la PUCP, Lima.', qu: 'PUCP qullana yachay wasip kiti, Lima.' },
-    },
-    titulo: 'Nueva alianza con la PUCP para ciclos de formación',
-    resumen:
-      'Firmamos un acuerdo para organizar ciclos de formación abierta en campus, con sedes y apoyo de sus grupos de investigación.',
-    fecha: '2025-09-10T16:00:00-05:00',
-    autor: 'Relaciones institucionales',
-    categoria: 'alianza'
   },
   {
     id: 6,

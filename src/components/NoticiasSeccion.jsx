@@ -7,6 +7,7 @@ import { crearFormatoFecha } from '../i18n/formatoFecha'
 import CampoEstelar from './CampoEstelar'
 import NoticiasPlaneta from './NoticiasPlaneta'
 import FotoCercana from './FotoCercana'
+import ListaPaginada, { useFiltrosListado } from './ListaPaginada'
 import './NoticiasSeccion.css'
 
 const ordenFecha = noticia => noticia.orden ?? diaNoticia(noticia) ?? ''
@@ -67,7 +68,8 @@ function TarjetaNoticia({ noticia, textos, formatoFecha }) {
 export default function NoticiasSeccion() {
   const { lang, t } = useLanguage()
   const textos = t.noticiasSeccion
-  const [busqueda, setBusqueda] = useState('')
+  const [params, actualizar] = useFiltrosListado()
+  const busqueda = params.get('q') || ''
   const [cuerpos, setCuerpos] = useState(null)
   const fechaTarjeta = crearFormatoFecha(lang, {
     day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
@@ -121,20 +123,20 @@ export default function NoticiasSeccion() {
               placeholder={textos.filtros.buscarPlaceholder}
               aria-label={textos.filtros.buscar}
               aria-controls="nt-resultados"
-              onChange={(event) => setBusqueda(event.target.value)}
+              onChange={(event) => actualizar({ q: event.target.value })}
             />
           </div>
         </header>
-        <div id="nt-resultados" className="nt-grid" aria-busy={necesitaTextos}>
-          {visibles.map((noticia) => (
+        <ListaPaginada resultados={visibles} id="nt-resultados" className="nt-grid" aria-busy={necesitaTextos}>
+          {noticia => (
             <TarjetaNoticia
               key={noticia.id}
               noticia={noticia}
               textos={textos}
               formatoFecha={formatoFecha}
             />
-          ))}
-        </div>
+          )}
+        </ListaPaginada>
         {!necesitaTextos && visibles.length === 0 && (
           <div className="nt-vacio" role="status">
             <p><strong>{textos.estados.vacioTitulo}</strong></p>

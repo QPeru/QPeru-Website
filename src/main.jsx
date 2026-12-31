@@ -24,6 +24,7 @@ const matchingPage = root.dataset.prerendered === currentPath
 let savedLanguage
 try { savedLanguage = localStorage.getItem('qperu-lang') } catch { /* Navegación sin almacenamiento. */ }
 const routeVariant = ((currentPath === '/noticias' || currentPath === '/eventos') && location.search)
+  || (currentPath === '/eventos' && location.hash)
   || (currentPath === '/sobre-nosotros' && (location.hash.startsWith('#area-') || esHashInvestigacion(location.hash)))
 
 // The build renders the default language. Saved language preferences and

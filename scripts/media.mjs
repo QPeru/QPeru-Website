@@ -16,7 +16,7 @@ const tarjetas = [
   ['src/assets/qiskit_fall_fest/stage1/ignaguracion_ponentes.png', [480]],
 ]
 const soloEventos = process.argv.includes('--eventos')
-const files = soloEventos ? tarjetas : [
+const files = process.argv.includes('--marca') ? [] : soloEventos ? tarjetas : [
   ...tarjetas,
   ['public/favicon.png', [96]],
   ['public/imagenes/noticias/qhack-2026/qhack_logo.png', [640, 1200]],
@@ -37,17 +37,17 @@ const files = soloEventos ? tarjetas : [
 ]
 sharp.concurrency(2)
 if (!soloEventos) {
+  const background = '#fff'
   const logo = sharp('src/assets/LOGO_VERSION_F.png')
-  const background = '#0e0e0f'
+    .trim({ background, threshold: 32 })
+    .flatten({ background })
   // El favicon y el logo de Organization comparten la versión cuadrada de la marca.
   await logo.clone()
-    .trim({ threshold: 14 })
-    .resize(128, 128, { fit: 'contain', withoutEnlargement: true, background })
+    .resize(448, 448, { fit: 'contain', withoutEnlargement: true, background })
+    .extend({ top: 32, bottom: 32, left: 32, right: 32, background })
     .toFile('public/imagenes/marca/LOGO_VERSION_F.png')
   await logo
-    .resize(600, 315, { fit: 'contain', position: 'top', background })
-    .removeAlpha()
-    .png({ palette: true })
+    .resize(1200, 630, { fit: 'contain', withoutEnlargement: true, background })
     .toFile('public/imagenes/marca/LOGO_VERSION_F-og.png')
 }
 for (const [input, widths, nombre] of files) {

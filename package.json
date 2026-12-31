@@ -4,7 +4,9 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/media.mjs --marca",
     "dev": "vite",
+    "prebuild": "node scripts/media.mjs --marca",
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir .vite/ssr && node scripts/prerender.mjs",
     "preview": "vite preview",
     "lint": "eslint . --ext js,jsx",

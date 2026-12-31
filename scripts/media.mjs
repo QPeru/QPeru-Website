@@ -15,7 +15,8 @@ const tarjetas = [
   ['src/assets/qiskit_fall_fest/rural/arequipa_UCSM.png', [480, 681]],
   ['src/assets/qiskit_fall_fest/stage1/ignaguracion_ponentes.png', [480]],
 ]
-const files = process.argv.includes('--eventos') ? tarjetas : [
+const soloEventos = process.argv.includes('--eventos')
+const files = soloEventos ? tarjetas : [
   ...tarjetas,
   ['public/favicon.png', [96]],
   ['public/imagenes/noticias/qhack-2026/qhack_logo.png', [640, 1200]],
@@ -35,6 +36,20 @@ const files = process.argv.includes('--eventos') ? tarjetas : [
   ]),
 ]
 sharp.concurrency(2)
+if (!soloEventos) {
+  const logo = sharp('src/assets/LOGO_VERSION_F.png')
+  const background = '#0e0e0f'
+  // El favicon y el logo de Organization comparten la versión cuadrada de la marca.
+  await logo.clone()
+    .trim({ threshold: 14 })
+    .resize(128, 128, { fit: 'contain', withoutEnlargement: true, background })
+    .toFile('public/imagenes/marca/LOGO_VERSION_F.png')
+  await logo
+    .resize(600, 315, { fit: 'contain', position: 'top', background })
+    .removeAlpha()
+    .png({ palette: true })
+    .toFile('public/imagenes/marca/LOGO_VERSION_F-og.png')
+}
 for (const [input, widths, nombre] of files) {
   const original = (await stat(input)).size
   const base = nombre ? input.replace(/[^/]+$/, nombre) : input.replace(/\.[^.]+$/, '')

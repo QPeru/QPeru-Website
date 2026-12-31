@@ -37,18 +37,18 @@ const files = process.argv.includes('--marca') ? [] : soloEventos ? tarjetas : [
 ]
 sharp.concurrency(2)
 if (!soloEventos) {
-  const background = '#fff'
-  const logo = sharp('src/assets/LOGO_VERSION_F.png')
-    .trim({ background, threshold: 32 })
+  const background = '#1b1e1f'
+  const logo = sharp('src/assets/LOGO_QPERU.png')
+    .trim({ background, threshold: 12 })
     .flatten({ background })
   // El favicon y el logo de Organization comparten la versión cuadrada de la marca.
   await logo.clone()
     .resize(448, 448, { fit: 'contain', withoutEnlargement: true, background })
     .extend({ top: 32, bottom: 32, left: 32, right: 32, background })
-    .toFile('public/imagenes/marca/LOGO_VERSION_F.png')
+    .toFile('public/imagenes/marca/LOGO_QPERU.png')
   await logo
     .resize(1200, 630, { fit: 'contain', withoutEnlargement: true, background })
-    .toFile('public/imagenes/marca/LOGO_VERSION_F-og.png')
+    .toFile('public/imagenes/marca/LOGO_QPERU-og.png')
 }
 for (const [input, widths, nombre] of files) {
   const original = (await stat(input)).size

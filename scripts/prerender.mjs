@@ -55,7 +55,7 @@ function socialGraph(path, metadata) {
   if (!metadata.canonical) return ''
   const data = path === '/' ? {
     '@context': 'https://schema.org', '@type': 'Organization', name: 'QPerú', url: siteOrigin,
-    logo: `${siteOrigin}/imagenes/marca/LOGO_VERSION_F.png`, image: ogImage,
+    logo: `${siteOrigin}/imagenes/marca/LOGO_QPERU.png`, image: ogImage,
   } : {
     '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'QPerú', item: siteOrigin },

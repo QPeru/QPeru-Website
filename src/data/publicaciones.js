@@ -53,12 +53,6 @@ export const trabajosQubo = [
 export const mostrarTrabajosQubo = false
 export const publicaciones = mostrarTrabajosQubo ? trabajosQubo : []
 
-export const sinPublicaciones = {
-  es: 'Por ahora no hay artículos disponibles.',
-  en: 'There are no articles available yet.',
-  qu: 'Kunanqa manaraq qillqasqakuna kanchu.',
-}
-
 export function citaPublicacion({ title, metadata: { authors, year, venue, doi } }) {
   return `${authors.join(', ')} (${year}). ${title}. ${venue}. https://doi.org/${doi}`
 }

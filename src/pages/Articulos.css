@@ -10,9 +10,12 @@
   --evento-serif: Georgia, 'Times New Roman', serif;
 }
 
+.articulos .ev-hero__titulo {
+  max-width: 100%;
+}
+
 .articulos:lang(qu) .ev > .ev-hero--archivo .ev-hero__titulo {
   font-size: clamp(1.95rem, 5.2vw, 5rem);
-  max-width: 100%;
 }
 
 .articulos .ev > .ev-hero--archivo .ev-hero__plano img {
@@ -47,13 +50,6 @@
   gap: clamp(1.3rem, 2.5vw, 2rem);
   width: var(--ancho-articulos);
   margin: clamp(1.25rem, 2.5vw, 2.2rem) auto clamp(4rem, 8vw, 7rem);
-}
-
-.articulos-vacio {
-  grid-column: 1 / -1;
-  margin: 2rem 0;
-  color: var(--tenue);
-  text-align: center;
 }
 
 .articulos-tarjeta {
@@ -103,6 +99,7 @@
 }
 
 @media (max-width: 760px) {
+  .articulos .ev-hero__titulo { font-size: min(11vw, 3.75rem); }
   .articulos-lista { grid-template-columns: 1fr; max-width: 34rem; }
   .articulos .ev > .ev-hero--archivo { padding-bottom: 2.75rem; }
 }

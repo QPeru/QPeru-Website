@@ -1,6 +1,6 @@
 import CabeceraEditorial from '../components/CabeceraEditorial'
 import { useLanguage } from '../context/LanguageContext'
-import { mostrarTrabajosQubo, publicaciones, sinPublicaciones } from '../data/publicaciones'
+import { mostrarTrabajosQubo, publicaciones } from '../data/publicaciones'
 import portada from '../assets/nazca/portada.avif'
 import seleccion from '../assets/articulos/seleccion-qubo.avif'
 import deteccion from '../assets/articulos/deteccion-ransomware.avif'
@@ -10,9 +10,9 @@ import './Articulos.css'
 const ilustraciones = mostrarTrabajosQubo ? { 'qubo-stability': seleccion, 'qubo-ransomware': deteccion } : {}
 
 const textos = {
-  es: { titulo: <>Artículos <span>de QPerú</span></>, fotos: 'Créditos de imágenes' },
-  en: { titulo: <>QPerú <span>Articles</span></>, fotos: 'Image credits' },
-  qu: { titulo: <>QPerúp <span>qillqasqankuna</span></>, fotos: 'Rikch’ay hurquqkuna' },
+  es: { titulo: <>Artículos <span>de QPerú</span></>, pronto: 'Próximamente', fotos: 'Créditos de imágenes' },
+  en: { titulo: <>QPerú <span>Articles</span></>, pronto: 'Coming soon', fotos: 'Image credits' },
+  qu: { titulo: <>QPerúp <span>qillqasqankuna</span></>, pronto: 'Pisi pachamanta', fotos: 'Rikch’ay hurquqkuna' },
 }
 
 export default function Articulos() {
@@ -22,11 +22,10 @@ export default function Articulos() {
   return (
     <section className="articulos" lang={lang} data-animation-disabled="true">
       <header className="ev">
-        <CabeceraEditorial titulo={texto.titulo} imagen={portada} />
+        <CabeceraEditorial titulo={publicaciones.length ? texto.titulo : texto.pronto} imagen={portada} />
         <a className="articulos-creditos" href={creditos} target="_blank" rel="noopener noreferrer">{texto.fotos}</a>
       </header>
       <div className="articulos-lista">
-        {publicaciones.length === 0 && <p className="articulos-vacio">{sinPublicaciones[lang]}</p>}
         {publicaciones.map(({ id, title, description, metadata }) => (
           <article className="articulos-tarjeta" key={id} aria-labelledby={id}>
             {ilustraciones[id] && <img src={ilustraciones[id]} alt="" width="780" height="300" />}

@@ -34,6 +34,45 @@ jobs:
       - name: Check prerendered pages and asset budgets
         run: npm run analyze
 
+      - name: Validate FTP credentials
+        shell: node {0}
+        env:
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASS: ${{ secrets.FTP_PASS }}
+        run: |
+          // v4.3.4 trims inputs. Only pass exact, single-line secrets to the action.
+          for (const key of ['FTP_USER', 'FTP_PASS']) {
+            const value = process.env[key]
+            if (!value || value !== value.trim() || /[\r\n]/.test(value)) {
+              console.error(`::error::Check ${key}: missing, multiline or surrounded by whitespace.`)
+              process.exit(1)
+            }
+          }
+
+      - name: Test FTP TCP connection
+        shell: bash
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+        run: |
+          if [[ -z "$FTP_SERVER" || "$FTP_SERVER" == -* || "$FTP_SERVER" == *[[:space:]/@]* ]]; then
+            echo "::error::FTP_SERVER must be a hostname or IP without a scheme, path or credentials."
+            exit 1
+          fi
+          # nc -v includes the host and resolved IP. Log only the failure category.
+          if result=$(LC_ALL=C nc -vz -w 15 "$FTP_SERVER" 21 2>&1); then
+            echo "TCP connection to FTP port 21 succeeded."
+          else
+            case "$result" in
+              *getaddrinfo*|*"Name or service not known"*) reason="DNS resolution failed" ;;
+              *"Connection refused"*) reason="Connection refused" ;;
+              *"timed out"*) reason="Connection timed out" ;;
+              *"command not found"*) reason="nc is unavailable on the runner" ;;
+              *) reason="TCP connection failed" ;;
+            esac
+            echo "::error::FTP port 21: $reason."
+            exit 1
+          fi
+
       - name: Deploy via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.4
         with:
@@ -42,4 +81,6 @@ jobs:
           username: ${{ secrets.FTP_USER }}
           password: ${{ secrets.FTP_PASS }}
           local-dir: dist/
+          timeout: 60000
+          log-level: verbose
 #          server-dir: public_html/

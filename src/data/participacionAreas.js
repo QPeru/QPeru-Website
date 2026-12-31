@@ -1,12 +1,4 @@
-// Cada convocatoria se reactiva al reemplazar null por el enlace de su área.
-export const formulariosArea = {
-  academica: null,
-  investigacion: null,
-  relaciones: 'https://forms.gle/1UcXp6atF9mri1pm7',
-  legal: null,
-  marketing: null,
-  operaciones: null,
-}
+export { formulariosArea } from './formulariosArea.js'
 
 export const correosArea = {
   legal: {

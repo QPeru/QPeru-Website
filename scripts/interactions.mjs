@@ -5,7 +5,8 @@ import { AREAS } from '../src/data/team.js'
 import { etapa1FallFest } from '../src/data/etapa1FallFest.js'
 import { publicaciones } from '../src/data/publicaciones.js'
 import { formulariosArea, correosArea } from '../src/data/participacionAreas.js'
-import { address, launch, out, routes, serve, wait } from './lab.mjs'
+import { inicioConvocatoria } from '../src/data/convocatoria.js'
+import { address, launch, out, routes, serve, testClock, wait } from './lab.mjs'
 
 const server = await serve(4350)
 const browser = await launch()
@@ -70,26 +71,18 @@ async function reduced(value) {
 }
 
 async function checkCalendar() {
-  // Una fecha controlada solo en esta prueba funcional. Lighthouse se
-  // ejecuta en otra sesión y siempre usa el reloj real del navegador.
   const context = await browser.createBrowserContext()
   try {
     const clock = await context.newPage()
     await clock.emulateTimezone('Pacific/Auckland')
-    for (const [iso, before, after] of [
-      ['2026-12-20T04:59:58Z', false, true],
-      ['2027-01-02T04:59:58Z', true, false],
+    await clock.evaluateOnNewDocument(() => {
+      if (location.protocol === 'http:') localStorage.setItem('qperu-theme','light')
+    })
+    for (const [start, before, after] of [
+      [Date.parse('2026-12-20T04:59:58Z'), false, true],
+      [inicioConvocatoria - 2000, true, false],
     ]) {
-      const fixture = await clock.evaluateOnNewDocument(start => {
-        const NativeDate = Date
-        const then = NativeDate.now()
-        const target = NativeDate.parse(start)
-        window.Date = class extends NativeDate {
-          static now() { return target + NativeDate.now() - then }
-          constructor(...args) { super(...(args.length ? args : [Date.now()])) }
-        }
-        if (location.protocol === 'http:') localStorage.setItem('qperu-theme','light')
-      }, iso)
+      const fixture = await testClock(clock, start)
       const response = clock.waitForResponse(r => r.url().endsWith('/seasons.json'))
       await clock.goto(address('/articulos', server.base), { waitUntil: 'load' })
       await response
@@ -100,7 +93,36 @@ async function checkCalendar() {
       await check(after)
       await clock.removeScriptToEvaluateOnNewDocument(fixture.identifier)
     }
-    evidence.calendar = 'AUTO America/Lima'
+    await clock.evaluate(() => localStorage.setItem('qperu-season', 'MANUAL'))
+    await testClock(clock, inicioConvocatoria - 1000, true)
+    await clock.goto(address('/', server.base), { waitUntil: 'domcontentloaded' })
+    await clock.waitForFunction(() => document.querySelector('.solstice-snow') &&
+      document.querySelector('.qi-reloj div:last-child span')?.textContent === '01')
+    assert.equal(await clock.$$eval('.qi-reloj + .qi-areas .qi-postular:disabled', items => items.length), AREAS.length)
+    assert.equal(await clock.$$eval('.qi-areas a, .qi-areas svg', items => items.length), 0)
+    await clock.evaluate(opening => { Date.now = () => opening }, inicioConvocatoria)
+    await clock.waitForFunction(() => !document.querySelector('.qi-reloj, .solstice-snow, [data-season="christmas"]'),
+      { timeout: 3500 })
+    const botones = await clock.$$eval('.qi-postular:not(:disabled)', items => items.map(el => ({
+      texto: el.textContent, url: el.getAttribute('href'), color: el.parentElement.style.getPropertyValue('--area-color'),
+    })))
+    assert.deepEqual(botones, AREAS.flatMap(area => formulariosArea[area.id] ? [{
+      texto: area.simbolo + area.nombre, url: formulariosArea[area.id], color: area.color,
+    }] : []))
+    for (const { id } of AREAS.filter(area => !formulariosArea[area.id])) {
+      assert.equal(await clock.$eval('.qi-areas li:has(#inicio-' + id + '-estado-postulacion) .qi-postular', el => el.disabled), true)
+    }
+    for (const { id } of AREAS.filter(area => !formulariosArea[area.id])) {
+      const aviso = 'inicio-' + id + '-estado-postulacion'
+      await clock.focus('.qi-postular[aria-controls="' + aviso + '"]')
+      await clock.keyboard.press('Enter')
+      await clock.waitForSelector('#' + aviso, { visible: true, timeout: 2500 })
+      await clock.keyboard.press('Enter')
+    }
+    await clock.focus('.nav__theme-btn')
+    await clock.keyboard.press('ArrowDown')
+    await clock.waitForSelector('.season-settings[open] button:nth-of-type(2):disabled')
+    evidence.calendar = 'AUTO y MANUAL, America/Lima'
   } finally { await context.close() }
 }
 
@@ -162,8 +184,15 @@ async function checkSeasons() {
   await visible('.qi-futuro .solstice-tree')
   assert.equal(await count('.solstice-snow, .qi-futuro .solstice-deer'), 2)
   assert.equal(await count('.qhero .solstice-tree, .qhero .solstice-deer, .campo-estelar'), 0)
-  await visible('.achievement-modal[open]').catch(() => {})
-  if (await count('dialog[open]')) await press('Escape')
+  assert.equal(await count('.achievement-modal'), 0)
+  assert.match(await page.$eval('.qi-futuro .qi-lede', el => el.textContent), /democratizar.*América Latina/)
+  assert.equal(await page.$eval('.qi-publicacion-articulo h3', el => el.textContent), 'Próximamente')
+  assert.equal(await count('.qi-publicacion-articulo a'), 0)
+  evidence.noticiaInicio = await page.$eval('.qi-publicacion-noticia', el => ({
+    titulo: el.querySelector('h3').textContent,
+    fecha: el.querySelector('time').dateTime,
+    ruta: el.querySelector('a').pathname,
+  }))
   await wait(400)
   await reduced(true)
   await page.waitForFunction(() => !document.querySelector('[data-q-wait],[data-q-split]') &&
@@ -484,17 +513,7 @@ async function checkAcademicAffairs() {
   await press('Enter')
   await page.waitForFunction(() => document.activeElement.id === 'area-academica-contacto')
   assert.equal(await count('#area-academica-contacto a[href*="forms"]'), 0)
-  const enlace = '#area-academica-participa a.detalle-area__postular'
-  if (formulariosArea.academica) {
-    assert.equal(await count(enlace), 1)
-    const formulario = await page.$eval(enlace, a => [a.hostname, a.pathname, a.target, a.relList.contains('noopener')])
-    assert.equal(formulario[0], 'docs.google.com')
-    assert.match(formulario[1], /^\/forms\/d\/(?:e\/)?[\w-]+\/viewform$/)
-    assert.deepEqual(formulario.slice(2), ['_blank', true])
-  } else {
-    assert.equal(await count(enlace), 0)
-    assert.equal(await count('#area-academica-participa button.detalle-area__postular:disabled'), 1)
-  }
+  assert.equal(await count('#area-academica-participa button.detalle-area__postular:disabled'), 1)
 }
 
 const artesAreas = {
@@ -549,7 +568,10 @@ async function checkAreaLinks() {
   const intereses = new Set()
   const emblemas = new Set()
   for (const path of routes.filter(route => route.includes('#area-'))) {
+    // Los cambios de fragmento reutilizan el documento y su reloj anterior.
+    await page.goto('about:blank')
     await visit(path)
+    assert.equal(await page.evaluate(() => Date.now()), inicioConvocatoria - 1000)
     const area = path.slice(path.indexOf('#'))
     await visible(area + ' :is(.detalle-area__equipo, .tm-area)')
     const emblema = area + ' .portada-area__emblema'
@@ -565,7 +587,15 @@ async function checkAreaLinks() {
     assert.ok(!emblemas.has(null), path)
     const { id, nombre } = AREAS.find(item => area === '#area-' + item.id)
     const formulario = formulariosArea[id]
-    const apartado = await page.$eval(area + ' .detalle-area__postular', el => el.closest('section').id)
+    const postular = area + ' .detalle-area__postular'
+    const aviso = area + '-estado-postulacion'
+    assert.equal(await count(postular + ':disabled'), 1, path)
+    assert.match(await page.$eval(aviso, el => el.textContent), /cuenta regresiva/)
+    assert.equal(await count(area + ' a:is([href*="forms.gle"], [href*="docs.google.com/forms"], [href*="opnform.com"])'), 0, path)
+    await page.evaluate(opening => { Date.now = () => opening }, inicioConvocatoria)
+    await page.waitForSelector(postular + ':not(:disabled)', { timeout: 3500 })
+    await page.waitForSelector('.solstice-snow', { hidden: true, timeout: 3500 })
+    const apartado = await page.$eval(postular, el => el.closest('section').id)
     const tarjeta = area + ' .detalle-area__indice a[href$="#' + apartado + '"]'
     iconosParticipacion.add(await page.$eval(tarjeta + ' svg path', el => el.getAttribute('d')))
     if (id === 'operaciones') {
@@ -576,14 +606,12 @@ async function checkAreaLinks() {
         assert.equal(await page.$eval(selector, el => el.textContent.trim()), 'Contactos')
       }
     }
-    const postular = area + ' .detalle-area__postular'
     assert.equal(await count(area + ' section[id$="-rol"] :is(a, button)'), 0, path)
     assert.equal(await count(postular), 1, path)
     const accion = await page.$eval(postular, el => ({
       seccion: el.closest('section').querySelector('h2').textContent,
       texto: el.textContent.trim(), url: el.getAttribute('href'), destino: el.target,
-      seguro: el.relList?.contains('noopener'), deshabilitado: el.disabled,
-      aviso: document.getElementById(el.getAttribute('aria-describedby'))?.textContent,
+      seguro: el.relList?.contains('noopener'),
     }))
     assert.equal(accion.seccion, 'Participa y colabora', path)
     assert.equal(accion.texto, 'Postula a ' + nombre, path)
@@ -595,7 +623,13 @@ async function checkAreaLinks() {
       assert.ok(!destinos.has(formulario), path)
       destinos.add(formulario)
     } else {
-      assert.ok(accion.deshabilitado && accion.aviso?.includes('pendiente'), path)
+      assert.equal(await count(aviso + '[hidden]'), 1, path)
+      await page.focus(postular)
+      await press('Enter')
+      await visible(aviso)
+      assert.match(await page.$eval(aviso, el => el.textContent), /pendiente/)
+      await press('Enter')
+      assert.equal(await count(aviso + '[hidden]'), 1, path)
       assert.equal(await count(area + ' a:is([href*="forms.gle"], [href*="docs.google.com/forms"], [href*="opnform.com"])'), 0, path)
     }
     const guide = '#' + apartado + ' .detalle-area__guia details'
@@ -672,6 +706,11 @@ async function checkAreaLinks() {
 
 async function checkNavigation() {
   await visit('/noticias')
+  assert.deepEqual(evidence.noticiaInicio, await page.$eval('.nt-card:has(time)', el => ({
+    titulo: el.querySelector('h2').textContent,
+    fecha: el.querySelector('time').dateTime,
+    ruta: el.querySelector('h2 a').pathname,
+  })))
   assert.equal(await count('.nt-card'), Math.min(8, routes.filter(r => r.startsWith('/noticias/')).length))
   await visible('.paginacion [aria-current="page"][aria-label="Página 1"]')
   assert.equal(await count('.nt-card__titulo a'), await count('.nt-card'))
@@ -699,7 +738,8 @@ async function checkNavigation() {
   await page.focus('.nt-planeta__vista')
   await press('Space')
   await press('ArrowRight')
-  await page.type('input[type=search]', 'zzzznotfound')
+  await page.focus('.nt-buscar input[type=search]')
+  await page.keyboard.sendCharacter('zzzznotfound')
   await visible('.nt-vacio')
   assert.equal(await count('.paginacion'), 0)
   await page.keyboard.down('Control')
@@ -793,7 +833,11 @@ async function checkNavigation() {
 try {
   await page.setViewport({ width: 1366, height: 840 })
   for (const check of [checkCalendar, checkSeasons, checkMotion, checkEvents, checkAcademicAffairs, checkAreaLinks, checkNavigation]) {
+    // Se prueba cada área un segundo antes de abrir y se avanza sin recargar.
+    const fixture = check === checkAreaLinks ? await testClock(page, inicioConvocatoria - 1000, true)
+      : [checkSeasons, checkAcademicAffairs, checkNavigation].includes(check) ? await testClock(page, inicioConvocatoria - 86400000) : null
     await check()
+    if (fixture) await page.removeScriptToEvaluateOnNewDocument(fixture.identifier)
     console.log('OK', check.name)
   }
   await page.setJavaScriptEnabled(false)

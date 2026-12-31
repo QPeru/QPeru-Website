@@ -54,7 +54,7 @@ Para generar las tablas de un par de ejecuciones completas, usa `npm run perform
 | CLS al cambiar de tema | En Performance, inspeccionar los nodos de cada evento de desplazamiento. Probar una recarga con modo claro guardado. | Conservar la misma estructura SSR y las dimensiones del contenido. Comprobar las métricas de fuentes. |
 | TBT o fotogramas largos | Comparar la misma vista con desplazamiento, vídeo y escena 3D. Separar escritura de DOM, composición y JavaScript con una traza. | Revisar `quality.js`, el área de repintado, los filtros y el trabajo al montar. Validar el cambio en la experiencia real. |
 | Crecimiento de memoria | Repetir navegación y alternar Navidad. Comparar memoria tras GC, nodos separados, listeners y contextos WebGL. | Desconectar observadores, revertir animaciones y liberar los recursos exclusivos de cada escena. |
-| No aparece Navidad | Comprobar `/seasons.json`, fecha de Lima, preferencia local y respuesta del módulo dinámico. | Abrir el selector estacional con la flecha abajo desde el sol o la luna. Elegir Navidad para probar fuera de fecha. |
+| No aparece Navidad | Comprobar `/seasons.json`, fecha de Lima, apertura de la convocatoria y preferencia local. | Tras la apertura, Navidad se desactiva. Usar `npm run test:ui` para simular la transición. Las variantes `-xmas` del laboratorio simulan el día anterior a la apertura. |
 
 ## Recursos y renderizado
 

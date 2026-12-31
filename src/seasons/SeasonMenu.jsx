@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { useConvocatoriaAbierta } from '../hooks/useConvocatoriaAbierta'
 import { modes, readPreference, selectSeason } from './calendar'
 
 const copy = {
@@ -10,7 +11,9 @@ const copy = {
 export default function SeasonMenu({ lang, close }) {
   const dialog = useRef(null)
   const labels = copy[lang] || copy.es
-  const selected = readPreference() || 'AUTO'
+  const terminoNavidad = useConvocatoriaAbierta()
+  const preference = readPreference() || 'AUTO'
+  const selected = terminoNavidad && preference === 'MANUAL' ? 'DISABLED' : preference
   useEffect(() => {
     const node = dialog.current
     node.showModal()
@@ -23,7 +26,8 @@ export default function SeasonMenu({ lang, close }) {
       <form method="dialog">
         <h2 id="season-title">{labels[0]}</h2>
         {modes.map((mode, index) => (
-          <button key={mode} type="submit" aria-pressed={selected === mode} onClick={() => selectSeason(mode)}>
+          <button key={mode} type="submit" disabled={terminoNavidad && mode === 'MANUAL'}
+            aria-pressed={selected === mode} onClick={() => selectSeason(mode)}>
             {labels[index + 1]}
           </button>
         ))}

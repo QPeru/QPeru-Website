@@ -1,5 +1,5 @@
 export const fechaConvocatoria = '2027-01-01T00:00:00-05:00'
-const inicioConvocatoria = Date.parse(fechaConvocatoria)
+export const inicioConvocatoria = Date.parse(fechaConvocatoria)
 
 export function tiempoParaConvocatoria(ahora) {
   const total = Math.ceil((inicioConvocatoria - ahora) / 1000)

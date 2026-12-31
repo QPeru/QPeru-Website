@@ -30,6 +30,16 @@ const graficos = ['qubit', 'red', 'pulso', 'enlace']
 const fotosActividades = { qubit: '/imagenes/noticias/noticias-criostato.webp', enlace: '/imagenes/noticias/noticias-comunidad.webp' }
 
 function Actividades({ copy }) {
+  if (copy.texto) {
+    return (
+      <section className="qi-actividades qi-capitulo qi-ancho" aria-labelledby="inicio-actividades-titulo">
+        <div className="qi-texto">
+          <h2 id="inicio-actividades-titulo">{copy.titulo}</h2>
+          <p className="qi-lede qi-nazca-texto">{copy.texto}</p>
+        </div>
+      </section>
+    )
+  }
   return (
     <section className="qi-actividades qi-capitulo qi-ancho" aria-labelledby="inicio-actividades-titulo">
       <div>
@@ -181,20 +191,19 @@ function Actualidad({ copy, idioma }) {
             </div>
           </article>
           {ediciones.map(({ tipo, registro, fecha, ruta, imagen, alt }) => {
-            const [categoria, titulo, resumen, enlace] = copy[tipo]
-            const foto = typeof registro?.imagen === 'string' && registro.imagen.includes('/') ? registro.imagen : imagen
+            const [categoria, titulo, archivo, leer] = copy[tipo]
             const contenido = registro && tipo === 'noticia' ? localizarNoticia(registro, idioma) : registro
             return (
-              <article className="qi-publicacion" key={tipo}>
+              <article className={`qi-publicacion qi-publicacion-${tipo}`} key={tipo}>
                 <div className="qi-publicacion-foto">
-                  <img src={foto} alt={alt?.[idioma] || ''} loading="lazy" decoding="async" />
+                  <img src={imagen} alt={alt?.[idioma] || ''} loading="lazy" decoding="async" />
                 </div>
                 <div>
                   {categoria && <p className="qi-etiqueta">{categoria}</p>}
                   {fecha && Number.isFinite(Date.parse(fecha)) && <time dateTime={fecha}>{formato(fecha)}</time>}
                   <h3 lang={contenido?.idioma}>{contenido?.titulo || titulo}</h3>
-                  <p lang={contenido?.idioma}>{contenido?.resumen || contenido?.descripcion || resumen}</p>
-                  {ruta.startsWith('/') ? <Link to={ruta} className="qi-enlace">{enlace}</Link> : <a href={ruta} className="qi-enlace">{enlace}</a>}
+                  {contenido?.resumen && <p lang={contenido.idioma}>{contenido.resumen}</p>}
+                  {ruta && <Link to={ruta} className="qi-enlace">{contenido ? leer : archivo}</Link>}
                 </div>
               </article>
             )
@@ -213,7 +222,7 @@ export default function PresentacionInstitucional() {
       <div className="qi-cielo" data-parallax="stars" aria-hidden="true" />
       <Futuro copy={copy.futuro} />
       <Origen copy={copy.origen} />
-      <ConvocatoriaAreas copy={copy.convocatoria} />
+      <ConvocatoriaAreas copy={copy.convocatoria} idioma={idioma} />
       <Actividades copy={copy.actividades} />
       <Impacto titulo={copy.impacto} datos={impactoConfirmado} idioma={idioma} />
       <Ecosistema titulo={copy.ecosistema} />

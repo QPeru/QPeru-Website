@@ -1,11 +1,11 @@
-import { correosArea, formulariosArea, guiasPostulacion } from '../data/participacionAreas'
+import { correosArea, guiasPostulacion } from '../data/participacionAreas'
+import { useConvocatoriaAbierta } from '../hooks/useConvocatoriaAbierta'
+import BotonPostulacion from './BotonPostulacion'
 import { EnlaceCorreo, LineaArea } from './DetalleArea'
 
 const etiquetas = {
   es: {
     participa: 'Participa y colabora',
-    postular: area => `Postula a ${area.nombre}`,
-    pendiente: 'Formulario de postulación pendiente.',
     contacto: 'Contacto',
     correoPendiente: 'Correo del área pendiente de confirmación.',
     director: 'Director',
@@ -13,8 +13,6 @@ const etiquetas = {
   },
   en: {
     participa: 'Get involved and collaborate',
-    postular: area => `Apply to ${area.nombreEn}`,
-    pendiente: 'Application form pending.',
     contacto: 'Contact',
     correoPendiente: 'The team email address is awaiting confirmation.',
     director: 'Director',
@@ -22,8 +20,6 @@ const etiquetas = {
   },
   qu: {
     participa: 'Kuska llamk’asunchik',
-    postular: area => `${area.nombreQu} t’aqaman qillqakuy`,
-    pendiente: 'Manaraqmi suti qillqana raphi kanchu.',
     contacto: 'Rimanakuy',
     correoPendiente: 'Kay t’aqap llika chaskinqa manaraqmi takyachisqachu.',
     director: 'Umalliq',
@@ -31,21 +27,9 @@ const etiquetas = {
   },
 }
 
-function Postulacion({ area, texto }) {
-  const formulario = formulariosArea[area.id]
-  const clase = 'detalle-area__cta detalle-area__postular'
-  const estado = `area-${area.id}-estado-postulacion`
-
-  if (formulario) {
-    return <a className={clase} href={formulario} target="_blank" rel="noopener noreferrer">
-      {texto.postular(area)}
-    </a>
-  }
-
-  return <>
-    <button className={clase} type="button" disabled aria-describedby={estado}>{texto.postular(area)}</button>
-    <p className="detalle-area__pendiente" id={estado}>{texto.pendiente}</p>
-  </>
+function Postulacion({ area, idioma, postula }) {
+  const abierta = useConvocatoriaAbierta()
+  return <BotonPostulacion area={area} idioma={idioma} abierta={abierta} postula={postula} />
 }
 
 function GuiaPostulacion({ area, idioma }) {
@@ -84,8 +68,7 @@ export function seccionesParticipacion(area, idioma, { invitacion, postula, intr
       id: `area-${area.id}-participa`, icono: 'colabora', titulo: texto.participa,
       contenido: <>
         {invitacion}
-        {formulariosArea[area.id] && postula && <p>{postula}</p>}
-        <Postulacion area={area} texto={texto} />
+        <Postulacion key={area.id} area={area} idioma={idioma} postula={postula} />
         <GuiaPostulacion area={area} idioma={idioma} />
       </>,
     },

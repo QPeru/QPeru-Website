@@ -64,11 +64,11 @@ Los intervalos de texto suman como máximo 420 ms. El inicio se mide desde la en
 
 El botón de sol o luna conserva el clic para cambiar entre claro y oscuro. Para abrir **Tema estacional**, usa clic derecho, una pulsación de 550 ms o la flecha abajo con el botón enfocado. El diálogo ofrece Automático, Navidad y Desactivado. Escape lo cierra. La preferencia de temporada se almacena en `qperu-season`, separada de `qperu-theme`.
 
-El controlador consulta `/seasons.json` en ejecución. `AUTO` usa el intervalo de fechas civiles en America/Lima. La temporada comienza el 20 de diciembre de 2026 a las 00:00 y termina el 2 de enero de 2027 a las 00:00, con el 1 de enero completo. `MANUAL` activa el identificador de `manual` fuera de esas fechas. `DISABLED` retira la decoración. Una selección local explícita tiene prioridad sobre el modo predeterminado del archivo. Para usar de nuevo el modo del servidor, elimina la clave local y recarga.
+El controlador consulta `/seasons.json` en ejecución. En `AUTO`, Navidad comienza el 20 de diciembre de 2026 a las 00:00 de Lima. El último día incluido es el 31 de diciembre. Al abrir las postulaciones el 1 de enero de 2027 a las 00:00 de Lima, la decoración se retira incluso si había una preferencia `MANUAL` guardada. Desde ese instante el selector deshabilita Navidad. `DISABLED` permite retirarla antes.
 
-Solo se importa `src/seasons/christmas/Christmas.jsx` mientras Navidad está activa. La nieve reutiliza un sprite de seis ramas y tres planos de velocidad. Se desmontan los lienzos de estrellas y se ocultan sus equivalentes CSS. El vídeo original conserva su fotografía. La guirnalda, los calcetines y las ramas se colocan debajo del Navbar. El árbol y el reno pertenecen al paisaje de Machu Picchu en la sección posterior al Hero y al pie. El Hero queda libre de ambos. El aviso de inicio conserva sus controles.
+Solo se importa `src/seasons/christmas/Christmas.jsx` mientras Navidad está activa. La nieve reutiliza un sprite de seis ramas y tres planos de velocidad. Se desmontan los lienzos de estrellas y se ocultan sus equivalentes CSS. El vídeo original conserva su fotografía. La guirnalda, los calcetines y las ramas se colocan debajo del Navbar. El árbol y el reno pertenecen al paisaje de Machu Picchu en la sección posterior al Hero y al pie. El Hero queda libre de ambos.
 
-Para reprogramar una decoración registrada, actualiza solo `seasons.json` en el servidor. El archivo se revalida al cargar la aplicación y al cambiar de día en automático. La configuración del servidor impide que se almacene de forma persistente.
+El calendario usa fechas civiles inclusivas. Para esta campaña, `fechaConvocatoria` en `src/data/convocatoria.js` fija también el límite de Navidad aunque se reciba un calendario anterior. Si se reprograma la apertura, revisa el último día de `public/seasons.json` y vuelve a compilar. Los botones de Inicio y los de las seis áreas usan la misma apertura. Los enlaces se configuran en `src/data/formulariosArea.js`. Un valor `null` muestra un aviso al pulsar el botón.
 
 ```json
 {
@@ -79,7 +79,7 @@ Para reprogramar una decoración registrada, actualiza solo `seasons.json` en el
     {
       "id": "christmas",
       "from": "2026-12-20",
-      "through": "2027-01-01"
+      "through": "2026-12-31"
     }
   ]
 }

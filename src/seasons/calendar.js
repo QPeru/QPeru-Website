@@ -1,3 +1,5 @@
+import { inicioConvocatoria } from '../data/convocatoria.js'
+
 export const preferenceKey = 'qperu-season'
 export const modes = ['AUTO', 'MANUAL', 'DISABLED']
 
@@ -5,14 +7,17 @@ export const modes = ['AUTO', 'MANUAL', 'DISABLED']
 // el día de inicio o de cierre. El último día también pertenece a la temporada.
 export function seasonAt(calendar, preference, now = new Date()) {
   const mode = preference || calendar.mode
-  if (mode === 'MANUAL') return calendar.manual
+  if (mode === 'DISABLED') return null
+  // Una preferencia guardada o un calendario antiguo no deben prolongar la Navidad.
+  const disponible = id => id === 'christmas' && now.getTime() >= inicioConvocatoria ? null : id
+  if (mode === 'MANUAL') return disponible(calendar.manual)
   if (mode !== 'AUTO') return null
   const parts = new Intl.DateTimeFormat('en-CA', {
     timeZone: calendar.timeZone, year: 'numeric', month: '2-digit', day: '2-digit',
   }).formatToParts(now)
   const get = name => parts.find(part => part.type === name).value
   const day = [get('year'), get('month'), get('day')].join('-')
-  return calendar.seasons.find(item => item.from <= day && day <= item.through)?.id ?? null
+  return disponible(calendar.seasons.find(item => item.from <= day && day <= item.through)?.id ?? null)
 }
 
 export function untilMidnight(now = new Date(), timeZone = 'America/Lima') {

@@ -1,5 +1,5 @@
 import { EVENTOS, localizarEvento, rutaEvento } from './eventos'
-import { NOTICIAS } from './noticias'
+import { diaNoticia, NOTICIAS_ORDENADAS, rutaNoticia } from './noticias'
 import { nacionales, internacionales } from './colaboraciones'
 
 const fallFest = EVENTOS.find((evento) => evento.slug === 'qiskit-fall-fest-2026-hackathon-final')
@@ -14,17 +14,24 @@ function resumenEvento(idioma, enlace) {
 export const impactoConfirmado = null
 export const colaboraciones = [...nacionales, ...internacionales]
 
-export const noticiaDestacada = NOTICIAS.find((noticia) => noticia.destacadaEnInicio)
-
 export function obtenerActualidad(ahora = Date.now()) {
-  // El catálogo actual de Noticias está marcado como contenido de ejemplo.
-  const noticia = NOTICIAS.filter((item) => item !== noticiaDestacada && item.verificada === true && Date.parse(item.fecha) <= ahora)
-    .sort((a, b) => Date.parse(b.fecha) - Date.parse(a.fecha))[0]
+  // El campo de agrupación «orden» no acredita la fecha de una noticia.
+  const noticia = NOTICIAS_ORDENADAS.find(item => {
+    const dia = diaNoticia(item)
+    return dia && item.verificada !== false && (!item.fecha || Date.parse(item.fecha) <= ahora) &&
+      Date.parse(`${dia}T00:00:00-05:00`) <= ahora
+  })
+  const foto = noticia?.foto || noticia?.album?.[0] || noticia?.fotos?.[0]
 
   return [
     { fecha: fallFest.fecha_inicio, lugar: fallFest.lugar, ruta: rutaEvento(fallFest.slug), imagen: fallFest.foto.miniatura, alt: fallFest.foto.alt },
-    { tipo: 'noticia', registro: noticia, fecha: noticia?.fecha, ruta: noticia ? `/noticias?noticia=${encodeURIComponent(noticia.slug)}` : '/noticias', imagen: '/imagenes/noticias/noticias-comunidad.webp' },
-    { tipo: 'articulo', ruta: '/articulos', imagen: '/imagenes/noticias/noticias-criostato.webp' },
+    {
+      tipo: 'noticia', registro: noticia, fecha: noticia && diaNoticia(noticia),
+      ruta: noticia ? rutaNoticia(noticia.slug) : '/noticias',
+      imagen: foto?.miniatura || foto?.src || (noticia?.imagen !== 'fachada' && noticia?.imagen) || '/imagenes/noticias/noticias-comunidad.webp',
+      alt: foto?.alt,
+    },
+    { tipo: 'articulo', imagen: '/imagenes/noticias/noticias-criostato.webp' },
   ]
 }
 
@@ -32,8 +39,8 @@ export const presentacion = {
   es: {
     futuro: {
       etiqueta: 'Ciencia · Tecnología · Futuro',
-      titulo: 'Construyendo el futuro cuántico del Perú',
-      texto: 'Entender la cuántica amplía lo que podemos preguntar, investigar y construir. Queremos que más personas en el Perú puedan participar en ese trabajo, compartir lo aprendido y desarrollar sus propias ideas.',
+      titulo: 'La cuántica empieza en tu comunidad',
+      texto: 'Desde el Perú, trabajamos para democratizar el acceso a la computación cuántica en América Latina. En QPerú compartimos materiales y organizamos talleres para que puedas programar tu primer circuito y enseñar a alguien más a crear el suyo.',
     },
     origen: {
       etiqueta: 'Nuestra historia',
@@ -48,28 +55,23 @@ export const presentacion = {
       unidades: [['día', 'días'], ['hora', 'horas'], ['minuto', 'minutos'], ['segundo', 'segundos']],
     },
     actividades: {
-      titulo: 'Transformamos el conocimiento en acción',
-      bloques: [
-        ['Educación cuántica', 'Talleres y espacios de estudio para aprender los fundamentos y practicar con herramientas de computación cuántica.'],
-        ['Investigación científica', 'Un espacio para intercambiar preguntas, métodos y conocimiento sobre temas cuánticos y áreas afines.'],
-        ['Divulgación científica', 'Charlas y encuentros que acercan la cuántica a personas con distintos niveles de experiencia.'],
-        ['Comunidad y colaboración', 'Conectamos a estudiantes, profesionales e investigadores para aprender y compartir lo que hacen.'],
-      ],
+      titulo: '¿Por qué elegimos Nazca?',
+      texto: 'El logo de QPerú se inspira en las Líneas de Nazca, una expresión del ingenio y la memoria cultural del Perú que sigue despertando preguntas a través del tiempo. Elegimos esta referencia para que nuestra identidad nazca de la historia del territorio y acompañe un propósito compartido: acercar la computación cuántica a más personas, impulsar el aprendizaje y la investigación desde nuestra región, y conectar a América Latina con las ideas que darán forma a su futuro.',
     },
     impacto: 'Conectando el Perú con el mundo cuántico',
     ecosistema: 'Conectando conocimiento y talento',
     actualidad: {
       titulo: 'Último evento',
       evento: resumenEvento('es', 'Ver evento'),
-      noticia: ['Noticias', 'Noticias de QPerú', 'Consulta las publicaciones del blog de QPerú.', 'Ver noticias'],
-      articulo: ['Artículos', 'Artículos', 'Explora las publicaciones científicas de integrantes de QPerú.', 'Ver artículos'],
+      noticia: ['Noticias', 'Archivo de noticias', 'Ver noticias', 'Leer noticia'],
+      articulo: ['Artículos', 'Próximamente'],
     },
   },
   en: {
     futuro: {
       etiqueta: 'Science · Technology · Future',
-      titulo: 'Building Peru’s quantum future',
-      texto: 'Understanding quantum science expands what we can ask, investigate and build. We want more people in Peru to take part, share what they learn and develop their own ideas.',
+      titulo: 'Quantum computing starts in your community',
+      texto: 'From Peru, we work to make quantum computing accessible across Latin America. At QPerú, we share learning materials and run workshops so you can program your first circuit and teach someone else to build theirs.',
     },
     origen: {
       etiqueta: 'Our story',
@@ -84,28 +86,23 @@ export const presentacion = {
       unidades: [['day', 'days'], ['hour', 'hours'], ['minute', 'minutes'], ['second', 'seconds']],
     },
     actividades: {
-      titulo: 'Turning knowledge into action',
-      bloques: [
-        ['Quantum education', 'Workshops and study spaces for learning the fundamentals and practising with quantum computing tools.'],
-        ['Scientific research', 'A space to exchange questions, methods and knowledge about quantum topics and related fields.'],
-        ['Science outreach', 'Talks and events that make quantum science accessible to people with different levels of experience.'],
-        ['Community and collaboration', 'We connect students, professionals and researchers so they can learn and share their work.'],
-      ],
+      titulo: 'Why did we choose Nazca?',
+      texto: 'QPerú’s logo draws inspiration from the Nazca Lines, an expression of Peruvian ingenuity and cultural memory that continues to spark questions across time. We chose this reference so our identity could grow from the history of this land and reflect a shared purpose: making quantum computing accessible to more people, supporting learning and research across our region, and connecting Latin America with the ideas that will shape its future.',
     },
     impacto: 'Connecting Peru with the quantum world',
     ecosistema: 'Connecting knowledge and talent',
     actualidad: {
       titulo: 'Latest event',
       evento: resumenEvento('en', 'View event'),
-      noticia: ['News', 'QPerú news', 'Read the posts on the QPerú blog.', 'See the news'],
-      articulo: ['Articles', 'Articles', 'Explore research papers by QPerú members.', 'See articles'],
+      noticia: ['News', 'News archive', 'Browse news', 'Read the story'],
+      articulo: ['Articles', 'Coming soon'],
     },
   },
   qu: {
     futuro: {
       etiqueta: 'Ñiqichasqa yachay · Rurapayay · Qhipa pacha',
-      titulo: 'Piruwpa qhipa pachanpaq kuantika yachayta wiñachinchik',
-      texto: 'Kuantika yachayta hamut’aspanchikqa aswan tapuyta, t’aqwiyta, ruraytapas atinchik. Piruwpi aswan achka runakuna kay llamk’aypi yanapakunankuta, yachakusqankuta masinkunaman riqsichinankuta, kikinkup yuyayninkuta wiñachinankutapas munayku.',
+      titulo: 'Aylluykipim kuantika yachay qallarin',
+      texto: 'Piruwmanta pacha llamk’ayku América Latinapi llapan runakuna kuantika kumputasyunta yachakunankupaq. QPerúpi yachana yanapakunata rakiyku, yachana huñunakuykunata wakichiyku, ñawpaq kuantika muyuriqniykita ruranaykipaq, huk runatapas yachachinaykipaq.',
     },
     origen: {
       etiqueta: 'Ñawpa willakuyninchik',
@@ -120,21 +117,16 @@ export const presentacion = {
       unidades: [['p’unchaw', 'p’unchaw'], ['ura', 'ura'], ['tullmi', 'tullmi'], ['s', 's']],
     },
     actividades: {
-      titulo: 'Yachasqanchikta rurayman tikranchik',
-      bloques: [
-        ['Kuantika yachachiy', 'Kuska yachakunapaq huñunakuypiqa kuantika kumputasyunpa tiqsinkunata yachakunchik, llamk’anankunawanpas yanaykunchik.'],
-        ['Yachay t’aqwiy', 'Kuantika yachaymanta, chaywan tinkuq huk yachaykunamantapas tapuyninchikkunata, llamk’ana ñankunata, yachasqanchiktapas riqsichinakunapaq kiti.'],
-        ['Yachay ch’iqichiy', 'Rimaykunawan, huñunakuykunawanpas kuantika yachayta kunanraq qallariqkunaman, ña yachaqkunamanpas riqsichinchik.'],
-        ['Ayllu, yanapanakuy', 'Yachakuqkunata, kamayuqkunata, t’aqwiqkunatapas huñunchik, kuska yachakunankupaq, rurasqankuta riqsichinakunankupaq.'],
-      ],
+      titulo: '¿Imaraykutaq Nazcata akllarqanchik?',
+      texto: 'QPerúp unanchanmi Nazca siq’ikunamanta yuyaychasqa. Piruwpa yuyay atiynintawan ñawpa kawsaynintawan rikuchiq kay siq’ikunaqa kunankamapas tapukuykunata paqarichin. Kay yuyayta akllarqayku Piruwpa ñawpa kawsayninwan QPerúp rikch’ayninta t’inkichinapaq, kuantika kumputasyun yachayta aswan achka runakunaman chayachinapaq, k’uskiyta yachayta kallpachinapaq, América Latinapi musuq yuyaykunawan t’inkisqa kanapaq.',
     },
-    impacto: 'Piruwta kuantika pachawan tinkuchinchik',
+      impacto: 'Piruwta kuantika pachawan tinkuchinchik',
     ecosistema: 'Yachayta yachaysapa runakunawan tinkuchinchik',
     actualidad: {
       titulo: 'Qhipa kaq huñunakuy',
       evento: resumenEvento('qu', 'Huñunakuyta qhaway'),
-      noticia: ['Musuq willakuykuna', 'QPerúp musuq willakuyninkuna', 'QPerúp llika qillqananpi lluqsichisqakunata ñawinchay.', 'Musuq willakuykunata qhaway'],
-      articulo: ['Qillqasqakuna', 'Qillqasqakuna', 'QPerúpi llamk’aq masiykup k’uskiyninkumanta qillqasqankuta ñawinchay.', 'Qillqasqakunata qhaway'],
+      noticia: ['Musuq willakuykuna', 'Willakuykunap taqin', 'Willakuykunata qhaway', 'Willakuyta ñawinchay'],
+      articulo: ['Qillqasqakuna', 'Pisi pachamanta'],
     },
   },
 }

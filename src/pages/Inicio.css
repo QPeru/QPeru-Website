@@ -191,12 +191,63 @@ main:has(> .qi-presentacion) .qhero-stars {
   background: var(--oro);
 }
 .qi-reloj > div + div::after { top: 46%; }
+.qi-areas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .8rem;
+  max-width: 66rem;
+  margin: clamp(1.8rem, 3.5vw, 3rem) auto 0;
+  padding: 0;
+  list-style: none;
+}
+.qi-postular {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  align-items: center;
+  gap: .8rem;
+  width: 100%;
+  min-height: 3.75rem;
+  padding: .8rem 1.2rem;
+  border: 1px solid var(--area-color);
+  border-radius: var(--qi-radio);
+  background: var(--area-color);
+  color: var(--area-tinta, #0b080a);
+  font: inherit;
+  font-weight: 650;
+  line-height: 1.35;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.qi-postular span {
+  font: 1.65rem/1 Georgia, serif;
+  text-align: center;
+}
+.qi-postular:disabled {
+  background: color-mix(in srgb, var(--area-color) 20%, var(--fondo));
+  color: var(--text);
+  cursor: not-allowed;
+}
+.qi-postular:disabled span { color: color-mix(in srgb, var(--area-color) 72%, var(--text)); }
+.qi-aviso { margin: .65rem 0 0; color: var(--qi-texto-sec); font-size: .95rem; }
+.qi-postular:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+@media (hover: hover) {
+  .qi-postular:not(:disabled):hover { box-shadow: inset 0 0 0 2px var(--area-tinta, #0b080a); }
+}
+@media (max-width: 1050px) {
+  .qi-areas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .qi-areas { grid-template-columns: 1fr; gap: .65rem; }
+  .qi-postular { min-height: 3.25rem; padding-inline: .85rem; gap: .6rem; }
+}
 @media (max-width: 700px) {
   .qi-convocatoria h2 span { display: block; }
   .qi-reloj > div { letter-spacing: .035em; }
 }
 
 .qi-actividades { padding-block-start: 0; }
+.qi-nazca-texto { max-width: 68ch; margin-block-start: 1.5rem; }
 .qi-bento {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));

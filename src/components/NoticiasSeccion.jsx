@@ -1,7 +1,7 @@
 ﻿import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../context/LanguageContext'
-import { diaNoticia, localizarNoticia, NOTICIAS, rutaNoticia } from '../data/noticias'
+import { diaNoticia, localizarNoticia, NOTICIAS, NOTICIAS_ORDENADAS, rutaNoticia } from '../data/noticias'
 import { cargarCuerpo, textoPlano } from '../data/lecturaNoticias'
 import { crearFormatoFecha } from '../i18n/formatoFecha'
 import CampoEstelar from './CampoEstelar'
@@ -10,8 +10,6 @@ import FotoCercana from './FotoCercana'
 import ListaPaginada, { useFiltrosListado } from './ListaPaginada'
 import './NoticiasSeccion.css'
 
-const ordenFecha = noticia => noticia.orden ?? diaNoticia(noticia) ?? ''
-const NOTICIAS_ORDENADAS = [...NOTICIAS].sort((a, b) => ordenFecha(b).localeCompare(ordenFecha(a)))
 const normalizar = (texto) => texto.normalize('NFD').replace(/\p{M}/gu, '').replace(/['ʼ]/gu, '’').toLowerCase().trim()
 
 const CALENDARIO = 'M4 6h16v14H4zM4 10h16M8 4v4m8-4v4'

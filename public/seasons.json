@@ -3,6 +3,6 @@
   "manual": "christmas",
   "timeZone": "America/Lima",
   "seasons": [
-    { "id": "christmas", "from": "2026-12-20", "through": "2027-01-01" }
+    { "id": "christmas", "from": "2026-12-20", "through": "2026-12-31" }
   ]
 }

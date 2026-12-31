@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { seasonAt, untilMidnight } from '../src/seasons/calendar.js'
-import { tiempoParaConvocatoria } from '../src/data/convocatoria.js'
+import { inicioConvocatoria, tiempoParaConvocatoria } from '../src/data/convocatoria.js'
 import { frameMonitor, initialLevel } from '../src/performance/quality.js'
 import { layers, motionProfile, reveals } from '../src/animations/animationConfig.js'
 import { content } from '../src/i18n/content.js'
@@ -259,19 +259,25 @@ test('La cuenta de áreas llega a cero el 1 de enero de 2027 a medianoche en Lim
   assert.equal(cuenta('2027-01-02T00:00:00Z'), null)
 })
 
-test('Navidad empieza y termina a medianoche de Lima, inclusive el 1 de enero', () => {
+test('Navidad termina al abrir las postulaciones, incluso con la preferencia manual', () => {
   const cases = [
     ['2026-12-20T04:59:59.999Z', null],
     ['2026-12-20T05:00:00Z', 'christmas'],
-    ['2027-01-02T04:59:59.999Z', 'christmas'],
-    ['2027-01-02T05:00:00Z', null],
+    ['2027-01-01T04:59:59.999Z', 'christmas'],
+    ['2027-01-01T05:00:00Z', null],
   ]
   for (const [date, result] of cases) assert.equal(seasonAt(calendar, 'AUTO', new Date(date)), result)
   assert.equal(untilMidnight(new Date(cases[2][0]), calendar.timeZone), 1)
   assert.equal(untilMidnight(new Date(cases[3][0]), calendar.timeZone), 86400000)
+  const anterior = { ...calendar, seasons: [{ id: 'christmas', from: '2026-12-20', through: '2027-01-01' }] }
+  for (const mode of ['AUTO', 'MANUAL']) {
+    assert.equal(seasonAt(anterior, mode, new Date(inicioConvocatoria - 1)), 'christmas')
+    assert.equal(seasonAt(anterior, mode, new Date(inicioConvocatoria)), null)
+    assert.equal(seasonAt(anterior, mode, new Date(inicioConvocatoria + 1)), null)
+  }
 })
 
-test('La preferencia de temporada se aplica independientemente de la fecha', () => {
+test('El selector permite adelantar Navidad o desactivar la decoración', () => {
   const now = new Date('2026-06-15T12:00:00Z')
   assert.equal(seasonAt(calendar, 'MANUAL', now), 'christmas')
   assert.equal(seasonAt(calendar, 'DISABLED', new Date('2026-12-25')), null)

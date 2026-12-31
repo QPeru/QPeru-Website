@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
+import { inicioConvocatoria } from '../data/convocatoria'
 import { preferenceKey, readPreference, seasonAt, untilMidnight } from './calendar'
 
 const themes = {
@@ -15,12 +16,12 @@ export default function SeasonController() {
       if (preference === 'DISABLED') return setId(null)
       if (!calendar) return
       const now = new Date()
-      setId(seasonAt(calendar, preference, now))
-      if ((preference || calendar.mode) === 'AUTO') {
-        timer = setTimeout(() => {
-          refresh()
-          load()
-        }, untilMidnight(now, calendar.timeZone))
+      const season = seasonAt(calendar, preference, now)
+      setId(season)
+      if ((preference || calendar.mode) === 'AUTO' || season === 'christmas') {
+        const midnight = untilMidnight(now, calendar.timeZone)
+        const delay = season === 'christmas' ? Math.min(midnight, inicioConvocatoria - now.getTime()) : midnight
+        timer = setTimeout(load, delay)
       }
     }
     async function load() {

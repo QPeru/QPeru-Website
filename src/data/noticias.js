@@ -20,8 +20,7 @@
 // El orden en el array NO importa: la página ordena por fecha, de más
 // nueva a más vieja.
 //
-// Algunas entradas anteriores son ejemplos. Solo las marcadas como
-// verificadas se consideran para destacar en Inicio.
+// Marca los ejemplos con verificada: false para excluirlos de Inicio.
 
 import valleSagrado from '../assets/noticias/valle-sagrado-pisac-1280.webp'
 import valleMiniatura from '../assets/noticias/valle-sagrado-pisac-thumb.webp'
@@ -54,7 +53,6 @@ export const NOTICIAS = [
     autor: 'Equipo QPerú',
     categoria: 'competencia',
     verificada: true,
-    destacadaEnInicio: true,
     imagen: '/imagenes/noticias/qhack-2026/qoders.webp',
     portada: '/imagenes/noticias/qhack-2026/qhack_logo-1200.webp',
     portadaCompacta: '/imagenes/noticias/qhack-2026/qhack_logo-640.webp',
@@ -149,6 +147,9 @@ export const rutaNoticia = (slug) => `/noticias/${encodeURIComponent(slug)}`
 export function diaNoticia({ fechaActividad, fecha }) {
   return fechaActividad ?? fecha?.slice(0, 10)
 }
+
+const ordenFecha = noticia => noticia.orden ?? diaNoticia(noticia) ?? ''
+export const NOTICIAS_ORDENADAS = [...NOTICIAS].sort((a, b) => ordenFecha(b).localeCompare(ordenFecha(a)))
 
 export function localizarNoticia(noticia, idioma) {
   const traduccion = noticia[idioma]

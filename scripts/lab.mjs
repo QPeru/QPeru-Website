@@ -3,6 +3,7 @@ import { readFile, mkdir } from 'node:fs/promises'
 import { resolve, join } from 'node:path'
 import { preview } from 'vite'
 import { AREAS } from '../src/data/team.js'
+import { inicioConvocatoria } from '../src/data/convocatoria.js'
 import puppeteer from 'puppeteer-core'
 
 export const dist = resolve(process.env.DIST || 'dist')
@@ -37,7 +38,20 @@ export function launch() {
   return puppeteer.launch({executablePath:chrome,headless:true,args:['--no-first-run','--enable-unsafe-swiftshader']})
 }
 
-export function themeBeforeLoad(page, theme) {
+export function testClock(page, start, frozen = false) {
+  return page.evaluateOnNewDocument((target, fixed) => {
+    const NativeDate = Date
+    const then = NativeDate.now()
+    window.Date = class extends NativeDate {
+      static now() { return fixed ? target : target + NativeDate.now() - then }
+      constructor(...args) { super(...(args.length ? args : [Date.now()])) }
+    }
+  }, start, frozen)
+}
+
+export async function themeBeforeLoad(page, theme) {
+  // Las mediciones que piden expresamente Navidad reproducen una fecha de la temporada.
+  if (theme.endsWith('-xmas')) await testClock(page, inicioConvocatoria - 86400000)
   return page.evaluateOnNewDocument(t => {
     if (location.protocol !== 'http:') return
     localStorage.setItem('qperu-theme', t.split('-')[0])

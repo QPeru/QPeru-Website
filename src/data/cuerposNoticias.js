@@ -15,8 +15,8 @@ export const cuerpos = {
     ],
     qu: [
       'Renzo Cienfuegos, Kelvin Andrei Cahuana Condori, María Pareja ima Qoders huñuta paqarichirqanku. QHack 2026 wakichiqkunap ñiqichasqankupiqa 61 ñiqimanta 70 ñiqikama kaq huñukunap ukhupim Qoders karqan.',
-      'Pusaq p’unchawmi atipanakurqanku. 113 mama llaqtamanta 1 700 huñu, 3 580 runa ima sutinkuta qillqachirqanku. Qoderspiqa kuantika kumputasyunpaq código qillqayta, ñawrayupawan hamut’ayta, sasachakuykunata kuska paskaytapas aswan allinta yachakurqanku.',
-      'Kunanqa inteligencia artificial nisqam kuantika kumputasyunpaq software rurayta tikrachkan. Kay atipanakuyqa código qillqanapaq ima yachaykunam kanan chayta aswan ukhunmanta yachakunapaqmi kallpachawanchik.',
+      'Pusaq p’unchawmi atipanakurqanku. 113 mama llaqtamanta 1 700 huñu, 3 580 runa ima sutinkuta qillqachirqanku. Qoderspiqa computación cuánticapaq código qillqayta, ñawrayupawan hamut’ayta, sasachakuykunata kuska paskaytapas aswan allinta yachakurqanku.',
+      'Kunanqa inteligencia artificial nisqam computación cuánticapaq software rurayta tikrachkan. Kay atipanakuyqa código qillqanapaq ima yachaykunam kanan chayta aswan ukhunmanta yachakunapaqmi kallpachawanchik.',
       'Qoders huñuta kusisqalla napaykuyku. Xanaduta, PennyLaneta, QHack wakichiqkunatapas añanchayku kay atipanakuyta kallpachasqankurayku.',
     ],
   },
@@ -28,9 +28,9 @@ export const cuerpos = {
       'Traducir términos técnicos requiere cuidar tanto la precisión científica como la naturalidad de la lengua. Si hablas quechua, puedes probar la versión Qhichwa y compartir con la comunidad qué expresiones se entienden bien y cuáles convendría aclarar.',
     ],
     qu: [
-      'QPerúp simi akllananpi «Qichwa simi» nisqata akllayta atinki. Chaywanmi llikap rakinkunata puriyta, ayllunchikmanta urin qichwapi ñawinchaytapas atinki. Kay ñawpaq qillqasqakunamanta wakintaqa qichwa rimaqkuna qhawarinankuraqmi.',
-      'Ministerio de Culturap Base de Datos de Pueblos Indígenas u Originarios nisqanmanhinaqa 3,8 millón runakunamanta aswan achka runakunam qichwapi rimayta yachakurqanku. Piruwpiqa imaymana qichwa simikunatam rimanku, chaykunamanta hukninmi urin qichwa. Chay ñawra rimaykunata riqsiyqa llikata qhawaqkuna allinta hamut’anankupaq sut’i simikunata akllaytam yanapan.',
-      'Qichwa rimaq yachakuqkunapas ayllukunapas riqsisqanku simipiqa aswan llamp’ullatam ñiqichasqa yachay aylluta riqsiyta atinku. Mana manchakuspa maskhayta, tapuyta, yanapaytapas atinku. Chaywanmi qichwapi kunan pachap yachayninkunamanta, qubit nisqakunamanta, kuantika kumputasyunmantapas rimanapaq kiti miran.',
+      'QPerúp simi akllananpi «Qichwa simi» nisqata akllayta atinki. Chaywanmi página webpa rakinkunata puriyta, ayllunchikmanta urin qichwapi ñawinchaytapas atinki. Kay ñawpaq qillqasqakunamanta wakintaqa qichwa rimaqkuna qhawarinankuraqmi.',
+      'Ministerio de Culturap Base de Datos de Pueblos Indígenas u Originarios nisqanmanhinaqa 3,8 millón runakunamanta aswan achka runakunam qichwapi rimayta yachakurqanku. Piruwpiqa imaymana qichwa simikunatam rimanku, chaykunamanta hukninmi urin qichwa. Chay ñawra rimaykunata riqsiyqa página webta qhawaqkuna allinta hamut’anankupaq sut’i simikunata akllaytam yanapan.',
+      'Qichwa rimaq yachakuqkunapas ayllukunapas riqsisqanku simipiqa aswan llamp’ullatam ñiqichasqa yachay aylluta riqsiyta atinku. Mana manchakuspa maskhayta, tapuyta, yanapaytapas atinku. Chaywanmi qichwapi kunan pachap yachayninkunamanta, qubit nisqakunamanta, computación cuánticamantapas rimanapaq kiti miran.',
       'Sapa yachaypa siminkunata huk simiman tikraspanchikqa yachaypa chiqap kayninta, siminchikpa allin rimaynintapas waqaychananchikmi. Qichwata rimaspaqa kay qillqasqakunata ñawinchay. Mayqan rimaykunatam allinta hamut’anki, mayqankunatataq sut’inchananchik chayta aylluman willay.',
     ],
   },

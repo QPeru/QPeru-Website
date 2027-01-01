@@ -22,7 +22,7 @@ const mensajes = {
     selva: { region: 'Rainforest', titulo: 'Upcoming QPerú meetups' },
   },
   qu: {
-    costa: { region: 'Chala suyu', titulo: 'Kuantika kumputasyunmanta hamuq rimaykuna' },
+    costa: { region: 'Chala suyu', titulo: 'Computación cuánticamanta hamuq rimaykuna' },
     sierra: { region: 'Anti', titulo: 'Hamuq kuska yachakuykuna' },
     selva: { region: 'Yunka', titulo: 'QPerúp hamuq huñunakuyninkuna' },
   },

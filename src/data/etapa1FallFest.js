@@ -35,7 +35,7 @@ const sesiones = [
     descripcion: {
       es: 'Daniel Mamani inauguró la Etapa 1 del Qiskit Fall Fest 2026 con una introducción a la computación cuántica y recomendaciones para IBM QGSS Advanced.',
       en: 'Daniel Mamani opened Stage 1 of Qiskit Fall Fest 2026 with an introduction to quantum computing and recommendations for IBM QGSS Advanced.',
-      qu: 'Daniel Mamani Qiskit Fall Fest 2026 nisqap ñawpaq rakinta kicharirqan. Kuantika kumputasyunta riqsichispa IBM QGSS Advanced nisqapaq yuyaychaykunata qurqan.',
+      qu: 'Daniel Mamani Qiskit Fall Fest 2026 nisqap ñawpaq rakinta kicharirqan. Computación cuánticata riqsichispa IBM QGSS Advanced nisqapaq yuyaychaykunata qurqan.',
     },
     respaldo: respaldoConQPeru,
   },
@@ -48,7 +48,7 @@ const sesiones = [
     descripcion: {
       es: 'En la segunda sesión de la Etapa 1, Nicole Fernández presentó el entorno de trabajo cuántico y explicó cómo preparar un sistema en su estado inicial.',
       en: 'In the second session of Stage 1, Nicole Fernández introduced the quantum computing environment and explained how to prepare a system in its initial state.',
-      qu: 'Ñawpaq rakip iskay ñiqin rimayninpi Nicole Fernández kuantika llamk’ana pachata riqsichirqan. Imaynatam huk sistemata qallariq kayninpi wakichina chaytapas sut’incharqan.',
+      qu: 'Ñawpaq rakip iskay ñiqin rimayninpi Nicole Fernández cuántica llamk’ana pachata riqsichirqan. Imaynatam huk sistemata qallariq kayninpi wakichina chaytapas sut’incharqan.',
     },
     respaldo: respaldoConQPeru,
     arte: 'inicializacion',
@@ -61,7 +61,7 @@ const sesiones = [
     descripcion: {
       es: 'Dennis Quiso presentó las bases matemáticas de la computación cuántica en esta sesión de la Etapa 1.',
       en: 'Dennis Quiso introduced the mathematical foundations of quantum computing in this Stage 1 session.',
-      qu: 'Ñawpaq rakip kay rimayninpi Dennis Quiso kuantika kumputasyunpa yupay yachaypa qallariyninkunata riqsichirqan.',
+      qu: 'Ñawpaq rakip kay rimayninpi Dennis Quiso computación cuánticap yupay yachaypa qallariyninkunata riqsichirqan.',
     },
     respaldo: respaldoConQPeru,
     arte: 'matematicas',
@@ -89,7 +89,7 @@ const sesiones = [
     descripcion: {
       es: 'Renzo Cienfuegos repasó los principios de los sistemas clásicos como punto de partida para estudiar computación cuántica en la Etapa 1.',
       en: 'In this Stage 1 talk, Renzo Cienfuegos reviewed classical systems as a starting point for studying quantum computing.',
-      qu: 'Ñawpaq rakipi Renzo Cienfuegos kuantika kumputasyunta yachakuyta qallarinapaq sistema clásico nisqakunap qallariyninkunata yuyarichirqan.',
+      qu: 'Ñawpaq rakipi Renzo Cienfuegos computación cuánticata yachakuyta qallarinapaq sistema clásico nisqakunap qallariyninkunata yuyarichirqan.',
     },
     respaldo,
     arte: 'sistemas-clasicos',
@@ -176,7 +176,7 @@ const sesiones = [
     descripcion: {
       es: 'Enrique Cervantes presentó los sistemas cuánticos básicos en esta charla de la Etapa 1 sobre fundamentos de computación cuántica.',
       en: 'Enrique Cervantes introduced basic quantum systems in this Stage 1 talk on the foundations of quantum computing.',
-      qu: 'Ñawpaq rakip kay rimayninpi Enrique Cervantes kuantika kumputasyunpa qallariyninmanta rimaspa sistema cuántico básico nisqakunata riqsichirqan.',
+      qu: 'Ñawpaq rakip kay rimayninpi Enrique Cervantes computación cuánticap qallariyninmanta rimaspa sistema cuántico básico nisqakunata riqsichirqan.',
     },
     respaldo,
     arte: 'sistemas-cuanticos',
@@ -194,7 +194,7 @@ const sesiones = [
     perfil: {
       es: 'A sus 21 años, estudiaba Física en la Universidad de Arizona. Le interesa la computación cuántica y su aplicación a la inteligencia artificial en biología y neurociencia computacional.',
       en: 'At 21, Marino was studying physics at the University of Arizona. His interests include quantum computing and its applications to artificial intelligence in biology and computational neuroscience.',
-      qu: '21 watayuq kaspa Universidad de Arizona nisqapi Física nisqata yachakuchkarqan. Kuantika kumputasyunta, biología, neurociencia computacional nisqakunapi inteligencia artificialwan imayna llamk’anatapas yachayta munan.',
+      qu: '21 watayuq kaspa Universidad de Arizona nisqapi Física nisqata yachakuchkarqan. Computación cuánticata, biología, neurociencia computacional nisqakunapi inteligencia artificialwan imayna llamk’anatapas yachayta munan.',
     },
     trayectoria: { es: formacionMarino, en: formacionMarino, qu: formacionMarino },
     respaldo,
@@ -208,7 +208,7 @@ const sesiones = [
     descripcion: {
       es: 'Kelvin Cahuana exploró el entrelazamiento cuántico y su papel en los protocolos cuánticos durante esta sesión de la Etapa 1.',
       en: 'Kelvin Cahuana explored quantum entanglement and its role in quantum protocols in this Stage 1 session.',
-      qu: 'Ñawpaq rakip kay rimayninpi Kelvin Cahuana kuantika t’inkisqamanta, protocolo cuántico nisqakunapi imapaqchus allin kasqantapas rimarqan.',
+      qu: 'Ñawpaq rakip kay rimayninpi Kelvin Cahuana entrelazamiento cuánticomanta, protocolo cuántico nisqakunapi imapaqchus allin kasqantapas rimarqan.',
     },
     respaldo: respaldoConQPeru,
     arte: 'entrelazamiento',
@@ -270,7 +270,7 @@ const sesiones = [
     descripcion: {
       es: 'Maria Pareja cerró la Etapa 1 del Qiskit Fall Fest 2026 con una sesión sobre la transformada de Fourier y su versión cuántica, la QFT.',
       en: 'Maria Pareja closed Stage 1 of Qiskit Fall Fest 2026 with a session on the Fourier transform and its quantum counterpart, the QFT.',
-      qu: 'Maria Pareja Qiskit Fall Fest 2026 nisqap ñawpaq rakinta tukuchirqan. Fourierpa transformadanmanta, chaypa kuantika rikch’aynin QFT nisqamanta ima rimarqan.',
+      qu: 'Maria Pareja Qiskit Fall Fest 2026 nisqap ñawpaq rakinta tukuchirqan. Fourierpa transformadanmanta, chaypa cuántica rikch’aynin QFT nisqamanta ima rimarqan.',
     },
     respaldo: respaldoConQPeru,
     arte: 'fourier',

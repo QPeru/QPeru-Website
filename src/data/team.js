@@ -200,7 +200,7 @@ export const AREAS = [
     simbolo: '∪',
     lema: 'Alianzas · Networking · Relaciones institucionales',
     lemaEn: 'Partnerships · Networking · Institutional Relations',
-    lemaQu: 'Ayni · Riqsinakuy · Huñukunawan rimanakuy',
+    lemaQu: 'Ayni · Networking · Huñukunawan rimanakuy',
     color: '#8B5CF6',
     director: 'jimena',
     subdirector: 'mario',
@@ -223,7 +223,7 @@ export const AREAS = [
     id: 'marketing',
     nombre: 'Marketing',
     nombreEn: 'Marketing',
-    nombreQu: 'Riqsichiy', // "Marketing" — término acordado por QPerú
+    nombreQu: 'Marketing',
     simbolo: 'α',
     lema: 'Comunicaciones · Marca · Difusión',
     lemaEn: 'Communications · Branding · Public Outreach',
@@ -236,7 +236,7 @@ export const AREAS = [
     id: 'operaciones',
     nombre: 'Operaciones y Logística',
     nombreEn: 'Operations & Logistics',
-    nombreQu: 'Ruraykunata wakichiy',
+    nombreQu: 'Ruraykuna, logísticapas',
     simbolo: '⊗',
     // ids de PEOPLE que aparecen en "Miembros importantes" (sección de la
     // página del área). Vacío hasta que QPerú pase los nombres.

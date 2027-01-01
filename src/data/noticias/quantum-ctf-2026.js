@@ -16,7 +16,7 @@ export default {
     'On Saturday, October 24, the highest-ranked teams on the global leaderboard met at Open PUCP in Lima. They took on advanced challenges in person, and the winners received their awards.',
   ],
   qu: [
-    '¿Imaynatam kumputarura amachay atipanakuy tikrakun superposición, entrelazamiento nisqakuna kaptin? Chay tapukuymantam Piruwpi ñawpaq kuantika Capture the Flag atipanakuy paqarirqan. Kay atipanakuypiqa huñukuna sasachakuykunata paskaspa, pakasqa kutichiykunata tarispam yupaykunata chaskinku. Chay kutichiykunatam flags ninku.',
+    '¿Imaynatam ciberseguridad atipanakuy tikrakun superposición, entrelazamiento nisqakuna kaptin? Chay tapukuymantam Piruwpi ñawpaq Capture the Flag cuántico atipanakuy paqarirqan. Kay atipanakuypiqa huñukuna sasachakuykunata paskaspa, pakasqa kutichiykunata tarispam yupaykunata chaskinku. Chay kutichiykunatam flags ninku.',
     { subtitulo: 'Iskay p’unchaw llikapi atipanakuy' },
     '2026 watap Kantaray killanpi, Illapa 22, Ch’aska 23 p’unchawkunapim, tiqsi muyuntinmanta huñukuna llikapi atipanakuyta atirqanku. Jeopardy nisqa tablamanta sasachakuykunata akllarqanku. Sapa allin kutichiywanmi mayqin huñukunachus ñawpaqman riq chayta chay pachallapi rikurqanku.',
     'Sasachakuykunaqa criptografía cuántica, criptografía poscuántica, circuito, algoritmo, yupay yachay, ingeniería inversa, análisis forense nisqakunamantam karqan. CTFpi atipanakuqkuna, yachakuqkuna, yachay maskhaqkuna, programación, física, matemática nisqakunapi llamk’aqkunapas yaykuyta atirqanku.',

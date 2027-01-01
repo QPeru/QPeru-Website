@@ -22,7 +22,7 @@ export default {
     'This was Maria Pareja’s first presentation at a quantum computing school. It encouraged her to keep doing research and to share what she learned with the QPerú community.',
   ],
   qu: [
-    'Kay k’uskiyqa llaqtakunata puriq qhatuqpa sasachakuyninmantam qallarin. ¿Mayqan ñanta purispataq llapan llaqtakunaman chayaspa qallarisqanchikman aswan pisi ñanninta kutisunman? QAOA nisqa kuantika algoritmowan paskanapaqqa ñawpaqtaraqmi qubitkunaman tikrana. Mariaqa iskay hina tikraytam tupanachirqan.',
+    'Kay k’uskiyqa llaqtakunata puriq qhatuqpa sasachakuyninmantam qallarin. ¿Mayqan ñanta purispataq llapan llaqtakunaman chayaspa qallarisqanchikman aswan pisi ñanninta kutisunman? QAOA nisqa algoritmo cuánticowan paskanapaqqa ñawpaqtaraqmi qubitkunaman tikrana. Mariaqa iskay hina tikraytam tupanachirqan.',
     { lista: [
       ['One-hot', '«¿A llaqtaqa ñawpaq ñiqipichu kanqa?» nispa sapa llaqtamanta, sapa ñiqimanta tapukun.'],
       ['Matriz posicional (GPS)', 'Iskay iskay llaqtamanta tapukun, qatinakunkuchu icha huknin ñawpaqta kanqa chayta yachanapaq.'],
@@ -30,6 +30,6 @@ export default {
     '¿Imatataq tarirqan? 3 llaqtamanta 6 llaqtakamaqa GPS nisqan one-hot nisqap qubitninkunamanta 3,3 kuti hinata munarqan. 4 llaqtamanta wichaymanqa circuito nisqap ukhunpas, CNOT punkukunap yupayninpas 1,1 kuti hinallam karqan. Sapa qubit nisqaqa aswan pisi masinwanmi tinkun.',
     '3 llaqtawan yanaykuspaqa one-hot nisqawanmi 20 kutimanta 18 kutipi allin ñanta tarirqan. GPS nisqawanqa 17 kutipi yanaykuspapas manam huk kutillapas tarirqanchu. Kayllawanqa manaraqmi QAOA nisqawan GPS aswan pisi allin kasqanta yachayta atinchikchu. Allinchaq llamk’anaqa pisi kutillam kutiparqan. Aswan achkha kutim yanaykuna kanman.',
     'Qhipamanqa quantum annealer nisqakunapim GPS nisqata yanaykunqa. Chaypiqa pisi tinkuyllata munasqanmi yanapanman.',
-    'Maria Parejaqa ñawpaq kutitam kuantika kumputasyun yachay wasipi k’uskiyninta riqsichirqan. Kaywanmi astawan k’uskinanpaq, yachasqanta QPerú aylluman willananpaqpas kallpachakun.',
+    'Maria Parejaqa ñawpaq kutitam computación cuántica yachay wasipi k’uskiyninta riqsichirqan. Kaywanmi astawan k’uskinanpaq, yachasqanta QPerú aylluman willananpaqpas kallpachakun.',
   ],
 }

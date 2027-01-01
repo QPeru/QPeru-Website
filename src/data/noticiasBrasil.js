@@ -21,7 +21,7 @@ export const noticiasBrasil = [
       resumen: `From November 30 to December 2, 2026, QPerú founding member Maria Julia Pareja Abarca took part in ${hackathon} at the Centro Brasileiro de Pesquisas Físicas (CBPF) in Rio de Janeiro. Her six-person team, with members from countries including Brazil, Costa Rica and Venezuela, placed third.`,
     },
     qu: {
-      titulo: 'Ríopi kuantika kumputasyunwan pachata waqaychanapaq atipanakuy. QPerúqa kimsa ñiqipim karqan',
+      titulo: 'Ríopi computación cuánticawan pachata waqaychanapaq atipanakuy. QPerúqa kimsa ñiqipim karqan',
       resumen: `2026 watap Aya Marq’ay killanpa 30 p’unchawninmanta Qhapaq Raymi killap 2 p’unchawninkamam QPerúta paqarichiq Maria Julia Pareja Abarcaqa ${hackathon} nisqapi karqan. Río de Janeiro llaqtapi Centro Brasileiro de Pesquisas Físicas (CBPF) nisqapim huñunakurqanku. Brasilmanta, Costa Ricamanta, Venezuelamanta, huk mama llaqtakunamantawan hamuq suqta runap huñunmi kimsa ñiqiman chayarqan.`,
     },
   },
@@ -40,8 +40,8 @@ export const noticiasBrasil = [
       resumen: 'In Rio de Janeiro, QPerú founding member Maria Pareja visited the Quantum Technologies Laboratory at the Centro Brasileiro de Pesquisas Físicas (CBPF).',
     },
     qu: {
-      titulo: 'CBPFpa kuantika rurapayaykunata k’uskinan wasiman watukuy',
-      resumen: 'QPerúta paqarichiq Maria Parejaqa Río de Janeiropim Centro Brasileiro de Pesquisas Físicas (CBPF) nisqap kuantika rurapayaykunata k’uskinan wasiman watukurqan.',
+      titulo: 'CBPFpa cuántica rurapayaykunata k’uskinan wasiman watukuy',
+      resumen: 'QPerúta paqarichiq Maria Parejaqa Río de Janeiropim Centro Brasileiro de Pesquisas Físicas (CBPF) nisqap cuántica rurapayaykunata k’uskinan wasiman watukurqan.',
     },
   },
   {
@@ -59,8 +59,8 @@ export const noticiasBrasil = [
       resumen: `QPerú founding member Maria Pareja presented a poster at the third ICTP-SAIFR Quantum Computing School, held November 16–27, 2026, at IFT-UNESP in São Paulo. Its title was “${poster}”.`,
     },
     qu: {
-      titulo: '¿Imaynatataq kuantika kumputaruraman huk puriymanta sut’inchanchik?',
-      resumen: `QPerúta paqarichiq Maria Parejaqa ICTP-SAIFR nisqap kimsa kaq kuantika kumputasyun yachay wasinpim k’uskiyninta hatun raphipi riqsichirqan. 2026 watap Aya Marq’ay killanpa 16 p’unchawninmanta 27 p’unchawninkamam São Paulopi IFT-UNESP nisqapi huñunakurqanku. Raphinpa sutinqa “${poster}” nisqam.`,
+      titulo: '¿Imaynatataq computadora cuánticaman huk puriymanta sut’inchanchik?',
+      resumen: `QPerúta paqarichiq Maria Parejaqa ICTP-SAIFR nisqap kimsa kaq computación cuántica yachay wasinpim k’uskiyninta hatun raphipi riqsichirqan. 2026 watap Aya Marq’ay killanpa 16 p’unchawninmanta 27 p’unchawninkamam São Paulopi IFT-UNESP nisqapi huñunakurqanku. Raphinpa sutinqa “${poster}” nisqam.`,
     },
   },
 ].map(nota => ({

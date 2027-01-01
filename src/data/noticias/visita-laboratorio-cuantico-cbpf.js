@@ -10,8 +10,8 @@ export default {
     'The best part? Seeing up close something we often know only from photographs.',
   ],
   qu: [
-    'Chaypim k’anchaypa kuantika kayninta k’uskinapaq mesata, refrigerador de dilución nisqatapas rikurqan. Kay qhipa llamk’anaqa chip superconductor nisqakunatam cero absoluto nisqaman asuykunankukama chiriyachin. Aswan musphachirqa kay suyupi chayna llamk’anata tarisqan, IBMpa llamk’anankunaman ancha rikch’akusqanpas. Kay k’uskiy wasipipas chip superconductor nisqakunallawanmi llamk’anku.',
-    'Watukuptinmi huk k’uskiy wasikunawan imayna llamk’asqankutapas willarqanku. CBPFqa Rede Rio Quântica nisqap hukninmi. Kay llikaqa k’anchaypa kuantika kayninwan willakuykunata imayna amachayta atisqanchiktam yanaykuchkan.',
+    'Chaypim k’anchaypa cuántica kayninta k’uskinapaq mesata, refrigerador de dilución nisqatapas rikurqan. Kay qhipa llamk’anaqa chip superconductor nisqakunatam cero absoluto nisqaman asuykunankukama chiriyachin. Aswan musphachirqa kay suyupi chayna llamk’anata tarisqan, IBMpa llamk’anankunaman ancha rikch’akusqanpas. Kay k’uskiy wasipipas chip superconductor nisqakunallawanmi llamk’anku.',
+    'Watukuptinmi huk k’uskiy wasikunawan imayna llamk’asqankutapas willarqanku. CBPFqa Rede Rio Quântica nisqap hukninmi. Kay llikaqa k’anchaypa cuántica kayninwan willakuykunata imayna amachayta atisqanchiktam yanaykuchkan.',
     '¿Imataq aswan allin karqan? Achkha kutipi fotollapi riqsisqanchikta qayllamanta rikuy.',
   ],
 }

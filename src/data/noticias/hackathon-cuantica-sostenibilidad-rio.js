@@ -16,10 +16,10 @@ export default {
   ],
   qu: [
     'Pisi qullqillawanqa, ¿Amazoníap mayninpitaq allpata waqaychasunman? Roraima suyupi Boa Vista llaqtap muyuriqninpi allpakunata akllananku karqan. Sapa rikch’aq kawsaypa tiyananmanta haykatachus waqaychayta munarqanku chayman asuykunanku karqan. Akllasqa allpakunaqa kuska tupasqa, atikuspaqa ñawpaqmantapacha waqaychasqa allpakunawan tinkusqam kanan karqan.',
-    'Mariawan masin Kevin Martinezwanqa pukllanakunapi «awqanakuy phuyu» (Fog of War) nisqamanta yuyayta hurqurqanku. Hatun mapataqa 20 t’aqachamanta 20 t’aqachamantam qhawarqanku. Sapa t’aqachapaq huk qubit nisqata churaspa, sapa rakita BF-DCQO nisqa kuantika algoritmowan paskarqanku.',
+    'Mariawan masin Kevin Martinezwanqa pukllanakunapi «awqanakuy phuyu» (Fog of War) nisqamanta yuyayta hurqurqanku. Hatun mapataqa 20 t’aqachamanta 20 t’aqachamantam qhawarqanku. Sapa t’aqachapaq huk qubit nisqata churaspa, sapa rakita BF-DCQO nisqa algoritmo cuánticowan paskarqanku.',
     'Mariaqa mayqan allpakunatachus algoritmo akllasqanta mapapi qhawachiq llamk’anatapas riqsichirqan.',
     { subtitulo: '¿Imataq BF-DCQO nisqari?' },
-    'Yuyayniykipi rikuy. Achkha allpakunamanta mayqinkunatachus kuska waqaychay allin kanman chayta maskhachkanki. Kuantika kumputaruraqa sapa kutim huk hina huk hinata allpakunata huñuspa yanaykun. Aswan allin lluqsiqkunata qhawaspa, chaymanta yachasqanwanmi qhipa kutipi akllan. Chay pusaytaqa bias field ninkum.',
-    'Contradiabática nisqata hamut’anapaqqa huk runata yuyaykuy. Chay runaqa bandejapi unuyuq wasuta apachkan. Utqhaylla puriyta qallariqtinqa unun hich’akunman. Chayraykum bandejata pisillata kinrayachin. Chayhinallataqmi algoritmoqa utqhaylla purispapas allin tariyninmanta mana karunchakunanpaq puriyninta allichan.',
+    'Yuyayniykipi rikuy. Achkha allpakunamanta mayqinkunatachus kuska waqaychay allin kanman chayta maskhachkanki. Computadora cuánticaqa sapa kutim huk hina huk hinata allpakunata huñuspa yanaykun. Aswan allin lluqsiqkunata qhawaspa, chaymanta yachasqanwanmi qhipa kutipi akllan. Chay pusaytaqa bias field ninkum.',
+    'Contradiabática nisqata hamut’anapaqqa huk runata yuyaykuy. Chay runaqa bandejapi unuyuq qiruta apachkan. Utqhaylla puriyta qallariqtinqa unun hich’akunman. Chayraykum bandejata pisillata kinrayachin. Chayhinallataqmi algoritmoqa utqhaylla purispapas allin tariyninmanta mana karunchakunanpaq puriyninta allichan.',
   ],
 }

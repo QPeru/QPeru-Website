@@ -8,8 +8,8 @@ export const cronicas = {
     resumen: 'QPerú visitó la Universidad Católica de Santa María para presentar la computación cuántica a estudiantes de Arequipa.',
     actividades: 'La charla presencial combinó una introducción a la computación cuántica con una presentación de la comunidad de QPerú.',
     qu: {
-      resumen: 'QPerúqa Universidad Católica de Santa María nisqamanmi rirqan, Arequipapi yachakuqkunaman kuantika kumputasyunta riqsichinanpaq.',
-      actividades: 'Chaypi huñunakuspam kuantika kumputasyunpa qallariyninmanta rimarqanku, QPerú ayllutapas riqsichirqanku.',
+      resumen: 'QPerúqa Universidad Católica de Santa María nisqamanmi rirqan, Arequipapi yachakuqkunaman computación cuánticata riqsichinanpaq.',
+      actividades: 'Chaypi huñunakuspam computación cuánticap qallariyninmanta rimarqanku, QPerú ayllutapas riqsichirqanku.',
     },
   },
   'quantum-ctf': cronicaQuantumCTF,
@@ -20,7 +20,7 @@ export const cronicas = {
     resumen: 'El auditorio de la Universidad de Ingeniería y Tecnología acogió una exposición de computación cuántica.',
     actividades: 'La presentación incluyó una demostración de SpinQ ante el público del auditorio.',
     qu: {
-      resumen: 'Universidad de Ingeniería y Tecnología nisqap hatun huñunakuna wasinpim kuantika kumputasyunmanta rimarqanku.',
+      resumen: 'Universidad de Ingeniería y Tecnología nisqap hatun huñunakuna wasinpim computación cuánticamanta rimarqanku.',
       actividades: 'Chaypi huñunakuqkunamanqa imayna SpinQ llamk’asqantapas rikuchirqanku.',
     },
   },

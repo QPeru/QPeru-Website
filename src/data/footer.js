@@ -22,7 +22,7 @@ export const pieInstitucional = {
     contacto: 'Contact and social media',
   },
   qu: {
-    texto: 'Piruwpi huk ayllum kayku. Yachasqaykuta willayku, kuantika kumputasyunta kuska yachakunapaq huñunakuykunata wakichiyku.',
+    texto: 'Piruwpi huk ayllum kayku. Yachasqaykuta willayku, computación cuánticata kuska yachakunapaq huñunakuykunata wakichiyku.',
     navegacion: 'QPerúta riqsiy',
     contacto: 'Rimanakuna llikakuna',
   },

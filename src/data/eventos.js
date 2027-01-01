@@ -30,7 +30,7 @@ const fotoArequipa = {
   alt: {
     es: 'Ponente frente a una diapositiva sobre entrelazamiento cuántico en la Universidad Católica de Santa María.',
     en: 'Speaker presenting quantum entanglement at Universidad Católica de Santa María.',
-    qu: 'Universidad Católica de Santa María nisqapi kuantika t’inkisqamanta rimaq, chaymanta rikuchiq siq’ip ñawpaqninpi.',
+    qu: 'Universidad Católica de Santa María nisqapi entrelazamiento cuánticomanta rimaq, chaymanta rikuchiq siq’ip ñawpaqninpi.',
   },
 }
 
@@ -64,7 +64,7 @@ export const EVENTOS = [
     foto: fotoArequipa,
     qu: {
       titulo: 'Arequipapi huñunakuy', ciudad: 'Arequipa, Piruw',
-      descripcion: 'Universidad Católica de Santa María (UCSM) nisqapi huñunakuspam Arequipamanta yachakuqkunaman kuantika kumputasyunpa qallariyninta, QPerú ayllutapas riqsichirqanku.',
+      descripcion: 'Universidad Católica de Santa María (UCSM) nisqapi huñunakuspam Arequipamanta yachakuqkunaman computación cuánticap qallariyninta, QPerú ayllutapas riqsichirqanku.',
     },
     descripcion:
       'Charla presencial de QPerú en la Universidad Católica de Santa María (UCSM): introducción a la computación cuántica y a la comunidad para estudiantes de Arequipa.',
@@ -80,7 +80,7 @@ export const EVENTOS = [
     ciudad: 'Lima, Perú',
     qu: {
       ciudad: 'Lima, Piruw', lugar: 'Llikapi, Limapi Open PUCPpipas',
-      descripcion: 'Piruwpi ñawpaq kuantika Capture the Flag atipanakuy. Llikapi atipanakusqankumantam aswan allin huñukuna Open PUCPpi huñunakurqanku.',
+      descripcion: 'Piruwpi ñawpaq Capture the Flag cuántico atipanakuy. Llikapi atipanakusqankumantam aswan allin huñukuna Open PUCPpi huñunakurqanku.',
     },
     en: {
       ciudad: 'Lima, Peru', lugar: 'Online and at Open PUCP, Lima',
@@ -112,8 +112,8 @@ export const EVENTOS = [
     slug: 'computacion-cuantica-utec',
     ciudad: 'Lima, Perú', presencial: true,
     qu: {
-      titulo: 'UTECpi kuantika kumputasyun', ciudad: 'Lima, Piruw',
-      descripcion: 'UTECpa hatun huñunakuna wasinpi kuantika kumputasyunmanta rimarqanku, SpinQtapas rikuchirqanku.',
+      titulo: 'UTECpi computación cuántica', ciudad: 'Lima, Piruw',
+      descripcion: 'UTECpa hatun huñunakuna wasinpi computación cuánticamanta rimarqanku, SpinQtapas rikuchirqanku.',
     },
     descripcion: 'Exposición de computación cuántica en el auditorio de UTEC, con una presentación de SpinQ.',
     lugar: 'Universidad de Ingeniería y Tecnología (UTEC)',
@@ -187,7 +187,7 @@ export const EVENTOS = [
       ciudad: 'Arequipa, Peru', lugar: 'UCSP, room N318, Arequipa',
     },
     qu: {
-      descripcion: 'UCSPpi IBM Quantum University Tour nisqap ñawpaq p’unchawnin. Robótica blanda, kichasqa kuantika sistemakuna, quantum machine learning, Latinoamericapi yachakuykunamanta ima tawa rimaykuna.',
+      descripcion: 'UCSPpi IBM Quantum University Tour nisqap ñawpaq p’unchawnin. Robótica blanda, kichasqa sistema cuánticokuna, quantum machine learning, Latinoamericapi yachakuykunamanta ima tawa rimaykuna.',
       ciudad: 'Arequipa, Piruw', lugar: 'UCSP, N318 yachana wasi, Arequipa',
     },
   },
@@ -222,7 +222,7 @@ export const EVENTOS = [
       ciudad: 'Puno, Peru', lugar: 'Faculty of Statistical Engineering and Computer Science (FINESI) auditorium, Universidad Nacional del Altiplano (UNAP), Puno',
     },
     qu: {
-      descripcion: 'Punupi Qiskit Fall Festpiqa Leonid Alemán Gonzales kuantika kumputasyunmanta, inteligencia artificial nisqamanta ima rimarqan. Marco Maytañataq Qiskitmanta llikapi chay pachallapi rimarqan.',
+      descripcion: 'Punupi Qiskit Fall Festpiqa Leonid Alemán Gonzales computación cuánticamanta, inteligencia artificial nisqamanta ima rimarqan. Marco Maytañataq Qiskitmanta llikapi chay pachallapi rimarqan.',
       ciudad: 'Puno, Piruw', lugar: 'Punupi Universidad Nacional del Altiplano (UNAP) nisqap Facultad de Ingeniería Estadística e Informática (FINESI) huñunakuna wasin',
     },
   },
@@ -255,7 +255,7 @@ export const EVENTOS = [
       lugar: 'UCSM, Torre Santa María, room TSM-701-B, Arequipa', ciudad: 'Arequipa, Peru',
     },
     qu: {
-      descripcion: 'Universidad Católica de Santa Maríapi kuantika kumputasyunmanta huk p’unchaw hunt’a rimaykuna. Achka suyukunamanta rimaqkunawan, Limapi UPC Monterrico nisqamanta iskay rimaykunawan ima.',
+      descripcion: 'Universidad Católica de Santa Maríapi computación cuánticamanta huk p’unchaw hunt’a rimaykuna. Achka suyukunamanta rimaqkunawan, Limapi UPC Monterrico nisqamanta iskay rimaykunawan ima.',
       lugar: 'UCSM, Torre Santa María, TSM-701-B yachana wasi, Arequipa', ciudad: 'Arequipa, Piruw',
     },
   },

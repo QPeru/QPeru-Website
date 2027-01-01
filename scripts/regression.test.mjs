@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFile } from 'node:fs/promises'
+import { readdir, readFile } from 'node:fs/promises'
 import { seasonAt, untilMidnight } from '../src/seasons/calendar.js'
 import { inicioConvocatoria, tiempoParaConvocatoria } from '../src/data/convocatoria.js'
 import { frameMonitor, initialLevel } from '../src/performance/quality.js'
@@ -237,6 +237,19 @@ test('QU conserva los textos y las listas de la interfaz, áreas, valores y regl
     if (en) comprobar(es, en, slug)
   }
   assert.equal(content.qu.noticiasSeccion.hero.titulo, 'Musuq willakuykuna')
+})
+
+test('QU escribe los préstamos del español y del inglés tal como son', async () => {
+  assert.equal(content.qu.nav.menu.publicaciones, 'Blog')
+  const areas = Object.fromEntries(AREAS.map(({ id, nombreQu }) => [id, nombreQu]))
+  assert.equal(areas.marketing, 'Marketing')
+  assert.match(areas.operaciones, /logística/)
+  const src = new URL('../src/', import.meta.url)
+  for (const archivo of await readdir(src, { recursive: true })) {
+    if (!/\.jsx?$/.test(archivo)) continue
+    const texto = await readFile(new URL(archivo, src), 'utf8')
+    assert.doesNotMatch(texto, /kuantika|kumputa|\bisika|\bsimana|\bmakina|\bkarta/i, archivo)
+  }
 })
 
 test('Las fechas en QU respetan los días de la semana, los meses y la medianoche de Lima', () => {

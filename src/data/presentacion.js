@@ -101,26 +101,26 @@ export const presentacion = {
   qu: {
     futuro: {
       etiqueta: 'Ñiqichasqa yachay · Rurapayay · Qhipa pacha',
-      titulo: 'Aylluykipim kuantika yachay qallarin',
-      texto: 'Piruwmanta pacha llamk’ayku América Latinapi llapan runakuna kuantika kumputasyunta yachakunankupaq. QPerúpi yachana yanapakunata rakiyku, yachana huñunakuykunata wakichiyku, ñawpaq kuantika muyuriqniykita ruranaykipaq, huk runatapas yachachinaykipaq.',
+      titulo: 'Aylluykipim cuántica yachay qallarin',
+      texto: 'Piruwmanta pacha llamk’ayku América Latinapi llapan runakuna computación cuánticata yachakunankupaq. QPerúpi yachana yanapakunata rakiyku, yachana huñunakuykunata wakichiyku, ñawpaq circuito cuánticoykita ruranaykipaq, huk runatapas yachachinaykipaq.',
     },
     origen: {
       etiqueta: 'Ñawpa willakuyninchik',
       titulo: 'Sapa hatun tikraymi huk yuyaymanta qallarin',
-      texto: 'Huk munayllamantam QPerú paqarirqan. Piruwpi kuantika kumputasyunta llapanman riqsichiyta munarqayku. Kuska yachakuyta, t’aqwiyta, yachachiyta munaqkunatapas huñuyta munarqayku. Nazcap siq’inkunam QPerúp unanchanta ruranapaq yuyayta qurqan.',
+      texto: 'Huk munayllamantam QPerú paqarirqan. Piruwpi computación cuánticata llapanman riqsichiyta munarqayku. Kuska yachakuyta, t’aqwiyta, yachachiyta munaqkunatapas huñuyta munarqayku. Nazcap siq’inkunam QPerúp unanchanta ruranapaq yuyayta qurqan.',
       fundadores: 'Kuska qallarichiqkuna',
       verFundadores: 'Qallarichiqkunata riqsiy',
     },
     convocatoria: {
       titulo: 'Llamk’ay t’aqakunaman waqyay',
       tiempo: 'Waqyanankukama puchuq pacha',
-      unidades: [['p’unchaw', 'p’unchaw'], ['ura', 'ura'], ['tullmi', 'tullmi'], ['s', 's']],
+      unidades: [['p’unchaw', 'p’unchaw'], ['hora', 'hora'], ['tullmi', 'tullmi'], ['s', 's']],
     },
     actividades: {
       titulo: '¿Imaraykutaq Nazcata akllarqanchik?',
-      texto: 'QPerúp unanchanmi Nazca siq’ikunamanta yuyaychasqa. Piruwpa yuyay atiynintawan ñawpa kawsaynintawan rikuchiq kay siq’ikunaqa kunankamapas tapukuykunata paqarichin. Kay yuyayta akllarqayku Piruwpa ñawpa kawsayninwan QPerúp rikch’ayninta t’inkichinapaq, kuantika kumputasyun yachayta aswan achka runakunaman chayachinapaq, k’uskiyta yachayta kallpachinapaq, América Latinapi musuq yuyaykunawan t’inkisqa kanapaq.',
+      texto: 'QPerúp unanchanmi Nazca siq’ikunamanta yuyaychasqa. Piruwpa yuyay atiynintawan ñawpa kawsaynintawan rikuchiq kay siq’ikunaqa kunankamapas tapukuykunata paqarichin. Kay yuyayta akllarqayku Piruwpa ñawpa kawsayninwan QPerúp rikch’ayninta t’inkichinapaq, computación cuántica yachayta aswan achka runakunaman chayachinapaq, k’uskiyta yachayta kallpachinapaq, América Latinapi musuq yuyaykunawan t’inkisqa kanapaq.',
     },
-      impacto: 'Piruwta kuantika pachawan tinkuchinchik',
+      impacto: 'Piruwta cuántica pachawan tinkuchinchik',
     ecosistema: 'Yachayta yachaysapa runakunawan tinkuchinchik',
     actualidad: {
       titulo: 'Qhipa kaq huñunakuy',

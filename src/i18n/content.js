@@ -489,16 +489,16 @@ export const content = {
   },
   qu: {
     // Quechua sureño, variante collao. Véanse los criterios y las fuentes en docs/quechua.
-    // REVISAR con un especialista el término de trabajo «kuantika kumputasyun».
+    // Los préstamos del español y del inglés conservan su escritura y llevan sufijos quechuas.
     meta: {
-      titulo: 'QPerú | Piruwpi kuantika kumputasyun ayllu',
-      descripcion: 'QPerúpiqa llapanchikmi kuantika kumputasyunta yachakuyta atinchik. Kastilla simipi, inglés simipi, qichwa simipipas rimaykunata, kuska yachakuykunata ima wakichiyku.'
+      titulo: 'QPerú | Piruwpi computación cuántica ayllu',
+      descripcion: 'QPerúpiqa llapanchikmi computación cuánticata yachakuyta atinchik. Kastilla simipi, inglés simipi, qichwa simipipas rimaykunata, kuska yachakuykunata ima wakichiyku.'
     },
     nav: {
       menu: {
         acercaDe: 'Ñuqaykumanta',
         eventos: 'Huñunakuykuna',
-        publicaciones: 'Llika qillqana',
+        publicaciones: 'Blog',
         equipo: 'Llamk’aq masikuna',
         solicitud: 'Huñukuy',
         subindice: 'Kaqninkuna'
@@ -525,7 +525,7 @@ export const content = {
     intro: {
       altMascota: 'QPerúta riqsichiq urqu kuntur',
       titulo: 'QPerú',
-      texto: 'Piruwpi llapa runakuna kuantika kumputasyunta yachakunankupaqmi QPerú paqarirqan. Yachakuqkunapaq, kamayuqkunapaq, yachay munaqkunapaqpas rimaykunata, kuska yachakunapaq huñunakuykunata ima wakichiyku.',
+      texto: 'Piruwpi llapa runakuna computación cuánticata yachakunankupaqmi QPerú paqarirqan. Yachakuqkunapaq, kamayuqkunapaq, yachay munaqkunapaqpas rimaykunata, kuska yachakunapaq huñunakuykunata ima wakichiyku.',
       cta: 'Aswan qhaway'
     },
     origen: {
@@ -544,13 +544,13 @@ export const content = {
       qrSub: 'WhatsApp huñu'
     },
     acercaDe: {
-      intro: 'Nazcap siq’inkunamantam QPerúpaq yuyay paqarirqan. Yachakuqkunata, k’uskiqkunata, yachachiqkunata, kamayuqkunata ima huñuyku, Piruwpi kuantika kumputasyunta kuska wiñachinanchikpaq.',
+      intro: 'Nazcap siq’inkunamantam QPerúpaq yuyay paqarirqan. Yachakuqkunata, k’uskiqkunata, yachachiqkunata, kamayuqkunata ima huñuyku, Piruwpi computación cuánticata kuska wiñachinanchikpaq.',
       descripcion: {
         title: 'QPerúmanta',
-        lede: 'QPerúqa Piruwpi llapan runakunapaq kichasqa ayllum. Rimaykunawan, kuska yachakuykunawan, ayllupi yanapanakuspa ima kuantika kumputasyunta llapanman riqsichiyku.',
+        lede: 'QPerúqa Piruwpi llapan runakunapaq kichasqa ayllum. Rimaykunawan, kuska yachakuykunawan, ayllupi yanapanakuspa ima computación cuánticata llapanman riqsichiyku.',
         parrafos: [
-          'Piruwpi kuantika kumputasyunta aswan achka runakuna riqsinankupaqmi kay ayllu paqarirqan. Suyuntinpi yachakuqkunapaq, kamayuqkunapaq, yachay munaqkunapaqpas rimaykunata, kuska yachakunapaq huñunakuykunata ima wakichiyku.',
-          'Kastilla simipi, inglés simipi, qichwa simipipas llamk’ayku. Kuantika yachayqa manam wakin k’uskiy wasikunallapaqchu, nitaq huk simillapi rimaqkunallapaqchu kanan.',
+          'Piruwpi computación cuánticata aswan achka runakuna riqsinankupaqmi kay ayllu paqarirqan. Suyuntinpi yachakuqkunapaq, kamayuqkunapaq, yachay munaqkunapaqpas rimaykunata, kuska yachakunapaq huñunakuykunata ima wakichiyku.',
+          'Kastilla simipi, inglés simipi, qichwa simipipas llamk’ayku. Cuántica yachayqa manam wakin k’uskiy wasikunallapaqchu, nitaq huk simillapi rimaqkunallapaqchu kanan.',
           'Kaymanqa manam pipas qhawaqllachu hamun. Sapa huñunakuypiqa qampas llamk’anaykipaq, tapunaykipaq, tarisqaykita masiykikunaman willanaykipaq ima wakichiyku.'
         ]
       }
@@ -564,7 +564,7 @@ export const content = {
     areaRelaciones: {
       tocTitulo: 'Kaqninkuna',
       kicker: 'Ñuqaykumanta',
-      intro: 'Piruwpi kuantika kumputasyun aylluwan rimanakuyta, willayta, kuska llamk’ayta ima munaqkunata QPerúwan tinkuchiyku.',
+      intro: 'Piruwpi computación cuántica aylluwan rimanakuyta, willayta, kuska llamk’ayta ima munaqkunata QPerúwan tinkuchiyku.',
       funcionesTitulo: '¿Imatataq kay t’aqapi rurayku?',
       funciones: [
         {
@@ -610,8 +610,8 @@ export const content = {
       mision: {
         title1: 'Llapanman',
         title2: 'riqsichiy.',
-        lede: 'Piruwpi kuantika kumputasyunta riqsichiy, llapan runapas yachakuyta atinankupaq ñanta kichariy ima rurayninchikmi. Chaypaqmi kuska llamk’aspa yachakunchik, rimanakunchik, ayllunchikpipas yanapanakunchik.',
-        texto: 'Kuantika yachayqa manam pisi t’aqwina wasikunallapaqchu. Piruw llaqtanchikpiqa kay rurapayayta hamut’ananchikmi, chaymanta rimanakunanchikmi, hinallataq wiñachinanchikmi. Chayraykum sapa huñunakuypi llapanchik kuska ruraspanchik yachakunchik. Kaymanqa manam pipas qhawaqllachu hamun.',
+        lede: 'Piruwpi computación cuánticata riqsichiy, llapan runapas yachakuyta atinankupaq ñanta kichariy ima rurayninchikmi. Chaypaqmi kuska llamk’aspa yachakunchik, rimanakunchik, ayllunchikpipas yanapanakunchik.',
+        texto: 'Cuántica yachayqa manam pisi t’aqwina wasikunallapaqchu. Piruw llaqtanchikpiqa kay rurapayayta hamut’ananchikmi, chaymanta rimanakunanchikmi, hinallataq wiñachinanchikmi. Chayraykum sapa huñunakuypi llapanchik kuska ruraspanchik yachakunchik. Kaymanqa manam pipas qhawaqllachu hamun.',
         facts: [
           { k: 'Kichasqa', v: 'Llapan runam kay ruraykunapi yanapakuyta atin' },
           { k: 'Piruwpi', v: 'Piruwpi yachakuqkunawan llamk’aqkunawan kuska' },
@@ -621,8 +621,8 @@ export const content = {
       vision: {
         title1: 'Mayman',
         title2: 'risunchik.',
-        lede: 'Piruwpi kuantika kumputasyunmanta yachayta munaqkunap ñawpaqta maskhasqan ayllu kay.',
-        texto: 'Piruwpi qhipa wiñaq yachaysapa runakunata yachachiytam munayku. Chayhinapi kuantika yachaypa iskay ñiqin hatun tikrayninpi yachakuqkuna, t’aqwiqkuna utaq kamayuqkuna hina llamk’ayta atinqaku, Piruwpipas hawa llaqtakunapipas.',
+        lede: 'Piruwpi computación cuánticamanta yachayta munaqkunap ñawpaqta maskhasqan ayllu kay.',
+        texto: 'Piruwpi qhipa wiñaq yachaysapa runakunata yachachiytam munayku. Chayhinapi cuántica yachaypa iskay ñiqin hatun tikrayninpi yachakuqkuna, t’aqwiqkuna utaq kamayuqkuna hina llamk’ayta atinqaku, Piruwpipas hawa llaqtakunapipas.',
       },
     },
     equipo: {
@@ -707,11 +707,11 @@ export const content = {
       altMascota: 'QPerúta riqsichiq ukumari'
     },
     footer: {
-      nombre: 'QPerú · Piruwpi kuantika kumputasyun ayllu',
+      nombre: 'QPerú · Piruwpi computación cuántica ayllu',
       correo: 'Llika chaski',
       privacidad: 'Sapanka runap khipuranta waqaychanapaq kamachikuykuna',
       derechos: 'Llapan hayñikuna waqaychasqa.',
-      creditoWeb: 'Llika raphita siq’iq, ruraq'
+      creditoWeb: 'Página webta siq’iq, ruraq'
     }
   }
 }

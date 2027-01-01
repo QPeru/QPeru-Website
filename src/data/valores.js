@@ -86,21 +86,21 @@ export const valores = {
       {
         id: 1, title: 'Ayllu',
         description: [
-          'Kuska yachakunapaq ñawpaq kaq huñunakuypi huk tapuyta rurawaq. Ichapas huk qullana yachay wasipi yachakuqpas achka simanaña chay kikin tapuypa kutichiyninta maskhachkan. QPerúpiqa Piruwpa mayqan llaqtanpipas kachkaspaykichik iskayniykichik tinkuspa kuska yachakunaykichiktam munayku.',
-          'Huk kuantika circuitota purichispa mana suyasqaykita tarisqaykita yuyay. Kumputarurapaq qillqasqayki kamachiykunata masiykikunaman rikuchispa, imata suyasqaykita riqsichispaqa, paykunapas qamwan kuska yanaykuyta atinqaku. Kuska ch’uyanchasqaykichikqa qhipaman chay kikin tapuyta tapukuq huñutapas yanapanmanmi.',
+          'Kuska yachakunapaq ñawpaq kaq huñunakuypi huk tapuyta rurawaq. Ichapas huk qullana yachay wasipi yachakuqpas achka qanchischawña chay kikin tapuypa kutichiyninta maskhachkan. QPerúpiqa Piruwpa mayqan llaqtanpipas kachkaspaykichik iskayniykichik tinkuspa kuska yachakunaykichiktam munayku.',
+          'Huk circuito cuánticota purichispa mana suyasqaykita tarisqaykita yuyay. Códigoykita masiykikunaman rikuchispa, imata suyasqaykita riqsichispaqa, paykunapas qamwan kuska yanaykuyta atinqaku. Kuska ch’uyanchasqaykichikqa qhipaman chay kikin tapuyta tapukuq huñutapas yanapanmanmi.',
         ],
       },
       {
         id: 2, title: 'Kikinchakuy',
         description: [
-          'Nazcap siq’inkunam QPerúp unanchanta ruranapaq yuyayta qurqan. Piruwpa yachay wasinkunapi paqariq tapuykunapi, yachachinapaq rimasqanchik simikunapi, kuantika kumputasyunman asuykamuqkunap kawsayninkumanta willakuyninkupipas pim kasqanchikqa rikukun.',
+          'Nazcap siq’inkunam QPerúp unanchanta ruranapaq yuyayta qurqan. Piruwpa yachay wasinkunapi paqariq tapuykunapi, yachachinapaq rimasqanchik simikunapi, computación cuánticaman asuykamuqkunap kawsayninkumanta willakuyninkupipas pim kasqanchikqa rikukun.',
           'Huk ayllukunaman llamk’asqanchikta riqsichispaqa maypi yuyay paqarisqanta, pikuna chayta wiñachisqankuta, imata yachakusqankutapas willayta munayku. Chayhinam huk llaqtamanta llamk’asqanchikta riqsiqkuna ruraqninkunata riqsiyta, Piruwwan kuska musuq llamk’aykunata qallariytapas atinku.',
         ],
       },
       {
         id: 3, title: 'Musuqyachiy',
         description: [
-          '¿Huk kuantika circuitopi iskay ruraykunap ñiqinta tikraspayki imataq hukmanyanman? Huch’uy tapuymantam huk yanaykuy paqarinman. QPerúpiqa kuska yachakuqkunata kallpachayku, kikinku hukniray ruraykunata yuyaychaspa musyasqankuta yanaykunankupaq.',
+          '¿Huk circuito cuánticopi iskay ruraykunap ñiqinta tikraspayki imataq hukmanyanman? Huch’uy tapuymantam huk yanaykuy paqarinman. QPerúpiqa kuska yachakuqkunata kallpachayku, kikinku hukniray ruraykunata yuyaychaspa musyasqankuta yanaykunankupaq.',
           'Iskay circuitota siq’iyta, sapa hukmanta ima lluqsinanta ñawpaqmanta yuyayta, hinaspa iskayninpa lluqsiyninta simuladorpi tupanachiyta atinki. Mana suyasqayki kaptinqa imaraykum chayhina karqan chayta maskhay, hinaspa masiykikunaman willay. Chay musphaymi llamk’aq masiykikunap t’aqwinankupaq musuq tapuyman tukuman.',
         ],
       },
@@ -108,13 +108,13 @@ export const valores = {
         id: 4, title: 'Llapanpaq',
         description: [
           'Kunanraq «cúbit» nisqa simita uyarispaykipas QPerúpiqa qampaqpas kitim kan. Ña yachasqaykimanta qallarispa aswan yachakunaykipaq sut’i riqsichiyta tarinaykitam munayku.',
-          'Kuska yachakuspanchikqa huk yuyayllata siq’iwan, sapa p’unchaw rimasqanchik simiwan, kumputarurapaq kamachiykunata qillqaspapas hamut’ayta atinchik. Kay kimsa yachakuna ñankuna imayna tinkusqanta rikuchispaqa hukniray yachayniyuq runakuna kikin rimanakuypi rimayta, yanapanakuytapas atinku.',
+          'Kuska yachakuspanchikqa huk yuyayllata siq’iwan, sapa p’unchaw rimasqanchik simiwan, programaspapas hamut’ayta atinchik. Kay kimsa yachakuna ñankuna imayna tinkusqanta rikuchispaqa hukniray yachayniyuq runakuna kikin rimanakuypi rimayta, yanapanakuytapas atinku.',
         ],
       },
       {
         id: 5, title: 'Yachayta chiqapchay',
         description: [
-          '¿Huk kuantika circuito imayna purisqanta yachanapaq huk kutilla purichiychu aypan? Achka kutim sapa purichisqanchikmanta hukniray lluqsinman. Ima kasqanta hamut’anapaqqa yanaykuyta kutipana, hinaspa sapa lluqsiynin hayk’a kuti rikhurisqanta yupana.',
+          '¿Huk circuito cuántico imayna purisqanta yachanapaq huk kutilla purichiychu aypan? Achka kutim sapa purichisqanchikmanta hukniray lluqsinman. Ima kasqanta hamut’anapaqqa yanaykuyta kutipana, hinaspa sapa lluqsiynin hayk’a kuti rikhurisqanta yupana.',
           'QPerúpiqa musuq tariyninta riqsichiq runa imayna tarisqanta, maymanta yachasqanta, tarisqanwan maykama yachayta atisqantapas sut’ita willaptinmi chaninchayku. Circuitota, khipurakunata, imayna rurasqanchiktapas llapan runap qhawanankupaq saqiptinchikqa hukkunapas llamk’asqanchikta chiqapchayta, pantay kaptinqa riqsichiytapas atinku.',
         ],
       },

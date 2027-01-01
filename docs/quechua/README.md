@@ -28,9 +28,9 @@ página de origen para poder cotejarla.
 
 1. **Antes de escribir una traducción**, leer `02-letras-y-fonologia.md` (grafías) y
    `06-ortografia.md` (tilde, mayúsculas, puntuación).
-2. Para términos nuevos o préstamos, consultar los apartados 6 y 7 de
-   `03-palabra.md` sobre acuñación, extensión semántica y rescate léxico.
-   Identificar las propuestas que requieren validación en el glosario.
+2. Si no existe una palabra quechua, usar el préstamo con su escritura original y
+   sufijos quechuas (`glosario.md`, «Préstamos del español y del inglés»). Los
+   apartados 6 y 7 de `03-palabra.md` explican los préstamos y neologismos.
 3. Para verbos (botones, imperativos, instrucciones) usar `05-sufijos-verbal.md`.
 4. Al final, pasar el checklist de `06-ortografia.md` §5.
 
@@ -64,6 +64,6 @@ anteriores, en `src/data/cuerposNoticias.js`. Las crónicas de eventos están en
 `src/data/cronicas.js`. Artículos y Proyectos y avances comparten los resúmenes de
 `src/data/publicaciones.js`. Los títulos conservan el idioma de publicación.
 
-Las pruebas comprueban la cobertura y el comportamiento de la interfaz. Sigue
-pendiente la revisión de naturalidad por hablantes de quechua sureño y la
-validación especializada de las expresiones científicas.
+Las pruebas comprueban la cobertura y el comportamiento de la interfaz. Una traductora
+de quechua revisó los textos y aprobó los sufijos y las palabras quechuas. Sigue
+pendiente que confirme los préstamos técnicos que se cambiaron después (`glosario.md`).

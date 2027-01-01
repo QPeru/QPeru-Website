@@ -5,14 +5,14 @@ export const programaUCSM = [
     titulo: 'Interpolación de unitarios con Hamiltonianos dependientes del tiempo mediante Deep Learning',
     es: '¿Cómo predecir la evolución de un sistema cuántico si sus reglas también cambian? Una red neuronal aprende esa dinámica respetando las leyes físicas. Con pocos datos, el estudio presentado alcanza más del 92 % de fidelidad en sistemas de hasta ocho qubits.',
     en: 'How do we predict the evolution of a quantum system when its rules change over time? A neural network learns the dynamics while respecting physical laws. The study reports over 92% fidelity on systems of up to eight qubits using very little data.',
-    qu: '¿Imaynatam yachawaq huk kuantika sistema imayna tikrakunanta, kamachikuyninkunapas tikrakuptin? Red neuronal nisqaqa físicapa kamachiyninkunata qatispam yachan. Pisi willakuyllawanmi pusaq qubitkama sistemakunapi 92 % aswan fidelidad nisqata aypan.',
+    qu: '¿Imaynatam yachawaq huk sistema cuántico imayna tikrakunanta, kamachikuyninkunapas tikrakuptin? Red neuronal nisqaqa físicapa kamachiyninkunata qatispam yachan. Pisi willakuyllawanmi pusaq qubitkama sistemakunapi 92 % aswan fidelidad nisqata aypan.',
   },
   {
     hora: '10:00', ponente: 'Federico Holik',
     titulo: 'De los fundamentos de la física a las tecnologías cuánticas',
     es: 'Una mirada a la ventaja cuántica desde los problemas de interpretación de la física. La charla explica también cómo la no localidad multipartita permite validar computadoras cuánticas.',
     en: 'A look at quantum advantage through questions about the interpretation of physics, and how multipartite nonlocality can help validate quantum computers.',
-    qu: 'Kuantika físicata imayna hamut’asqanchikmanta pacha kuantika kumputasyunpa allinninmanta riman. No localidad multipartita nisqawan imayna kuantika kumputarurakunata chiqaqchana chaytapas riqsichin.',
+    qu: 'Física cuánticata imayna hamut’asqanchikmanta pacha computación cuánticap allinninmanta riman. No localidad multipartita nisqawan imayna computadora cuánticakunata chiqaqchana chaytapas riqsichin.',
   },
   {
     hora: '11:00', ponente: 'Alexander Figueroa',
@@ -26,7 +26,7 @@ export const programaUCSM = [
     titulo: 'Computación cuántica en el mundo real: lecciones desde una empresa de servicios públicos',
     es: '¿Cómo se adopta la computación cuántica en una empresa que abastece de energía y agua a millones de personas? Desde su experiencia al frente del equipo cuántico de EPM, el ponente comparte casos de uso, integración con Azure y retos en infraestructuras críticas.',
     en: 'How can a utility serving millions of people adopt quantum computing? Drawing on his experience leading EPM’s quantum team, the speaker shares use cases, Azure integration and challenges for critical infrastructure.',
-    qu: '¿Imaynatam achka runakunaman kallpata, yakuta ima quq empresa kuantika kumputasyunta llamk’achin? EPMpa kuantika huñunta pusasqanmanta pacha rurasqankuta, Azurewan tinkuchiyta, sasachakuykunatapas riqsichin.',
+    qu: '¿Imaynatam achka runakunaman kallpata, yakuta ima quq empresa computación cuánticata llamk’achin? EPMpa cuántica huñunta pusasqanmanta pacha rurasqankuta, Azurewan tinkuchiyta, sasachakuykunatapas riqsichin.',
   },
   {
     hora: '13:00', ponente: 'Lely Nicole Fernández Risco',
@@ -41,7 +41,7 @@ export const programaUCSM = [
     titulo: 'Tomografía cuántica eficiente: máxima entropía, simetrías y métodos variacionales',
     es: '¿En qué estado quedó la computadora cuántica? La charla explica cómo reconstruirlo a partir de mediciones incompletas usando máxima entropía, simetrías y métodos variacionales.',
     en: 'What state did the quantum computer end up in? The talk explores how to reconstruct that state from incomplete measurements using maximum entropy, symmetries and variational methods.',
-    qu: '¿Imayna kaypitaq kuantika kumputarura qhiparqan? Mana hunt’a tupuykunamanta pacha máxima entropía, simetrías, métodos variacionales nisqakunawan imayna kayninta riqsina chaymanta riman.',
+    qu: '¿Imayna kaypitaq computadora cuántica qhiparqan? Mana hunt’a tupuykunamanta pacha máxima entropía, simetrías, métodos variacionales nisqakunawan imayna kayninta riqsina chaymanta riman.',
   },
   {
     hora: '16:00', ponente: 'QPerú',
@@ -62,14 +62,14 @@ export const programaUCSM = [
     titulo: 'Quantum Computing applied to the financial market',
     es: 'Charla en inglés. Redes neuronales híbridas que combinan modelos clásicos y componentes cuánticos para modelar, pronosticar y optimizar en economía y finanzas.',
     en: 'Talk in English. Hybrid neural networks combine classical models and quantum components for modeling, forecasting and optimization in economics and finance.',
-    qu: 'Inglés simipi rimay. Redes neuronales híbridas nisqakunaqa ñawpaq modelokunata kuantika rakikunawan tinkuchin, economía, finanzas nisqakunapi yachapanapaq, ñawpaqmanta yachanapaq, allinchanapaq ima.',
+    qu: 'Inglés simipi rimay. Redes neuronales híbridas nisqakunaqa ñawpaq modelokunata cuántica rakikunawan tinkuchin, economía, finanzas nisqakunapi yachapanapaq, ñawpaqmanta yachanapaq, allinchanapaq ima.',
   },
   {
     hora: '18:30', ponente: 'Dire Espinal', desdeLima: true,
     titulo: 'Hill vs. Grover: del álgebra lineal a la era post-cuántica',
     es: 'Una demostración interactiva sobre la relación entre álgebra lineal, búsqueda cuántica y criptografía poscuántica.',
     en: 'An interactive demonstration connecting linear algebra, quantum search and post-quantum cryptography.',
-    qu: 'Álgebra lineal, kuantika maskhay, criptografía poscuántica nisqakuna imayna tinkusqankuta kuska rikuchinku.',
+    qu: 'Álgebra lineal, cuántica maskhay, criptografía poscuántica nisqakuna imayna tinkusqankuta kuska rikuchinku.',
   },
   {
     hora: '19:30', ponente: 'Brayan', desdeLima: true, titulo: 'IBM Z',

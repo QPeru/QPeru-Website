@@ -32,7 +32,7 @@ export const fotosLaboratorio = album('cbpf', 384, 512, [
 export const fotosSaoPaulo = album('sao-paulo', 640, 480, [
   ['expo1', 'Presentación del póster en la escuela de computación cuántica de São Paulo.',
     'Presenting the poster at the quantum computing school in São Paulo.',
-    'São Paulopi kuantika kumputasyun yachay wasipi hatun raphita riqsichichkan.'],
+    'São Paulopi computación cuántica yachay wasipi hatun raphita riqsichichkan.'],
   ['expo2', 'Explicación del problema del agente viajero durante la sesión de pósteres.',
     'Explaining the traveling salesperson problem during the poster session.',
     'Hatun raphikunata riqsichispa puriq qhatuqpa sasachakuyninta sut’inchachkan.'],

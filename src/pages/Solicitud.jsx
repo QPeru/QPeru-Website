@@ -41,13 +41,13 @@ const mensajes = {
   },
   qu: {
     etiqueta: 'QPerúman huñukuy',
-    titulo: ['Piruwpa', 'kuantika', 'ayllunman', 'yaykuy'],
-    descripcion: 'Ñawra kawsayninchikmanta, ñawpa taytamamanchikkunap yachayninkumanta yachakuspa riqsinakusunchik, kuska yachakusunchik, kuantika kumputasyunpa qhipa pachantapas kuska wiñachisunchik.',
+    titulo: ['Piruwpa', 'cuántica', 'ayllunman', 'yaykuy'],
+    descripcion: 'Ñawra kawsayninchikmanta, ñawpa taytamamanchikkunap yachayninkumanta yachakuspa riqsinakusunchik, kuska yachakusunchik, computación cuánticap qhipa pachantapas kuska wiñachisunchik.',
     regiones: ['Chala suyu', 'Anti', 'Yunka'],
     beneficios: [
-      ['Riqsinakuy', 'Sunqumanta kuantika yachayta munaq masikunawan.'],
+      ['Riqsinakuy', 'Sunqumanta cuántica yachayta munaq masikunawan.'],
       ['Yachakuy', 'Kuska yachakunapaq huñunakuykunapi, rimaykunapi, llamk’aykunapipas.'],
-      ['Kamariy', 'Kuantika rurapayaywan sasachakuykunata paskana ñankunata.'],
+      ['Kamariy', 'Cuántica rurapayaywan sasachakuykunata paskana ñankunata.'],
       ['Kallpachay', 'Piruw runa kayninchikmanta pacha ñiqichasqa yachayta.'],
     ],
   },

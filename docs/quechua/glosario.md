@@ -83,7 +83,8 @@ la frase los necesite. Por ejemplo, *logísticamanta* significa «de la logísti
   *circuito cuánticokuna* o *algoritmo cuánticowan*. El genitivo depende de la última
   letra, como en *computación cuánticap* y *computaciónpa*.
 - Escribir *cuántica* ante un sustantivo quechua (*cuántica yachay*, *cuántica willana*).
-- Aplicar la misma regla a los préstamos antiguos (*semana*, *hora*, *máquina*, *carta*, *vaso*).
+- Aplicar la misma regla a los préstamos antiguos (*hora*, *máquina*, *carta*). Si el vocabulario
+  registra una palabra quechua, usarla, como *qanchischaw* (semana) y *qiru* (vaso).
   Los nombres de lugares y lenguas mantienen su forma quechua (*Piruw*, *Punu*, *Kastilla simi*).
 
 | Castellano o inglés | Antes | Ahora |
@@ -106,6 +107,20 @@ la frase los necesite. Por ejemplo, *logísticamanta* significa «de la logísti
 | Decoherencia | kuantika hukllachasqa kaypa chinkaynin | decoherencia |
 | Repetidor cuántico | kuantika kutichiq | repetidor cuántico |
 | Quantum machine learning | kuantika makinap yachakuynin | quantum machine learning |
+| Quantum deep learning | kuantika ukhunchasqa yachakuy | quantum deep learning |
+| Quantum Graph Neural Networks | t’inkisqa siq’ikunapaq kuantika llikakuna | Quantum Graph Neural Networks (QGNN) |
+| Modelo variacional | tupunkuna t’ikrakuq rikch’ana | modelo variacional |
+| Modelo generativo | musuq khipurakunata paqarichiq rikch’ana | modelo generativo |
+| Criptografía poscuántica | kuantika kumputaruramantapas qillqasqata hark’ay | criptografía poscuántica |
+| Circuito cuántico | kuantika muyuriq, kuantika circuito | circuito cuántico |
+| Procesador cuántico | kuantika yupana | procesador cuántico |
+| Programar | kumputarurapaq kamachiykunata qillqay | programay |
+| Física | isika | física |
+| Qubit | cúbit | qubit |
+| Hora | ura | hora |
+| Máquina, carta | makina, karta | máquina, carta |
+| Semana | simana | qanchischaw |
+| Vaso | wasu | qiru |
 
 Falta que la traductora confirme esta segunda lista, porque en su revisión solo nombró
 *blog*, *marketing* y *logística*. El resto se identificó con el mismo criterio.

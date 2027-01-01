@@ -20,6 +20,6 @@ export default {
     'Mariaqa mayqan allpakunatachus algoritmo akllasqanta mapapi qhawachiq llamk’anatapas riqsichirqan.',
     { subtitulo: '¿Imataq BF-DCQO nisqari?' },
     'Yuyayniykipi rikuy. Achkha allpakunamanta mayqinkunatachus kuska waqaychay allin kanman chayta maskhachkanki. Computadora cuánticaqa sapa kutim huk hina huk hinata allpakunata huñuspa yanaykun. Aswan allin lluqsiqkunata qhawaspa, chaymanta yachasqanwanmi qhipa kutipi akllan. Chay pusaytaqa bias field ninkum.',
-    'Contradiabática nisqata hamut’anapaqqa huk runata yuyaykuy. Chay runaqa bandejapi unuyuq vasota apachkan. Utqhaylla puriyta qallariqtinqa unun hich’akunman. Chayraykum bandejata pisillata kinrayachin. Chayhinallataqmi algoritmoqa utqhaylla purispapas allin tariyninmanta mana karunchakunanpaq puriyninta allichan.',
+    'Contradiabática nisqata hamut’anapaqqa huk runata yuyaykuy. Chay runaqa bandejapi unuyuq qiruta apachkan. Utqhaylla puriyta qallariqtinqa unun hich’akunman. Chayraykum bandejata pisillata kinrayachin. Chayhinallataqmi algoritmoqa utqhaylla purispapas allin tariyninmanta mana karunchakunanpaq puriyninta allichan.',
   ],
 }

@@ -86,7 +86,7 @@ export const valores = {
       {
         id: 1, title: 'Ayllu',
         description: [
-          'Kuska yachakunapaq ñawpaq kaq huñunakuypi huk tapuyta rurawaq. Ichapas huk qullana yachay wasipi yachakuqpas achka semanaña chay kikin tapuypa kutichiyninta maskhachkan. QPerúpiqa Piruwpa mayqan llaqtanpipas kachkaspaykichik iskayniykichik tinkuspa kuska yachakunaykichiktam munayku.',
+          'Kuska yachakunapaq ñawpaq kaq huñunakuypi huk tapuyta rurawaq. Ichapas huk qullana yachay wasipi yachakuqpas achka qanchischawña chay kikin tapuypa kutichiyninta maskhachkan. QPerúpiqa Piruwpa mayqan llaqtanpipas kachkaspaykichik iskayniykichik tinkuspa kuska yachakunaykichiktam munayku.',
           'Huk circuito cuánticota purichispa mana suyasqaykita tarisqaykita yuyay. Códigoykita masiykikunaman rikuchispa, imata suyasqaykita riqsichispaqa, paykunapas qamwan kuska yanaykuyta atinqaku. Kuska ch’uyanchasqaykichikqa qhipaman chay kikin tapuyta tapukuq huñutapas yanapanmanmi.',
         ],
       },

@@ -148,6 +148,6 @@ export const cronicaUCSM = jornada(programaUCSM, 'QPerú · Incubadora Innicia �
     resumen: 'Yachayqa aswan sumaqñam.', subtitulo: 'Arequipa',
     introduccion: 'Kantaray killap 21 Quyllur p’unchawninpiqa Universidad Católica de Santa Maríapi achka suyukunamanta rimaqkuna computación cuánticamanta huk p’unchaw hunt’a rimarqanku. Tukukuypiqa Limamanta iskay rimaykunata llikapi qhawarqanku.',
     desdeLima: 'Limapi UPC Monterrico nisqamanta chay pachallapi',
-    calendario: 'UCSMpi kay semanap rimayninkunata, kuska yachakuyninkunata, hackathontapas qhaway',
+    calendario: 'UCSMpi kay qanchischawpa rimayninkunata, kuska yachakuyninkunata, hackathontapas qhaway',
   },
 })

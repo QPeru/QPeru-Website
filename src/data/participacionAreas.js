@@ -88,7 +88,7 @@ export const guiasPostulacion = {
     datos: 'Kikin khipuraykikuna',
     basicos: 'Hunt’asqa sutiyki, llika chaskiyki, llaqtayki utaq suyuyki, qullana yachay wasiyki utaq huñuyki.',
     perfil: 'Yachayniyki, llamk’anaykipaq pachayki',
-    horas: 'sapa semanapi hayk’a horatachus yanapayta atinki chaytapas willay (3–5 h hina).',
+    horas: 'sapa qanchischawpi hayk’a horatachus yanapayta atinki chaytapas willay (3–5 h hina).',
     interes: 'Aswan munasqayki llamk’ay',
     areas: {
       academica: {

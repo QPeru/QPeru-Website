@@ -30,8 +30,8 @@ la página impresa de los dos libros del Minedu descritos en el [README](README.
 | Contar | yupay | p. 55 |
 | Dato, datos | khipura | pp. 48 y 78 |
 | Investigar | k’uskiy, t’aqwiy | p. 82 |
-| Computación | kumputasyun, computación | p. 92 |
-| Computadora | kumputarura, computadora | p. 92 |
+| Computación | computación (también registra *kumputasyun*) | p. 92 |
+| Computadora | computadora (también registra *kumputarura*) | p. 92 |
 | Universidad | qullana yachay wasi | p. 93 |
 | Minuto | tullmi | p. 97 |
 | Director, directora | umalliq | p. 151 |
@@ -54,7 +54,7 @@ construidas a partir de las entradas del vocabulario.
 | Reglamentos y políticas | Kamachikuykuna |
 | Eventos anteriores | Ñawpaq huñunakuykuna |
 | Próximos eventos | Hamuq huñunakuykuna |
-| Blog | Llika qillqana |
+| Blog | Blog |
 | Noticias | Musuq willakuykuna |
 | Artículos | Qillqasqakuna |
 | Leer más | Aswan ñawinchay |
@@ -64,18 +64,48 @@ construidas a partir de las entradas del vocabulario.
 | Investigación | K’uskiy |
 | Relaciones Públicas | Llaqtawan rimanakuy |
 | Asuntos Legales y Finanzas | Kamachiy simikuna, qullqi kamachiypas |
-| Marketing | Riqsichiy |
-| Operaciones y Logística | Ruraykunata wakichiy |
+| Marketing | Marketing |
+| Operaciones y Logística | Ruraykuna, logísticapas |
 | Subdirector o subdirectora | Umalliqpa yanapaynin |
 
-## Términos técnicos por validar
+## Préstamos del español y del inglés
 
-**Kuantika kumputasyun** es la propuesta de trabajo para «computación cuántica».
-El vocabulario registra *kumputasyun* para computación y *yupay* para contar.
-No se encontró una entrada para la expresión compuesta. El adjetivo *kuantika*
-procede del glosario previo de QPerú y queda pendiente de validación.
+Una traductora de quechua revisó la versión QU. Aprobó los sufijos y las palabras
+quechuas, y pidió escribir los préstamos tal como son, con sufijos quechuas cuando
+la frase los necesite. Por ejemplo, *logísticamanta* significa «de la logística».
 
-Conviene contrastar también con hablantes y especialistas los nombres de las
-líneas de investigación y sus subáreas. Para préstamos recientes y neologismos
-consultar el Manual, pp. 79–85. En los textos se mantienen siglas y nombres
-técnicos reconocibles, como QKD, QGNN, Qiskit y QHack.
+- Usar el préstamo cuando no exista una palabra quechua. No inventar un calco ni
+  adaptar la ortografía. Se escribe *computación cuántica* y *física*, no
+  *kuantika kumputasyun* ni *isika*.
+- Conservar las palabras quechuas que sí existen, como *khipura* (dato),
+  *ñawrayupa* (matemática), *ñiqichasqa yachay* (ciencia) o *rurapayay* (tecnología).
+- Poner el sufijo al final del préstamo completo, como en *computación cuánticata*,
+  *circuito cuánticokuna* o *algoritmo cuánticowan*. El genitivo depende de la última
+  letra, como en *computación cuánticap* y *computaciónpa*.
+- Escribir *cuántica* ante un sustantivo quechua (*cuántica yachay*, *cuántica willana*).
+- Aplicar la misma regla a los préstamos antiguos (*semana*, *hora*, *máquina*, *carta*, *vaso*).
+  Los nombres de lugares y lenguas mantienen su forma quechua (*Piruw*, *Punu*, *Kastilla simi*).
+
+| Castellano o inglés | Antes | Ahora |
+|---|---|---|
+| Computación cuántica | kuantika kumputasyun | computación cuántica |
+| Computadora cuántica | kuantika kumputarura | computadora cuántica |
+| Página web | llika raphi | página web |
+| Networking | riqsinakuy | networking |
+| Checklist legal | qhawapana kamachikuykuna | checklist legal |
+| Plataformas | llika kitikuna | plataformakuna |
+| Ciberseguridad | kumputarura amachay | ciberseguridad |
+| Código | kumputarurapaq kamachiykuna | código |
+| Algoritmo | ñiqichasqa ruray | algoritmo |
+| Criptografía | pakasqa qillqay | criptografía |
+| Protocolo | kamachikuy | protocolo |
+| Simulación | yachapayay | simulación |
+| Compilación | kamachiykunata makinap unanchananman t’ikray | compilación |
+| Optimización | aswan allinta akllay | optimización |
+| Entrelazamiento | kuantika t’inkisqa | entrelazamiento |
+| Decoherencia | kuantika hukllachasqa kaypa chinkaynin | decoherencia |
+| Repetidor cuántico | kuantika kutichiq | repetidor cuántico |
+| Quantum machine learning | kuantika makinap yachakuynin | quantum machine learning |
+
+Falta que la traductora confirme esta segunda lista, porque en su revisión solo nombró
+*blog*, *marketing* y *logística*. El resto se identificó con el mismo criterio.

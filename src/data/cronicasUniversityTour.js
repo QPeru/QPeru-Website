@@ -13,19 +13,19 @@ const programaUCSP = [
     hora: '10:00', ponente: 'Rodrigo Martín Horna Castillo', titulo: 'Sistemas cuánticos abiertos',
     es: 'Una introducción a los sistemas cuánticos abiertos y a cómo describir los efectos del entorno sobre un qubit.',
     en: 'An introduction to open quantum systems and how to describe the effects of the environment on a qubit.',
-    qu: 'Kichasqa kuantika sistemakunamanta, muyuriqninpi kaqkuna huk qubit nisqata imayna tikrasqankumanta ima qallariy rimay.',
+    qu: 'Kichasqa sistema cuánticokunamanta, muyuriqninpi kaqkuna huk qubit nisqata imayna tikrasqankumanta ima qallariy rimay.',
   },
   {
     hora: '11:00', ponente: 'Jana Ahmed', titulo: 'Quantum Machine Learning (QML)',
     es: '¿Por qué a muchos modelos de QML les cuesta mostrar una ventaja clara sobre el aprendizaje automático clásico? A partir de su experiencia en investigación, aprendizaje y hackathons cuánticos, Jana presenta los conceptos y modelos de QML, sus limitaciones actuales y las preguntas abiertas para lograr aplicaciones útiles.',
     en: 'Why do many QML models struggle to show a clear advantage over classical machine learning? Drawing on her experience in research, learning and quantum hackathons, Jana discusses QML concepts and models, their current limitations and open questions for practical applications.',
-    qu: '¿Imaraykutaq achka QML modelokunaqa ñawpaq aprendizaje automático nisqata llallisqankuta sut’inta mana rikuchiyta atinkuchu? Janaqa k’uskiyninpi, yachakuyninpi, kuantika hackathonkunapipas yachasqanmanta pacha QMLpa yuyayninkunata, modelonkunata, sasachakuyninkunata, hamuq tapukuykunatapas riqsichin.',
+    qu: '¿Imaraykutaq achka QML modelokunaqa ñawpaq aprendizaje automático nisqata llallisqankuta sut’inta mana rikuchiyta atinkuchu? Janaqa k’uskiyninpi, yachakuyninpi, hackathon cuánticokunapipas yachasqanmanta pacha QMLpa yuyayninkunata, modelonkunata, sasachakuyninkunata, hamuq tapukuykunatapas riqsichin.',
   },
   {
     hora: '12:00', ponente: 'Iván Barrientos Salas', titulo: 'Panorama de la computación cuántica y oportunidades en Latinoamérica',
     es: 'Un recorrido por la optimización, el QML y la integración con inteligencia artificial y supercomputación, con ejemplos de Qubit.mx. La charla aborda la ventaja cuántica, la corrección de errores y las redes cuánticas, junto con oportunidades de formación, investigación y colaboración para las nuevas generaciones.',
     en: 'Examples from Qubit.mx illustrate optimization, QML and integration with AI and supercomputing. The talk covers quantum advantage, error correction and quantum networks, as well as opportunities for a new generation to learn, conduct research and collaborate in Latin America.',
-    qu: 'Qubit.mx nisqap llamk’asqankunawanmi optimización, QML, inteligencia artificial, supercomputación nisqakunawan kuska llamk’ayta riqsichin. Kuantika kumputasyunpa allinninmanta, pantaykunata allichaymanta, kuantika llikakunamanta, Latinoamericapi wayna sipaskuna yachakunankupaq, k’uskinankupaq, kuska llamk’anankupaqpas riman.',
+    qu: 'Qubit.mx nisqap llamk’asqankunawanmi optimización, QML, inteligencia artificial, supercomputación nisqakunawan kuska llamk’ayta riqsichin. Computación cuánticap allinninmanta, pantaykunata allichaymanta, cuántica llikakunamanta, Latinoamericapi wayna sipaskuna yachakunankupaq, k’uskinankupaq, kuska llamk’anankupaqpas riman.',
   },
 ]
 
@@ -35,14 +35,14 @@ const programaUNAP = [
     titulo: 'Computación cuántica e inteligencia artificial: avances científicos, aplicaciones y nuevas fronteras',
     es: '¿Cómo se cruzan la computación cuántica y la inteligencia artificial? La charla recorre investigaciones recientes, hitos científicos y aplicaciones en medicina, optimización y ciencia de datos. También aborda los desafíos actuales y las oportunidades que abren estas tecnologías para la investigación y la innovación.',
     en: 'How do quantum computing and artificial intelligence intersect? The talk explores recent research, scientific milestones and applications in medicine, optimization and data science. It also covers current challenges and new opportunities for research and innovation.',
-    qu: '¿Imaynatam kuantika kumputasyunwan inteligencia artificial nisqawan tinkunku? Kay rimaypiqa musuq k’uskiykunamanta, ciencia nisqap ñawpaqman risqanmanta, hampiy, optimización, ciencia de datos nisqakunapi rurasqankumanta ima rimanku. Kunan sasachakuykunata, k’uskinapaq, musuqkunata ruranapaq ñankunatapas riqsichinku.',
+    qu: '¿Imaynatam computación cuánticawan inteligencia artificial nisqawan tinkunku? Kay rimaypiqa musuq k’uskiykunamanta, ciencia nisqap ñawpaqman risqanmanta, hampiy, optimización, ciencia de datos nisqakunapi rurasqankumanta ima rimanku. Kunan sasachakuykunata, k’uskinapaq, musuqkunata ruranapaq ñankunatapas riqsichinku.',
   },
   {
     hora: '17:00', ponente: 'Marco Mayta',
     titulo: 'De los bits a los qubits: explorando la computación cuántica con Qiskit',
     es: 'Transmisión en vivo. Desde los qubits, la superposición y el entrelazamiento hasta la programación de circuitos con Qiskit. Las demostraciones muestran cómo ejecutar algoritmos cuánticos en simuladores y procesadores reales, qué problemas causa el ruido y qué oportunidades hay para optimizar los circuitos e investigar.',
     en: 'Live broadcast. From qubits, superposition and entanglement to programming circuits with Qiskit. Practical demonstrations show how quantum algorithms run on simulators and real processors, the challenges posed by noise and opportunities for optimization and research.',
-    qu: 'Llikapi chay pachallapi rimasqa. Qubit, superposición, entrelazamiento nisqakunamanta qallarispa Qiskitwan circuitokunata programaykama. Simuladorkunapi, kikin procesadorkunapipas kuantika algoritmokuna imayna purisqanta rikuchinku. Ch’aqwaypa sasachakuyninmanta, circuitokunata allinchaymanta, k’uskiymantapas rimanku.',
+    qu: 'Llikapi chay pachallapi rimasqa. Qubit, superposición, entrelazamiento nisqakunamanta qallarispa Qiskitwan circuitokunata programaykama. Simuladorkunapi, kikin procesadorkunapipas algoritmo cuánticokuna imayna purisqanta rikuchinku. Ch’aqwaypa sasachakuyninmanta, circuitokunata allinchaymanta, k’uskiymantapas rimanku.',
   },
 ]
 
@@ -65,9 +65,9 @@ const comunes = {
   },
   qu: {
     organizacion: 'Wakichiqkuna', titulo: 'Huñunakuymanta',
-    formato: 'Rimaykuna', descripcion: 'Piruwpi kaq ura (UTC−5).',
+    formato: 'Rimaykuna', descripcion: 'Piruwpi kaq hora (UTC−5).',
     publico: '¿Pikunapaqmi?',
-    destinatarios: ['Kuantika kumputasyunta riqsiyta munaq yachakuqkunapaq, llamk’aqkunapaqpas.', 'Programación qallariqkunapaq. Manam ñawpaqmanta yachayniyuq kanaykichu.'],
+    destinatarios: ['Computación cuánticata riqsiyta munaq yachakuqkunapaq, llamk’aqkunapaqpas.', 'Programación qallariqkunapaq. Manam ñawpaqmanta yachayniyuq kanaykichu.'],
     apoyo: 'IBM Quantum, IEEE CS PUCP, ASDF PUCP ima yanaparqanku.',
     whatsapp: 'WhatsApppi QPerú aylluman huñukuy',
   },
@@ -108,7 +108,7 @@ export const cronicaUCSP = jornada(programaUCSP, 'QPerú & ACM UCSP Student Chap
   },
   qu: {
     resumen: 'Yachayqa aswan sumaqñam.', subtitulo: 'Ñawpaq p’unchaw',
-    introduccion: 'Kantaray killap 19 Killa p’unchawninpim IBM Quantum University Tour nisqa Arequipapi UCSPman chayarqan. Ñawpaq p’unchawpiqa achka suyukunamanta rimaqkuna kuantika kumputasyunpa hamuq pachanmanta rimarqanku.',
+    introduccion: 'Kantaray killap 19 Killa p’unchawninpim IBM Quantum University Tour nisqa Arequipapi UCSPman chayarqan. Ñawpaq p’unchawpiqa achka suyukunamanta rimaqkuna computación cuánticap hamuq pachanmanta rimarqanku.',
     segundaJornada: 'Iskay ñiqin p’unchawta Lumapi qhaway (Kantaray killap 20 Atipa p’unchawnin)',
   },
 })
@@ -126,7 +126,7 @@ export const cronicaUNAP = jornada(programaUNAP, 'QPerú', {
   },
   qu: {
     resumen: 'Qiskit Fall Festqa Punum chayamun.', subtitulo: 'Puno',
-    introduccion: 'Kantaray killap 20 Atipa p’unchawninpi, ch’isiyaytam Universidad Nacional del Altiplanopi kuantika kumputasyun imayna llamk’asqanmanta, inteligencia artificial nisqawan imayna tinkusqanmanta ima rimarqanku. Huk rimaqqa Punumanta karqan, hukñataq llikapi chay pachallapi rimarqan.',
+    introduccion: 'Kantaray killap 20 Atipa p’unchawninpi, ch’isiyaytam Universidad Nacional del Altiplanopi computación cuántica imayna llamk’asqanmanta, inteligencia artificial nisqawan imayna tinkusqanmanta ima rimarqanku. Huk rimaqqa Punumanta karqan, hukñataq llikapi chay pachallapi rimarqan.',
     transmision: 'Kantaray killap 19 p’unchawninmanta 24 p’unchawninkama Arequipapi Qiskit Fall Fest rimaykunata llapan Piruwpi llikapi qhawayta atirqanku. Huñunakuyman yaykuna sapanchasqa t’inkitaqa WhatsApp huñupim mañakurqanku.',
   },
 })
@@ -146,8 +146,8 @@ export const cronicaUCSM = jornada(programaUCSM, 'QPerú · Incubadora Innicia �
   },
   qu: {
     resumen: 'Yachayqa aswan sumaqñam.', subtitulo: 'Arequipa',
-    introduccion: 'Kantaray killap 21 Quyllur p’unchawninpiqa Universidad Católica de Santa Maríapi achka suyukunamanta rimaqkuna kuantika kumputasyunmanta huk p’unchaw hunt’a rimarqanku. Tukukuypiqa Limamanta iskay rimaykunata llikapi qhawarqanku.',
+    introduccion: 'Kantaray killap 21 Quyllur p’unchawninpiqa Universidad Católica de Santa Maríapi achka suyukunamanta rimaqkuna computación cuánticamanta huk p’unchaw hunt’a rimarqanku. Tukukuypiqa Limamanta iskay rimaykunata llikapi qhawarqanku.',
     desdeLima: 'Limapi UPC Monterrico nisqamanta chay pachallapi',
-    calendario: 'UCSMpi kay simanap rimayninkunata, kuska yachakuyninkunata, hackathontapas qhaway',
+    calendario: 'UCSMpi kay semanap rimayninkunata, kuska yachakuyninkunata, hackathontapas qhaway',
   },
 })

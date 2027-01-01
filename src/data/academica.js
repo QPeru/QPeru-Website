@@ -54,16 +54,16 @@ export const textosAcademica = {
   qu: {
     indice: 'Yachachiy t’aqap kaqninkuna',
     rol: 'Rurayniyku',
-    presentacion: 'Yachachiy t’aqapiqa kuantika kumputasyunta yachakuyta utaq yachachiyta munaqkunamanmi asuyachiyku. Rimanakuykunapiqa cúbit nisqa imachus chaymanta, huk yachaykunamantapas rimayku. Ruraspa yachakuykunapiñataq circuitokunawan yanaykuyku.',
+    presentacion: 'Yachachiy t’aqapiqa computación cuánticata yachakuyta utaq yachachiyta munaqkunamanmi asuyachiyku. Rimanakuykunapiqa qubit nisqa imachus chaymanta, huk yachaykunamantapas rimayku. Ruraspa yachakuykunapiñataq circuitokunawan yanaykuyku.',
     rutas: 'Yachakuy ñankuna',
     lineas: [
-      ['Yachachiy', '¿Imapitaq huk cúbit nisqaqa bit nisqamanta hukniray? Kay hina tapukuykunamanta qallarispa, imaynam huk cúbitpi achka kaykuna kuska kanman, imaynam tupukun chayta yachakunchik.'],
-      ['Ruray', 'Ruraspa yachakuykunapi kuantika circuitokunata ruranchik, imaymana tupuykunap lluqsiyninkunatapas tinkuchinchik.'],
+      ['Yachachiy', '¿Imapitaq huk qubit nisqaqa bit nisqamanta hukniray? Kay hina tapukuykunamanta qallarispa, imaynam huk qubitpi achka kaykuna kuska kanman, imaynam tupukun chayta yachakunchik.'],
+      ['Ruray', 'Ruraspa yachakuykunapi circuito cuánticokunata ruranchik, imaymana tupuykunap lluqsiyninkunatapas tinkuchinchik.'],
       ['Pusay', 'Ima sasachakuytachus allichachkanki, imatachus yanaykurqanki, imakunaraqchus mana sut’ichu, chaykunata aylluman willay.'],
     ],
     metodo: 'Imayna qallarinaykipaq',
     pasos: [
-      'Kuantika kumputasyunta riqsichiq huk rimanakuyta akllay.',
+      'Computación cuánticata riqsichiq huk rimanakuyta akllay.',
       'Qiskitpi mana sasa huk circuitota yanaykuy. Huk punkuta t’ikray, hinaspa imaynam lluqsiyninkuna hukmanyarqanku chayta qhaway.',
       'Tapukuyniykikunata aylluman apay. Imayna allichasqaykita huk masiykikunap allichasqankuwan tinkuchiy.',
     ],

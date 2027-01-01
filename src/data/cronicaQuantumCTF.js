@@ -105,14 +105,14 @@ export const cronicaQuantumCTF = {
     },
   },
   qu: {
-    resumen: 'Kuantika pachata t’aqwiy. Ñawpaq kumputasyunpa sayayninta llalliy.',
+    resumen: 'Cuántica pachata t’aqwiy. Ñawpaq computaciónpa sayayninta llalliy.',
     convocatoria: {
       subtitulo, idiomaSubtitulo: 'en', cierre, organizadores,
       organizacion: 'Wakichiqkuna',
       titulo: 'Ñawpaq waqyay',
       introduccion: [
-        '¿Imataq kanman kumputasyunpa kamachikuyninkuna tikrakuptin? ¿Imaynatam yachayniykita yanawaq huk sistemapi willakuykuna superposición nisqapi kaspa, t’inkispa, mana yuyasqanchikman hina puriptinku?',
-        'IBM Quantum CTF 2026 nisqaman allin hamusqayki. Kaymi Piruwpi ñawpaq kumputarura amachaymanta, kuantika kumputasyunmanta ima atipanakuy. Ñawpaq llamk’anakuna sapallanqa manam aypanqachu. Musuq sistemapi sasachakuykunata tarinaykipaqmi lógica, criptografía, programación, kuantika hamut’ayniykitapas yananki.',
+        '¿Imataq kanman computaciónpa kamachikuyninkuna tikrakuptin? ¿Imaynatam yachayniykita yanawaq huk sistemapi willakuykuna superposición nisqapi kaspa, t’inkispa, mana yuyasqanchikman hina puriptinku?',
+        'IBM Quantum CTF 2026 nisqaman allin hamusqayki. Kaymi Piruwpi ñawpaq ciberseguridadmanta, computación cuánticamanta ima atipanakuy. Ñawpaq llamk’anakuna sapallanqa manam aypanqachu. Musuq sistemapi sasachakuykunata tarinaykipaqmi lógica, criptografía, programación, cuántica hamut’ayniykitapas yananki.',
       ],
       formato: 'Atipanakuy imayna kanqa',
       descripcion: 'Iskay rakipim atipanakunqaku.',
@@ -122,7 +122,7 @@ export const cronicaQuantumCTF = {
           fecha: 'Kantaray killap 22 Illapa, 23 Ch’aska p’unchawninkuna',
           detalles: [
             'Tiqsi muyuntinmanta huñukunam llikapi atipanakuyta atinqaku.',
-            'Jeopardy nisqa sasachakuykunaqa criptoanálisis cuántico, algoritmo cuántico (Shor, Grover, circuitokuna yachapayay), sistemakuna t’aqwiy, kuantika lógica nisqakunamantam kanqa.',
+            'Jeopardy nisqa sasachakuykunaqa criptoanálisis cuántico, algoritmo cuántico (Shor, Grover, simulación de circuitos), sistemakuna t’aqwiy, lógica cuántica nisqakunamantam kanqa.',
             'Sapa huñup hayk’a yupayta chaskisqanta chay pachallapi rikunqaku.',
           ],
         },
@@ -140,15 +140,15 @@ export const cronicaQuantumCTF = {
       desafios: [
         [temas[0], 'Ñawpaq amachaykunata paskay, PQC protocolokunata t’aqwiy.'],
         [temas[1], 'Circuitopi ch’aqwayta yapay, compuertakunata tikray, ñawpaq kayninman kutichiy.'],
-        [temas[2], 'Maskhay, aswan allinta akllay, oráculos cuánticos nisqakunapas.'],
+        [temas[2], 'Maskhay, optimización, oráculos cuánticos nisqakunapas.'],
         [temas[3], 'Simuladorpi, QPUpipas llamk’asqap yupinta t’aqwiy.'],
       ],
       publico: '¿Pikunapaqmi?',
       destinatarios: [
         'CTF munakuqkunapaq, atipanakuqkunapaq, hackers éticos nisqakunapaqpas.',
         'Software ruwaqkunapaq, sistemas, computación ingenierokunapaqpas.',
-        'Física, matemática, kuantika kumputasyun nisqakunata maskhaqkunapaq, yachakuqkunapaqpas.',
-        'Circuitokunata programayta, kuantika pachapi flags nisqakunata tariyta munaq llapankupaq.',
+        'Física, matemática, computación cuántica nisqakunata maskhaqkunapaq, yachakuqkunapaqpas.',
+        'Circuitokunata programayta, cuántica pachapi flags nisqakunata tariyta munaq llapankupaq.',
       ],
     },
   },

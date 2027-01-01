@@ -11,7 +11,7 @@ export const reconocimientoQoders = {
   competencia: 'QHack 2026 — Quantum Coding Championship',
   qu: {
     ranking: 'Tiqsi muyupi 70 aswan allin huñukunamanta huknin',
-    competencia: 'QHack 2026 — Kuantika kumputasyunpaq código qillqay atipanakuy',
+    competencia: 'QHack 2026 — Computación cuánticapaq código qillqay atipanakuy',
   },
   organizador: 'Xanadu',
   imagenes: {
@@ -28,6 +28,6 @@ export const reconocimientoQoders = {
     { icono: 'mundo', valor: '113', es: 'Países representados', en: 'Countries represented', qu: 'Mama llaqtakuna' },
     { icono: 'personas', valor: '3,580', es: 'Participantes registrados', en: 'Registered participants', qu: 'Sutinta qillqachikuqkuna' },
     { icono: 'equipos', valor: '1,700', es: 'Equipos', en: 'Teams', qu: 'Huñukuna' },
-    { icono: 'rayo', valor: '8', es: 'Días de desafíos cuánticos', en: 'Days of quantum challenges', qu: 'Kuantika kumputasyunpi atipanakuy p’unchawkuna' },
+    { icono: 'rayo', valor: '8', es: 'Días de desafíos cuánticos', en: 'Days of quantum challenges', qu: 'Computación cuánticapi atipanakuy p’unchawkuna' },
   ],
 }

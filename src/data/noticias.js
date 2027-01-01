@@ -38,7 +38,7 @@ export const NOTICIAS = [
     slug: 'qoders-qhack-2026',
     qu: {
       titulo: 'Qodersqa QHack 2026 nisqapi 70 aswan allin huñukunamanta hukninmi',
-      resumen: 'Xanadup wakichisqan kuantika kumputasyunpaq código qillqay atipanakuyqa tiqsi muyuntinmantam huñukunata huñurqan. Chaypim QPerúqa ñawpaqman lluqsirqan.',
+      resumen: 'Xanadup wakichisqan computación cuánticapaq código qillqay atipanakuyqa tiqsi muyuntinmantam huñukunata huñurqan. Chaypim QPerúqa ñawpaqman lluqsirqan.',
       autor: 'QPerúp llamk’aq huñun',
     },
     titulo: 'Qoders, entre los 70 mejores equipos del QHack 2026',
@@ -75,7 +75,7 @@ export const NOTICIAS = [
     id: 1,
     slug: 'quantum-ctf-2026',
     qu: {
-      titulo: 'IBM Quantum CTF 2026, Piruwpi ñawpaq kuantika Capture the Flag atipanakuy',
+      titulo: 'IBM Quantum CTF 2026, Piruwpi ñawpaq Capture the Flag cuántico atipanakuy',
       resumen: 'QPerúwan IEEE Computer Society PUCPwanmi IBM Quantum CTF 2026 nisqata wakichirqanku. Llikapi aswan allin qhipaq huñukunaqa Limapi, Open PUCPpi, tukukuq atipanakuyta rurarqanku.',
       autor: 'QPerúp llamk’aq huñun',
     },
@@ -127,7 +127,7 @@ export const NOTICIAS = [
     id: 6,
     slug: 'computacion-cuantica-utec',
     qu: {
-      titulo: 'UTECpi kuantika kumputasyun',
+      titulo: 'UTECpi computación cuántica',
       resumen: 'Rikuchiymanta fotokuna, UTECpa hatun huñunakuna wasinpi huñusqa runakunamantapas.',
       autor: 'QPerúp llamk’aq huñun',
     },

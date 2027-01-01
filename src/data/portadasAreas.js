@@ -14,7 +14,7 @@ export const portadasAreas = {
     referencia: fotoCuadrada('academica/birrete'),
     es: ['Esfera de Bloch que representa el estado de un qubit', 'Birrete con borla dorada sobre libros de física cuántica'],
     en: ['Bloch sphere representing the state of a qubit', 'Graduation cap with a gold tassel on quantum physics books'],
-    qu: ['Cúbit nisqap imayna kasqanta rikuchiq Bloch rump’u', 'Kuantika isika mayt’ukunap hawanpi quri qaytuyuq yachay tukuna chuku'],
+    qu: ['Qubit nisqap imayna kasqanta rikuchiq Bloch rump’u', 'Física cuántica mayt’ukunap hawanpi quri qaytuyuq yachay tukuna chuku'],
   },
   investigacion: {
     cuantica: {
@@ -24,35 +24,35 @@ export const portadasAreas = {
     referencia: fotoCuadrada('investigacion/articulos'),
     es: ['Render de un refrigerador de dilución con plataformas metálicas y cableado', 'Artículos científicos impresos con diagramas de circuitos cuánticos'],
     en: ['Render of a dilution refrigerator with metal platforms and cabling', 'Printed research papers with quantum circuit diagrams'],
-    qu: ['Qillay patakunawan t’inkina qaytukunawan qasachinap siq’in', 'Kuantika circuitokunap siq’inkunayuq k’uskiy qillqasqakuna raphikunapi'],
+    qu: ['Qillay patakunawan t’inkina qaytukunawan qasachinap siq’in', 'Circuito cuánticokunap siq’inkunayuq k’uskiy qillqasqakuna raphikunapi'],
   },
   relaciones: {
     cuantica: fotoCuadrada('relaciones/fotonica'),
     referencia: fotoCuadrada('relaciones/alianza'),
     es: ['Fibras ópticas conectadas a un chip de comunicación cuántica', 'Apretón de manos en un encuentro institucional'],
     en: ['Optical fibres connected to a quantum communication chip', 'A handshake at a networking event'],
-    qu: ['Kuantika willanakunapaq chip nisqaman t’inkisqa k’anchay qaytukuna', 'Huñukunap tinkuyninpi iskay runakuna makinkuta haywanakunku'],
+    qu: ['Cuántica willanakunapaq chip nisqaman t’inkisqa k’anchay qaytukuna', 'Huñukunap tinkuyninpi iskay runakuna makinkuta haywanakunku'],
   },
   legal: {
     cuantica: fotoCuadrada('legal/trampa'),
     referencia: fotoCuadrada('legal/balanza'),
     es: ['Representación de una trampa de iones para computación cuántica', 'Balanza de la justicia junto a libros de derecho'],
     en: ['Illustration of an ion trap for quantum computing', 'Scales of justice beside law books'],
-    qu: ['Kuantika kumputasyunpaq ion nisqakunata hap’inap siq’in', 'Kamachiy mayt’ukunap qayllanpi chanin kayta unanchakuq tupana'],
+    qu: ['Computación cuánticapaq ion nisqakunata hap’inap siq’in', 'Kamachiy mayt’ukunap qayllanpi chanin kayta unanchakuq tupana'],
   },
   marketing: {
     cuantica: fotoCuadrada('marketing/optica'),
     referencia: fotoCuadrada('marketing/camara'),
     es: ['Divisor de haz en un montaje de óptica cuántica', 'Cámara fotográfica con un reflejo ámbar en el objetivo'],
     en: ['Beam splitter in a quantum optics experiment', 'Camera with an amber reflection in the lens'],
-    qu: ['Kuantika k’anchay yanaykuypi k’anchay rakina', 'Rikch’ay hurqunap ñawinpi q’illu k’anchay rikhurin'],
+    qu: ['Cuántica k’anchay yanaykuypi k’anchay rakina', 'Rikch’ay hurqunap ñawinpi q’illu k’anchay rikhurin'],
   },
   operaciones: {
     cuantica: fotoCuadrada('operaciones/procesador'),
     referencia: fotoCuadrada('operaciones/puerto'),
     es: ['Representación de un procesador cuántico con conexiones de oro', 'Grúas y buque portacontenedores en una terminal marítima al atardecer'],
     en: ['Illustration of a quantum processor with gold wire bonds', 'Cranes and a container ship at a cargo terminal at sunset'],
-    qu: ['Quri qaytukunawan t’inkisqa kuantika yupanap siq’in', 'Inti haykuq pachapi, mama qucha patapi q’ipi huqarinakuna, hatun q’ipi apaq wamp’upas'],
+    qu: ['Quri qaytukunawan t’inkisqa procesador cuánticop siq’in', 'Inti haykuq pachapi, mama qucha patapi q’ipi huqarinakuna, hatun q’ipi apaq wamp’upas'],
   },
 }
 

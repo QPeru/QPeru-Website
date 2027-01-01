@@ -88,16 +88,16 @@ export const guiasPostulacion = {
     datos: 'Kikin khipuraykikuna',
     basicos: 'Hunt’asqa sutiyki, llika chaskiyki, llaqtayki utaq suyuyki, qullana yachay wasiyki utaq huñuyki.',
     perfil: 'Yachayniyki, llamk’anaykipaq pachayki',
-    horas: 'sapa simanapi hayk’a uratachus yanapayta atinki chaytapas willay (3–5 h hina).',
+    horas: 'sapa semanapi hayk’a horatachus yanapayta atinki chaytapas willay (3–5 h hina).',
     interes: 'Aswan munasqayki llamk’ay',
     areas: {
       academica: {
-        perfil: 'Mayqan ñiqinpichus yachakuchkanki utaq maykamachus yachakurqanki, kuantika kumputasyunmanta imatachus yachachiyta munanki,',
-        interes: 'Kuantika yachayta yachachiy, Qiskitwan ruraspa yachachiy utaq yachakuqkunata pusay.',
+        perfil: 'Mayqan ñiqinpichus yachakuchkanki utaq maykamachus yachakurqanki, computación cuánticamanta imatachus yachachiyta munanki,',
+        interes: 'Cuántica yachayta yachachiy, Qiskitwan ruraspa yachachiy utaq yachakuqkunata pusay.',
       },
       investigacion: {
         perfil: 'Mayqan ñiqinpichus yachakuchkanki utaq maykamachus yachakurqanki, ñiqichasqa yachaypi ima tapukuytachus k’uskiyta munanki,',
-        interes: 'Kuantika makinap yachakuynin, pakasqa qillqaywan hark’aywan, ñiqichasqa ruraykuna, kuantika willanap tiqsinkuna utaq kuantika llikakuna.',
+        interes: 'Quantum machine learning, criptografíawan hark’aywan, algoritmokuna, cuántica willanap tiqsinkuna utaq cuántica llikakuna.',
       },
       relaciones: {
         perfil: 'Mayqan ñiqinpichus yachakuchkanki utaq maykamachus yachakurqanki, ima ayllukunawan utaq willakuqkunawanchus QPerúta t’inkichiyta munanki,',
@@ -108,12 +108,12 @@ export const guiasPostulacion = {
         interes: 'Khipurakunatawan rikch’ayninchiktawan hark’ay, rimanakusqakuna, yanapanakuykuna utaq chanin kaywan allin kawsaypaq kamachikuykunawan.',
       },
       marketing: {
-        perfil: 'Mayqan ñiqinpichus yachakuchkanki utaq maykamachus yachakurqanki, kuantika kumputasyunta riqsichinapaq ima willanatachus paqarichiyta munanki,',
+        perfil: 'Mayqan ñiqinpichus yachakuchkanki utaq maykamachus yachakurqanki, computación cuánticata riqsichinapaq ima willanatachus paqarichiyta munanki,',
         interes: 'Willanakunata wakichiywan qillqaywan, siq’ikunata ruray utaq willanakuy llikakunatawan riqsichiykunatawan purichiy.',
       },
       operaciones: {
         perfil: 'Mayqan ñiqinpichus yachakuchkanki utaq maykamachus yachakurqanki, ruraspa yachakuypi utaq huñunakuypi imatachus wakichiyta munanki,',
-        interes: 'Llamk’aykunatawan huñunakuykunatawan wakichiy, kitikunatawan rimaqkunatawan tarinapaq masikunawan rimanakuy utaq llamk’anakunata rakiy, makinakunawan yanapay.',
+        interes: 'Llamk’aykunatawan huñunakuykunatawan wakichiy, kitikunatawan rimaqkunatawan tarinapaq masikunawan rimanakuy utaq llamk’anakunata rakiy, máquinakunawan yanapay.',
       },
     },
   },

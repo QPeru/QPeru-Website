@@ -2,31 +2,31 @@ import { publicaciones, citaPublicacion } from './publicaciones.js'
 
 const descripciones = {
   'machine-learning': {
-    qu: 'Khipurakunata kuantika kaykunawan imayna rikuchinata, tupunkuna t’ikrakuq rikch’anakunata, ukhunchasqa yachakuyta, QGNN llikakunata, kernel nisqawan llamk’ayta, musuq khipurakunata paqarichiyta, kumputarurap kallpanta mana usuchispa llamk’aytapas k’uskiyku.',
+    qu: 'Khipurakunata cuántica kaykunawan imayna rikuchinata, modelo variacionalkunata, quantum deep learning nisqata, QGNN llikakunata, kernel nisqawan llamk’ayta, modelo generativokunata, computadorap kallpanta mana usuchispa llamk’aytapas k’uskiyku.',
     es: 'Investigación sobre representaciones cuánticas de datos, modelos variacionales, aprendizaje profundo cuántico, QGNNs, métodos de kernels, modelos generativos y eficiencia de recursos computacionales.',
     en: 'Research on quantum data representations, variational models, quantum deep learning, QGNNs, kernel methods, generative models, and computational resource efficiency.',
     ids: ['representations', 'variational', 'deep-learning', 'qgnn', 'kernels', 'generative', 'efficiency'],
   },
   cryptography: {
-    qu: 'Kuantika pakasqa qillqanapaq kamachikuykunata k’uskiyku. Kuantika kumputaruramantapas imayna qillqasqata hark’anata, llamk’anakuna allin hark’asqa kasqanta, willanakunata imayna waqaychanatapas qhawayku.',
+    qu: 'Criptografía cuánticapaq protocolokunata k’uskiyku. Criptografía poscuánticata, llamk’anakuna allin hark’asqa kasqanta, willanakunata imayna waqaychanatapas qhawayku.',
     es: 'Estudio de protocolos criptográficos cuánticos, criptografía poscuántica, seguridad de implementaciones y tecnologías para la protección de información.',
     en: 'Study of quantum cryptographic protocols, post-quantum cryptography, implementation security, and information protection technologies.',
     ids: ['protocols', 'post-quantum', 'implementations', 'protection'],
   },
   algorithms: {
-    qu: 'Aswan allinta akllanapaq, maskhanapaq, kuantika kayta yachapayanapaq, khipurakunata llamk’anapaqpas ñiqichasqa ruraykunata wakichiyku, chaninchaykupas. Kamachiykunata makinap unanchananman t’ikraytawan pantasqakunata allichaytawan k’uskiyku.',
+    qu: 'Optimizaciónpaq, maskhanapaq, simulaciónpaq, khipurakunata llamk’anapaqpas algoritmo cuánticokunata wakichiyku, chaninchaykupas. Compilacióntawan pantasqakunata allichaytawan k’uskiyku.',
     es: 'Desarrollo y evaluación de algoritmos cuánticos para optimización, búsqueda, simulación y procesamiento computacional, así como técnicas de compilación y corrección de errores.',
     en: 'Development and evaluation of quantum algorithms for optimization, search, simulation, and computation, as well as compilation and error correction techniques.',
     ids: ['optimization', 'search', 'simulation', 'computing', 'compilation', 'error-correction'],
   },
   foundations: {
-    qu: 'Kuantika willanamanta yachayta, kuantika kaykunap t’inkisqa kayninta, tupuykunata, willana ñankunata, hukllachasqa kaypa chinkayninta, ñawrayupap isikap tiqsinkunatapas k’uskiyku.',
+    qu: 'Cuántica willanamanta yachayta, entrelazamientota, tupuykunata, willana ñankunata, decoherenciata, ñawrayupap físicap tiqsinkunatapas k’uskiyku.',
     es: 'Investigación sobre teoría de la información cuántica, entrelazamiento, mediciones, canales cuánticos, decoherencia y fundamentos matemáticos y físicos.',
     en: 'Research on quantum information theory, entanglement, measurements, quantum channels, decoherence, and mathematical and physical foundations.',
     ids: ['information-theory', 'entanglement', 'measurements', 'channels', 'decoherence', 'foundations'],
   },
   networks: {
-    qu: 'Kuantika willanakunapaq kamachikuykunata, t’inkisqa kaykunata rakiyta, kutichiqkunata, QKD llikakunata, llikakunap llamk’ayninta yachapayayta, kuantika internetpaq llamk’anakunatapas k’uskiyku.',
+    qu: 'Cuántica willanakunapaq protocolokunata, entrelazamiento rakiyta, repetidorkunata, QKD llikakunata, llikakunap simulaciónninta, internet cuánticopaq llamk’anakunatapas k’uskiyku.',
     es: 'Estudio de protocolos de comunicación cuántica, distribución de entrelazamiento, repetidores, redes QKD, simulación de redes e infraestructura para el internet cuántico.',
     en: 'Study of quantum communication protocols, entanglement distribution, repeaters, QKD networks, network simulation, and quantum internet infrastructure.',
     ids: ['protocols', 'entanglement-distribution', 'repeaters', 'qkd', 'simulation', 'infrastructure'],

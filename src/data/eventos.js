@@ -21,18 +21,7 @@ import tarjetaFinal from '../assets/qiskit_fall_fest/hackathon_final/grupal-480.
 import aficheStage1 from '../assets/qiskit_fall_fest/stage1/ignaguracion_ponentes-698.webp'
 import miniaturaStage1 from '../assets/qiskit_fall_fest/stage1/ignaguracion_ponentes-thumb.webp'
 
-const fotoArequipa = {
-  src: ponenciaUCSM,
-  tarjeta: tarjetaUCSM,
-  width: 800,
-  height: 450,
-  posicion: 'left center',
-  alt: {
-    es: 'Ponente frente a una diapositiva sobre entrelazamiento cuántico en la Universidad Católica de Santa María.',
-    en: 'Speaker presenting quantum entanglement at Universidad Católica de Santa María.',
-    qu: 'Universidad Católica de Santa María nisqapi kuantika t’inkisqamanta rimaq, chaymanta rikuchiq siq’ip ñawpaqninpi.',
-  },
-}
+
 
 const fotoStage1 = {
   id: 'qiskit-fall-fest-2026-stage-1',
@@ -56,23 +45,7 @@ const [fotoFinal, ...fotosFinalDetalle] = galeria.filter(({ id }) => id.startsWi
 // toma de la misma galería o una portada editorial sin añadirla a la crónica.
 // REVISAR: traducciones en quechua sureño unificado.
 export const EVENTOS = [
-  {
-    id: 1,
-    titulo: 'Evento Arequipa',
-    slug: 'evento-arequipa',
-    ciudad: 'Arequipa, Perú', presencial: true,
-    foto: fotoArequipa,
-    qu: {
-      titulo: 'Arequipapi huñunakuy', ciudad: 'Arequipa, Piruw',
-      descripcion: 'Universidad Católica de Santa María (UCSM) nisqapi huñunakuspam Arequipamanta yachakuqkunaman kuantika kumputasyunpa qallariyninta, QPerú ayllutapas riqsichirqanku.',
-    },
-    descripcion:
-      'Charla presencial de QPerú en la Universidad Católica de Santa María (UCSM): introducción a la computación cuántica y a la comunidad para estudiantes de Arequipa.',
-    fecha_inicio: '2024-05-18T10:00:00-05:00',
-    fecha_fin: '2024-05-18T13:00:00-05:00',
-    lugar: 'Universidad Católica de Santa María, Arequipa',
-    categoria: 'charla'
-  },
+
   {
     id: 3,
     titulo: 'IBM Quantum CTF 2026',
@@ -105,21 +78,6 @@ export const EVENTOS = [
     fecha_fin: quantumCTF.fin,
     lugar: 'En línea y en Open PUCP, Lima',
     categoria: 'concurso'
-  },
-  {
-    id: 5,
-    titulo: 'Computación cuántica en UTEC',
-    slug: 'computacion-cuantica-utec',
-    ciudad: 'Lima, Perú', presencial: true,
-    qu: {
-      titulo: 'UTECpi kuantika kumputasyun', ciudad: 'Lima, Piruw',
-      descripcion: 'UTECpa hatun huñunakuna wasinpi kuantika kumputasyunmanta rimarqanku, SpinQtapas rikuchirqanku.',
-    },
-    descripcion: 'Exposición de computación cuántica en el auditorio de UTEC, con una presentación de SpinQ.',
-    lugar: 'Universidad de Ingeniería y Tecnología (UTEC)',
-    categoria: 'charla',
-    foto: { ...fotosUTEC[0], tarjeta: tarjetaUTEC },
-    fotosDetalle: fotosUTEC.slice(1),
   },
   ...etapa1FallFest.map(({ arte, ...sesion }) => ({
     ...sesion,
